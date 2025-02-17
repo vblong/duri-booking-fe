@@ -27,7 +27,7 @@ jobs:
             rm -rf /root/duri-booking-fe/dist/duri-booking-fe/browser/*
 
             echo "⚙️ Running ng build..."
-            nx build vui
+            ng build --configuration=production
 
             if [ -n "$(ls -A /root/duri-booking-fe/dist/duri-booking-fe/browser/ 2>/dev/null)" ]; then
               echo "✅ Build successful! Proceeding with deployment..."

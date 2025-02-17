@@ -1,0 +1,50 @@
+name: Duri Booking FE CI/CD
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH and deploy Angular app
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.CENTOS_HOST }}
+          username: ${{ secrets.CENTOS_USER }}
+          key: ${{ secrets.CENTOS_SSH_KEY }}
+          port: ${{ secrets.CENTOS_SSH_PORT }}
+          passphrase: ${{ secrets.CENTOS_SSH_PASSPHRASE }}
+          script: |
+            cd /root/duri-booking-fe
+            git pull origin main            
+            npm install --omit=dev
+
+            echo "🧹 Cleaning old build artifacts..."
+            rm -rf /root/duri-booking-fe/dist/duri-booking-fe/browser/*
+
+            echo "⚙️ Running ng build..."
+            nx build vui
+
+            if [ -n "$(ls -A /root/duri-booking-fe/dist/duri-booking-fe/browser/ 2>/dev/null)" ]; then
+              echo "✅ Build successful! Proceeding with deployment..."
+                
+              echo "🗑️ Removing old deployment files..."
+              rm -rf /usr/share/nginx/html/*
+              
+              echo "📂 Copying new build to /var/www/html/..."
+              cp -r dist/duri-booking-fe/browser/* /usr/share/nginx/html/
+
+              echo "🎉 Deployment completed successfully!"
+            else
+              echo "❌ Build failed! Deployment aborted."
+              exit 1
+            fi
+
+#cp -r /root/vui/dist/apps/vui/browser/* /var/www/html/
+
+# npm install
+

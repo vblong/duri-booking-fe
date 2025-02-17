@@ -1,0 +1,26 @@
+.navbar {
+  display: flex;
+  background-color: var(--duri-pink);
+  padding: 10px 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  text-align: center;
+  &:hover {
+    color: black;
+  }
+}
+
+.navbar a:hover {
+  background-color: var(--duri-rose);
+  border-radius: 5px;
+}
+
+.navbar a.active {
+  background-color: var(--duri-rose);
+  border-radius: 5px;
+  color: black;
+}

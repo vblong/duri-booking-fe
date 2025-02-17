@@ -1,0 +1,105 @@
+<div class="services">
+  <mat-accordion>
+    <ng-container *ngFor="let serviceCatalog of SERVICES">
+      <mat-expansion-panel
+        [expanded]="serviceCatalog.id === expandedServiceCatalogId"
+      >
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ serviceCatalog.name }}</mat-panel-title>
+          <mat-panel-description></mat-panel-description>
+
+          <button
+            *ngIf="selectedInCategory(serviceCatalog.id)"
+            mat-icon-button
+            disabled
+          >
+            <mat-icon>check</mat-icon>
+          </button>
+        </mat-expansion-panel-header>
+        <p></p>
+        <mat-accordion>
+          <ng-container
+            *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+          >
+            <mat-expansion-panel
+              [expanded]="serviceGroup.id === expandedServiceGroupId"
+            >
+              <mat-expansion-panel-header>
+                <div class="service-group-title">
+                  <mat-panel-title>
+                    <h5>{{ serviceGroup.name }}</h5>
+                  </mat-panel-title>
+                  <button
+                    *ngIf="serviceGroup.description?.length"
+                    mat-icon-button
+                    (click)="
+                      onShowDetails($event, serviceCatalog.id, serviceGroup.id)
+                    "
+                  >
+                    <mat-icon class="color-pink">info</mat-icon>
+                  </button>
+                  <button
+                    *ngIf="selectedInGroup(serviceCatalog.id, serviceGroup.id)"
+                    mat-icon-button
+                    disabled
+                    class="color-red"
+                  >
+                    <mat-icon>check</mat-icon>
+                  </button>
+                </div>
+              </mat-expansion-panel-header>
+
+              <mat-accordion>
+                <ng-container *ngFor="let service of serviceGroup.services">
+                  <div class="service-container">
+                    <div class="service-info">
+                      <h5>{{ service.name }}</h5>
+                      <div class="service-additional-info">
+                        <div class="additional-info-item">
+                          <h5>{{ service.price }}</h5>
+                          <mat-icon>euro</mat-icon>
+                        </div>
+                        <div class="additional-info-item">
+                          <mat-icon>schedule</mat-icon>
+                          <h5>{{ service.durationInMinutes }} minuten</h5>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="service-book">
+                      <button
+                        *ngIf="!service.selected"
+                        mat-raised-button
+                        (click)="
+                          onServiceSelected(
+                            serviceCatalog.id,
+                            serviceGroup.id,
+                            service.id
+                          )
+                        "
+                      >
+                        Auswählen
+                      </button>
+                      <button
+                        *ngIf="service.selected"
+                        mat-flat-button
+                        (click)="
+                          onServiceDeselected(
+                            serviceCatalog.id,
+                            serviceGroup.id,
+                            service.id
+                          )
+                        "
+                      >
+                        Ausgewählt
+                      </button>
+                    </div>
+                  </div>
+                </ng-container>
+              </mat-accordion>
+            </mat-expansion-panel>
+          </ng-container>
+        </mat-accordion>
+      </mat-expansion-panel>
+    </ng-container>
+  </mat-accordion>
+</div>

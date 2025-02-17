@@ -1,0 +1,144 @@
+<!-- BOOKING DETAILS -->
+<div class="details-container">
+  <div class="booking-details">
+    <div class="service-catalog">
+      <div class="service-catalog-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div class="service-catalog-details">
+        <div class="service-detail-info">
+          <h4>{{ selectedDate | date : "dd.MM.yyyy" }} {{ selectedTime }}</h4>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
+      <div
+        class="service-catalog"
+        *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+      >
+        <div class="service-catalog-icon">
+          <mat-icon [svgIcon]="'nail'"></mat-icon>
+        </div>
+        <div class="service-catalog-details">
+          <div class="service-detail-info">
+            <h4>{{ serviceGroup.name }}</h4>
+          </div>
+          <div class="service-detail-info">
+            <h5>
+              {{ serviceGroup.name }}
+            </h5>
+          </div>
+
+          <div class="service-detail-info">
+            <h5>
+              Henna • {{ serviceGroup.services[0].price }} € •
+              {{ serviceGroup.services[0].durationInMinutes | timeFormatPipe }}
+            </h5>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<!-- CUSTOMER's DETAILS -->
+<div class="details-container">
+  <h3>Deine daten</h3>
+  <div class="customer-details">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" required />
+        <mat-error
+          *ngIf="
+            userForm.controls['name'].invalid &&
+            userForm.controls['name'].touched
+          "
+        >
+          Name is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" required />
+        <mat-error
+          *ngIf="
+            userForm.controls['email'].invalid &&
+            userForm.controls['email'].touched
+          "
+        >
+          Enter a valid email.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" required />
+        <mat-error
+          *ngIf="
+            userForm.controls['phone'].invalid &&
+            userForm.controls['phone'].touched
+          "
+        >
+          Phone is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Notes</mat-label>
+        <textarea rows="5" matInput formControlName="notes"></textarea>
+      </mat-form-field>
+      <div class="confirm-button">
+        <div class="confirm-total-price">
+          <h3>{{ confirmTotalCost }} €</h3>
+        </div>
+        <div class="confirm-actual-button">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="userForm.invalid"
+          >
+            Book now
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SALON GUIDELINES -->
+<div class="details-container">
+  <h3>Salon's Guidelines</h3>
+  <p></p>
+  <h4>Rebooking conditions</h4>
+  <p>
+    If your plans change, you can rebook your booking up to 1 hour before the
+    appointment.
+  </p>
+  <h4>Cancellation</h4>
+  <p>
+    If you need to cancel an appointment, please let the salon know as early as
+    possible so that your appointment can be rescheduled.
+  </p>
+</div>
+
+<!-- PAYMENT -->
+<div class="details-container">
+  <h3>Zahlung</h3>
+  <mat-radio-group
+    class="available-payment-options"
+    [(ngModel)]="selectedPaymenOption"
+  >
+    @for (option of paymentOptions; track option) {
+    <div class="payment-option">
+      <mat-radio-button class="payment-radio-button" [value]="option">{{
+        option.name
+      }}</mat-radio-button>
+    </div>
+    }
+  </mat-radio-group>
+
+  <h3>{{ selectedPaymenOption?.headline }}</h3>
+  <p>
+    {{ selectedPaymenOption?.description }}
+  </p>
+</div>

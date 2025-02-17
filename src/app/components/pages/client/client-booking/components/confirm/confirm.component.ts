@@ -1,0 +1,115 @@
+import { Component, effect, inject, OnInit } from '@angular/core';
+import { AppModule } from '../../../../../../app.module';
+import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ClientBookingService } from '../../../../../../services/client-booking.service';
+import { NotificationService } from '../../../../../../services/notification.service';
+import { ClientBookingStore } from '../../../../../../services/client-booking.store';
+import { ServiceCatalog } from '../../../../../../models/client-service.model';
+import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+
+@Component({
+  selector: 'app-confirm',
+  imports: [AppModule, BasePageComponent, TimeFormatPipePipe],
+  templateUrl: './confirm.component.html',
+  styleUrl: './confirm.component.scss',
+})
+export class ConfirmComponent implements OnInit {
+  route = inject(ActivatedRoute);
+  router = inject(Router);
+  notification = inject(NotificationService);
+  clientBookingService = inject(ClientBookingService);
+  clientBookingStore = inject(ClientBookingStore);
+  dialog = inject(MatDialog);
+
+  bookingId: string = '';
+  booking: any = null;
+  selectedServiceCatalogs: ServiceCatalog[] = [];
+
+  showCancel = true;
+  showEdit = true;
+  constructor() {
+    effect(() => {
+      this.selectedServiceCatalogs = this.clientBookingStore.services();
+    });
+  }
+  ngOnInit(): void {
+    this.route.params.subscribe((params: any) => {
+      this.bookingId = params?.id ?? '';
+      this.loadBooking();
+    });
+  }
+
+  loadBooking() {
+    this.clientBookingService.getBookingById(this.bookingId).subscribe(
+      (result) => {
+        if (result?.length) {
+          this.booking = result[0];
+          this.clientBookingStore.updateServices(this.booking.serviceCatalogs);
+          this.clientBookingStore.updateBackendBooking(this.booking);
+          this.showCancel =
+            this.booking.status === 'open' &&
+            this.isGreaterThan24Hours(this.booking.bookingTime);
+          this.showEdit =
+            this.isGreaterThan24Hours(this.booking.bookingTime) &&
+            this.booking.status === 'open';
+        }
+      },
+      (error) => {
+        this.notification.showWarnResponse(error);
+      }
+    );
+  }
+
+  saveToStore() {}
+
+  private isGreaterThan24Hours(givenTimeStr: string) {
+    // Parse the given time string to a Date object
+    const givenTime = new Date(givenTimeStr);
+
+    // Get the current time
+    const currentTime = new Date();
+
+    // Calculate the time difference in milliseconds
+    const timeDifference = givenTime.getTime() - currentTime.getTime();
+
+    // Convert 24 hours into milliseconds
+    const twentyFourHoursInMilliseconds = 24 * 60 * 60 * 1000;
+
+    // Check if the time difference is less than 24 hours
+    return timeDifference > twentyFourHoursInMilliseconds;
+  }
+
+  onEditBooking() {
+    this.router.navigate([`/booking`], {
+      queryParams: { action: 'edit' },
+    });
+  }
+
+  onCancelBooking() {
+    const dialog = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        title: 'Cancel booking',
+        description:
+          'You can cancel your booking up to 24 hours before your appointment. Do you really want to cancel?',
+      },
+    });
+    dialog.afterClosed().subscribe((result) => {
+      if (result === true) {
+        this.clientBookingService.cancelBooking(this.bookingId).subscribe(
+          (result) => {
+            this.notification.show('Booking cancelled');
+            setTimeout(() => {
+              this.router.navigate(['/']);
+            }, 3000);
+          },
+          (err) => {
+            this.notification.showHttpErrorResponse(err);
+          }
+        );
+      }
+    });
+  }
+}

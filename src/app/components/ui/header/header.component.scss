@@ -1,0 +1,17 @@
+.header-bar {
+  height: 40px;
+  background-color: var(--duri-rose);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 10px;
+
+  .left-buttons,
+  .right-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,52 @@
+.confirm-container {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 15px;
+  .booking-details {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .details-container {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--duri-rose);
+    margin-bottom: 10px;
+
+    .booking-service-details {
+      width: 50%;
+      @media (max-width: 500px) {
+        width: 100%;
+      }
+      .service-catalog {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        .service-catalog-details {
+          margin-bottom: 10px;
+          .service-detail-info {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+          }
+        }
+      }
+    }
+  }
+  .booking-not-found {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    h3 {
+      text-align: center;
+    }
+    .booking-details {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

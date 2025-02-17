@@ -1,0 +1,34 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class BookingService {
+  http = inject(HttpClient);
+
+  getBookingByDate(date: Date) {
+    return this.http.post('getBookingByDate', {
+      date: date.toISOString().split('T')[0],
+    });
+  }
+
+  getBookingByDates(from: Date, to: Date) {
+    return this.http.post('getBookingByDates', {
+      from: this.formatDate(from), //.toISOString().split('T')[0],
+      to: this.formatDate(to), //.toISOString().split('T')[0],
+    });
+  }
+
+  getBookingById(id: string) {
+    return this.http.post('getBookingById', {
+      bookingId: id,
+    });
+  }
+  formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Ensure 2 digits
+    const day = String(date.getDate()).padStart(2, '0'); // Ensure 2 digits
+    return `${year}-${month}-${day}`;
+  }
+}

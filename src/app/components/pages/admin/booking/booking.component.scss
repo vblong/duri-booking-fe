@@ -1,0 +1,69 @@
+.timespan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0px;
+}
+.week-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  .weekdate {
+    border: 1px solid var(--duri-rose);
+    border-radius: 25px;
+    &.currentDate {
+      background-color: var(--duri-rose);
+    }
+    div {
+      border-radius: 25px;
+      padding: 10px;
+    }
+  }
+}
+.bookings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+
+  .booking-time {
+    // flex: 1;
+  }
+  .booking-info {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    .booking-meta {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  .booking-service-details-container {
+    border: 1px solid var(--duri-pink);
+    padding: 5px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    .service-catalog-title {
+      border-bottom: 1px dashed;
+    }
+    .booking-service-group-container {
+      margin-bottom: 10px;
+      .booking-service-details {
+      }
+    }
+  }
+}
+::ng-deep mat-icon {
+  color: var(--duri-rose);
+}
+
+.color-pink {
+  color: var(--duri-pink);
+}
+.color-red {
+  color: var(--duri-red);
+}
+.color-rose {
+  color: var(--duri-rose);
+}

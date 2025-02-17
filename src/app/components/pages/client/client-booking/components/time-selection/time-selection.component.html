@@ -1,0 +1,16 @@
+<p>Datum und Uhrzeit für den Termin auswählen</p>
+<div class="time-selection-container">
+  <mat-card class="demo-inline-calendar-card">
+    <mat-calendar
+      [dateFilter]="pastFilter"
+      [(selected)]="selectedDate"
+      (selectedChange)="onDateChanged()"
+    ></mat-calendar>
+  </mat-card>
+
+  <app-hour-selection
+    [loading]="isLoading"
+    [availableTimeSlots]="availableTimeSlots"
+    (selectedTime)="onTimeSelected($event)"
+  ></app-hour-selection>
+</div>

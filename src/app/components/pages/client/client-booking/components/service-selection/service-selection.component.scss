@@ -1,0 +1,32 @@
+h3,
+h4,
+h5 {
+  color: var(--mat-expansion-header-text-color, var(--mat-sys-on-surface));
+}
+.service-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  .service-info {
+    .service-additional-info {
+      display: flex;
+      flex-direction: row;
+      .additional-info-item {
+        display: flex;
+        flex-direction: row;
+      }
+    }
+  }
+}
+.service-group-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+::ng-deep .mat-icon {
+  font-size: medium;
+  display: flex !important;
+  align-items: center;
+}

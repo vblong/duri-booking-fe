@@ -1,1 +1,72 @@
 /* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+h5,
+h4,
+h3 {
+  margin: 0;
+  color: var(--duri-red);
+}
+:root {
+  --duri-pink: #ba005c;
+  --duri-rose: #ffb1c5;
+  --duri-red: #c00100;
+}
+// NOTIFICATION SERVICE
+// .cdk-overlay-container {
+//   position: fixed;
+//   z-index: 10000000;
+// }
+
+// .mat-mdc-snack-bar-container {
+//   &.vui-notification-default .mdc-snackbar__surface {
+//     background-color: #4d636f !important;
+//     .mdc-snackbar__label {
+//       color: #ffffff !important;
+//     }
+//   }
+//   &.vui-notification-success .mdc-snackbar__surface {
+//     background-color: #0f692d !important;
+//     .mdc-snackbar__label {
+//       color: #ffffff !important;
+//     }
+//   }
+//   &.vui-notification-warning .mdc-snackbar__surface {
+//     background-color: var(--pornhub-yellow) !important;
+//     .mdc-snackbar__label {
+//       color: var(--pornhub-dark) !important;
+//     }
+//   }
+//   &.vui-notification-error .mdc-snackbar__surface {
+//     background-color: #680000 !important;
+//     .mdc-snackbar__label {
+//       color: #ffffff !important;
+//     }
+//   }
+// }
+// END-NOTIFICATION SERVICE
+.color-pink {
+  color: var(--duri-pink);
+}
+.color-red {
+  color: var(--duri-red);
+}
+.color-rose {
+  color: var(--duri-rose);
+}

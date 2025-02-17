@@ -1,0 +1,74 @@
+<app-base-page>
+  <div class="container">
+    <h3>Henna Nagelstudio</h3>
+    <h4>Blutenburgstraße 45, (Innen Vanity Case Hairsalon), 80636 München</h4>
+    <h4>+49 176 81336139</h4>
+    <p></p>
+
+    <!-- SERVICE SELECTION -->
+    <ng-container *ngIf="bookingState === BOOKING_STATE.SELECT_SERVICE">
+      <div class="step-container">
+        <app-service-selection
+          (servicesSelected)="onServiceStateChanged($event)"
+        ></app-service-selection>
+        <div class="navigation-button">
+          <button
+            *ngIf="someServiceSelected()"
+            mat-raised-button
+            (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
+          >
+            Termin buchen
+          </button>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- TIME SELECTION -->
+    <ng-container *ngIf="bookingState === BOOKING_STATE.SELECT_TIME">
+      <div class="step-container">
+        <app-time-selection></app-time-selection>
+        <div class="navigation-button">
+          <ng-container *ngIf="!editBookingMode">
+            <button
+              mat-raised-button
+              (click)="changeBookingState(BOOKING_STATE.SELECT_SERVICE)"
+            >
+              Back
+            </button>
+            <button
+              *ngIf="clientBookingStore.time() !== ''"
+              mat-raised-button
+              (click)="changeBookingState(BOOKING_STATE.FILL_DETAILS)"
+            >
+              Zur Kasse
+            </button>
+          </ng-container>
+          <ng-container *ngIf="editBookingMode">
+            <button mat-raised-button (click)="onUpdateBooking()">
+              Confirm
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+
+    <p></p>
+
+    <!-- FILL DETAILS -->
+    <ng-container *ngIf="bookingState === BOOKING_STATE.FILL_DETAILS">
+      <div class="step-container">
+        <app-fill-details></app-fill-details>
+        <div class="navigation-button">
+          <button
+            mat-raised-button
+            (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
+          >
+            Back
+          </button>
+        </div>
+        <br />
+        <br />
+      </div>
+    </ng-container>
+  </div>
+</app-base-page>

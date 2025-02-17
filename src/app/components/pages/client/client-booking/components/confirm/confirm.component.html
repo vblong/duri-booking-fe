@@ -1,0 +1,86 @@
+<app-base-page>
+  <div class="confirm-container">
+    <ng-container *ngIf="booking">
+      <div class="booking-details">
+        <h2>Thank you! Your booking is confirmed</h2>
+      </div>
+      <div class="booking-details">
+        <h3>Name: {{ booking?.customerName }}</h3>
+      </div>
+      <div class="booking-details">
+        <h3>Email: {{ booking?.customerEmail }}</h3>
+      </div>
+      <div class="booking-details">
+        <h3>Time: {{ booking?.bookingTime }}</h3>
+      </div>
+      <div class="booking-details">
+        <h3>Payment type: {{ booking?.paymentType }}</h3>
+      </div>
+      <div *ngIf="booking?.status === 'open'" class="booking-details">
+        <h3>A confirmation has been sent to your email</h3>
+      </div>
+      <div *ngIf="booking?.status === 'cancel'" class="booking-details">
+        <h2>Booking has been cancelled</h2>
+      </div>
+
+      <div *ngIf="selectedServiceCatalogs?.length" class="details-container">
+        <div class="booking-service-details">
+          <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
+            <div
+              class="service-catalog"
+              *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+            >
+              <div class="service-catalog-icon">
+                <mat-icon [svgIcon]="'nail'"></mat-icon>
+              </div>
+              <div class="service-catalog-details">
+                <div class="service-detail-info">
+                  <h4>{{ serviceGroup.name }}</h4>
+                </div>
+                <div class="service-detail-info">
+                  <h5>
+                    {{ serviceGroup.name }}
+                  </h5>
+                </div>
+
+                <div class="service-detail-info">
+                  <h5>
+                    Henna • {{ serviceGroup.services[0].price }} € •
+                    {{
+                      serviceGroup.services[0].durationInMinutes
+                        | timeFormatPipe
+                    }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="booking-details">
+        <button mat-raised-button (click)="router.navigate(['/'])">Home</button>
+        <button *ngIf="showEdit" mat-raised-button (click)="onEditBooking()">
+          Edit
+        </button>
+        <button
+          *ngIf="showCancel"
+          mat-raised-button
+          (click)="onCancelBooking()"
+        >
+          Cancel
+        </button>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="!booking">
+      <div class="booking-not-found">
+        <h3>Booking not found</h3>
+        <div class="booking-details">
+          <button mat-raised-button (click)="router.navigate(['/'])">
+            Home
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</app-base-page>

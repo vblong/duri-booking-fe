@@ -1,0 +1,15 @@
+<div class="time-container">
+  <ng-container *ngIf="loading">
+    <mat-spinner></mat-spinner>
+  </ng-container>
+  <h3 *ngIf="hours.length === 0 && !loading">Ausgebucht</h3>
+  <ng-container *ngIf="hours.length > 0">
+    <ng-container *ngFor="let option of hours">
+      <mat-checkbox
+        [checked]="option.selected"
+        (click)="onTimeSelected(option.time)"
+        >{{ option.time }}</mat-checkbox
+      >
+    </ng-container>
+  </ng-container>
+</div>

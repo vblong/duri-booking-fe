@@ -1,0 +1,92 @@
+<app-base-page>
+  <ng-container *ngIf="currentWeek?.length">
+    <div class="timespan">
+      <button mat-icon-button (click)="onPreviousWeek()">
+        <mat-icon class="color-pink">arrow_back_ios</mat-icon>
+      </button>
+      <h4>
+        {{ currentWeek[0].date | date : "dd.MM.yy" }} to
+        {{ currentWeek[currentWeek.length - 1].date | date : "dd.MM.yy" }}
+      </h4>
+      <button mat-icon-button (click)="onNextWeek()">
+        <mat-icon class="color-pink">arrow_forward_ios</mat-icon>
+      </button>
+    </div>
+  </ng-container>
+  <div class="week-container">
+    <ng-container *ngFor="let date of currentWeek">
+      <div class="weekdate" [class.currentDate]="date.selected">
+        <div
+          matBadge="{{ date.numOfBooking }}"
+          [matBadgeHidden]="date.numOfBooking === 0"
+          matRipple
+          (click)="onDateSelected(date)"
+        >
+          <h5>{{ date.day }}</h5>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <h3 style="text-align: center">{{ currentDate?.toDateString() }}</h3>
+  <mat-accordion>
+    <div *ngIf="bookings.length" class="bookings">
+      <mat-expansion-panel
+        *ngFor="let booking of bookings; let i = index"
+        [expanded]="i === 0"
+      >
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <div class="booking-time">
+              <h4>
+                {{ booking.bookingTime | date : "hh:mm" }}
+              </h4>
+              <h4>
+                {{
+                  booking.bookingDurationInMinutes
+                    | timeFormatPipe : { short: true }
+                }}
+              </h4>
+            </div>
+          </mat-panel-title>
+          <mat-panel-description>
+            <div class="booking-info">
+              <h4>{{ booking.totalPrice }}€ ⋅ {{ booking.customerName }}</h4>
+              <button
+                *ngIf="booking.customerNotes?.length"
+                mat-icon-button
+                (click)="onOpenNote($event, booking)"
+              >
+                <mat-icon class="color-pink">edit_note</mat-icon>
+              </button>
+            </div>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+        <ng-container *ngFor="let serviceCatalog of booking.serviceCatalogs">
+          <div class="booking-service-details-container">
+            <h3 class="service-catalog-title">{{ serviceCatalog.name }}</h3>
+            <ng-container
+              *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+            >
+              <div class="booking-service-group-container">
+                <h4>{{ serviceGroup.name }}</h4>
+                <ng-container *ngFor="let service of serviceGroup.services">
+                  <h5 class="booking-service-details">
+                    {{ service.name }}
+                  </h5>
+                  <h5 class="booking-service-details">
+                    {{ service.price }}€ ⋅
+                    {{
+                      service.durationInMinutes
+                        | timeFormatPipe : { short: true }
+                    }}
+                  </h5>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+      </mat-expansion-panel>
+    </div>
+  </mat-accordion>
+  <h4 *ngIf="!bookings.length" style="text-align: center">No bookings</h4>
+</app-base-page>

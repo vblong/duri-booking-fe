@@ -1,0 +1,16 @@
+.time-selection-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  @media (max-width: 500px) {
+    flex-direction: column;
+  }
+  .demo-inline-calendar-card {
+    width: 300px;
+    @media (max-width: 500px) {
+      width: 90%;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<div class="services">
+<div *ngIf="SERVICES.length; else noServicesAvailable" class="services">
   <mat-accordion>
     <ng-container *ngFor="let serviceCatalog of SERVICES">
       <mat-expansion-panel
@@ -103,3 +103,7 @@
     </ng-container>
   </mat-accordion>
 </div>
+
+<ng-template #noServicesAvailable>
+  <h2>No services available</h2>
+</ng-template>

@@ -18,6 +18,7 @@ import { ServiceService } from '../../../../../../services/service.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
+import { NotificationService } from '../../../../../../services/notification.service';
 
 @Component({
   selector: 'app-service-selection',
@@ -27,6 +28,7 @@ import { ClientBookingStore } from '../../../../../../services/client-booking.st
 })
 export class ServiceSelectionComponent implements OnInit {
   dialog = inject(MatDialog);
+  notification = inject(NotificationService);
 
   SERVICES: ServiceCatalog[] = [];
 

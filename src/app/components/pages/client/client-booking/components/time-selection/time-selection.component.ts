@@ -16,7 +16,7 @@ export class TimeSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
   isLoading = false;
-  availableTimeSlots: Date[] = [];
+  availableTimeSlots: string[] = [];
   selectedDate: Date | null = new Date();
   selectedTime: string = '';
   today = new Date();
@@ -47,9 +47,7 @@ export class TimeSelectionComponent {
         .getAvailableTimeSlot(selectedServicesIds, selectedDate)
         .subscribe(
           (result: { availableSlots: string[] }) => {
-            this.availableTimeSlots = result.availableSlots.map(
-              (timeslotStr) => new Date(timeslotStr)
-            );
+            this.availableTimeSlots = result.availableSlots;
             this.isLoading = false;
           },
           (err) => {

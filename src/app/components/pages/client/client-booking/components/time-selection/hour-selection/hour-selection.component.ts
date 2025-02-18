@@ -23,8 +23,8 @@ export class HourSelectionComponent {
   START_TIME = 10;
   END_TIME = 17;
   @Input() loading: boolean = false;
-  _availableTimeSlots: Date[] = [];
-  @Input() set availableTimeSlots(input: Date[]) {
+  _availableTimeSlots: string[] = [];
+  @Input() set availableTimeSlots(input: string[]) {
     this._availableTimeSlots = input;
     this.generateHours();
   }
@@ -35,13 +35,12 @@ export class HourSelectionComponent {
   @Output() selectedTime: EventEmitter<string> = new EventEmitter();
 
   generateHours() {
-    this.hours = this.availableTimeSlots.map((timeslot: Date) => {
+    console.log('generating', this.availableTimeSlots);
+    this.hours = this.availableTimeSlots.map((timeslot: string) => {
+      const parts = timeslot.split('T');
+
       return {
-        time: timeslot.toLocaleTimeString('en-GB', {
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }),
+        time: parts[1].slice(0, 5),
         selected: false,
         asDate: timeslot,
       };

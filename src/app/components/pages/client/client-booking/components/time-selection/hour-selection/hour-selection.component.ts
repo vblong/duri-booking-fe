@@ -35,7 +35,6 @@ export class HourSelectionComponent {
   @Output() selectedTime: EventEmitter<string> = new EventEmitter();
 
   generateHours() {
-    console.log('generating', this.availableTimeSlots);
     this.hours = this.availableTimeSlots.map((timeslot: string) => {
       const parts = timeslot.split('T');
 

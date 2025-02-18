@@ -22,12 +22,19 @@ export class ClientBookingService {
     serviceIds: string[],
     employeeId: string = '40eb04e9-e6d2-11ef-8707-d85ed3fa0ec1'
   ) {
+    const yyyy = bookingTime.getFullYear();
+    const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+    const dd = String(bookingTime.getDate()).padStart(2, '0');
+    const hh = String(bookingTime.getHours()).padStart(2, '0');
+    const mm = String(bookingTime.getMinutes()).padStart(2, '0');
+
+    const bookingTimeStr = `${yyyy}-${MM}-${dd} ${hh}:${mm}`;
     return this.http.post('make-booking', {
       name: name,
       email: email,
       phone: phone,
       notes: notes,
-      bookingTime: bookingTime,
+      bookingTime: bookingTimeStr,
       customerId: null,
       serviceIds: serviceIds,
       employeeId,

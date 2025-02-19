@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
@@ -49,6 +49,9 @@ export class FillDetailsComponent {
   ];
 
   userForm: FormGroup;
+
+  @Output() back: EventEmitter<void> = new EventEmitter();
+
   constructor() {
     this.userForm = this.formBuilder.group({
       name: ['', Validators.required],

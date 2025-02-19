@@ -8,8 +8,24 @@
   gap: 20px;
 
   .navigation-button {
+    position: fixed;
+    bottom: 50px;
+    left: 0px;
+    width: 100%;
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid var(--duri-rose);
+    background-color: #ffffff;
+    z-index: 2;
+
+    &#service-selection {
+      justify-content: flex-end;
+    }
+
+    button {
+      margin: 10px;
+    }
   }
 }

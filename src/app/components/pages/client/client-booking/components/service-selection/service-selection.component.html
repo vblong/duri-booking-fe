@@ -61,7 +61,12 @@
                         </div>
                         <div class="additional-info-item">
                           <mat-icon>schedule</mat-icon>
-                          <h5>{{ service.durationInMinutes }} minuten</h5>
+                          <h5>
+                            {{
+                              service.durationInMinutes
+                                | timeFormatPipe : { short: true }
+                            }}
+                          </h5>
                         </div>
                       </div>
                     </div>

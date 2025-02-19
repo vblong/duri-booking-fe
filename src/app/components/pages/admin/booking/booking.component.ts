@@ -114,7 +114,10 @@ export class BookingComponent implements OnInit {
           ...booking,
           totalPrice,
         };
-      });
+      })
+      .sort((a: any, b: any) =>
+        new Date(a?.bookingTime) > new Date(b?.bookingTime) ? 1 : -1
+      );
   }
 
   setWeekDayNumOfBookings() {

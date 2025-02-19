@@ -87,7 +87,6 @@ export class EditBookingComponent {
   constructor() {
     effect(() => {
       this.booking = this.clientBookingStore.backendBooking();
-      console.log('the booking', this.booking);
       if (!this.booking) {
         this.router.navigate(['/']);
       }

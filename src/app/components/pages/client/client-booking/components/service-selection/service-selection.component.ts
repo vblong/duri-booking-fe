@@ -19,10 +19,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
 
 @Component({
   selector: 'app-service-selection',
-  imports: [AppModule],
+  imports: [AppModule, TimeFormatPipePipe],
   templateUrl: './service-selection.component.html',
   styleUrl: './service-selection.component.scss',
 })

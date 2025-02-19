@@ -1,7 +1,8 @@
 <app-base-page>
   <div class="container">
     <h3>Henna Nagelstudio</h3>
-    <h4>Blutenburgstraße 45, (Innen Vanity Case Hairsalon), 80636 München</h4>
+    <h4>Blutenburgstraße 45, (Innen Vanity Case Hairsalon)</h4>
+    <h4>80636 München</h4>
     <h4>+49 176 81336139</h4>
     <p></p>
 
@@ -11,9 +12,10 @@
         <app-service-selection
           (servicesSelected)="onServiceStateChanged($event)"
         ></app-service-selection>
-        <div class="navigation-button">
+        <br /><br />
+        <div id="service-selection" class="navigation-button">
           <button
-            *ngIf="someServiceSelected()"
+            [disabled]="!someServiceSelected()"
             mat-raised-button
             (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
           >
@@ -57,15 +59,17 @@
     <!-- FILL DETAILS -->
     <ng-container *ngIf="bookingState === BOOKING_STATE.FILL_DETAILS">
       <div class="step-container">
-        <app-fill-details></app-fill-details>
-        <div class="navigation-button">
+        <app-fill-details
+          (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
+        ></app-fill-details>
+        <!-- <div class="navigation-button">
           <button
             mat-raised-button
             (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
           >
             Back
           </button>
-        </div>
+        </div> -->
         <br />
         <br />
       </div>

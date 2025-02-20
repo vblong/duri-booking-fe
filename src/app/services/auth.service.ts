@@ -52,8 +52,6 @@ export class AuthService {
       tap((result: any) => {
         if (result?.token) {
           localStorage.setItem('token', result?.token);
-
-          this.router.navigate(['/admin']);
         }
       }),
       catchError(() => {

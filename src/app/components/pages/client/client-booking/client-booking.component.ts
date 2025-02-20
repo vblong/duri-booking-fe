@@ -1,17 +1,17 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import {
   ServiceCatalog,
   ServiceGroup,
 } from '../../../../models/client-service.model';
+import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
+import { NotificationService } from '../../../../services/notification.service';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ClientBookingService } from '../../../../services/client-booking.service';
-import { NotificationService } from '../../../../services/notification.service';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -42,9 +42,75 @@ export class ClientBookingComponent implements OnInit {
   router = inject(Router);
 
   readonly panelOpenState = signal(false);
+  bookingStates = [
+    BOOKING_STATE.SELECT_SERVICE,
+    BOOKING_STATE.SELECT_TIME,
+    BOOKING_STATE.FILL_DETAILS,
+  ];
+  currentBookingStateIndex = 0;
+
   serviceState: ServiceCatalog[] = [];
   bookingState = BOOKING_STATE.SELECT_SERVICE;
   editBookingMode = false;
+
+  get canGoNext() {
+    let stateCondition = false;
+    if (
+      this.bookingStates[this.currentBookingStateIndex] ===
+      BOOKING_STATE.SELECT_SERVICE
+    ) {
+      stateCondition = this.someServiceSelected();
+    } else if (
+      this.bookingStates[this.currentBookingStateIndex] ===
+      BOOKING_STATE.SELECT_TIME
+    ) {
+      stateCondition = this.clientBookingStore.time() !== '';
+    } else if (
+      this.bookingStates[this.currentBookingStateIndex] ===
+      BOOKING_STATE.FILL_DETAILS
+    ) {
+    }
+
+    return (
+      this.currentBookingStateIndex < this.bookingStates.length - 1 &&
+      stateCondition
+    );
+  }
+
+  get canGoPrev() {
+    let stateCondition = true;
+    return this.currentBookingStateIndex && stateCondition;
+  }
+
+  get canBook() {
+    let result = true;
+    const userDetails = this.clientBookingStore.customerDetails();
+    result =
+      userDetails?.email?.length &&
+      userDetails?.name?.length &&
+      userDetails?.phone?.length;
+    return result;
+  }
+
+  get totalPrice() {
+    return this.clientBookingStore
+      .services()
+      .reduce(
+        (accCatalog, currCatalog) =>
+          accCatalog +
+          currCatalog.serviceGroups.reduce(
+            (accGroup, currGroup) =>
+              accGroup +
+              currGroup.services.reduce(
+                (accService, currService) => accService + currService.price,
+                0
+              ),
+            0
+          ),
+        0
+      );
+  }
+
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
@@ -58,6 +124,7 @@ export class ClientBookingComponent implements OnInit {
       }
     });
   }
+
   someServiceSelected() {
     let result = false;
     this.serviceState.forEach((serviceCatalog: ServiceCatalog) => {
@@ -128,5 +195,46 @@ export class ClientBookingComponent implements OnInit {
           this.notification.showHttpErrorResponse(err);
         }
       );
+  }
+
+  onBook() {
+    if (this.canBook) {
+      const [hours, minutes] = this.clientBookingStore
+        .time()
+        .split(':')
+        .map(Number);
+      const date = this.clientBookingStore.date();
+      date.setHours(hours, minutes, 0, 0);
+      const serviceIds: string[] = [];
+      this.clientBookingStore.services().forEach((serviceCatalog) => {
+        serviceCatalog.serviceGroups.forEach((serviceGroup) => {
+          serviceIds.push(
+            ...serviceGroup.services.map((service) => service.id)
+          );
+        });
+      });
+      const customerDetails = this.clientBookingStore.customerDetails();
+      this.clientBookingService
+        .makeBooking(
+          customerDetails?.name,
+          customerDetails?.email,
+          customerDetails?.phone,
+          customerDetails?.notes,
+          date,
+          serviceIds
+        )
+        .subscribe(
+          (result: any) => {
+            this.router.navigate([`/confirm/${result?.booking}`]);
+          },
+          (error) => {
+            this.notification.showWarnResponse(
+              'The selected time is not available'
+            );
+          }
+        );
+    } else {
+      this.notification.show('Something went wrong');
+    }
   }
 }

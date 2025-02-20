@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { NotificationService } from '../../../services/notification.service';
+import { HeaderComponent } from '../../ui/header/header.component';
 
 @Component({
   selector: 'app-login',
-  imports: [AppModule],
+  imports: [AppModule, HeaderComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -26,14 +27,22 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/']);
-    }
+    this.authService.me().subscribe((user) => {
+      if (user) {
+        if (['admin', 'manager', 'employee'].includes(user?.role)) {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/']);
+        }
+      }
+    });
   }
 
   onSubmit() {
     if (this.loginForm.valid) {
-      this.authService.login(this.loginForm.getRawValue()).subscribe();
+      this.authService
+        .login(this.loginForm.getRawValue())
+        .subscribe(() => this.router.navigate(['/admin']));
     }
   }
 }

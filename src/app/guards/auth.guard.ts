@@ -22,10 +22,14 @@ export class AuthGuard implements CanActivate {
         ) {
           this.authService.onTokenExpired();
         } else {
-          this.notification.showHttpErrorResponse(err);
+          this.notification.show(
+            'Login required',
+            '',
+            5000,
+            'vui-notification-error'
+          );
           this.router.navigate(['/login']);
         }
-
         return of(false);
       })
     );

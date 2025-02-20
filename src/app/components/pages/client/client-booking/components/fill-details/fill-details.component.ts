@@ -83,40 +83,4 @@ export class FillDetailsComponent {
     });
     this.selectedPaymenOption = this.paymentOptions?.[0];
   }
-
-  onSubmit(): void {
-    if (this.userForm.valid && this.selectedDate) {
-      const [hours, minutes] = this.selectedTime.split(':').map(Number);
-      this.selectedDate?.setHours(hours, minutes, 0, 0);
-      const serviceIds: string[] = [];
-      this.selectedServiceCatalogs.forEach((serviceCatalog) => {
-        serviceCatalog.serviceGroups.forEach((serviceGroup) => {
-          serviceIds.push(
-            ...serviceGroup.services.map((service) => service.id)
-          );
-        });
-      });
-      this.clientBookingService
-        .makeBooking(
-          this.userForm.get('name')?.value,
-          this.userForm.get('email')?.value,
-          this.userForm.get('phone')?.value,
-          this.userForm.get('notes')?.value,
-          this.selectedDate,
-          serviceIds
-        )
-        .subscribe(
-          (result: any) => {
-            this.router.navigate([`/confirm/${result?.booking}`]);
-          },
-          (error) => {
-            this.notification.showWarnResponse(
-              'The selected time is not available'
-            );
-          }
-        );
-    } else {
-      console.log('Form is invalid');
-    }
-  }
 }

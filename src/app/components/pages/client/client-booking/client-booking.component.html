@@ -7,72 +7,76 @@
     <p></p>
 
     <!-- SERVICE SELECTION -->
-    <ng-container *ngIf="bookingState === BOOKING_STATE.SELECT_SERVICE">
+    <ng-container
+      *ngIf="
+        bookingStates[currentBookingStateIndex] === BOOKING_STATE.SELECT_SERVICE
+      "
+    >
       <div class="step-container">
         <app-service-selection
           (servicesSelected)="onServiceStateChanged($event)"
         ></app-service-selection>
-        <br /><br />
-        <div id="service-selection" class="navigation-button">
-          <button
-            [disabled]="!someServiceSelected()"
-            mat-raised-button
-            (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
-          >
-            Termin buchen
-          </button>
-        </div>
       </div>
     </ng-container>
 
     <!-- TIME SELECTION -->
-    <ng-container *ngIf="bookingState === BOOKING_STATE.SELECT_TIME">
+    <ng-container
+      *ngIf="
+        bookingStates[currentBookingStateIndex] === BOOKING_STATE.SELECT_TIME
+      "
+    >
       <div class="step-container">
         <app-time-selection></app-time-selection>
-        <div class="navigation-button">
-          <ng-container *ngIf="!editBookingMode">
-            <button
-              mat-raised-button
-              (click)="changeBookingState(BOOKING_STATE.SELECT_SERVICE)"
-            >
-              Back
-            </button>
-            <button
-              *ngIf="clientBookingStore.time() !== ''"
-              mat-raised-button
-              (click)="changeBookingState(BOOKING_STATE.FILL_DETAILS)"
-            >
-              Zur Kasse
-            </button>
-          </ng-container>
-          <ng-container *ngIf="editBookingMode">
-            <button mat-raised-button (click)="onUpdateBooking()">
-              Confirm
-            </button>
-          </ng-container>
-        </div>
       </div>
     </ng-container>
 
-    <p></p>
-
     <!-- FILL DETAILS -->
-    <ng-container *ngIf="bookingState === BOOKING_STATE.FILL_DETAILS">
+    <ng-container
+      *ngIf="
+        bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS
+      "
+    >
       <div class="step-container">
         <app-fill-details
           (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
         ></app-fill-details>
-        <!-- <div class="navigation-button">
-          <button
-            mat-raised-button
-            (click)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
-          >
-            Back
-          </button>
-        </div> -->
-        <br />
-        <br />
       </div>
     </ng-container>
+  </div>
+
+  <br />
+  <br />
+  <br />
+
+  <div class="navigation-button">
+    <div id="left">
+      <button
+        *ngIf="canGoPrev"
+        mat-flat-button
+        (click)="currentBookingStateIndex = currentBookingStateIndex - 1"
+      >
+        Back
+      </button>
+    </div>
+    <div id="right">
+      <h4>{{ totalPrice }}€</h4>
+      <button
+        *ngIf="canGoNext"
+        mat-flat-button
+        (click)="currentBookingStateIndex = currentBookingStateIndex + 1"
+      >
+        Next
+      </button>
+      <button
+        *ngIf="
+          bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS
+        "
+        mat-flat-button
+        [disabled]="!canBook"
+        (click)="onBook()"
+      >
+        Book now
+      </button>
+    </div>
   </div>
 </app-base-page>

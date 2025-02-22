@@ -63,8 +63,7 @@
                           <mat-icon>schedule</mat-icon>
                           <h5>
                             {{
-                              service.durationInMinutes
-                                | timeFormatPipe : { short: true }
+                              service.durationInMinutes | timeFormatPipe : true
                             }}
                           </h5>
                         </div>

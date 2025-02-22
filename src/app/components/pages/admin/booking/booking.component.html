@@ -1,33 +1,9 @@
 <app-base-page>
-  <ng-container *ngIf="currentWeek?.length">
-    <div class="timespan">
-      <button mat-icon-button (click)="onPreviousWeek()">
-        <mat-icon class="color-pink">arrow_back_ios</mat-icon>
-      </button>
-      <h4>
-        {{ currentWeek[0].date | date : "dd.MM.yy" }} to
-        {{ currentWeek[currentWeek.length - 1].date | date : "dd.MM.yy" }}
-      </h4>
-      <button mat-icon-button (click)="onNextWeek()">
-        <mat-icon class="color-pink">arrow_forward_ios</mat-icon>
-      </button>
-    </div>
-  </ng-container>
-  <div class="week-container">
-    <ng-container *ngFor="let date of currentWeek">
-      <div class="weekdate" [class.currentDate]="date.selected">
-        <div
-          matBadge="{{ date.numOfBooking }}"
-          [matBadgeHidden]="date.numOfBooking === 0"
-          matRipple
-          (click)="onDateSelected(date)"
-        >
-          <h5>{{ date.day }}</h5>
-        </div>
-      </div>
-    </ng-container>
-  </div>
-  <h3 style="text-align: center">{{ currentDate?.toDateString() }}</h3>
+  <app-week-calendar
+    [weekBadge]="weekBadges"
+    (weekChanged)="onWeekChanged($event)"
+    (dateSelected)="onDateSelected($event)"
+  ></app-week-calendar>
   <mat-accordion>
     <div *ngIf="bookings.length" class="bookings">
       <mat-expansion-panel
@@ -41,10 +17,7 @@
                 {{ booking.bookingTime | date : "HH:mm" }}
               </h4>
               <h4>
-                {{
-                  booking.bookingDurationInMinutes
-                    | timeFormatPipe : { short: true }
-                }}
+                {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
               </h4>
             </div>
           </mat-panel-title>
@@ -56,7 +29,7 @@
                 mat-icon-button
                 (click)="onOpenNote($event, booking)"
               >
-                <mat-icon class="color-pink">edit_note</mat-icon>
+                <mat-icon class="color-pink">insert_drive_file</mat-icon>
               </button>
             </div>
           </mat-panel-description>
@@ -75,10 +48,7 @@
                   </h5>
                   <h5 class="booking-service-details">
                     {{ service.price }}€ ⋅
-                    {{
-                      service.durationInMinutes
-                        | timeFormatPipe : { short: true }
-                    }}
+                    {{ service.durationInMinutes | timeFormatPipe : true }}
                   </h5>
                 </ng-container>
               </div>

@@ -1,25 +1,3 @@
-.timespan {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 5px 0px;
-}
-.week-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  .weekdate {
-    border: 1px solid var(--duri-rose);
-    border-radius: 25px;
-    &.currentDate {
-      background-color: var(--duri-rose);
-    }
-    div {
-      border-radius: 25px;
-      padding: 10px;
-    }
-  }
-}
 .bookings {
   display: flex;
   flex-direction: column;

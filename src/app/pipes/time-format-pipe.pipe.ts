@@ -4,11 +4,8 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'timeFormatPipe',
 })
 export class TimeFormatPipePipe implements PipeTransform {
-  transform(
-    minutes: number,
-    args: { short: boolean } = { short: false }
-  ): unknown {
-    if (!minutes || minutes < 0) return 'Invalid time';
+  transform(minutes: number, short = false, showError = true): unknown {
+    if (!minutes || minutes < 0) return showError ? 'Invalid time' : '';
     const years = Math.floor(minutes / (60 * 24 * 30 * 12));
     minutes %= 60 * 24 * 30 * 12;
 
@@ -25,32 +22,24 @@ export class TimeFormatPipePipe implements PipeTransform {
 
     if (years > 0)
       result.push(
-        `${years}${args?.short ? 'y' : 'year'}${
-          !args?.short && years > 1 ? 's' : ''
-        }`
+        `${years}${short ? 'y' : 'year'}${!short && years > 1 ? 's' : ''}`
       );
     if (months > 0)
       result.push(
-        `${months}${args?.short ? 'm' : 'month'}${
-          !args?.short && months > 1 ? 's' : ''
-        }`
+        `${months}${short ? 'm' : 'month'}${!short && months > 1 ? 's' : ''}`
       );
     if (days > 0)
       result.push(
-        `${days}${args?.short ? 'd' : ' day'}${
-          !args?.short && days > 1 ? 's' : ''
-        }`
+        `${days}${short ? 'd' : ' day'}${!short && days > 1 ? 's' : ''}`
       );
     if (hours > 0)
       result.push(
-        `${hours}${args?.short ? 'h' : ' hour'}${
-          !args?.short && hours > 1 ? 's' : ''
-        }`
+        `${hours}${short ? 'h' : ' hour'}${!short && hours > 1 ? 's' : ''}`
       );
     if (remainingMinutes > 0)
       result.push(
-        `${remainingMinutes}${args?.short ? 'm' : ' minute'}${
-          !args?.short && remainingMinutes > 1 ? 's' : ''
+        `${remainingMinutes}${short ? 'm' : ' minute'}${
+          !short && remainingMinutes > 1 ? 's' : ''
         }`
       );
 

@@ -1,0 +1,33 @@
+<ng-container *ngIf="currentWeek?.length">
+  <div class="timespan">
+    <button mat-icon-button (click)="onPreviousWeek()">
+      <mat-icon class="color-pink">arrow_back_ios</mat-icon>
+    </button>
+    <h4>
+      {{ currentWeek[0].date | date : "dd.MM.yy" }} to
+      {{ currentWeek[currentWeek.length - 1].date | date : "dd.MM.yy" }}
+    </h4>
+    <button mat-icon-button (click)="onNextWeek()">
+      <mat-icon class="color-pink">arrow_forward_ios</mat-icon>
+    </button>
+  </div>
+</ng-container>
+<div class="week-container">
+  <ng-container *ngFor="let date of currentWeek; let i = index">
+    <div class="weekdate-container">
+      <div class="date">
+        <h5>{{ date.day }}</h5>
+      </div>
+      <div class="weekdate" [class.currentDate]="date.selected">
+        <div
+          matBadge="{{ weekBadge[i] }}"
+          [matBadgeHidden]="!weekBadge[i]"
+          matRipple
+          (click)="onDateSelected(date)"
+        >
+          <h5>{{ date.date | date : "dd" }}</h5>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

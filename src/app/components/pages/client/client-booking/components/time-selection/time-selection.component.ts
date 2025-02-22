@@ -4,10 +4,11 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { HourSelectionComponent } from './hour-selection/hour-selection.component';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
+import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
 
 @Component({
   selector: 'app-time-selection',
-  imports: [AppModule, HourSelectionComponent],
+  imports: [AppModule, HourSelectionComponent, WeekCalendarComponent],
   templateUrl: './time-selection.component.html',
   styleUrl: './time-selection.component.scss',
   providers: [provideNativeDateAdapter()],
@@ -17,7 +18,7 @@ export class TimeSelectionComponent {
   clientBookingService = inject(ClientBookingService);
   isLoading = false;
   availableTimeSlots: string[] = [];
-  selectedDate: Date | null = new Date();
+  selectedDate: Date = new Date();
   selectedTime: string = '';
   today = new Date();
   constructor() {
@@ -62,9 +63,9 @@ export class TimeSelectionComponent {
     return d >= this.today; // Allow today and future dates
   };
 
-  onDateChanged() {
-    if (this.selectedDate) {
-      this.availableTimeSlots = [];
+  onDateChanged(event: any) {
+    if (event.date) {
+      this.selectedDate = event.date;
       this.clientBookingStore.updateDate(this.selectedDate);
     }
   }

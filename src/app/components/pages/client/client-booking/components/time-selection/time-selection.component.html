@@ -1,12 +1,13 @@
-<p>Datum und Uhrzeit für den Termin auswählen</p>
+<h5>Datum und Uhrzeit für den Termin auswählen</h5>
 <div class="time-selection-container">
-  <mat-card class="demo-inline-calendar-card">
+  <!-- <mat-card class="demo-inline-calendar-card">
     <mat-calendar
       [dateFilter]="pastFilter"
       [(selected)]="selectedDate"
       (selectedChange)="onDateChanged()"
     ></mat-calendar>
-  </mat-card>
+  </mat-card> -->
+  <app-week-calendar (dateSelected)="onDateChanged($event)"></app-week-calendar>
 
   <app-hour-selection
     [loading]="isLoading"

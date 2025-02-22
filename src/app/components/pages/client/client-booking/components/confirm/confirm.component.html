@@ -17,7 +17,7 @@
         <h3>Payment type: {{ booking?.paymentType }}</h3>
       </div>
       <div *ngIf="booking?.status === 'open'" class="booking-details">
-        <h3>A confirmation has been sent to your email</h3>
+        <h3>A confirmation has been sent to your email, it may be contained </h3>
       </div>
       <div *ngIf="booking?.status === 'cancel'" class="booking-details">
         <h2>Booking has been cancelled</h2>

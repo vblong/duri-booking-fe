@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import {
@@ -12,6 +12,7 @@ import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
+import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -28,6 +29,7 @@ export enum BOOKING_STATE {
     ServiceSelectionComponent,
     TimeSelectionComponent,
     FillDetailsComponent,
+    TimeFormatPipePipe,
   ],
   templateUrl: './client-booking.component.html',
   styleUrl: './client-booking.component.scss',
@@ -92,6 +94,27 @@ export class ClientBookingComponent implements OnInit {
     return result;
   }
 
+  get totalDuration() {
+    if (this.clientBookingStore.services().length === 0) return 0;
+    return this.clientBookingStore
+      .services()
+      .reduce(
+        (accCatalog, currCatalog) =>
+          accCatalog +
+          currCatalog.serviceGroups.reduce(
+            (accGroup, currGroup) =>
+              accGroup +
+              currGroup.services.reduce(
+                (accService, currService) =>
+                  accService + currService.durationInMinutes,
+                0
+              ),
+            0
+          ),
+        0
+      );
+  }
+
   get totalPrice() {
     return this.clientBookingStore
       .services()
@@ -119,6 +142,7 @@ export class ClientBookingComponent implements OnInit {
           this.clientBookingStore?.backendBooking()
         ) {
           this.bookingState = BOOKING_STATE.SELECT_TIME;
+          this.currentBookingStateIndex = 1;
           this.editBookingMode = true;
         }
       }
@@ -182,7 +206,6 @@ export class ClientBookingComponent implements OnInit {
     const mm = String(date.getMinutes()).padStart(2, '0');
 
     const bookingTime = `${yyyy}-${MM}-${dd} ${hh}:${mm}`;
-
     this.clientBookingService
       .editBookingTime(backendBooking?.id, bookingTime)
       .subscribe(

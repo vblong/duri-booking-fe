@@ -51,7 +51,7 @@
   <div class="navigation-button">
     <div id="left">
       <button
-        *ngIf="canGoPrev"
+        *ngIf="canGoPrev && !editBookingMode"
         mat-flat-button
         (click)="currentBookingStateIndex = currentBookingStateIndex - 1"
       >
@@ -59,9 +59,16 @@
       </button>
     </div>
     <div id="right">
-      <h4>{{ totalPrice }}€</h4>
+      <h4>
+        {{
+          totalDuration
+            ? (totalDuration | timeFormatPipe : true : false) + " •"
+            : ""
+        }}
+        {{ totalPrice }}€
+      </h4>
       <button
-        *ngIf="canGoNext"
+        *ngIf="canGoNext && !editBookingMode"
         mat-flat-button
         (click)="currentBookingStateIndex = currentBookingStateIndex + 1"
       >
@@ -69,13 +76,22 @@
       </button>
       <button
         *ngIf="
-          bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS
+          bookingStates[currentBookingStateIndex] ===
+            BOOKING_STATE.FILL_DETAILS && !editBookingMode
         "
         mat-flat-button
         [disabled]="!canBook"
         (click)="onBook()"
       >
         Book now
+      </button>
+      <button
+        *ngIf="editBookingMode"
+        [disabled]="clientBookingStore.time() === ''"
+        mat-flat-button
+        (click)="onUpdateBooking()"
+      >
+        Confirm
       </button>
     </div>
   </div>

@@ -21,9 +21,17 @@
     .weekdate {
       border: 1px solid var(--duri-rose);
       border-radius: 25px;
-      &.currentDate {
+      &.currentDate,
+      &.pastDate.currentDate,
+      &.markDate.currentDate {
         background-color: var(--duri-rose);
       }
+      &.pastDate,
+      &.markDate,
+      &.pastDate.markDate {
+        background-color: var(--duri-disable);
+      }
+
       div {
         border-radius: 25px;
         padding: 10px;

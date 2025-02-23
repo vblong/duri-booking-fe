@@ -1,5 +1,7 @@
 <app-base-page>
   <app-week-calendar
+    [pastDayMark]="true"
+    [weekDayMark]="[0, 1]"
     [weekBadge]="weekBadges"
     (weekChanged)="onWeekChanged($event)"
     (dateSelected)="onDateSelected($event)"

@@ -33,6 +33,13 @@ export class TimeSelectionComponent {
 
   getAvailableTimeslots() {
     this.isLoading = true;
+
+    if (this.invalidDate(this.clientBookingStore.date())) {
+      this.availableTimeSlots = [];
+      this.isLoading = false;
+      return;
+    }
+
     const selectedServices = this.clientBookingStore.services();
     const selectedServicesIds: string[] = [];
     selectedServices.forEach((serviceCatalog) => {
@@ -73,5 +80,20 @@ export class TimeSelectionComponent {
   onTimeSelected(time: string) {
     this.selectedTime = time;
     this.clientBookingStore.updateTime(time);
+  }
+
+  private invalidDate(date: Date) {
+    const now = new Date(); // Current date & time
+    now.setHours(0, 0, 0, 0); // Normalize to midnight for date-only comparison
+
+    const inputDate = new Date(date);
+    inputDate.setHours(0, 0, 0, 0); // Normalize to midnight
+
+    const isPast = inputDate < now;
+    const dayOfWeek = inputDate.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    const isMonday = dayOfWeek === 1;
+    const isSunday = dayOfWeek === 0;
+
+    return isPast || isMonday || isSunday;
   }
 }

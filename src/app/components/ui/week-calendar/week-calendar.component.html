@@ -18,7 +18,12 @@
       <div class="date">
         <h5>{{ date.day }}</h5>
       </div>
-      <div class="weekdate" [class.currentDate]="date.selected">
+      <div
+        class="weekdate"
+        [class.currentDate]="date.selected"
+        [class.pastDate]="pastDayMark && isPast(date.date)"
+        [class.markDate]="weekDayMark.length && isMarkDate(date.date)"
+      >
         <div
           matBadge="{{ weekBadge[i] }}"
           [matBadgeHidden]="!weekBadge[i]"

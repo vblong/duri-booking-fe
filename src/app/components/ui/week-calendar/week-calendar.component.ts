@@ -20,7 +20,8 @@ export class WeekCalendarComponent implements OnInit {
   currentDate: Date | null = null;
   offset = 0;
 
-  @Input() pastFilter: boolean = false;
+  @Input() pastDayMark: boolean = false;
+  @Input() weekDayMark: number[] = [];
   @Input() weekBadge: string[] = ['', '', '', '', '', '', ''];
   @Output() dateSelected: EventEmitter<{
     id: number;
@@ -29,6 +30,32 @@ export class WeekCalendarComponent implements OnInit {
     selected: boolean;
   }> = new EventEmitter();
   @Output() weekChanged: EventEmitter<BookingWeek[]> = new EventEmitter();
+
+  isPast(date: Date) {
+    if (!this.currentDate) {
+      return false;
+    }
+    const now = new Date(); // Current date & time
+    now.setHours(0, 0, 0, 0); // Normalize to midnight for date-only comparison
+
+    const inputDate = new Date(date);
+    inputDate.setHours(0, 0, 0, 0); // Normalize to midnight
+
+    const isPast = inputDate < now;
+
+    return isPast;
+  }
+
+  isMarkDate(date: Date) {
+    if (!this.currentDate) {
+      return false;
+    }
+    const inputDate = new Date(date);
+    inputDate.setHours(0, 0, 0, 0); // Normalize to midnight
+
+    const dayOfWeek = inputDate.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    return this.weekDayMark.includes(dayOfWeek);
+  }
 
   ngOnInit(): void {
     this.currentDate = new Date();
@@ -44,8 +71,8 @@ export class WeekCalendarComponent implements OnInit {
     selected: boolean;
     numOfBooking: number;
   }[] {
-    // const weekDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const weekDays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const weekDays = ['Mo', 'Di', 'Mi', 'Do', 'Fri', 'Sa', 'So'];
+    // const weekDays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const currentDay = today.getDay(); // Sunday = 0, Monday = 1, ...
@@ -85,6 +112,7 @@ export class WeekCalendarComponent implements OnInit {
       day.selected = day.id === date.id;
       if (day.selected) this.currentDate = day.date;
     });
+    this.currentDate = date.date;
     this.dateSelected.emit(date);
   }
 

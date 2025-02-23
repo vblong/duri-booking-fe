@@ -4,9 +4,11 @@
   gap: 10px;
   padding: 10px;
 
-  .booking-time {
-    // flex: 1;
+  .mat-expansion-panel-header-description {
+    justify-content: space-between;
+    align-items: center;
   }
+
   .booking-info {
     display: flex;
     align-items: center;
@@ -44,4 +46,7 @@
 }
 .color-rose {
   color: var(--duri-rose);
+}
+.color-emerald {
+  color: #00744a;
 }

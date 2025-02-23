@@ -11,29 +11,50 @@
       <mat-expansion-panel
         *ngFor="let booking of bookings; let i = index"
         [expanded]="i === 0"
+        [disabled]="booking?.gap"
       >
         <mat-expansion-panel-header>
           <mat-panel-title>
-            <div class="booking-time">
-              <h4>
-                {{ booking.bookingTime | date : "HH:mm" }}
-              </h4>
-              <h4>
-                {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
-              </h4>
-            </div>
+            <ng-container *ngIf="booking?.id; else freeTimeHeader">
+              <div class="booking-time">
+                <h4>
+                  {{ booking.bookingTime | date : "HH:mm" }}
+                </h4>
+                <h4>
+                  {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
+                </h4>
+              </div>
+            </ng-container>
+            <ng-template #freeTimeHeader>
+              <div class="booking-time">
+                <h4 class="color-emerald">
+                  {{ booking.start | date : "HH:mm" }}
+                </h4>
+                <h4 class="color-emerald">
+                  {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
+                </h4>
+              </div>
+            </ng-template>
           </mat-panel-title>
           <mat-panel-description>
             <div class="booking-info">
-              <h4>{{ booking.totalPrice }}€ ⋅ {{ booking.customerName }}</h4>
-              <button
-                *ngIf="booking.customerNotes?.length"
-                mat-icon-button
-                (click)="onOpenNote($event, booking)"
-              >
-                <mat-icon class="color-pink">insert_drive_file</mat-icon>
-              </button>
+              <ng-container *ngIf="booking?.id; else freeTimeDescription">
+                <h4>{{ booking.totalPrice }}€ ⋅ {{ booking.customerName }}</h4>
+                <button
+                  *ngIf="booking.customerNotes?.length"
+                  mat-icon-button
+                  (click)="onOpenNote($event, booking)"
+                >
+                  <mat-icon class="color-pink">insert_drive_file</mat-icon>
+                </button>
+              </ng-container>
+              <ng-template #freeTimeDescription>
+                <h4 class="color-emerald">Free time</h4>
+              </ng-template>
             </div>
+            <ng-container *ngIf="booking?.gap">
+              <button mat-icon-button><mat-icon>add</mat-icon></button>
+            </ng-container>
           </mat-panel-description>
         </mat-expansion-panel-header>
         <ng-container *ngFor="let serviceCatalog of booking.serviceCatalogs">

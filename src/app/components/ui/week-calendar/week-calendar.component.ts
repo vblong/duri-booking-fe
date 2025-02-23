@@ -71,7 +71,7 @@ export class WeekCalendarComponent implements OnInit {
     selected: boolean;
     numOfBooking: number;
   }[] {
-    const weekDays = ['Mo', 'Di', 'Mi', 'Do', 'Fri', 'Sa', 'So'];
+    const weekDays = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fri', 'Sa'];
     // const weekDays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     const today = new Date();
     today.setHours(0, 0, 0, 0);

@@ -5,7 +5,12 @@ import { NotificationService } from './notification.service';
 import { Router } from '@angular/router';
 import { Category } from '../models/category.model';
 import { CategoryStore } from './category.store';
-import { ServiceCatalog } from '../models/client-service.model';
+import {
+  Service,
+  ServiceCatalog,
+  ServiceGroup,
+} from '../models/client-service.model';
+import { ClientBookingStore } from './client-booking.store';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +19,7 @@ export class ServiceService {
   categoryStore = inject(CategoryStore);
   http = inject(HttpClient);
   notification = inject(NotificationService);
+  clientBookingStore = inject(ClientBookingStore);
   router = inject(Router);
 
   getAll() {
@@ -60,9 +66,31 @@ export class ServiceService {
 
   getAllClientServicesByStudioId(studioId: string) {
     return this.http
-      .post<any>(`services/get-by-studio`, {
+      .post<{ results: ServiceCatalog[] }>(`services/get-by-studio`, {
         studioId,
       })
-      .pipe(map((result) => result?.results));
+      .pipe(
+        map((result) =>
+          result?.results.map((sc: ServiceCatalog) => {
+            return {
+              ...sc,
+              serviceGroups: sc.serviceGroups.map((sg: ServiceGroup) => {
+                return {
+                  ...sg,
+                  services: sg.services.map((s: Service) => {
+                    return {
+                      ...s,
+                      selected: false,
+                    };
+                  }),
+                };
+              }),
+            };
+          })
+        ),
+        tap((sc: ServiceCatalog[]) =>
+          this.clientBookingStore.updateServices(sc)
+        )
+      );
   }
 }

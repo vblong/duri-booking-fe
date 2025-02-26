@@ -1,0 +1,62 @@
+// :host ::ng-deep .full-height-bottom-sheet .mat-bottom-sheet-container {
+.full-height-bottom-sheet {
+  //   height: 100vh !important; /* Full height */
+  //   max-height: 100vh !important;
+  border-radius: 0px !important; /* Optional: Remove rounded corners */
+  display: flex;
+  flex-direction: column;
+}
+
+.service-group-title-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .service-group-title {
+    text-align: center;
+  }
+}
+
+.bottom-sheet-content {
+  padding-bottom: 60px;
+  padding-right: 15px;
+}
+
+.service-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0px;
+  border-bottom: 1px solid var(--duri-disable);
+  .left {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.service-add-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  .item {
+    display: flex;
+    mat-icon {
+      color: var(--duri-red);
+    }
+    h4 {
+      text-align: right;
+    }
+  }
+}
+
+:host ::ng-deep {
+  .mat-mdc-icon-button {
+    padding: 0;
+    color: var(--duri-red);
+  }
+  mat-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -1,0 +1,27 @@
+<ng-container *ngIf="serviceGroup">
+  <div class="service-group-container">
+    <div class="left">
+      <h4>{{ serviceGroup.name }}</h4>
+      <h5>ab {{ minPrice }}€</h5>
+      <p class="excerpt-description">
+        {{
+          serviceGroup.shortDescription
+            ? serviceGroup.shortDescription
+            : "No description"
+        }}
+      </p>
+    </div>
+    <div class="right">
+      <img src="/assets/images/placeholder.jpg" alt="service-img" />
+      <button
+        class="add-button"
+        [class.active]="servicesChosen"
+        mat-icon-button
+        (click)="openBottomSheet()"
+      >
+        <mat-icon class="active" *ngIf="servicesChosen">check</mat-icon>
+        <mat-icon *ngIf="!servicesChosen">add</mat-icon>
+      </button>
+    </div>
+  </div>
+</ng-container>

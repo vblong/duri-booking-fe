@@ -13,9 +13,7 @@
       "
     >
       <div class="step-container">
-        <app-service-selection
-          (servicesSelected)="onServiceStateChanged($event)"
-        ></app-service-selection>
+        <app-service-selection [studioId]="studioId"></app-service-selection>
       </div>
     </ng-container>
 

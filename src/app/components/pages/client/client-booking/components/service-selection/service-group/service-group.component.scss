@@ -1,0 +1,54 @@
+.service-group-container {
+  height: 10vh;
+  border-bottom: 1px solid var(--duri-pink);
+  padding: 5px;
+  margin: 10px 0px;
+  display: flex;
+  flex-direction: row;
+  .left {
+    flex: 2;
+    .excerpt-description {
+    }
+  }
+  .right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    img {
+      max-width: 8vh;
+    }
+    .add-button {
+      width: 25px;
+      height: 25px;
+      position: absolute;
+      top: 0;
+      right: 0;
+      border: 1px solid var(--duri-red);
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      &.active {
+        background-color: var(--duri-pink);
+      }
+
+      mat-icon.active {
+        color: white;
+      }
+    }
+  }
+}
+
+:host ::ng-deep {
+  .mat-mdc-icon-button {
+    padding: 0;
+    color: var(--duri-red);
+  }
+  mat-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

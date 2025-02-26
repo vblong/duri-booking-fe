@@ -69,7 +69,8 @@ export class FillDetailsComponent {
     });
     effect(() => {
       this.confirmTotalCost = 0;
-      this.selectedServiceCatalogs = this.clientBookingStore.services();
+      this.selectedServiceCatalogs =
+        this.clientBookingStore.selectedServiceCatalogs();
       this.selectedServiceCatalogs.forEach((serviceCatalog) => {
         serviceCatalog.serviceGroups.forEach((serviceGroup) => {
           serviceGroup.services.forEach((serivice) => {

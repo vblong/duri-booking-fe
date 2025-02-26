@@ -10,6 +10,8 @@ export interface ServiceGroup {
   id: string;
   name: string;
   description: string;
+  image: string | null;
+  shortDescription: string;
   services: Service[];
 }
 export interface ServiceCatalog {

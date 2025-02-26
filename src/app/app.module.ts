@@ -24,6 +24,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { MatRippleModule } from '@angular/material/core';
 import { MatBadgeModule } from '@angular/material/badge';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 const components = [
   // ButtonComponent,
   // FooterComponent,
@@ -60,6 +61,7 @@ const modules = [
   MatRadioModule,
   MatRippleModule,
   MatBadgeModule,
+  MatBottomSheetModule,
 ];
 const directives: never[] = [];
 @NgModule({

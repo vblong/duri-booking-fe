@@ -45,7 +45,9 @@ export class TimeSelectionComponent {
     selectedServices.forEach((serviceCatalog) => {
       serviceCatalog.serviceGroups.forEach((serviceGroup) => {
         selectedServicesIds.push(
-          ...serviceGroup.services.map((service) => service.id)
+          ...serviceGroup.services
+            .filter((s) => s.selected)
+            .map((service) => service.id)
         );
       });
     });

@@ -13,6 +13,7 @@ import { FillDetailsComponent } from './components/fill-details/fill-details.com
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
 import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { ServiceService } from '../../../../services/service.service';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -35,11 +36,14 @@ export enum BOOKING_STATE {
   styleUrl: './client-booking.component.scss',
 })
 export class ClientBookingComponent implements OnInit {
+  studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
   BOOKING_STATE = BOOKING_STATE;
 
   notification = inject(NotificationService);
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
+  serviceService = inject(ServiceService);
+
   route = inject(ActivatedRoute);
   router = inject(Router);
 
@@ -95,43 +99,11 @@ export class ClientBookingComponent implements OnInit {
   }
 
   get totalDuration() {
-    if (this.clientBookingStore.services().length === 0) return 0;
-    return this.clientBookingStore
-      .services()
-      .reduce(
-        (accCatalog, currCatalog) =>
-          accCatalog +
-          currCatalog.serviceGroups.reduce(
-            (accGroup, currGroup) =>
-              accGroup +
-              currGroup.services.reduce(
-                (accService, currService) =>
-                  accService + currService.durationInMinutes,
-                0
-              ),
-            0
-          ),
-        0
-      );
+    return this.clientBookingStore.totalDuration();
   }
 
   get totalPrice() {
-    return this.clientBookingStore
-      .services()
-      .reduce(
-        (accCatalog, currCatalog) =>
-          accCatalog +
-          currCatalog.serviceGroups.reduce(
-            (accGroup, currGroup) =>
-              accGroup +
-              currGroup.services.reduce(
-                (accService, currService) => accService + currService.price,
-                0
-              ),
-            0
-          ),
-        0
-      );
+    return this.clientBookingStore.totalPrice();
   }
 
   ngOnInit() {
@@ -147,43 +119,22 @@ export class ClientBookingComponent implements OnInit {
         }
       }
     });
+
+    this.serviceService
+      .getAllClientServicesByStudioId(this.studioId)
+      .subscribe();
   }
 
   someServiceSelected() {
     let result = false;
-    this.serviceState.forEach((serviceCatalog: ServiceCatalog) => {
-      serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
-        if (serviceGroup.services.some((e) => e.selected)) result = true;
-      });
-    });
-    return result;
-  }
-
-  onServiceStateChanged(serviceState: ServiceCatalog[]) {
-    this.serviceState = serviceState;
-    const selectedServicesCatalog: ServiceCatalog[] = [];
-    this.serviceState.forEach((serviceCatalog: ServiceCatalog) => {
-      const selectedServiceGroups: ServiceGroup[] = [];
-      serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
-        const selectedServices = serviceGroup.services.filter(
-          (e) => e.selected
-        );
-        if (selectedServices.length) {
-          selectedServiceGroups.push({
-            ...serviceGroup,
-            services: selectedServices,
-          });
-        }
-      });
-
-      if (selectedServiceGroups?.length) {
-        selectedServicesCatalog.push({
-          ...serviceCatalog,
-          serviceGroups: selectedServiceGroups,
+    this.clientBookingStore
+      .services()
+      .forEach((serviceCatalog: ServiceCatalog) => {
+        serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
+          if (serviceGroup.services.some((e) => e.selected)) result = true;
         });
-      }
-    });
-    this.clientBookingStore.updateServices(selectedServicesCatalog);
+      });
+    return result;
   }
 
   changeBookingState(state: BOOKING_STATE) {
@@ -232,7 +183,9 @@ export class ClientBookingComponent implements OnInit {
       this.clientBookingStore.services().forEach((serviceCatalog) => {
         serviceCatalog.serviceGroups.forEach((serviceGroup) => {
           serviceIds.push(
-            ...serviceGroup.services.map((service) => service.id)
+            ...serviceGroup.services
+              .filter((s) => s.selected)
+              .map((service) => service.id)
           );
         });
       });

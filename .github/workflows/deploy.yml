@@ -33,10 +33,10 @@ jobs:
               echo "✅ Build successful! Proceeding with deployment..."
                 
               echo "🗑️ Removing old deployment files..."
-              rm -rf /usr/share/nginx/html/*
+              rm -rf /var/www/duri-booking/*
               
-              echo "📂 Copying new build to /var/www/html/..."
-              cp -r dist/duri-booking-fe/browser/* /usr/share/nginx/html/
+              echo "📂 Copying new build to /var/www/duri-booking/..."
+              cp -r dist/duri-booking-fe/browser/* /var/www/duri-booking/
 
               echo "🎉 Deployment completed successfully!"
             else
@@ -44,7 +44,7 @@ jobs:
               exit 1
             fi
 
-#cp -r /root/vui/dist/apps/vui/browser/* /var/www/html/
+#cp -r /root/vui/dist/apps/vui/browser/* /var/www/duri-booking/
 
 # npm install
 

@@ -13,7 +13,6 @@ export class AppComponent implements OnInit {
   iconRegistry = inject(MatIconRegistry);
   sanitizer = inject(DomSanitizer);
   ngOnInit(): void {
-    console.log('trigger');
     this.iconRegistry.addSvgIcon(
       'nail',
       this.sanitizer.bypassSecurityTrustResourceUrl(

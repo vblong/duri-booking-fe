@@ -5,6 +5,7 @@ import { HourSelectionComponent } from './hour-selection/hour-selection.componen
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
+import { NotificationService } from '../../../../../../services/notification.service';
 
 @Component({
   selector: 'app-time-selection',
@@ -16,6 +17,8 @@ import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-cale
 export class TimeSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
+  notification = inject(NotificationService);
+
   isLoading = false;
   availableTimeSlots: string[] = [];
   selectedDate: Date = new Date();
@@ -23,23 +26,13 @@ export class TimeSelectionComponent {
   today = new Date();
   constructor() {
     effect(() => {
-      if (
-        this.clientBookingStore.services()?.length &&
-        this.clientBookingStore.date()
-      )
+      if (this.selectedServicesId.length && this.clientBookingStore.date()) {
         this.getAvailableTimeslots();
+      }
     });
   }
 
-  getAvailableTimeslots() {
-    this.isLoading = true;
-
-    if (this.invalidDate(this.clientBookingStore.date())) {
-      this.availableTimeSlots = [];
-      this.isLoading = false;
-      return;
-    }
-
+  get selectedServicesId(): string[] {
     const selectedServices = this.clientBookingStore.services();
     const selectedServicesIds: string[] = [];
     selectedServices.forEach((serviceCatalog) => {
@@ -51,10 +44,22 @@ export class TimeSelectionComponent {
         );
       });
     });
+    return selectedServicesIds;
+  }
+
+  getAvailableTimeslots() {
+    this.isLoading = true;
+
+    if (this.invalidDate(this.clientBookingStore.date())) {
+      this.availableTimeSlots = [];
+      this.isLoading = false;
+      return;
+    }
+
     const selectedDate = this.clientBookingStore.date();
-    if (selectedServicesIds?.length) {
+    if (this.selectedServicesId?.length) {
       this.clientBookingService
-        .getAvailableTimeSlot(selectedServicesIds, selectedDate)
+        .getAvailableTimeSlot(this.selectedServicesId, selectedDate)
         .subscribe(
           (result: { availableSlots: string[] }) => {
             this.availableTimeSlots = result.availableSlots;
@@ -64,6 +69,14 @@ export class TimeSelectionComponent {
             this.isLoading = false;
           }
         );
+    } else {
+      this.notification.show(
+        'No services selected',
+        '',
+        5000,
+        'vui-notification-error'
+      );
+      this.isLoading = false;
     }
   }
 

@@ -1,6 +1,6 @@
 .service-group-container {
   height: 10vh;
-  border-bottom: 1px solid var(--duri-pink);
+  border-bottom: 1px solid var(--duri-primary);
   padding: 5px;
   margin: 10px 0px;
   display: flex;
@@ -25,13 +25,13 @@
       position: absolute;
       top: 0;
       right: 0;
-      border: 1px solid var(--duri-red);
+      border: 1px solid var(--duri-tertiary);
       background-color: white;
       display: flex;
       justify-content: center;
       align-items: center;
       &.active {
-        background-color: var(--duri-pink);
+        background-color: var(--duri-primary);
       }
 
       mat-icon.active {
@@ -44,7 +44,7 @@
 :host ::ng-deep {
   .mat-mdc-icon-button {
     padding: 0;
-    color: var(--duri-red);
+    color: var(--duri-tertiary);
   }
   mat-icon {
     display: flex;

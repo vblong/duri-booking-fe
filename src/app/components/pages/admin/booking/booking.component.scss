@@ -20,7 +20,7 @@
     }
   }
   .booking-service-details-container {
-    border: 1px solid var(--duri-pink);
+    border: 1px solid var(--duri-primary);
     padding: 5px;
     border-radius: 20px;
     margin-bottom: 10px;
@@ -35,17 +35,17 @@
   }
 }
 ::ng-deep mat-icon {
-  color: var(--duri-rose);
+  color: var(--duri-secondary);
 }
 
-.color-pink {
-  color: var(--duri-pink);
+.color-primary {
+  color: var(--duri-primary);
 }
-.color-red {
-  color: var(--duri-red);
+.color-tertiary {
+  color: var(--duri-tertiary);
 }
-.color-rose {
-  color: var(--duri-rose);
+.color-secondary {
+  color: var(--duri-rossecondarye);
 }
 .color-emerald {
   color: #00744a;

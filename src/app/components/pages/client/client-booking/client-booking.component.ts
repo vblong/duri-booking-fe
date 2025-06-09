@@ -4,6 +4,7 @@ import { AppModule } from '../../../../app.module';
 import {
   ServiceCatalog,
   ServiceGroup,
+  Service,
 } from '../../../../models/client-service.model';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
@@ -58,6 +59,7 @@ export class ClientBookingComponent implements OnInit {
   serviceState: ServiceCatalog[] = [];
   bookingState = BOOKING_STATE.SELECT_SERVICE;
   editBookingMode = false;
+  backendServicesMapped = false;
 
   get canGoNext() {
     let stateCondition = false;
@@ -122,7 +124,15 @@ export class ClientBookingComponent implements OnInit {
 
     this.serviceService
       .getAllClientServicesByStudioId(this.studioId)
-      .subscribe();
+      .subscribe(() => {
+        if (
+          this.clientBookingStore.services().length &&
+          this.editBookingMode &&
+          !this.backendServicesMapped
+        ) {
+          this.toggleExistingBookingService();
+        }
+      });
   }
 
   someServiceSelected() {
@@ -212,5 +222,19 @@ export class ClientBookingComponent implements OnInit {
     } else {
       this.notification.show('Something went wrong');
     }
+  }
+
+  toggleExistingBookingService() {
+    const bookingServices = this.clientBookingStore.backendBooking();
+    const serviceCatalogs: ServiceCatalog[] =
+      bookingServices?.serviceCatalogs ?? [];
+    serviceCatalogs.forEach((serviceCatalog: ServiceCatalog) => {
+      serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
+        serviceGroup.services.forEach((service: Service) => {
+          this.clientBookingStore.toggleService(serviceGroup.id, service.id);
+        });
+      });
+    });
+    this.backendServicesMapped = true;
   }
 }

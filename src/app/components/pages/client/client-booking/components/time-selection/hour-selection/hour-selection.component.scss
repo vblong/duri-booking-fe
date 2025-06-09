@@ -1,11 +1,10 @@
 .time-container {
   text-align: center;
-  width: 15vh;
+  width: 100%;
   max-height: 50vh;
-  overflow: scroll;
+  // overflow: scroll;
 
   @media (max-width: 500px) {
     width: 100%;
-    // max-height: 15vh;
   }
 }

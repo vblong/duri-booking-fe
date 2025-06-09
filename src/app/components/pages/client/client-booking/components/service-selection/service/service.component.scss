@@ -41,7 +41,7 @@
   .item {
     display: flex;
     mat-icon {
-      color: var(--duri-red);
+      color: var(--duri-tertiary);
     }
     h4 {
       text-align: right;
@@ -52,7 +52,7 @@
 :host ::ng-deep {
   .mat-mdc-icon-button {
     padding: 0;
-    color: var(--duri-red);
+    color: var(--duri-tertiary);
   }
   mat-icon {
     display: flex;

@@ -1,14 +1,14 @@
 <ng-container *ngIf="currentWeek?.length">
   <div class="timespan">
     <button mat-icon-button (click)="onPreviousWeek()">
-      <mat-icon class="color-pink">arrow_back_ios</mat-icon>
+      <mat-icon class="color-primary">arrow_back_ios</mat-icon>
     </button>
     <h4>
       {{ currentWeek[0].date | date : "dd.MM.yy" }} to
       {{ currentWeek[currentWeek.length - 1].date | date : "dd.MM.yy" }}
     </h4>
     <button mat-icon-button (click)="onNextWeek()">
-      <mat-icon class="color-pink">arrow_forward_ios</mat-icon>
+      <mat-icon class="color-primary">arrow_forward_ios</mat-icon>
     </button>
   </div>
 </ng-container>

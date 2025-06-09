@@ -5,7 +5,7 @@
 .details-container {
   padding: 20px;
   border-radius: 10px;
-  border: 1px solid var(--duri-rose);
+  border: 1px solid var(--duri-secondary);
   margin-bottom: 10px;
 
   .booking-details,
@@ -24,7 +24,7 @@
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      border-top: 2px solid var(--duri-rose);
+      border-top: 2px solid var(--duri-secondary);
       background-color: #ffffff;
       z-index: 2;
       .confirm-total-price,
@@ -61,7 +61,7 @@
     align-items: flex-start;
     .payment-option {
       width: 100%;
-      border: 1px solid var(--duri-rose);
+      border: 1px solid var(--duri-secondary);
       border-radius: 10px;
       padding: 20px 0px;
       .payment-radio-button {

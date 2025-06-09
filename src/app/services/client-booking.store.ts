@@ -1,3 +1,4 @@
+import { computed } from '@angular/core';
 import {
   patchState,
   signalStore,
@@ -10,7 +11,6 @@ import {
   ServiceCatalog,
   ServiceGroup,
 } from '../models/client-service.model';
-import { computed, Signal } from '@angular/core';
 
 export type ClientBookingState = {
   employee: any;

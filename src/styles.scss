@@ -23,13 +23,20 @@ h5,
 h4,
 h3 {
   margin: 0;
-  color: var(--duri-red);
+  color: var(--duri-tertiary);
   font-family: sans-serif;
 }
 :root {
-  --duri-pink: #ba005c;
-  --duri-rose: #ffb1c5;
-  --duri-red: #c00100;
+  --duri-primary: #44ba00;
+  --duri-secondary: #1b5837;
+  --duri-tertiary: #00c0a0;
+  --duri-disable: rgba(0, 0, 0, 0.15);
+}
+// old colors
+:root {
+  --duri-primary: #ba005c;
+  --duri-secondary: #ffb1c5;
+  --duri-tertiary: #c00100;
   --duri-disable: rgba(0, 0, 0, 0.15);
 }
 // NOTIFICATION SERVICE
@@ -65,12 +72,12 @@ h3 {
 //   }
 // }
 // END-NOTIFICATION SERVICE
-.color-pink {
-  color: var(--duri-pink);
+.color-primary {
+  color: var(--duri-primary);
 }
-.color-red {
-  color: var(--duri-red);
+.color-tertiary {
+  color: var(--duri-tertiary);
 }
-.color-rose {
-  color: var(--duri-rose);
+.color-secondary {
+  color: var(--duri-secondary);
 }

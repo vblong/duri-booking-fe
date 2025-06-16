@@ -10,6 +10,7 @@ import {
   BookingWeek,
   WeekCalendarComponent,
 } from '../../../ui/week-calendar/week-calendar.component';
+import { BookingEditComponent } from './booking-edit/booking-edit.component';
 
 @Component({
   selector: 'app-booking',
@@ -209,12 +210,16 @@ export class BookingComponent {
     this.weekBadges = this.currentWeek.map((e) => `${e?.numOfBooking ?? ''}`);
   }
 
-  onWeekChanged(event: BookingWeek[]) {
-    this.currentWeek = event;
+  reloadBooking() {
     this.loadBookings(
       this.currentWeek[0].date,
       this.currentWeek[this.currentWeek.length - 1].date
     );
+  }
+
+  onWeekChanged(event: BookingWeek[]) {
+    this.currentWeek = event;
+    this.reloadBooking();
   }
 
   onDateSelected(event: any) {
@@ -232,5 +237,23 @@ export class BookingComponent {
         booking: booking,
       },
     });
+  }
+
+  onEditBooking(id: string) {
+    const dialog = this.dialog.open(BookingEditComponent, {
+      data: {
+        bookingId: id,
+      },
+      width: '80%',
+      height: 'auto',
+    });
+
+    dialog.afterClosed().subscribe(() => {
+      this.reloadBooking();
+    });
+  }
+
+  onDeleteBooking(id: string) {
+    console.log('delete this booking', id);
   }
 }

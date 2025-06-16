@@ -19,6 +19,10 @@ export class HeaderComponent implements OnInit {
     });
   }
 
+  onGotoDashboard() {
+    this.router.navigate(['/admin']);
+  }
+
   onLogout() {
     this.authService.logout();
     this.router.navigate(['/login']);

@@ -78,6 +78,25 @@
             </ng-container>
           </div>
         </ng-container>
+
+        @if(booking?.id) {
+        <mat-action-row>
+          <button
+            mat-icon-button
+            [matTooltip]="'Edit'"
+            (click)="onEditBooking(booking.id)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            [matTooltip]="'Delete'"
+            (click)="onDeleteBooking(booking.id)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-action-row>
+        }
       </mat-expansion-panel>
     </div>
   </mat-accordion>

@@ -27,7 +27,7 @@ export class BookingEditComponent implements OnInit {
   dialogRef = inject(DialogRef);
 
   booking: any;
-
+  editMode = false;
   form = this.fb.group({
     date: new FormControl(new Date()),
     time: new FormControl(new Date()),
@@ -36,6 +36,7 @@ export class BookingEditComponent implements OnInit {
   public timeControl = this.form.get('time');
 
   ngOnInit() {
+    this.editMode = this.dialogData?.editMode ?? false;
     this.loadBooking();
   }
 

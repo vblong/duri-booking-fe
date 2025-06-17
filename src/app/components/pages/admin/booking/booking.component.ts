@@ -11,6 +11,9 @@ import {
   WeekCalendarComponent,
 } from '../../../ui/week-calendar/week-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ClientBookingService } from '../../../../services/client-booking.service';
+import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
 
 @Component({
   selector: 'app-booking',
@@ -24,9 +27,13 @@ import { BookingEditComponent } from './booking-edit/booking-edit.component';
   styleUrl: './booking.component.scss',
 })
 export class BookingComponent {
+  BOOKING_STATUS = BOOKING_STATUS;
+
   dialog = inject(MatDialog);
   bookingService = inject(BookingService);
+  clientBookingService = inject(ClientBookingService);
   notification = inject(NotificationService);
+
   // currentDate: Date | null = null;
   currentWeek: BookingWeek[] = [];
   weekBadges: string[] = [];
@@ -243,6 +250,7 @@ export class BookingComponent {
     const dialog = this.dialog.open(BookingEditComponent, {
       data: {
         bookingId: id,
+        editMode: true,
       },
       width: '80%',
       height: 'auto',
@@ -253,7 +261,30 @@ export class BookingComponent {
     });
   }
 
-  onDeleteBooking(id: string) {
-    console.log('delete this booking', id);
+  onViewBooking(id: string) {
+    this.dialog.open(BookingEditComponent, {
+      data: {
+        bookingId: id,
+        editMode: false,
+      },
+      width: '80%',
+      height: 'auto',
+    });
+  }
+
+  onCancelBooking(id: string) {
+    const dialog = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        title: 'Cancel booking',
+        description: 'Are you sure you want to cancel this booking?',
+      },
+    });
+    dialog.afterClosed().subscribe((result: boolean) => {
+      if (result)
+        this.clientBookingService.cancelBooking(id).subscribe(() => {
+          this.notification.showSaved();
+          this.reloadBooking();
+        });
+    });
   }
 }

@@ -1,59 +1,79 @@
 @if(booking) {
 <div class="container">
-  <h1>Edit booking</h1>
-  <h3>Id: {{ booking.id }}</h3>
-  <h3>Start time</h3>
-  <div class="booking-time-edit-wrapper">
-    <form [formGroup]="form">
-      <mat-form-field>
-        <mat-label>Choose a date</mat-label>
-        <input matInput [matDatepicker]="datePicker" formControlName="date" />
-        <mat-hint>MM/DD/YYYY</mat-hint>
-        <mat-datepicker-toggle
-          matIconSuffix
-          [for]="datePicker"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #datePicker></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Pick a time</mat-label>
-        <input
-          matInput
-          [matTimepicker]="timePicker"
-          formControlName="time"
-          matTimepickerMin="10:00"
-          matTimepickerMax="18:30"
-        />
-        <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-        <mat-timepicker interval="15m" #timePicker />
-      </mat-form-field>
-    </form>
+  <h3>Edit booking</h3>
+
+  <div class="booking-info">
+    <h3>Booking time</h3>
+    <div class="booking-time-edit-wrapper">
+      @if(editMode) {
+      <form [formGroup]="form">
+        <mat-form-field>
+          <mat-label>Choose a date</mat-label>
+          <input matInput [matDatepicker]="datePicker" formControlName="date" />
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="datePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #datePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Pick a time</mat-label>
+          <input
+            matInput
+            [matTimepicker]="timePicker"
+            formControlName="time"
+            matTimepickerMin="10:00"
+            matTimepickerMax="18:30"
+          />
+          <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+          <mat-timepicker interval="15m" #timePicker />
+        </mat-form-field>
+      </form>
+      } @else {
+      <h5>{{ booking?.bookingTime }}</h5>
+      }
+    </div>
   </div>
-  <br />
-  <h2>Customer info</h2>
-  <h3>Name: {{ booking.customerName }}</h3>
-  <h3>Phone: {{ booking.customerPhone }}</h3>
-  <h3>Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}</h3>
-  <br />
-  <h2>Employee info</h2>
-  <h3>Name: {{ booking.employee.name }}</h3>
-  <h3>Email: {{ booking.employee.email }}</h3>
-  <br />
-  <h2>Services</h2>
-  @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
-  @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id ) {
-  <h3>{{ serviceGroup.name }}</h3>
-  @for(service of serviceGroup.services; track service.id) {
-  <h4>
-    {{ service.name }} · {{ service.price }}€ ·
-    {{ service.durationInMinutes | timeFormatPipe : true }}
-  </h4>
-  } } }
+
+  <div class="booking-info">
+    <h3>Customer info</h3>
+    <h5>Name: {{ booking.customerName }}</h5>
+    <h5>Phone: {{ booking.customerPhone }}</h5>
+    <h5>Email: {{ booking.customerEmail }}</h5>
+    <h5>
+      Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
+    </h5>
+    <h5>Notes: {{ booking.customerNotes }}</h5>
+  </div>
+
+  <div class="booking-info">
+    <h3>Employee info</h3>
+    <h5>Name: {{ booking.employee.name }}</h5>
+    <h5>Email: {{ booking.employee.email }}</h5>
+  </div>
+
+  <div class="booking-info">
+    <h3>Services</h3>
+    @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
+    @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id ) {
+    <h4>{{ serviceGroup.name }}</h4>
+    @for(service of serviceGroup.services; track service.id) {
+    <h5>
+      {{ service.name }} · {{ service.price }}€ ·
+      {{ service.durationInMinutes | timeFormatPipe : true }}
+    </h5>
+    } } }
+  </div>
+
+  <h5>Id: {{ booking.id }}</h5>
+
+  @if(editMode){
   <mat-action-row>
     <button mat-flat-button [disabled]="!form.dirty" (click)="onSave()">
       Save
     </button>
-    <button mat-raised-button mat-dialog-close>Close</button>
-  </mat-action-row>
+    <button mat-raised-button mat-dialog-close>Close</button> </mat-action-row
+  >}
 </div>
 }

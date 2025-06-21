@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
+import { SystemStore } from '../../../services/system.store';
 
 @Component({
   selector: 'app-header',
@@ -12,6 +13,8 @@ import { Router } from '@angular/router';
 export class HeaderComponent implements OnInit {
   authService = inject(AuthService);
   router = inject(Router);
+  systemStore = inject(SystemStore);
+
   welcomeText = '';
   ngOnInit(): void {
     this.authService.user$.subscribe((user) => {
@@ -26,5 +29,9 @@ export class HeaderComponent implements OnInit {
   onLogout() {
     this.authService.logout();
     this.router.navigate(['/login']);
+  }
+
+  onToggleSidebar() {
+    this.systemStore.setSidebarOpen(!this.systemStore.sideBarOpen());
   }
 }

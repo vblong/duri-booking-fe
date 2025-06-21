@@ -1,115 +1,113 @@
-<app-base-page>
-  <app-week-calendar
-    [pastDayMark]="true"
-    [weekDayMark]="[0, 1]"
-    [weekBadge]="weekBadges"
-    (weekChanged)="onWeekChanged($event)"
-    (dateSelected)="onDateSelected($event)"
-  ></app-week-calendar>
-  <mat-accordion>
-    <div *ngIf="bookings.length" class="bookings">
-      <mat-expansion-panel
-        *ngFor="let booking of bookings; let i = index"
-        [expanded]="i === 0"
-        [disabled]="booking?.gap"
-      >
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            <ng-container *ngIf="booking?.id; else freeTimeHeader">
-              <div class="booking-time">
-                <h5>
-                  {{ booking.bookingTime | date : "HH:mm" }}
-                </h5>
-                <h5>
-                  {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
-                </h5>
-              </div>
-            </ng-container>
-            <ng-template #freeTimeHeader>
-              <div class="booking-time">
-                <h5 class="color-emerald">
-                  {{ booking.start | date : "HH:mm" }}
-                </h5>
-                <h5 class="color-emerald">
-                  {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
-                </h5>
-              </div>
-            </ng-template>
-          </mat-panel-title>
-          <mat-panel-description>
-            <div class="booking-info">
-              @if(booking?.id) {
-              <h5>{{ booking.totalPrice }}€ ⋅ {{ booking.customerName }}</h5>
-              <button
-                *ngIf="booking.customerNotes?.length"
-                mat-icon-button
-                (click)="onOpenNote($event, booking)"
-              >
-                <mat-icon class="color-primary">insert_drive_file</mat-icon>
-              </button>
-              } @else {
-              <h5 class="color-emerald">Free time</h5>
-              }
+<app-week-calendar
+  [pastDayMark]="true"
+  [weekDayMark]="[0, 1]"
+  [weekBadge]="weekBadges"
+  (weekChanged)="onWeekChanged($event)"
+  (dateSelected)="onDateSelected($event)"
+></app-week-calendar>
+<mat-accordion>
+  <div *ngIf="bookings.length" class="bookings">
+    <mat-expansion-panel
+      *ngFor="let booking of bookings; let i = index"
+      [expanded]="i === 0"
+      [disabled]="booking?.gap"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <ng-container *ngIf="booking?.id; else freeTimeHeader">
+            <div class="booking-time">
+              <h5>
+                {{ booking.bookingTime | date : "HH:mm" }}
+              </h5>
+              <h5>
+                {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
+              </h5>
             </div>
-
-            <div>
-              @if(booking?.id) {
-              <h5>Status: {{ booking?.status }}</h5>
-              } @if(booking?.gap) {
-              <button mat-icon-button><mat-icon>add</mat-icon></button> }
+          </ng-container>
+          <ng-template #freeTimeHeader>
+            <div class="booking-time">
+              <h5 class="color-emerald">
+                {{ booking.start | date : "HH:mm" }}
+              </h5>
+              <h5 class="color-emerald">
+                {{ booking.bookingDurationInMinutes | timeFormatPipe : true }}
+              </h5>
             </div>
-          </mat-panel-description>
-        </mat-expansion-panel-header>
-        <ng-container *ngFor="let serviceCatalog of booking.serviceCatalogs">
-          <div class="booking-service-details-container">
-            <h3 class="service-catalog-title">{{ serviceCatalog.name }}</h3>
-            <ng-container
-              *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+          </ng-template>
+        </mat-panel-title>
+        <mat-panel-description>
+          <div class="booking-info">
+            @if(booking?.id) {
+            <h5>{{ booking.totalPrice }}€ ⋅ {{ booking.customerName }}</h5>
+            <button
+              *ngIf="booking.customerNotes?.length"
+              mat-icon-button
+              (click)="onOpenNote($event, booking)"
             >
-              <div class="booking-service-group-container">
-                <h4>{{ serviceGroup.name }}</h4>
-                <ng-container *ngFor="let service of serviceGroup.services">
-                  <h5 class="booking-service-details">
-                    {{ service.name }}
-                  </h5>
-                  <h5 class="booking-service-details">
-                    {{ service.price }}€ ⋅
-                    {{ service.durationInMinutes | timeFormatPipe : true }}
-                  </h5>
-                </ng-container>
-              </div>
-            </ng-container>
+              <mat-icon class="color-primary">insert_drive_file</mat-icon>
+            </button>
+            } @else {
+            <h5 class="color-emerald">Free time</h5>
+            }
           </div>
-        </ng-container>
 
-        <mat-action-row>
-          @if(booking?.id && booking?.status === BOOKING_STATUS.OPEN) {
-          <button
-            mat-icon-button
-            [matTooltip]="'Edit'"
-            (click)="onEditBooking(booking.id)"
+          <div>
+            @if(booking?.id) {
+            <h5>Status: {{ booking?.status }}</h5>
+            } @if(booking?.gap) {
+            <button mat-icon-button><mat-icon>add</mat-icon></button> }
+          </div>
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <ng-container *ngFor="let serviceCatalog of booking.serviceCatalogs">
+        <div class="booking-service-details-container">
+          <h3 class="service-catalog-title">{{ serviceCatalog.name }}</h3>
+          <ng-container
+            *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
           >
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button
-            mat-icon-button
-            [matTooltip]="'Cancel'"
-            (click)="onCancelBooking(booking.id)"
-          >
-            <mat-icon>cancel</mat-icon>
-          </button>
-          } @if(booking?.id && booking?.status === BOOKING_STATUS.CANCEL) {
-          <button
-            mat-icon-button
-            [matTooltip]="'Info'"
-            (click)="onViewBooking(booking.id)"
-          >
-            <mat-icon>info</mat-icon>
-          </button>
-          }
-        </mat-action-row>
-      </mat-expansion-panel>
-    </div>
-  </mat-accordion>
-  <h4 *ngIf="!bookings.length" style="text-align: center">No bookings</h4>
-</app-base-page>
+            <div class="booking-service-group-container">
+              <h4>{{ serviceGroup.name }}</h4>
+              <ng-container *ngFor="let service of serviceGroup.services">
+                <h5 class="booking-service-details">
+                  {{ service.name }}
+                </h5>
+                <h5 class="booking-service-details">
+                  {{ service.price }}€ ⋅
+                  {{ service.durationInMinutes | timeFormatPipe : true }}
+                </h5>
+              </ng-container>
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+
+      <mat-action-row>
+        @if(booking?.id && booking?.status === BOOKING_STATUS.OPEN) {
+        <button
+          mat-icon-button
+          [matTooltip]="'Edit'"
+          (click)="onEditBooking(booking.id)"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          [matTooltip]="'Cancel'"
+          (click)="onCancelBooking(booking.id)"
+        >
+          <mat-icon>cancel</mat-icon>
+        </button>
+        } @if(booking?.id && booking?.status === BOOKING_STATUS.CANCEL) {
+        <button
+          mat-icon-button
+          [matTooltip]="'Info'"
+          (click)="onViewBooking(booking.id)"
+        >
+          <mat-icon>info</mat-icon>
+        </button>
+        }
+      </mat-action-row>
+    </mat-expansion-panel>
+  </div>
+</mat-accordion>
+<h4 *ngIf="!bookings.length" style="text-align: center">No bookings</h4>

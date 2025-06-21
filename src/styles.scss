@@ -8,6 +8,7 @@ body {
   margin: 0;
   // font-family: Roboto, "Helvetica Neue", sans-serif;
   font-family: sans-serif;
+  background-color: var(--mat-sys-background);
 }
 
 h1,
@@ -40,37 +41,37 @@ h3 {
   --duri-disable: rgba(0, 0, 0, 0.15);
 }
 // NOTIFICATION SERVICE
-// .cdk-overlay-container {
-//   position: fixed;
-//   z-index: 10000000;
-// }
+.cdk-overlay-container {
+  position: fixed;
+  z-index: 10000000;
+}
 
-// .mat-mdc-snack-bar-container {
-//   &.vui-notification-default .mdc-snackbar__surface {
-//     background-color: #4d636f !important;
-//     .mdc-snackbar__label {
-//       color: #ffffff !important;
-//     }
-//   }
-//   &.vui-notification-success .mdc-snackbar__surface {
-//     background-color: #0f692d !important;
-//     .mdc-snackbar__label {
-//       color: #ffffff !important;
-//     }
-//   }
-//   &.vui-notification-warning .mdc-snackbar__surface {
-//     background-color: var(--pornhub-yellow) !important;
-//     .mdc-snackbar__label {
-//       color: var(--pornhub-dark) !important;
-//     }
-//   }
-//   &.vui-notification-error .mdc-snackbar__surface {
-//     background-color: #680000 !important;
-//     .mdc-snackbar__label {
-//       color: #ffffff !important;
-//     }
-//   }
-// }
+.mat-mdc-snack-bar-container {
+  &.vui-notification-default .mdc-snackbar__surface {
+    background-color: #4d636f !important;
+    .mdc-snackbar__label {
+      color: #ffffff !important;
+    }
+  }
+  &.vui-notification-success .mdc-snackbar__surface {
+    background-color: #0f692d !important;
+    .mdc-snackbar__label {
+      color: #ffffff !important;
+    }
+  }
+  &.vui-notification-warning .mdc-snackbar__surface {
+    background-color: var(--pornhub-yellow) !important;
+    .mdc-snackbar__label {
+      color: var(--pornhub-dark) !important;
+    }
+  }
+  &.vui-notification-error .mdc-snackbar__surface {
+    background-color: #680000 !important;
+    .mdc-snackbar__label {
+      color: #ffffff !important;
+    }
+  }
+}
 // END-NOTIFICATION SERVICE
 .color-primary {
   color: var(--duri-primary);
@@ -80,4 +81,44 @@ h3 {
 }
 .color-secondary {
   color: var(--duri-secondary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  width: 100%;
+}
+
+.col-1 {
+  grid-column: span 1;
+}
+.col-2 {
+  grid-column: span 2;
+}
+.col-3 {
+  grid-column: span 3;
+}
+.col-6 {
+  grid-column: span 6;
+}
+.col-8 {
+  grid-column: span 8;
+}
+.col-9 {
+  grid-column: span 9;
+}
+.col-12 {
+  grid-column: span 12;
+}
+
+.max-width {
+  width: 100%;
+}
+
+.half-width {
+  width: 50%;
 }

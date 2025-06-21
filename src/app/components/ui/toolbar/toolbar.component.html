@@ -1,7 +1,11 @@
-<div *ngIf="isLoggedIn" class="navbar">
-  <a [routerLink]="'/management'" routerLinkActive="active">Home</a>
-  <a routerLink="/category" routerLinkActive="active">Category</a>
-  <a routerLink="/service" routerLinkActive="active">Services</a>
-  <a routerLink="/employee" routerLinkActive="active">Employee</a>
-  <a routerLink="/management-booking" routerLinkActive="active">Bookings</a>
+@for(item of navItems; track $index) {
+<div class="nav-item-container" (click)="goTo(item.link)">
+  @if(item.iconType === 'material') {
+  <mat-icon class="item-icon">{{ item.icon }}</mat-icon>
+  } @else {
+  <mat-icon class="item-icon" [svgIcon]="item.icon"></mat-icon>
+  }
+
+  <p class="item-label">{{ item.label }}</p>
 </div>
+}

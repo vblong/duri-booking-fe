@@ -1,8 +1,14 @@
 <div class="header-bar">
   <div class="left-buttons">
+    @if ((authService.user$ | async)?.role === 'admin') {
+    <button mat-icon-button (click)="onToggleSidebar()">
+      <mat-icon>{{ systemStore.sideBarOpen() ? "close" : "menu" }}</mat-icon>
+    </button>
+    } @else {
     <a style="display: flex" [routerLink]="'/'">
       <img src="/favicon-32x32.png" alt="logo" />
     </a>
+    }
     <h4>Duri Booking</h4>
   </div>
 

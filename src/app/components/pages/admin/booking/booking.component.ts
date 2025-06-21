@@ -1,28 +1,22 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { BasePageComponent } from '../../../ui/base-page/base-page.component';
-import { AppModule } from '../../../../app.module';
-import { BookingService } from '../../../../services/booking.service';
-import { NotificationService } from '../../../../services/notification.service';
-import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { BookingNotesComponent } from './booking-notes/booking-notes.component';
+import { AppModule } from '../../../../app.module';
+import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
+import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { BookingService } from '../../../../services/booking.service';
+import { ClientBookingService } from '../../../../services/client-booking.service';
+import { NotificationService } from '../../../../services/notification.service';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import {
   BookingWeek,
   WeekCalendarComponent,
 } from '../../../ui/week-calendar/week-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { ClientBookingService } from '../../../../services/client-booking.service';
-import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
+import { BookingNotesComponent } from './booking-notes/booking-notes.component';
 
 @Component({
   selector: 'app-booking',
-  imports: [
-    AppModule,
-    BasePageComponent,
-    TimeFormatPipePipe,
-    WeekCalendarComponent,
-  ],
+  imports: [AppModule, TimeFormatPipePipe, WeekCalendarComponent],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss',
 })

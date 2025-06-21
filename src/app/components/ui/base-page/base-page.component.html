@@ -1,10 +1,14 @@
 <div class="container">
   <app-header></app-header>
-  <app-toolbar></app-toolbar>
   <div class="body">
-    <div>
-      <ng-content></ng-content>
-    </div>
+    <mat-drawer-container class="drawer-container" autosize>
+      <mat-drawer #drawer class="drawer-sidenav" mode="side">
+        <app-toolbar></app-toolbar>
+      </mat-drawer>
+
+      <div class="drawer-sidenav-content">
+        <ng-content></ng-content>
+      </div>
+    </mat-drawer-container>
   </div>
-  <!-- <app-footer></app-footer> -->
 </div>

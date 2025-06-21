@@ -10,6 +10,9 @@ import { ClientBookingComponent } from './components/pages/client/client-booking
 import { ConfirmComponent } from './components/pages/client/client-booking/components/confirm/confirm.component';
 import { ClientBookingDetailsComponent } from './components/pages/client/client-booking-details/client-booking-details.component';
 import { EditBookingComponent } from './components/pages/client/client-booking/components/confirm/edit-booking/edit-booking.component';
+import { AdminComponent } from './components/pages/admin/admin.component';
+import { StudioComponent } from './components/pages/admin/studio/studio.component';
+import { ServiceCatalogComponent } from './components/pages/admin/service-catalog/service-catalog.component';
 
 export const routes: Routes = [
   {
@@ -19,22 +22,25 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
+    component: AdminComponent,
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'booking' },
+      { path: 'studio', component: StudioComponent },
       {
         path: 'booking',
         component: BookingComponent,
-        canActivate: [AuthGuard],
+      },
+      {
+        path: 'service-catalog',
+        component: ServiceCatalogComponent,
       },
     ],
+    canActivate: [AuthGuard],
   },
   {
     path: 'booking',
+    component: ClientBookingComponent,
     children: [
-      {
-        path: '',
-        component: ClientBookingComponent,
-      },
       {
         path: ':id',
         children: [

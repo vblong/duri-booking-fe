@@ -28,19 +28,9 @@ export class AuthService {
       tap((me: any) => {
         if (me) {
           localStorage.setItem('user', JSON.stringify(me));
-          // this.sessionUserStore.updateUser({
-          //   available_coins: me?.available_coins,
-          //   email: me?.email,
-          //   free_coins: me?.free_coins,
-          //   isLoggedIn: true,
-          //   token: this.sessionUserStore.user.token(),
-          //   role: me?.role,
-          //   lastFreeCoinsAdded: new Date(me?.lastFreeCoinsAdded ?? new Date()),
-          // });
         } else {
           localStorage.removeItem('token');
           localStorage.removeItem('user');
-          // this.sessionUserStore.logoutSession();
         }
         this.user$.next(me);
       })

@@ -1,6 +1,5 @@
 @if(studio) {
-<h2>Edit {{ studio.name }}</h2>
-}
+<h2>Basic settings</h2>
 
 <form [formGroup]="form" class="form-grid">
   <div class="form-group col-6">
@@ -52,6 +51,9 @@
   </div>
 </form>
 
+<h2>Theme settings</h2>
+<h2>Booking settings</h2>
+
 <div class="action-buttons">
   <button
     [disabled]="!form.dirty || form.invalid"
@@ -61,3 +63,5 @@
     Save
   </button>
 </div>
+
+}

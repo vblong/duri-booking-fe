@@ -1,5 +1,21 @@
-@for(item of navItems; track $index) {
-<div class="nav-item-container" (click)="goTo(item.link)">
+<div class="studio-selector">
+  <mat-form-field class="max-width" appearance="outline">
+    <mat-label>Studio</mat-label>
+    <mat-select [formControl]="studioControl" [compareWith]="compareFn">
+      @for(studio of studios; track studio.id) {
+      <mat-option [value]="studio.id">{{ studio.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+@if(studio) { @for(item of navItems; track $index) {
+<a
+  class="nav-item-container"
+  [routerLink]="item.link"
+  routerLinkActive="active-link"
+  [routerLinkActiveOptions]="{ exact: true }"
+>
   @if(item.iconType === 'material') {
   <mat-icon class="item-icon">{{ item.icon }}</mat-icon>
   } @else {
@@ -7,5 +23,7 @@
   }
 
   <p class="item-label">{{ item.label }}</p>
-</div>
+</a>
+} } @else {
+<div class="no-studio-wrapper"><h5>Choose a studio</h5></div>
 }

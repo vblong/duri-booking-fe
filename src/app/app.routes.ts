@@ -13,6 +13,8 @@ import { EditBookingComponent } from './components/pages/client/client-booking/c
 import { AdminComponent } from './components/pages/admin/admin.component';
 import { StudioComponent } from './components/pages/admin/studio/studio.component';
 import { ServiceCatalogComponent } from './components/pages/admin/service-catalog/service-catalog.component';
+import { AdminResolver } from './components/pages/admin/admin.resolver';
+import { NoStudioComponent } from './components/pages/admin/no-studio/no-studio.component';
 
 export const routes: Routes = [
   {
@@ -23,8 +25,10 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminComponent,
+    resolve: { studios: AdminResolver },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'booking' },
+      { path: 'no-studio', component: NoStudioComponent },
       { path: 'studio', component: StudioComponent },
       {
         path: 'booking',

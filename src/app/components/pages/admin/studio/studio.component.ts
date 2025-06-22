@@ -38,7 +38,7 @@ export class StudioComponent implements OnInit {
   }
 
   private async loadStudio(): Promise<void> {
-    this.studio = await firstValueFrom(this.studioService.getMyStudio());
+    this.studio = await firstValueFrom(this.studioService.getFirstStudio());
     this.form.patchValue(this.studio);
   }
 

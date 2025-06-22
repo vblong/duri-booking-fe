@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>
+  {{ serviceCatalog ? "Edit service catalog" : "Create service catalog" }}
+</h2>
+<mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="name" />
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-button (click)="onClose()" cdkFocusInitial>
+    {{ serviceCatalog ? "Save" : "Create" }}
+  </button>
+</mat-dialog-actions>

@@ -13,7 +13,7 @@
   </div>
 
   <div *ngIf="authService.user$ | async" class="right-buttons">
-    <h3>{{ welcomeText }}</h3>
+    <h5>Hi, {{ welcomeText }}</h5>
 
     @if ((authService.user$ | async).role === 'admin') {
     <button mat-icon-button [matTooltip]="'Admin'" (click)="onGotoDashboard()">

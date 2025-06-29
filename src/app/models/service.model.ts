@@ -4,11 +4,10 @@ export interface Service {
   description: string;
   image: string;
   price: number;
-  duration: number;
-  type: number;
-  parentServiceId: string;
-  categoryId: string;
+  durationInMinutes: number;
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
+  sortOrder: number;
+  serviceGroupId: string;
 }

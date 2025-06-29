@@ -1,0 +1,64 @@
+<h2 mat-dialog-title>Create new service extra</h2>
+<mat-dialog-content>
+  @if(form) {
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Name</mat-label>
+        <input formControlName="name" matInput />
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Description</mat-label>
+        <textarea [rows]="5" formControlName="description" matInput></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Price ({{ SYMBOL.EURO }})</mat-label>
+        <input matInput formControlName="price" type="number" min="1" />
+      </mat-form-field>
+    </div>
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Duration (minutes)</mat-label>
+        <input
+          matInput
+          formControlName="durationInMinutes"
+          type="number"
+          min="1"
+        />
+      </mat-form-field>
+    </div>
+
+    <!-- <div class="form-group col-12">
+      <mat-label>Image</mat-label>
+      <button mat-button (click)="fileInput.click()">Choose file</button>
+      <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
+      <mat-label>{{ form.get("image")?.value }}</mat-label>
+    </div>
+    <img
+      *ngIf="imagePreviewUrl"
+      [src]="imagePreviewUrl"
+      width="200"
+      alt="preview"
+    /> -->
+  </form>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <div class="action-buttons">
+    <button mat-button mat-dialog-close>Close</button>
+    <button
+      [disabled]="!form.dirty || form.invalid"
+      mat-flat-button
+      (click)="onSave()"
+    >
+      Create
+    </button>
+  </div>
+</mat-dialog-actions>

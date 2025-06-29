@@ -1,12 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
-import { ServiceCatalog } from '../../../../models/client-service.model';
 import { ServiceCatalogService } from '../../../../services/service-catalog.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceCatalogCreateComponent } from './service-catalog-create/service-catalog-create.component';
 import { NotificationService } from '../../../../services/notification.service';
+import { Router } from '@angular/router';
+import { ServiceCatalog } from '../../../../models/service-catalog.model';
 @Component({
   selector: 'app-service-catalog',
   imports: [AppModule],
@@ -18,6 +19,7 @@ export class ServiceCatalogComponent implements OnInit {
   studioStore = inject(StudioStore);
   matDialog = inject(MatDialog);
   notification = inject(NotificationService);
+  router = inject(Router);
 
   serviceCatalogs: ServiceCatalog[] = [];
   displayedColumns = ['name', 'updatedAt', 'actions'];
@@ -37,7 +39,9 @@ export class ServiceCatalogComponent implements OnInit {
     }
   }
 
-  onDetails(id: string) {}
+  onDetails(id: string) {
+    this.router.navigateByUrl(`/admin/service-group/${id}`);
+  }
 
   onDelete(id: string) {
     const d = this.matDialog.open(ConfirmationDialogComponent, {

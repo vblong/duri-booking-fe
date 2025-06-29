@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ServiceCatalog } from '../models/client-service.model';
+import { ServiceCatalog } from '../models/service-catalog.model';
 
 @Injectable({
   providedIn: 'root',

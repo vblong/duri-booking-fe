@@ -1,0 +1,43 @@
+.service-group-details {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+  .description {
+    width: 80%;
+  }
+  .image {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    img {
+      height: 200px;
+    }
+  }
+}
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+[id^="content-"].collapsed {
+  max-height: 100px; /* Adjust height */
+  overflow: hidden;
+  position: relative;
+}
+
+[id^="content-"].collapsed::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 30px;
+  width: 100%;
+  // background: linear-gradient(to top, white, transparent);
+}
+
+[id^="collapsed-button-"] {
+  margin-top: 5px;
+}

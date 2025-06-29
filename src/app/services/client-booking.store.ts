@@ -7,14 +7,14 @@ import {
   withState,
 } from '@ngrx/signals';
 import {
-  Service,
-  ServiceCatalog,
-  ServiceGroup,
+  ClientServiceCatalog,
+  ClientServiceGroup,
+  ClientService,
 } from '../models/client-service.model';
 
 export type ClientBookingState = {
   employee: any;
-  services: ServiceCatalog[];
+  services: ClientServiceCatalog[];
   date: Date;
   time: string;
   customerDetails: any;
@@ -35,10 +35,10 @@ export const ClientBookingStore = signalStore(
   withState(initialState),
   withComputed(({ services }) => ({
     selectedServiceCatalogs: computed(() => {
-      let result: ServiceCatalog[] = [];
-      services().forEach((sc: ServiceCatalog) => {
-        let serviceGroup: ServiceGroup[] = [];
-        sc.serviceGroups.forEach((sg: ServiceGroup) => {
+      let result: ClientServiceCatalog[] = [];
+      services().forEach((sc: ClientServiceCatalog) => {
+        let serviceGroup: ClientServiceGroup[] = [];
+        sc.serviceGroups.forEach((sg: ClientServiceGroup) => {
           const services = sg.services.filter((s) => s.selected);
           if (services?.length) {
             serviceGroup.push({
@@ -59,9 +59,9 @@ export const ClientBookingStore = signalStore(
     }),
     totalPrice: computed(() => {
       let total = 0;
-      services().forEach((sc: ServiceCatalog) => {
-        sc.serviceGroups.forEach((sg: ServiceGroup) =>
-          sg.services.forEach((s: Service) => {
+      services().forEach((sc: ClientServiceCatalog) => {
+        sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
+          sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.price;
           })
         );
@@ -70,9 +70,9 @@ export const ClientBookingStore = signalStore(
     }),
     totalDuration: computed(() => {
       let total = 0;
-      services().forEach((sc: ServiceCatalog) => {
-        sc.serviceGroups.forEach((sg: ServiceGroup) =>
-          sg.services.forEach((s: Service) => {
+      services().forEach((sc: ClientServiceCatalog) => {
+        sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
+          sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.durationInMinutes;
           })
         );
@@ -85,27 +85,29 @@ export const ClientBookingStore = signalStore(
       patchState(store, (state) => {
         const currentServiceCatalogs = store
           .services()
-          .map((serviceCatalog: ServiceCatalog) => {
+          .map((serviceCatalog: ClientServiceCatalog) => {
             return {
               ...serviceCatalog,
               serviceGroups: serviceCatalog.serviceGroups.map(
-                (serviceGroup: ServiceGroup) => {
+                (serviceGroup: ClientServiceGroup) => {
                   return {
                     ...serviceGroup,
-                    services: serviceGroup.services.map((service: Service) => {
-                      let currentValue = service.selected;
-                      if (serviceGroup.id === serviceGroupId) {
-                        if (service.id === serviceId) {
-                          currentValue = !currentValue;
-                        } else {
-                          currentValue = false;
+                    services: serviceGroup.services.map(
+                      (service: ClientService) => {
+                        let currentValue = service.selected;
+                        if (serviceGroup.id === serviceGroupId) {
+                          if (service.id === serviceId) {
+                            currentValue = !currentValue;
+                          } else {
+                            currentValue = false;
+                          }
                         }
+                        return {
+                          ...service,
+                          selected: currentValue,
+                        };
                       }
-                      return {
-                        ...service,
-                        selected: currentValue,
-                      };
-                    }),
+                    ),
                   };
                 }
               ),
@@ -117,7 +119,7 @@ export const ClientBookingStore = signalStore(
         };
       });
     },
-    updateServices(services: ServiceCatalog[]) {
+    updateServices(services: ClientServiceCatalog[]) {
       patchState(store, (state) => ({
         ...state,
         services: services,

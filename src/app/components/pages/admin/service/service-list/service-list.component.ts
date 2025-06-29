@@ -1,0 +1,156 @@
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { ServiceService } from '../../../../../services/service.service';
+import { Service } from '../../../../../models/service.model';
+import { AppModule } from '../../../../../app.module';
+import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
+import { getImageURLByFilename } from '../../../../../helper/file.helper';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceCreateComponent } from '../service-create/service-create.component';
+import { ServiceEditComponent } from '../service-edit/service-edit.component';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-service-list',
+  imports: [AppModule, TimeFormatPipePipe],
+  standalone: true,
+  templateUrl: './service-list.component.html',
+  styleUrl: './service-list.component.scss',
+})
+export class ServiceListComponent implements OnInit {
+  SYMBOL = SYMBOL;
+
+  private readonly serviceService = inject(ServiceService);
+  private readonly matDialog = inject(MatDialog);
+  private readonly notification = inject(NotificationService);
+  private readonly router = inject(Router);
+
+  @Input() serviceGroupId: string = '';
+
+  services: Service[] = [];
+
+  displayedColumns = ['name', 'image', 'price', 'durationInMinutes', 'actions'];
+
+  public ngOnInit(): void {
+    this.loadServices();
+  }
+
+  public async loadServices(): Promise<void> {
+    this.services = await this.serviceService.getByServiceGroupId(
+      this.serviceGroupId
+    );
+  }
+
+  public getImageUrl(filename: string) {
+    return getImageURLByFilename(filename);
+  }
+
+  public onCreate() {
+    const dialog = this.matDialog.open(ServiceCreateComponent, {
+      data: {
+        serviceGroupId: this.serviceGroupId,
+      },
+      width: '800px',
+      height: '600px',
+    });
+    dialog.afterClosed().subscribe((result) => {
+      if (result) {
+        this.notification.showSaved();
+        this.loadServices();
+      }
+    });
+  }
+
+  public onDetails(id: string) {
+    this.router.navigate(['/admin/service-details', id]);
+  }
+
+  public onEdit(id: string) {
+    const editingService = this.services.find((e) => e.id === id);
+    if (!editingService) {
+      this.notification.show(
+        'An error has occured',
+        '',
+        2000,
+        'vui-notification-error'
+      );
+      return;
+    }
+    const dialog = this.matDialog.open(ServiceEditComponent, {
+      data: {
+        service: editingService,
+      },
+      width: '800px',
+      height: '600px',
+    });
+    dialog.afterClosed().subscribe((result) => {
+      if (result) {
+        this.notification.showSaved();
+        this.loadServices();
+      }
+    });
+  }
+
+  public onDelete(id: string) {
+    const d = this.matDialog.open(ConfirmationDialogComponent, {
+      data: {
+        title: 'Delete service',
+        description: 'Are you sure you want to delete? ',
+      },
+    });
+    d.afterClosed().subscribe(async (result) => {
+      if (result) {
+        try {
+          await this.serviceService.delete(id);
+          this.notification.showDeleted();
+          this.loadServices();
+        } catch (err) {
+          this.notification.showHttpErrorResponse(err);
+        }
+      }
+    });
+  }
+
+  async onFileSelected(event: Event, serviceId: string): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      const service = this.services.find((e) => e.id === serviceId);
+      if (!service) {
+        this.notification.show(
+          'Service must be provided',
+          '',
+          2000,
+          'vui-notification-warning'
+        );
+        return;
+      }
+
+      try {
+        await this.changeImage(serviceId, file);
+        this.notification.showSaved();
+        this.loadServices();
+      } catch (err) {
+        this.notification.show(
+          "Can't load image",
+          '',
+          10000,
+          'vui-notification-error'
+        );
+        return Promise.reject(new Error(err as any));
+      }
+    }
+  }
+
+  private async changeImage(serviceId: string, image: File) {
+    try {
+      const formData = new FormData();
+      formData.append('image', image);
+      await this.serviceService.changeImage(serviceId, formData);
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+}

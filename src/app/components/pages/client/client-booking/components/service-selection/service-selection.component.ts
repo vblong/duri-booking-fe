@@ -7,15 +7,15 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../../app.module';
-import {
-  ServiceCatalog,
-  ServiceGroup,
-} from '../../../../../../models/client-service.model';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ServiceService } from '../../../../../../services/service.service';
 import { ServiceCatalogComponent } from './service-catalog/service-catalog.component';
 import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
+import {
+  ClientServiceCatalog,
+  ClientServiceGroup,
+} from '../../../../../../models/client-service.model';
 
 @Component({
   selector: 'app-service-selection',
@@ -27,7 +27,7 @@ export class ServiceSelectionComponent {
   dialog = inject(MatDialog);
   notification = inject(NotificationService);
 
-  ALL_SERVICES: ServiceCatalog[] = [];
+  ALL_SERVICES: ClientServiceCatalog[] = [];
 
   @Input() studioId: string = '';
 
@@ -48,7 +48,7 @@ export class ServiceSelectionComponent {
   selectedInCategory(categoryId: string) {
     const category = this.ALL_SERVICES.find((e) => e.id === categoryId);
     let someSelected = false;
-    category?.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
+    category?.serviceGroups.forEach((serviceGroup: ClientServiceGroup) => {
       const some = serviceGroup.services.some((e) => e.selected);
       if (some) {
         someSelected = true;

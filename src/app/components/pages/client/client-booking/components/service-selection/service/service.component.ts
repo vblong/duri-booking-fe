@@ -4,9 +4,10 @@ import {
   MatBottomSheetRef,
 } from '@angular/material/bottom-sheet';
 import { AppModule } from '../../../../../../../app.module';
-import { ServiceGroup } from '../../../../../../../models/client-service.model';
+
 import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { ClientServiceGroup } from '../../../../../../../models/client-service.model';
 
 @Component({
   selector: 'app-service',
@@ -20,7 +21,7 @@ export class ServiceComponent {
   sheetData = inject(MAT_BOTTOM_SHEET_DATA);
   clientBookingStore = inject(ClientBookingStore);
 
-  serviceGroup: ServiceGroup | null = null;
+  serviceGroup: ClientServiceGroup | null = null;
 
   get canAdd() {
     return this.serviceGroup?.services.some((service) => service?.selected);

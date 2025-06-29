@@ -5,10 +5,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
-import { ServiceCatalog } from '../../../../../../models/client-service.model';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
 
 @Component({
   selector: 'app-confirm',
@@ -26,7 +26,7 @@ export class ConfirmComponent implements OnInit {
 
   bookingId: string = '';
   booking: any = null;
-  selectedServiceCatalogs: ServiceCatalog[] = [];
+  selectedServiceCatalogs: ClientServiceCatalog[] = [];
 
   showCancel = true;
   showEdit = true;

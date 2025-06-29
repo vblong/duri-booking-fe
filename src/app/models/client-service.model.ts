@@ -1,21 +1,21 @@
-export interface Service {
+export interface ClientService {
   id: string;
   name: string;
   price: number;
   durationInMinutes: number;
-  extraServices?: Service[];
+  extraServices?: ClientService[];
   selected: boolean;
 }
-export interface ServiceGroup {
+export interface ClientServiceGroup {
   id: string;
   name: string;
   description: string;
   image: string | null;
   shortDescription: string;
-  services: Service[];
+  services: ClientService[];
 }
-export interface ServiceCatalog {
+export interface ClientServiceCatalog {
   id: string;
   name: string;
-  serviceGroups: ServiceGroup[];
+  serviceGroups: ClientServiceGroup[];
 }

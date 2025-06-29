@@ -1,0 +1,59 @@
+<button mat-button (click)="location.back()">
+  <mat-icon>arrow_back</mat-icon>Back
+</button>
+
+<div class="container">
+  <button mat-button (click)="onCreate()">+ New service group</button>
+  <mat-accordion>
+    @for(sg of serviceGroups; track $index) {
+    <mat-expansion-panel [expanded]="$index === 0">
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{ sg.name }}</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="service-group-details">
+        <div class="description">
+          <div
+            class="collapsed"
+            [id]="'content-' + sg.id"
+            [innerHTML]="sg.description"
+          ></div>
+          <button
+            [id]="'collapsed-button-' + sg.id"
+            mat-button
+            (click)="onReadMore(sg.id)"
+          >
+            See more
+          </button>
+        </div>
+        <div class="image">
+          <img
+            *ngIf="getServiceGroupImageUrl(sg.id).length"
+            [src]="getServiceGroupImageUrl(sg.id)"
+            alt="service group avatar"
+          />
+
+          <input
+            hidden
+            #fileInput
+            type="file"
+            (change)="onFileSelected($event, sg.id)"
+          />
+
+          <button mat-flat-button (click)="fileInput.click()">
+            Change image
+          </button>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button mat-flat-button (click)="onEdit(sg.id)">Edit</button>
+        <button mat-flat-button (click)="onDelete(sg.id)">
+          Delete service group
+        </button>
+      </div>
+      <hr />
+      <app-service-list [serviceGroupId]="sg.id"></app-service-list>
+    </mat-expansion-panel>
+    }
+  </mat-accordion>
+</div>

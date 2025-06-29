@@ -2,9 +2,9 @@ import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import {
-  ServiceCatalog,
-  ServiceGroup,
-  Service,
+  ClientServiceCatalog,
+  ClientServiceGroup,
+  ClientService,
 } from '../../../../models/client-service.model';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
@@ -56,7 +56,7 @@ export class ClientBookingComponent implements OnInit {
   ];
   currentBookingStateIndex = 0;
 
-  serviceState: ServiceCatalog[] = [];
+  serviceState: ClientServiceCatalog[] = [];
   bookingState = BOOKING_STATE.SELECT_SERVICE;
   editBookingMode = false;
   backendServicesMapped = false;
@@ -139,10 +139,12 @@ export class ClientBookingComponent implements OnInit {
     let result = false;
     this.clientBookingStore
       .services()
-      .forEach((serviceCatalog: ServiceCatalog) => {
-        serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
-          if (serviceGroup.services.some((e) => e.selected)) result = true;
-        });
+      .forEach((serviceCatalog: ClientServiceCatalog) => {
+        serviceCatalog.serviceGroups.forEach(
+          (serviceGroup: ClientServiceGroup) => {
+            if (serviceGroup.services.some((e) => e.selected)) result = true;
+          }
+        );
       });
     return result;
   }
@@ -226,14 +228,16 @@ export class ClientBookingComponent implements OnInit {
 
   toggleExistingBookingService() {
     const bookingServices = this.clientBookingStore.backendBooking();
-    const serviceCatalogs: ServiceCatalog[] =
+    const serviceCatalogs: ClientServiceCatalog[] =
       bookingServices?.serviceCatalogs ?? [];
-    serviceCatalogs.forEach((serviceCatalog: ServiceCatalog) => {
-      serviceCatalog.serviceGroups.forEach((serviceGroup: ServiceGroup) => {
-        serviceGroup.services.forEach((service: Service) => {
-          this.clientBookingStore.toggleService(serviceGroup.id, service.id);
-        });
-      });
+    serviceCatalogs.forEach((serviceCatalog: ClientServiceCatalog) => {
+      serviceCatalog.serviceGroups.forEach(
+        (serviceGroup: ClientServiceGroup) => {
+          serviceGroup.services.forEach((service: ClientService) => {
+            this.clientBookingStore.toggleService(serviceGroup.id, service.id);
+          });
+        }
+      );
     });
     this.backendServicesMapped = true;
   }

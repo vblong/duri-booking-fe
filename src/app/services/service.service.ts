@@ -1,16 +1,25 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, of, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  firstValueFrom,
+  map,
+  of,
+  tap,
+} from 'rxjs';
 import { NotificationService } from './notification.service';
 import { Router } from '@angular/router';
 import { Category } from '../models/category.model';
 import { CategoryStore } from './category.store';
-import {
-  Service,
-  ServiceCatalog,
-  ServiceGroup,
-} from '../models/client-service.model';
 import { ClientBookingStore } from './client-booking.store';
+import {
+  ClientService,
+  ClientServiceCatalog,
+  ClientServiceGroup,
+} from '../models/client-service.model';
+import { Service } from '../models/service.model';
+import { ServiceExtra } from '../models/service-extra.model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,54 +39,82 @@ export class ServiceService {
     );
   }
 
-  getById(id: string) {}
+  getByid(id: string) {
+    return firstValueFrom(this.http.get<Service>(`services/${id}`));
+  }
 
-  create(data: any) {
-    const formData = new FormData();
-    formData.append('name', data.name);
-    formData.append('description', data.description);
-    if (data.image) formData.append('image', data.image);
-    return this.http.post<Category>('categories', formData).pipe(
-      tap((category: Category) => {
-        this.categoryStore.add(category);
+  getByServiceGroupId(serviceGroupId: string) {
+    return firstValueFrom(
+      this.http.get<Service[]>('services', {
+        params: { serviceGroupId: serviceGroupId },
       })
     );
   }
 
-  update(category: Category, data: any) {
-    const formData = new FormData();
-    formData.append('name', data.name);
-    formData.append('description', data.description);
-    if (data.image) formData.append('image', data.image);
-    return this.http.put<Category>(`categories/${category.id}`, formData).pipe(
-      tap((category: Category) => {
-        this.categoryStore.update(category);
-      })
+  // create(data: any) {
+  //   const formData = new FormData();
+  //   formData.append('name', data.name);
+  //   formData.append('description', data.description);
+  //   if (data.image) formData.append('image', data.image);
+  //   return this.http.post<Category>('categories', formData).pipe(
+  //     tap((category: Category) => {
+  //       this.categoryStore.add(category);
+  //     })
+  //   );
+  // }
+
+  create(payload: any) {
+    return firstValueFrom(this.http.post<ServiceExtra>(`services`, payload));
+  }
+
+  // update(category: Category, data: any) {
+  //   const formData = new FormData();
+  //   formData.append('name', data.name);
+  //   formData.append('description', data.description);
+  //   if (data.image) formData.append('image', data.image);
+  //   return this.http.put<Category>(`categories/${category.id}`, formData).pipe(
+  //     tap((category: Category) => {
+  //       this.categoryStore.update(category);
+  //     })
+  //   );
+  // }
+
+  update(service: Service) {
+    return firstValueFrom(
+      this.http.put<any>(`services/${service.id}`, service)
     );
   }
 
-  delete(category: Category) {
-    return this.http.delete(`categories/${category.id}`).pipe(
-      tap((_) => {
-        this.categoryStore.remove(category);
-      })
-    );
+  // delete(category: Category) {
+  //   return this.http.delete(`categories/${category.id}`).pipe(
+  //     tap((_) => {
+  //       this.categoryStore.remove(category);
+  //     })
+  //   );
+  // }
+
+  delete(serviceId: string) {
+    return firstValueFrom(this.http.delete(`services/${serviceId}`));
+  }
+
+  changeImage(id: string, payload: FormData) {
+    return firstValueFrom(this.http.post<any>(`service-image/${id}`, payload));
   }
 
   getAllClientServicesByStudioId(studioId: string) {
     return this.http
-      .post<{ results: ServiceCatalog[] }>(`services/get-by-studio`, {
+      .post<{ results: ClientServiceCatalog[] }>(`services/get-by-studio`, {
         studioId,
       })
       .pipe(
         map((result) =>
-          result?.results.map((sc: ServiceCatalog) => {
+          result?.results.map((sc: ClientServiceCatalog) => {
             return {
               ...sc,
-              serviceGroups: sc.serviceGroups.map((sg: ServiceGroup) => {
+              serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => {
                 return {
                   ...sg,
-                  services: sg.services.map((s: Service) => {
+                  services: sg.services.map((s: ClientService) => {
                     return {
                       ...s,
                       selected: false,
@@ -88,7 +125,7 @@ export class ServiceService {
             };
           })
         ),
-        tap((sc: ServiceCatalog[]) =>
+        tap((sc: ClientServiceCatalog[]) =>
           this.clientBookingStore.updateServices(sc)
         )
       );

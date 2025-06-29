@@ -3,7 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { ServiceCatalog } from '../../../../../models/client-service.model';
+import { ServiceCatalog } from '../../../../../models/service-catalog.model';
 
 @Component({
   selector: 'app-service-catalog-create',

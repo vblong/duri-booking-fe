@@ -2,11 +2,11 @@ import { Component, effect, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
-import { ServiceCatalog } from '../../../../../../models/client-service.model';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
 
 export interface PaymentOption {
   name: string;
@@ -28,7 +28,7 @@ export class FillDetailsComponent {
   clientBookingService = inject(ClientBookingService);
   notification = inject(NotificationService);
 
-  selectedServiceCatalogs: ServiceCatalog[] = [];
+  selectedServiceCatalogs: ClientServiceCatalog[] = [];
   selectedDate: Date | null = null;
   selectedTime: string = '';
   selectedPaymenOption: PaymentOption | null = null;

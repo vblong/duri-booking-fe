@@ -1,12 +1,12 @@
 import { Component, inject, Input } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { AppModule } from '../../../../../../../app.module';
-import {
-  ServiceCatalog,
-  ServiceGroup,
-} from '../../../../../../../models/client-service.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ServiceComponent } from '../service/service.component';
+import {
+  ClientServiceCatalog,
+  ClientServiceGroup,
+} from '../../../../../../../models/client-service.model';
 
 @Component({
   selector: 'app-service-group',
@@ -19,8 +19,8 @@ export class ServiceGroupComponent {
   bottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
 
-  @Input() serviceCatalog: ServiceCatalog | null = null;
-  @Input() serviceGroup: ServiceGroup | null = null;
+  @Input() serviceCatalog: ClientServiceCatalog | null = null;
+  @Input() serviceGroup: ClientServiceGroup | null = null;
 
   selectedServiceId: string | null = null;
   get servicesChosen() {

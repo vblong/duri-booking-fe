@@ -15,6 +15,9 @@ import { StudioComponent } from './components/pages/admin/studio/studio.componen
 import { ServiceCatalogComponent } from './components/pages/admin/service-catalog/service-catalog.component';
 import { AdminResolver } from './components/pages/admin/admin.resolver';
 import { NoStudioComponent } from './components/pages/admin/no-studio/no-studio.component';
+import { ServiceGroupComponent } from './components/pages/admin/service-group/service-group.component';
+import { ServiceGroupCreateEditComponent } from './components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component';
+import { ServiceDetailsComponent } from './components/pages/admin/service/service-details/service-details.component';
 
 export const routes: Routes = [
   {
@@ -37,6 +40,21 @@ export const routes: Routes = [
       {
         path: 'service-catalog',
         component: ServiceCatalogComponent,
+      },
+      {
+        path: 'service-group/:id',
+        component: ServiceGroupComponent,
+        children: [
+          { path: 'edit', component: ServiceGroupCreateEditComponent },
+        ],
+      },
+      {
+        path: 'service-details/:id',
+        component: ServiceDetailsComponent,
+      },
+      {
+        path: 'service-group-create',
+        component: ServiceGroupCreateEditComponent,
       },
     ],
     canActivate: [AuthGuard],

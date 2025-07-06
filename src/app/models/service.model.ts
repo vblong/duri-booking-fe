@@ -10,4 +10,6 @@ export interface Service {
   createdBy: string;
   sortOrder: number;
   serviceGroupId: string;
+  enabled: boolean;
+  internal: boolean;
 }

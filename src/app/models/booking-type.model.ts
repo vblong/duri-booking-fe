@@ -1,0 +1,7 @@
+import { BaseModel } from './base.model';
+
+export interface BookingType extends BaseModel {
+  id: string;
+  name: string;
+  studioId: string;
+}

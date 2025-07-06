@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Studio } from '../models/studio.model';
-import { map, tap } from 'rxjs';
+import { firstValueFrom, map, tap } from 'rxjs';
 import { StudioStore } from './studio.store';
+import { User } from '../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class StudioService {
@@ -26,5 +27,11 @@ export class StudioService {
 
   update(studio: Studio) {
     return this.http.put<Studio>(`studio/${studio.id}`, { ...studio });
+  }
+
+  getEmployees(studio: Studio) {
+    return firstValueFrom(
+      this.http.get<User[]>(`studio-employee/${studio.id}`)
+    );
   }
 }

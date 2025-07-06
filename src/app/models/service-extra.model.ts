@@ -9,4 +9,7 @@ export interface ServiceExtra {
   createdBy: string;
   createdAt: Date;
   updatedAt: Date;
+  serviceId: string;
+  enabled: boolean;
+  internal: boolean;
 }

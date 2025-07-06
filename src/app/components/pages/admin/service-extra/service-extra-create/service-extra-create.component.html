@@ -34,18 +34,15 @@
       </mat-form-field>
     </div>
 
-    <!-- <div class="form-group col-12">
-      <mat-label>Image</mat-label>
-      <button mat-button (click)="fileInput.click()">Choose file</button>
-      <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
-      <mat-label>{{ form.get("image")?.value }}</mat-label>
+    <div class="form-group col-6">
+      <mat-slide-toggle formControlName="enabled">
+        {{ form.get("enabled")?.value === true ? "Enabled" : "Disabled" }}
+      </mat-slide-toggle>
     </div>
-    <img
-      *ngIf="imagePreviewUrl"
-      [src]="imagePreviewUrl"
-      width="200"
-      alt="preview"
-    /> -->
+
+    <div class="form-group col-6">
+      <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
+    </div>
   </form>
   }
 </mat-dialog-content>

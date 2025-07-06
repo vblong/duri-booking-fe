@@ -84,6 +84,10 @@ h3 {
   color: var(--duri-secondary);
 }
 
+.label {
+  font-weight: bold;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);

@@ -1,0 +1,165 @@
+<h1 mat-dialog-title>Add booking</h1>
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Customer Name</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Phone</mat-label>
+        <input matInput type="number" formControlName="phone" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Notes</mat-label>
+        <textarea
+          [rows]="3"
+          matInput
+          type="number"
+          formControlName="notes"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="datePicker" formControlName="date" />
+        <mat-hint>DD/MM/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="datePicker"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #datePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Time</mat-label>
+        <input matInput [matTimepicker]="timePicker" formControlName="time" />
+        <mat-timepicker-toggle
+          matIconSuffix
+          [for]="timePicker"
+        ></mat-timepicker-toggle>
+        <mat-timepicker #timePicker></mat-timepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Employee</mat-label>
+        <mat-select formControlName="employeeId">
+          @for(employee of employees; track employee.id){
+          <mat-option [value]="employee.id">{{ employee.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-12">
+      <h2>Select services</h2>
+      <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+        @for(sc of serviceCatalogs; track sc.id) {
+
+        <mat-tab [label]="sc.name">
+          @for(sg of getServiceGroups(sc.id); track sg.id) {
+          <div class="service-group">
+            <p class="label">{{ sg.name }}</p>
+
+            @if(getServices(sg.id).length === 0) {
+            <p class="label">No service available</p>
+            } @for(s of getServices(sg.id); track s.id) {
+            <hr />
+            <div class="service">
+              <div
+                class="service-info"
+                [class.selected-service]="selectedServiceIds.has(s.id)"
+              >
+                <div class="service-data">
+                  <p class="service-name">{{ s.name }}</p>
+                </div>
+                <div class="service-data">
+                  @if(!selectedServiceIds.has(s.id)){
+                  <button mat-icon-button (click)="onAddServiceOrExtra(s.id)">
+                    <mat-icon>add</mat-icon></button
+                  >} @else {
+                  <button
+                    mat-icon-button
+                    (click)="onRemoveServiceOrExtra(s.id)"
+                  >
+                    <mat-icon>check</mat-icon>
+                  </button>
+                  } @if(getServiceExtras(s.id).length) {
+                  @if(expandedServiceGroup !== s.id) {
+                  <button
+                    mat-icon-button
+                    (click)="expandedServiceGroup = s.id"
+                    [matTooltip]="'Extras'"
+                  >
+                    <mat-icon>keyboard_arrow_down</mat-icon>
+                  </button>
+                  } @else {
+                  <button mat-icon-button (click)="expandedServiceGroup = ''">
+                    <mat-icon>keyboard_arrow_up</mat-icon>
+                  </button>
+                  } }
+                </div>
+              </div>
+
+              @if(s.id === expandedServiceGroup){ @for(se of
+              getServiceExtras(s.id); track se.id) {
+              <div
+                id="service-extra"
+                class="service-info"
+                [class.selected-service]="selectedServiceIds.has(se.id)"
+              >
+                <div class="service-data">
+                  <p class="service-name">{{ se.name }}</p>
+                </div>
+                <div class="service-data">
+                  @if(!selectedServiceIds.has(se.id)) {
+                  <button mat-icon-button (click)="onAddServiceOrExtra(se.id)">
+                    <mat-icon>add</mat-icon></button
+                  >} @else {
+                  <button
+                    mat-icon-button
+                    (click)="onRemoveServiceOrExtra(se.id)"
+                  >
+                    <mat-icon>check</mat-icon>
+                  </button>
+                  }
+                </div>
+              </div>
+              } }
+            </div>
+            }
+          </div>
+          }
+        </mat-tab>
+
+        }</mat-tab-group
+      >
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-flat-button [disabled]="form.invalid" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

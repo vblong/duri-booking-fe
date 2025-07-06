@@ -55,7 +55,10 @@
             @if(booking?.id) {
             <h5>Status: {{ booking?.status }}</h5>
             } @if(booking?.gap) {
-            <button mat-icon-button><mat-icon>add</mat-icon></button> }
+            <button mat-icon-button (click)="onAddBooking()">
+              <mat-icon>add</mat-icon>
+            </button>
+            }
           </div>
         </mat-panel-description>
       </mat-expansion-panel-header>

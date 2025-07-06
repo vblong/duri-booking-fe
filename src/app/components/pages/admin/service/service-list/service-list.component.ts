@@ -31,7 +31,15 @@ export class ServiceListComponent implements OnInit {
 
   services: Service[] = [];
 
-  displayedColumns = ['name', 'image', 'price', 'durationInMinutes', 'actions'];
+  displayedColumns = [
+    'name',
+    'image',
+    'price',
+    'durationInMinutes',
+    'active',
+    'internal',
+    'actions',
+  ];
 
   public ngOnInit(): void {
     this.loadServices();

@@ -27,6 +27,10 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTree, MatTreeModule } from '@angular/material/tree';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+
 const components = [
   // ButtonComponent,
   // FooterComponent,
@@ -66,6 +70,9 @@ const modules = [
   MatBottomSheetModule,
   MatTimepickerModule,
   MatSelectModule,
+  MatTabsModule,
+  MatTreeModule,
+  MatSlideToggleModule,
 ];
 const directives: never[] = [];
 @NgModule({

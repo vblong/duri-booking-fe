@@ -34,6 +34,16 @@
       </mat-form-field>
     </div>
 
+    <div class="form-group col-6">
+      <mat-slide-toggle formControlName="enabled">
+        {{ form.get("enabled")?.value === true ? "Enabled" : "Disabled" }}
+      </mat-slide-toggle>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
+    </div>
+
     <div class="form-group col-12">
       <mat-label>Image</mat-label>
       <button mat-button (click)="fileInput.click()">Choose file</button>

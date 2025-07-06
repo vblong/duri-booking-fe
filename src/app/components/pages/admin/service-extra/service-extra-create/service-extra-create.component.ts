@@ -1,12 +1,9 @@
-import { Location } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { readFileAsDataURL } from '../../../../../helper/file.helper';
-import { objectToFormData } from '../../../../../helper/form.helper';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceExtraService } from '../../../../../services/service-extra.service';
 
@@ -46,12 +43,14 @@ export class ServiceExtraCreateComponent implements OnInit {
   private createForm() {
     this.form = new FormGroup({
       name: new FormControl('', Validators.required),
-      description: new FormControl('', [Validators.required]),
+      description: new FormControl(''),
       price: new FormControl(1, [Validators.required, Validators.min(1)]),
       durationInMinutes: new FormControl(10, [Validators.required]),
       sortOrder: new FormControl(0),
       serviceId: new FormControl(this.serviceId),
       image: new FormControl(null),
+      enabled: new FormControl(true, [Validators.required]),
+      internal: new FormControl(false, [Validators.required]),
     });
   }
 

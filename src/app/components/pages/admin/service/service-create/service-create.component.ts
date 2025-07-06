@@ -47,12 +47,14 @@ export class ServiceCreateComponent implements OnInit {
   private createForm() {
     this.form = new FormGroup({
       name: new FormControl('', Validators.required),
-      description: new FormControl('', [Validators.required]),
+      description: new FormControl(''),
       price: new FormControl(1, [Validators.required, Validators.min(1)]),
       durationInMinutes: new FormControl(10, [Validators.required]),
       sortOrder: new FormControl(0),
       serviceGroupId: new FormControl(this.serviceGroupId),
       image: new FormControl(null),
+      enabled: new FormControl(true, [Validators.required]),
+      internal: new FormControl(false, [Validators.required]),
     });
   }
 

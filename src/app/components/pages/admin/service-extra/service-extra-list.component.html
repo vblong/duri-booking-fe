@@ -16,10 +16,29 @@
         {{ element.price + SYMBOL.EURO }}
       </td>
     </ng-container>
+
     <ng-container matColumnDef="durationInMinutes">
       <th mat-header-cell *matHeaderCellDef>Duration</th>
       <td mat-cell *matCellDef="let element">
         {{ element.durationInMinutes | timeFormatPipe : true }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="active">
+      <th mat-header-cell *matHeaderCellDef>Active</th>
+      <td mat-cell *matCellDef="let element">
+        @if(element.enabled) {
+        <mat-icon>check</mat-icon>
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="internal">
+      <th mat-header-cell *matHeaderCellDef>Internal only</th>
+      <td mat-cell *matCellDef="let element">
+        @if(element.internal) {
+        <mat-icon>check</mat-icon>
+        }
       </td>
     </ng-container>
 

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -31,5 +32,9 @@ export class BookingService {
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Ensure 2 digits
     const day = String(date.getDate()).padStart(2, '0'); // Ensure 2 digits
     return `${year}-${month}-${day}`;
+  }
+
+  create(input: any) {
+    return firstValueFrom(this.http.post(`make-booking-admin`, input));
   }
 }

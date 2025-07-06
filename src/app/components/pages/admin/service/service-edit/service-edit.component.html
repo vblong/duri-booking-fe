@@ -22,6 +22,7 @@
         <input matInput formControlName="price" type="number" min="1" />
       </mat-form-field>
     </div>
+
     <div class="form-group col-6">
       <mat-form-field class="max-width">
         <mat-label>Duration (minutes)</mat-label>
@@ -32,6 +33,16 @@
           min="1"
         />
       </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-slide-toggle formControlName="enabled">
+        {{ form.get("enabled")?.value === true ? "Enabled" : "Disabled" }}
+      </mat-slide-toggle>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
     </div>
   </form>
 

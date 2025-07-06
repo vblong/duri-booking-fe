@@ -37,14 +37,20 @@ export class ServiceExtraListComponent {
   }
 
   serviceExtras: ServiceExtra[] = [];
-  displayedColumns = ['name', 'price', 'durationInMinutes', 'actions'];
+  displayedColumns = [
+    'name',
+    'price',
+    'durationInMinutes',
+    'active',
+    'internal',
+    'actions',
+  ];
 
   private async loadServiceExtras() {
     this.serviceExtras =
       await this.serviceExtraService.getServiceExtraByServiceId(
         this.service.id
       );
-    console.log('all extras', this.serviceExtras);
   }
 
   public onCreate() {

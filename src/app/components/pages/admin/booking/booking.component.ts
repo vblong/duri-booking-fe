@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
 import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
@@ -13,6 +13,7 @@ import {
 } from '../../../ui/week-calendar/week-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
 import { BookingNotesComponent } from './booking-notes/booking-notes.component';
+import { BookingAddComponent } from './booking-add/booking-add.component';
 
 @Component({
   selector: 'app-booking',
@@ -279,6 +280,13 @@ export class BookingComponent {
           this.notification.showSaved();
           this.reloadBooking();
         });
+    });
+  }
+
+  onAddBooking() {
+    const dialog = this.dialog.open(BookingAddComponent, {
+      width: '80vw',
+      height: 'auto',
     });
   }
 }

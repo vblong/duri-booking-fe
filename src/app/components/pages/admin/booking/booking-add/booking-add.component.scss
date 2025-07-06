@@ -1,0 +1,25 @@
+.service {
+  .service-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 10px;
+
+    &#service-extra {
+      padding: 0px 20px;
+    }
+
+    &.selected-service {
+      background-color: var(--duri-secondary);
+    }
+    .service-data {
+    }
+  }
+}
+
+.service-group {
+  border: 1px solid var(--duri-disable);
+  margin: 10px 0px;
+  padding: 5px;
+  border-radius: 10px;
+}

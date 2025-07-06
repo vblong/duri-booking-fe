@@ -1,67 +1,20 @@
 @if(studio) {
-<h2>Basic settings</h2>
-
-<form [formGroup]="form" class="form-grid">
-  <div class="form-group col-6">
-    <mat-form-field class="max-width">
-      <mat-label>Name</mat-label>
-      <input formControlName="name" matInput />
-    </mat-form-field>
-  </div>
-
-  <div class="form-group col-12">
-    <mat-form-field class="max-width">
-      <mat-label>Description</mat-label>
-      <textarea formControlName="description" matInput></textarea>
-    </mat-form-field>
-  </div>
-
-  <div class="form-group col-6">
-    <mat-form-field class="max-width">
-      <mat-label>Street</mat-label>
-      <textarea formControlName="street" matInput></textarea>
-    </mat-form-field>
-  </div>
-
-  <div class="form-group col-3">
-    <mat-form-field class="max-width">
-      <mat-label>Street number</mat-label>
-      <textarea formControlName="streetNumber" matInput></textarea>
-    </mat-form-field>
-  </div>
-
-  <div class="form-group col-3">
-    <mat-form-field class="max-width">
-      <mat-label>Postalcode</mat-label>
-      <textarea formControlName="postalCode" matInput></textarea>
-    </mat-form-field>
-  </div>
-
-  <div class="form-group col-6">
-    <mat-form-field class="max-width">
-      <mat-label>Email</mat-label>
-      <textarea formControlName="email" matInput></textarea>
-    </mat-form-field>
-  </div>
-  <div class="form-group col-6">
-    <mat-form-field class="max-width">
-      <mat-label>Phone</mat-label>
-      <textarea formControlName="phone" matInput></textarea>
-    </mat-form-field>
-  </div>
-</form>
-
-<h2>Theme settings</h2>
-<h2>Booking settings</h2>
-
-<div class="action-buttons">
-  <button
-    [disabled]="!form.dirty || form.invalid"
-    mat-flat-button
-    (click)="onSave()"
-  >
-    Save
-  </button>
-</div>
+<mat-tab-group [mat-stretch-tabs]="false" mat-align-tabs="center">
+  <mat-tab label="Booking settings">
+    <div class="tab-content">
+      <app-booking-settings [studio]="studio"></app-booking-settings>
+    </div>
+  </mat-tab>
+  <mat-tab label="Basic settings">
+    <div class="tab-content">
+      <app-basic-settings [studio]="studio"></app-basic-settings>
+    </div>
+  </mat-tab>
+  <mat-tab label="Theme settings">
+    <div class="tab-content">
+      <app-theme-settings></app-theme-settings>
+    </div>
+  </mat-tab>
+</mat-tab-group>
 
 }

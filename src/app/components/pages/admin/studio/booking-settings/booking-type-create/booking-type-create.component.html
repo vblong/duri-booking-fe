@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>
+  @if(editMode) { Edit booking type } @else { Create new booking type }
+</h2>
+<mat-dialog-content>
+  @if(form) {
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Name</mat-label>
+        <input formControlName="name" matInput />
+      </mat-form-field>
+    </div>
+  </form>
+  }
+</mat-dialog-content>
+<mat-dialog-actions>
+  <div class="action-buttons">
+    <button mat-button mat-dialog-close>Close</button>
+    <button
+      [disabled]="!form.dirty || form.invalid"
+      mat-flat-button
+      (click)="onSave()"
+    >
+      @if(editMode) { Save } @else { Create }
+    </button>
+  </div>
+</mat-dialog-actions>

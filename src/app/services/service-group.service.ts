@@ -7,7 +7,7 @@ import { ServiceGroup } from '../models/service-group.model';
 export class ServiceGroupService {
   http = inject(HttpClient);
 
-  getAll(id: string) {
+  getByServiceCatalogId(id: string) {
     return firstValueFrom(
       this.http.get<ServiceGroup[]>(`service-groups`, {
         params: { serviceCatalogId: id },

@@ -42,7 +42,7 @@ export class ServiceGroupComponent implements OnInit {
   async loadServiceGroups(): Promise<void> {
     if (!this.serviceCatalogId) return;
     try {
-      this.serviceGroups = await this.serviceGroupService.getAll(
+      this.serviceGroups = await this.serviceGroupService.getByServiceCatalogId(
         this.serviceCatalogId
       );
     } catch (err) {

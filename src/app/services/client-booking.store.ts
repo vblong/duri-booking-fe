@@ -19,6 +19,7 @@ export type ClientBookingState = {
   time: string;
   customerDetails: any;
   backendBooking: any;
+  bookingTypeId: string;
 };
 
 const initialState: ClientBookingState = {
@@ -28,6 +29,7 @@ const initialState: ClientBookingState = {
   services: [],
   time: '',
   backendBooking: null,
+  bookingTypeId: '',
 };
 
 export const ClientBookingStore = signalStore(
@@ -153,6 +155,12 @@ export const ClientBookingStore = signalStore(
       patchState(store, (state) => ({
         ...state,
         backendBooking: backendObject,
+      }));
+    },
+    updateBookingTypeId(bookingTypeId: string) {
+      patchState(store, (state) => ({
+        ...state,
+        bookingTypeId: bookingTypeId,
       }));
     },
   }))

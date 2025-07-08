@@ -20,7 +20,8 @@ export class ClientBookingService {
     notes: string,
     bookingTime: Date,
     serviceIds: string[],
-    employeeId: string = '93181c2a-43e6-11f0-b5e3-bea17183f679' // TODO
+    bookingTypeId: string,
+    employeeId: string
   ) {
     const yyyy = bookingTime.getFullYear();
     const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
@@ -37,7 +38,8 @@ export class ClientBookingService {
       bookingTime: bookingTimeStr,
       customerId: null,
       serviceIds: serviceIds,
-      employeeId,
+      employeeId: employeeId,
+      bookingTypeId: bookingTypeId
     });
   }
 

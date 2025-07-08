@@ -32,6 +32,8 @@ export class BookingTypeCreateComponent implements OnInit {
     this.form = new FormGroup({
       name: new FormControl('', [Validators.required]),
       studioId: new FormControl(this.studio.id, [Validators.required]),
+      flexibleTime: new FormControl(false, [Validators.required]),
+      internal: new FormControl(false, [Validators.required]),
     });
 
     if (this.bookingType) {

@@ -1,4 +1,10 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  effect,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import {
   AbstractControl,
@@ -28,6 +34,7 @@ import { ServiceExtraService } from '../../../../../services/service-extra.servi
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { MatDialogRef } from '@angular/material/dialog';
+import { BookingType } from '../../../../../models/booking-type.model';
 
 @Component({
   selector: 'app-booking-add',
@@ -49,6 +56,7 @@ export class BookingAddComponent implements OnInit {
   bookingService = inject(BookingService);
   notification = inject(NotificationService);
   matDialogRef = inject(MatDialogRef);
+  cdr = inject(ChangeDetectorRef);
 
   form!: FormGroup;
 
@@ -57,8 +65,14 @@ export class BookingAddComponent implements OnInit {
   serviceGroups: ServiceGroup[] = [];
   services: Service[] = [];
   serviceExtras: ServiceExtra[] = [];
+  bookingTypes: BookingType[] = [];
 
   expandedServiceGroup = '';
+
+  public get selectedBookingType() {
+    const bookingTypeId = this.form.get('bookingTypeId')?.value;
+    return this.bookingTypes.find((e) => e.id === bookingTypeId);
+  }
 
   get serviceIds() {
     return this.form.get('serviceIds');
@@ -73,12 +87,14 @@ export class BookingAddComponent implements OnInit {
       if (this.studioStore.activeId()) {
         this.loadEmployees();
         this.loadServiceCatalogs();
+        this.loadBookingTypes();
       }
     });
   }
 
   ngOnInit(): void {
     this.createForm();
+    this.reValidateForm();
   }
 
   public getServiceGroups(serviceCatalogId: string) {
@@ -119,6 +135,21 @@ export class BookingAddComponent implements OnInit {
         ),
       ];
       this.serviceCatalogs.forEach((sc) => this.loadServiceGroups(sc));
+    }
+  }
+
+  private async loadBookingTypes() {
+    const activeStudio = this.studioStore.getActive();
+    if (activeStudio) {
+      this.bookingTypes = await this.bookingService.getBookingTypes(
+        activeStudio.id
+      );
+      if (this.form && this.bookingTypes.length) {
+        const defaultType =
+          this.bookingTypes.find((e) => !e.flexibleTime && !e.internal) ??
+          this.bookingTypes[0];
+        this.form.patchValue({ bookingTypeId: defaultType.id });
+      }
     }
   }
 
@@ -167,11 +198,58 @@ export class BookingAddComponent implements OnInit {
       notes: new FormControl(''),
       date: new FormControl('', [Validators.required]),
       time: new FormControl('', [Validators.required]),
+      endDate: new FormControl(''),
+      endTime: new FormControl(''),
       customerId: new FormControl(null),
       serviceIds: new FormControl(new Set(), [this.minSetSizeValidator(1)]),
       employeeId: new FormControl('', [Validators.required]),
+      bookingTypeId: new FormControl('', [Validators.required]),
+      sendEmail: new FormControl(true),
     });
-    this.form.valueChanges.subscribe((data) => console.log('data is', data));
+  }
+
+  private reValidateForm() {
+    this.form.get('bookingTypeId')?.valueChanges.subscribe(() => {
+      const dateControl = this.form.get('endDate');
+      const timeControl = this.form.get('endTime');
+      const serviceIdsControl = this.form.get('serviceIds');
+      if (this.selectedBookingType?.flexibleTime) {
+        dateControl?.addValidators([Validators.required]);
+        timeControl?.addValidators([Validators.required]);
+        serviceIdsControl?.removeValidators([this.minSetSizeValidator(1)]);
+      } else {
+        dateControl?.removeValidators([Validators.required]);
+        timeControl?.removeValidators([Validators.required]);
+        serviceIdsControl?.addValidators([this.minSetSizeValidator(1)]);
+      }
+
+      const nameControl = this.form.get('name');
+      const emailControl = this.form.get('email');
+      const phoneControl = this.form.get('phone');
+      const sendEmailControl = this.form.get('sendEmail');
+
+      if (this.selectedBookingType?.internal) {
+        nameControl?.setValidators(null);
+        emailControl?.setValidators(null);
+        phoneControl?.setValidators(null);
+        serviceIdsControl?.setValidators(null);
+        sendEmailControl?.patchValue(false);
+      } else {
+        nameControl?.setValidators([Validators.required]);
+        emailControl?.setValidators([Validators.required]);
+        phoneControl?.setValidators([Validators.required]);
+        serviceIdsControl?.setValidators([this.minSetSizeValidator(1)]);
+        sendEmailControl?.patchValue(true);
+      }
+
+      dateControl?.updateValueAndValidity();
+      timeControl?.updateValueAndValidity();
+      nameControl?.updateValueAndValidity();
+      emailControl?.updateValueAndValidity();
+      phoneControl?.updateValueAndValidity();
+      serviceIdsControl?.updateValueAndValidity();
+      this.cdr.detectChanges();
+    });
   }
 
   public onRemoveServiceOrExtra(id: string) {
@@ -185,7 +263,6 @@ export class BookingAddComponent implements OnInit {
   }
 
   public async onSave() {
-    console.log('lets save', this.form.value);
     try {
       await this.bookingService.create(this.makeCreateObject());
       this.notification.showSaved();
@@ -196,6 +273,14 @@ export class BookingAddComponent implements OnInit {
   }
 
   private makeCreateObject() {
+    let bookingEndTime = null;
+    if (this.selectedBookingType?.flexibleTime) {
+      bookingEndTime = this.combineDateAndTime(
+        this.form.get('endDate')?.value,
+        this.form.get('endTime')?.value
+      );
+      this.form.get('serviceIds')?.patchValue(new Set());
+    }
     return {
       ...this.form.value,
       phone: `${this.form.get('phone')?.value}`,
@@ -204,6 +289,7 @@ export class BookingAddComponent implements OnInit {
         this.form.get('date')?.value,
         this.form.get('time')?.value
       ),
+      bookingEndTime: bookingEndTime,
     };
   }
 

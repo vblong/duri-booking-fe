@@ -21,7 +21,7 @@ import { BookingAddComponent } from './booking-add/booking-add.component';
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss',
 })
-export class BookingComponent {
+export class BookingComponent implements OnInit {
   BOOKING_STATUS = BOOKING_STATUS;
 
   dialog = inject(MatDialog);
@@ -35,6 +35,10 @@ export class BookingComponent {
   allBookings: any[] = [];
   bookings: any[] = [];
   bookingsWithGaps: any[] = [];
+
+  public ngOnInit(): void {
+    return;
+  }
 
   loadBookings(from: Date, to: Date) {
     this.bookingService.getBookingByDates(from, to).subscribe(
@@ -227,7 +231,6 @@ export class BookingComponent {
   onDateSelected(event: any) {
     this.currentWeek.forEach((day) => {
       day.selected = day.id === event.id;
-      // if (day.selected) this.currentDate = day.date;
     });
     this.setVisibleBookings();
   }

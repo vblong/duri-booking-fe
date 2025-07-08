@@ -1,27 +1,29 @@
 <h1 mat-dialog-title>Add booking</h1>
 <mat-dialog-content>
   <form [formGroup]="form" class="form-grid form">
+    @if(!selectedBookingType?.internal) {
     <div class="form-group col-12">
       <mat-form-field class="max-width">
         <mat-label>Customer Name</mat-label>
         <input matInput formControlName="name" />
       </mat-form-field>
     </div>
-
+    <!-- Email -->
     <div class="form-group col-6">
       <mat-form-field class="max-width">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" />
       </mat-form-field>
     </div>
-
+    <!-- Phone -->
     <div class="form-group col-6">
       <mat-form-field class="max-width">
         <mat-label>Phone</mat-label>
         <input matInput type="number" formControlName="phone" />
       </mat-form-field>
     </div>
-
+    }
+    <!-- Notes -->
     <div class="form-group col-12">
       <mat-form-field class="max-width">
         <mat-label>Notes</mat-label>
@@ -33,7 +35,31 @@
         ></textarea>
       </mat-form-field>
     </div>
-
+    <!-- Booking type -->
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Booking type</mat-label>
+        <mat-select formControlName="bookingTypeId">
+          @for(bookingType of bookingTypes; track bookingType.id) {
+          <mat-option [value]="bookingType.id">{{
+            bookingType.name
+          }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <!-- Employee -->
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>Employee</mat-label>
+        <mat-select formControlName="employeeId">
+          @for(employee of employees; track employee.id){
+          <mat-option [value]="employee.id">{{ employee.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <!-- Start DATE & TIME-->
     <div class="form-group col-6">
       <mat-form-field class="max-width">
         <mat-label>Date</mat-label>
@@ -59,17 +85,41 @@
       </mat-form-field>
     </div>
 
-    <div class="form-group col-12">
+    <!-- END DATE TIME -->
+    @if(selectedBookingType?.flexibleTime) {
+    <div class="form-group col-6">
       <mat-form-field class="max-width">
-        <mat-label>Employee</mat-label>
-        <mat-select formControlName="employeeId">
-          @for(employee of employees; track employee.id){
-          <mat-option [value]="employee.id">{{ employee.name }}</mat-option>
-          }
-        </mat-select>
+        <mat-label>End date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="endDatePicker"
+          formControlName="endDate"
+        />
+        <mat-hint>DD/MM/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="endDatePicker"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #endDatePicker></mat-datepicker>
       </mat-form-field>
     </div>
 
+    <div class="form-group col-6">
+      <mat-form-field class="max-width">
+        <mat-label>End time</mat-label>
+        <input
+          matInput
+          [matTimepicker]="endTimePicker"
+          formControlName="endTime"
+        />
+        <mat-timepicker-toggle
+          matIconSuffix
+          [for]="endTimePicker"
+        ></mat-timepicker-toggle>
+        <mat-timepicker #endTimePicker></mat-timepicker>
+      </mat-form-field>
+    </div>
+    } @else {
     <div class="form-group col-12">
       <h2>Select services</h2>
       <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
@@ -154,6 +204,7 @@
         }</mat-tab-group
       >
     </div>
+    }
   </form>
 </mat-dialog-content>
 

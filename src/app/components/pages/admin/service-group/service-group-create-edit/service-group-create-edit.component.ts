@@ -70,7 +70,6 @@ export class ServiceGroupCreateEditComponent implements OnInit {
       this.imageForm.patchValue(file);
       this.imageForm?.updateValueAndValidity();
       this.imageForm?.markAsDirty();
-      console.log('now', this.imageForm.value);
       try {
         this.imagePreviewUrl = await readFileAsDataURL(file);
       } catch (err) {

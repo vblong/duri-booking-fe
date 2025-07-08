@@ -25,7 +25,13 @@ export class BookingSettingsComponent implements OnInit {
   form!: FormGroup;
 
   bookingTypes: BookingType[] = [];
-  displayedColumns = ['name', 'updatedAt', 'actions'];
+  displayedColumns = [
+    'name',
+    'updatedAt',
+    'flexibleTime',
+    'internal',
+    'actions',
+  ];
 
   public ngOnInit(): void {
     this.createForm();

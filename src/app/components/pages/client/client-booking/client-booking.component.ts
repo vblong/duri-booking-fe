@@ -15,6 +15,12 @@ import { ServiceSelectionComponent } from './components/service-selection/servic
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
 import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
 import { ServiceService } from '../../../../services/service.service';
+import { BookingTypeService } from '../../../../services/booking-type.service';
+import { BookingType } from '../../../../models/booking-type.model';
+import { StudioService } from '../../../../services/studio.service';
+import { StudioStore } from '../../../../services/studio.store';
+import { StudioEmployeeService } from '../../../../services/studio-employee.service';
+import { User } from '../../../../models/user.model';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -40,9 +46,13 @@ export class ClientBookingComponent implements OnInit {
   studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
   BOOKING_STATE = BOOKING_STATE;
 
+  studioEmployeeService = inject(StudioEmployeeService);
+  studioStore = inject(StudioStore);
+  studioService = inject(StudioService);
   notification = inject(NotificationService);
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
+  bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
 
   route = inject(ActivatedRoute);
@@ -60,7 +70,11 @@ export class ClientBookingComponent implements OnInit {
   bookingState = BOOKING_STATE.SELECT_SERVICE;
   editBookingMode = false;
   backendServicesMapped = false;
-
+  bookingTypes: BookingType[] = [];
+  bookingTypeId: string = '';
+  employeeId: string = '';
+  employees: User[] = [];
+  
   get canGoNext() {
     let stateCondition = false;
     if (
@@ -133,6 +147,19 @@ export class ClientBookingComponent implements OnInit {
           this.toggleExistingBookingService();
         }
       });
+
+      this.loadBookingTypes();
+      this.loadEmployees();
+  }
+
+  async loadEmployees() {
+    this.employees = await this.studioEmployeeService.getByStudioId(this.studioId);
+    this.employeeId = this.employees?.[0]?.id ?? '';
+  }
+
+  async loadBookingTypes() {
+    this.bookingTypes = await this.bookingTypeService.getByStudioId(this.studioId);
+    this.bookingTypeId = this.bookingTypes.find(e => !e.internal && !e.flexibleTime)?.id ?? '';
   }
 
   someServiceSelected() {
@@ -209,7 +236,9 @@ export class ClientBookingComponent implements OnInit {
           customerDetails?.phone,
           customerDetails?.notes,
           date,
-          serviceIds
+          serviceIds,
+          this.bookingTypeId,
+          this.employeeId
         )
         .subscribe(
           (result: any) => {

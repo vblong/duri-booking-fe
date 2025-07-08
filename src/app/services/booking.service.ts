@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { BookingType } from '../models/booking-type.model';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,12 @@ export class BookingService {
     return this.http.post('getBookingByDate', {
       date: date.toISOString().split('T')[0],
     });
+  }
+
+  getBookingTypes(studioId: string) {
+    return firstValueFrom(
+      this.http.get<BookingType[]>(`booking-type/${studioId}`)
+    );
   }
 
   getBookingByDates(from: Date, to: Date) {

@@ -42,7 +42,6 @@ export class ServiceDetailsComponent implements OnInit {
 
   private async loadService(): Promise<void> {
     this.service = await this.serviceService.getByid(this.serviceId);
-    console.log('service is', this.service);
   }
 
   public getImageUrl(filename: string) {

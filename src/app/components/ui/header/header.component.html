@@ -2,7 +2,7 @@
   <div class="left-buttons">
     @if (['admin', 'manager'].includes((authService.user$ | async)?.role)) {
     <button mat-icon-button (click)="onToggleSidebar()">
-      <mat-icon>{{ systemStore.sideBarOpen() ? "close" : "menu" }}</mat-icon>
+      <mat-icon>menu</mat-icon>
     </button>
     } @else {
     <a style="display: flex" [routerLink]="'/'">

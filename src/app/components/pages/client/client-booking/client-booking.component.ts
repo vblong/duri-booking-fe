@@ -74,7 +74,7 @@ export class ClientBookingComponent implements OnInit {
   bookingTypeId: string = '';
   employeeId: string = '';
   employees: User[] = [];
-  
+
   get canGoNext() {
     let stateCondition = false;
     if (
@@ -123,6 +123,12 @@ export class ClientBookingComponent implements OnInit {
   }
 
   ngOnInit() {
+    if (this.route?.snapshot?.firstChild?.params?.['id']) {
+      this.router.navigateByUrl(
+        `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`
+      );
+    }
+
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
         if (
@@ -148,18 +154,23 @@ export class ClientBookingComponent implements OnInit {
         }
       });
 
-      this.loadBookingTypes();
-      this.loadEmployees();
+    this.loadBookingTypes();
+    this.loadEmployees();
   }
 
   async loadEmployees() {
-    this.employees = await this.studioEmployeeService.getByStudioId(this.studioId);
+    this.employees = await this.studioEmployeeService.getByStudioId(
+      this.studioId
+    );
     this.employeeId = this.employees?.[0]?.id ?? '';
   }
 
   async loadBookingTypes() {
-    this.bookingTypes = await this.bookingTypeService.getByStudioId(this.studioId);
-    this.bookingTypeId = this.bookingTypes.find(e => !e.internal && !e.flexibleTime)?.id ?? '';
+    this.bookingTypes = await this.bookingTypeService.getByStudioId(
+      this.studioId
+    );
+    this.bookingTypeId =
+      this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
   }
 
   someServiceSelected() {

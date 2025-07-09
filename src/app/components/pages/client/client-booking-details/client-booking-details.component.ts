@@ -15,6 +15,7 @@ export class ClientBookingDetailsComponent implements OnInit {
   route = inject(ActivatedRoute);
   router = inject(Router);
   ngOnInit(): void {
+    console.log(this.route.params);
     this.route.paramMap.subscribe((paramMap: any) => {
       if (paramMap?.params?.id) {
         this.router.navigate([`/confirm/${paramMap?.params?.id}`]);

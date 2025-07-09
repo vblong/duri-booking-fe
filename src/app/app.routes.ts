@@ -65,10 +65,11 @@ export const routes: Routes = [
     children: [
       {
         path: ':id',
-        children: [
-          { path: '', pathMatch: 'full', redirectTo: 'details' },
-          { path: 'details', component: ClientBookingDetailsComponent },
-        ],
+        component: ClientBookingDetailsComponent,
+        // children: [
+        //   { path: '', pathMatch: 'full', redirectTo: 'details' },
+        //   { path: 'details', component: ClientBookingDetailsComponent },
+        // ],
       },
     ],
   },

@@ -2,7 +2,7 @@
   <div class="left-buttons">
     @if (['admin', 'manager'].includes((authService.user$ | async)?.role)) {
     <button mat-icon-button (click)="onToggleSidebar()">
-      <mat-icon>menu</mat-icon>
+      <mat-icon class="icon">menu</mat-icon>
     </button>
     } @else {
     <!-- <a style="display: flex" [routerLink]="'/'">
@@ -18,13 +18,23 @@
     <h5>Hi, {{ welcomeText }}</h5>
 
     @if (['admin', 'manager'].includes((authService.user$ | async).role)) {
-    <button mat-icon-button [matTooltip]="'Admin'" (click)="onGotoDashboard()">
-      <mat-icon>dashboard</mat-icon>
+    <button
+      mat-icon-button
+      class="button-icon"
+      [matTooltip]="'Admin'"
+      (click)="onGotoDashboard()"
+    >
+      <mat-icon class="icon">dashboard</mat-icon>
     </button>
     }
 
-    <button mat-icon-button [matTooltip]="'Logout'" (click)="onLogout()">
-      <mat-icon>logout</mat-icon>
+    <button
+      mat-icon-button
+      class="button-icon"
+      [matTooltip]="'Logout'"
+      (click)="onLogout()"
+    >
+      <mat-icon class="icon">logout</mat-icon>
     </button>
   </div>
 </div>

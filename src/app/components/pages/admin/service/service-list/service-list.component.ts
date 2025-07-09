@@ -13,7 +13,7 @@ import { ServiceEditComponent } from '../service-edit/service-edit.component';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-service-list',
+  selector: 'app-admin-service-list',
   imports: [AppModule, TimeFormatPipePipe],
   standalone: true,
   templateUrl: './service-list.component.html',

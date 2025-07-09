@@ -7,6 +7,8 @@ import {
   ClientServiceCatalog,
   ClientServiceGroup,
 } from '../../../../../../../models/client-service.model';
+import { Constants } from '../../../../../../../constants';
+import { environment } from '../../../../../../../../environments/environment';
 
 @Component({
   selector: 'app-service-group',
@@ -23,6 +25,14 @@ export class ServiceGroupComponent {
   @Input() serviceGroup: ClientServiceGroup | null = null;
 
   selectedServiceId: string | null = null;
+
+  get serviceGroupImage() {
+    if (this.serviceGroup?.image) {
+      return `${environment.apiUrl}uploads/${this.serviceGroup.image}`;
+    }
+    return Constants.PLACEHOLDER_IMAGE_URL;
+  }
+
   get servicesChosen() {
     if (!this.serviceGroup) return 0;
     const sc =

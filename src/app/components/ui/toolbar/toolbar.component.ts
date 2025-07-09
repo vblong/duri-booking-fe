@@ -1,6 +1,6 @@
 import { Component, effect, inject, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { AppModule } from '../../../app.module';
 import { Studio } from '../../../models/studio.model';
 import { StudioStore } from '../../../services/studio.store';

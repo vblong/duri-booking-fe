@@ -5,11 +5,13 @@
       <mat-icon>menu</mat-icon>
     </button>
     } @else {
-    <a style="display: flex" [routerLink]="'/'">
+    <!-- <a style="display: flex" [routerLink]="'/'">
       <img src="/favicon-32x32.png" alt="logo" />
-    </a>
+    </a> -->
     }
-    <h4>Duri Booking</h4>
+    <a [routerLink]="'/'">
+      <h4>Duri Booking</h4>
+    </a>
   </div>
 
   <div *ngIf="authService.user$ | async" class="right-buttons">

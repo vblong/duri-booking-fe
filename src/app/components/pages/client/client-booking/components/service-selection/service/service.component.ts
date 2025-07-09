@@ -8,6 +8,8 @@ import { AppModule } from '../../../../../../../app.module';
 import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ClientServiceGroup } from '../../../../../../../models/client-service.model';
+import { environment } from '../../../../../../../../environments/environment';
+import { Constants } from '../../../../../../../constants';
 
 @Component({
   selector: 'app-service',
@@ -22,6 +24,13 @@ export class ServiceComponent {
   clientBookingStore = inject(ClientBookingStore);
 
   serviceGroup: ClientServiceGroup | null = null;
+
+  get serviceGroupImage() {
+    if (this.serviceGroup?.image) {
+      return `${environment.apiUrl}uploads/${this.serviceGroup.image}`;
+    }
+    return Constants.PLACEHOLDER_IMAGE_URL;
+  }
 
   get canAdd() {
     return this.serviceGroup?.services.some((service) => service?.selected);

@@ -19,11 +19,16 @@
     .date {
     }
     .weekdate {
-      border: 1px solid var(--duri-secondary);
+      border: 1px solid var(--duri-primary);
       border-radius: 25px;
       &.currentDate,
-      &.pastDate.currentDate,
-      &.markDate.currentDate {
+      &.currentDate.markDate {
+        background-color: var(--duri-primary);
+        h5 {
+          color: var(--duri-secondary);
+        }
+      }
+      &.pastDate.currentDate {
         background-color: var(--duri-secondary);
       }
       &.pastDate,

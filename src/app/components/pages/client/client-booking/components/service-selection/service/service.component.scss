@@ -1,10 +1,16 @@
 // :host ::ng-deep .full-height-bottom-sheet .mat-bottom-sheet-container {
 .full-height-bottom-sheet {
-  //   height: 100vh !important; /* Full height */
-  //   max-height: 100vh !important;
   border-radius: 0px !important; /* Optional: Remove rounded corners */
   display: flex;
   flex-direction: column;
+}
+
+.service-group-image-container {
+  display: flex;
+  justify-content: center;
+  .service-group-image {
+    max-height: 10vh;
+  }
 }
 
 .service-group-title-container {

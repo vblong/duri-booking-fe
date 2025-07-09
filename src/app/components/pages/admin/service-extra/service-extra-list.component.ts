@@ -13,7 +13,7 @@ import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/co
 import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
 
 @Component({
-  selector: 'app-service-extra-list',
+  selector: 'app-admin-service-extra-list',
   imports: [AppModule, TimeFormatPipePipe],
   standalone: true,
   templateUrl: './service-extra-list.component.html',

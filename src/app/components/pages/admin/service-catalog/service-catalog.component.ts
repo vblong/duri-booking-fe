@@ -9,7 +9,7 @@ import { NotificationService } from '../../../../services/notification.service';
 import { Router } from '@angular/router';
 import { ServiceCatalog } from '../../../../models/service-catalog.model';
 @Component({
-  selector: 'app-service-catalog',
+  selector: 'app-admin-service-catalog',
   imports: [AppModule],
   templateUrl: './service-catalog.component.html',
   styleUrl: './service-catalog.component.scss',

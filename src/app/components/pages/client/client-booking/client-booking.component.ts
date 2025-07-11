@@ -253,7 +253,13 @@ export class ClientBookingComponent implements OnInit {
         )
         .subscribe(
           (result: any) => {
-            this.router.navigate([`/confirm/${result?.booking}`]);
+            if (result?.id) this.router.navigate([`/confirm/${result?.id}`]);
+            else {
+              this.router.navigate(['/']);
+              this.notification.show(
+                'Your booking has been confirmed! Please check your email'
+              );
+            }
           },
           (error) => {
             this.notification.showWarnResponse(

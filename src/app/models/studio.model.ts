@@ -7,6 +7,8 @@ export interface Studio {
   postalCode: string;
   email: string;
   phone: string;
+  openingTime: string;
+  closingTime: string;
   image: string;
   createdAt: Date;
   updatedAt: Date;

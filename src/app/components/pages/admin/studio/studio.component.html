@@ -1,13 +1,13 @@
 @if(studio) {
 <mat-tab-group [mat-stretch-tabs]="false" mat-align-tabs="center">
-  <mat-tab label="Booking settings">
-    <div class="tab-content">
-      <app-booking-settings [studio]="studio"></app-booking-settings>
-    </div>
-  </mat-tab>
   <mat-tab label="Basic settings">
     <div class="tab-content">
       <app-basic-settings [studio]="studio"></app-basic-settings>
+    </div>
+  </mat-tab>
+  <mat-tab label="Booking settings">
+    <div class="tab-content">
+      <app-booking-settings [studio]="studio"></app-booking-settings>
     </div>
   </mat-tab>
   <mat-tab label="Theme settings">

@@ -21,6 +21,7 @@ import { StudioService } from '../../../../services/studio.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
 import { User } from '../../../../models/user.model';
+import { Studio } from '../../../../models/studio.model';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -74,6 +75,7 @@ export class ClientBookingComponent implements OnInit {
   bookingTypeId: string = '';
   employeeId: string = '';
   employees: User[] = [];
+  studio: Studio | null = null;
 
   get canGoNext() {
     let stateCondition = false;
@@ -156,6 +158,7 @@ export class ClientBookingComponent implements OnInit {
 
     this.loadBookingTypes();
     this.loadEmployees();
+    this.loadStudio();
   }
 
   async loadEmployees() {
@@ -171,6 +174,10 @@ export class ClientBookingComponent implements OnInit {
     );
     this.bookingTypeId =
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
+  }
+
+  async loadStudio() {
+    this.studio = await this.studioService.getStudioById(this.studioId);
   }
 
   someServiceSelected() {

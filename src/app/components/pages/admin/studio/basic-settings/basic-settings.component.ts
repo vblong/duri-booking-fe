@@ -33,6 +33,7 @@ export class BasicSettingsComponent implements OnInit {
       email: new FormControl('', [Validators.required]),
       street: new FormControl('', [Validators.required]),
       streetNumber: new FormControl('', [Validators.required]),
+      city: new FormControl('', [Validators.required]),
       phone: new FormControl('', [Validators.required]),
       postalCode: new FormControl('', [Validators.required]),
       openingTime: new FormControl('', [Validators.required]),

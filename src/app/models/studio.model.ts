@@ -4,6 +4,7 @@ export interface Studio {
   description: string;
   street: string;
   streetNumber: string;
+  city: string;
   postalCode: string;
   email: string;
   phone: string;

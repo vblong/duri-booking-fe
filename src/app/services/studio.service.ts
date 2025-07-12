@@ -25,6 +25,10 @@ export class StudioService {
     return this.getMyStudios().pipe(map((value: Studio[]) => value[0]));
   }
 
+  getStudioById(id: string) {
+    return firstValueFrom(this.http.get<Studio>(`studio/${id}`));
+  }
+
   update(studio: Studio) {
     return this.http.put<Studio>(`studio/${studio.id}`, { ...studio });
   }

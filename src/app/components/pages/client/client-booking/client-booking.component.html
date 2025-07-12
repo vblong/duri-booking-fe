@@ -1,9 +1,9 @@
 <app-base-page>
   <div class="container">
-    <h3>Henna Nagelstudio</h3>
-    <h4>Blutenburgstraße 17</h4>
-    <h4>80636 München</h4>
-    <h4>+49 176 81336139</h4>
+    <h3>{{ studio?.name }}</h3>
+    <h4>{{ studio?.street }} {{ studio?.streetNumber }}</h4>
+    <h4>{{ studio?.postalCode }} {{ studio?.city }}</h4>
+    <h4>{{ studio?.phone }}</h4>
     <p></p>
 
     <!-- SERVICE SELECTION -->

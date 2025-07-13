@@ -21,7 +21,7 @@ export class WeekCalendarComponent implements OnInit {
   offset = 0;
 
   @Input() pastDayMark: boolean = false;
-  @Input() weekDayMark: number[] = [];
+  @Input() weekDayMark: number[] = []; //
   @Input() weekBadge: string[] = ['', '', '', '', '', '', ''];
   @Output() dateSelected: EventEmitter<{
     id: number;

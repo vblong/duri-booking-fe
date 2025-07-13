@@ -14,7 +14,7 @@ export class StudioService {
     return this.http.get<Studio[]>('studio').pipe(
       tap((studios: Studio[]) => {
         if (studios.length) {
-          this.studioStore.updateStudios(studios);
+          this.studioStore.setStudios(studios);
           this.studioStore.updateActive(studios[0].id);
         }
       })
@@ -26,7 +26,14 @@ export class StudioService {
   }
 
   getStudioById(id: string) {
-    return firstValueFrom(this.http.get<Studio>(`studio/${id}`));
+    return firstValueFrom(
+      this.http.get<Studio>(`studio/${id}`).pipe(
+        tap((studio: Studio) => {
+          this.studioStore.addStudio(studio);
+          this.studioStore.setActive(id);
+        })
+      )
+    );
   }
 
   update(studio: Studio) {

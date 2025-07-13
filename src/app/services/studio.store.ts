@@ -15,7 +15,7 @@ export const StudioStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withMethods((store) => ({
-    updateStudios(studio: Studio[]) {
+    setStudios(studio: Studio[]) {
       patchState(store, () => ({
         studios: studio,
       }));
@@ -26,6 +26,19 @@ export const StudioStore = signalStore(
         patchState(store, () => ({
           activeId: id,
         }));
+    },
+    addStudio(studio: Studio) {
+      patchState(store, (state) => {
+        if (state.studios.find((e) => e.id === studio.id)) return {};
+        return {
+          studios: [...state.studios, studio],
+        };
+      });
+    },
+    setActive(id: string) {
+      patchState(store, () => ({
+        activeId: id,
+      }));
     },
     getActive() {
       if (!store.activeId()) return null;

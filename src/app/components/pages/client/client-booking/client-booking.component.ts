@@ -1,27 +1,27 @@
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
+import { BookingType } from '../../../../models/booking-type.model';
 import {
+  ClientService,
   ClientServiceCatalog,
   ClientServiceGroup,
-  ClientService,
 } from '../../../../models/client-service.model';
+import { Studio } from '../../../../models/studio.model';
+import { User } from '../../../../models/user.model';
+import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { BookingTypeService } from '../../../../services/booking-type.service';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
 import { NotificationService } from '../../../../services/notification.service';
+import { ServiceService } from '../../../../services/service.service';
+import { StudioEmployeeService } from '../../../../services/studio-employee.service';
+import { StudioService } from '../../../../services/studio.service';
+import { StudioStore } from '../../../../services/studio.store';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
-import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
-import { ServiceService } from '../../../../services/service.service';
-import { BookingTypeService } from '../../../../services/booking-type.service';
-import { BookingType } from '../../../../models/booking-type.model';
-import { StudioService } from '../../../../services/studio.service';
-import { StudioStore } from '../../../../services/studio.store';
-import { StudioEmployeeService } from '../../../../services/studio-employee.service';
-import { User } from '../../../../models/user.model';
-import { Studio } from '../../../../models/studio.model';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -78,26 +78,21 @@ export class ClientBookingComponent implements OnInit {
   studio: Studio | null = null;
 
   get canGoNext() {
-    let stateCondition = false;
+    let canGo = false;
     if (
       this.bookingStates[this.currentBookingStateIndex] ===
       BOOKING_STATE.SELECT_SERVICE
     ) {
-      stateCondition = this.someServiceSelected();
+      canGo = this.someServiceSelected();
     } else if (
       this.bookingStates[this.currentBookingStateIndex] ===
       BOOKING_STATE.SELECT_TIME
     ) {
-      stateCondition = this.clientBookingStore.time() !== '';
-    } else if (
-      this.bookingStates[this.currentBookingStateIndex] ===
-      BOOKING_STATE.FILL_DETAILS
-    ) {
+      canGo = this.clientBookingStore.time() !== '';
     }
 
     return (
-      this.currentBookingStateIndex < this.bookingStates.length - 1 &&
-      stateCondition
+      this.currentBookingStateIndex < this.bookingStates.length - 1 && canGo
     );
   }
 

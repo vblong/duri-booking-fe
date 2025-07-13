@@ -6,6 +6,8 @@ import { ClientBookingStore } from '../../../../../../services/client-booking.st
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { Studio } from '../../../../../../models/studio.model';
 
 @Component({
   selector: 'app-time-selection',
@@ -17,16 +19,26 @@ import { NotificationService } from '../../../../../../services/notification.ser
 export class TimeSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
+  studioStore = inject(StudioStore);
   notification = inject(NotificationService);
 
   isLoading = false;
+  closedDates: number[] = [];
   availableTimeSlots: string[] = [];
   selectedDate: Date = new Date();
   selectedTime: string = '';
   today = new Date();
+  studio!: Studio;
+
   constructor() {
     effect(() => {
-      if (this.selectedServicesId.length && this.clientBookingStore.date()) {
+      if (
+        this.selectedServicesId.length &&
+        this.clientBookingStore.date() &&
+        this.studioStore.activeId()
+      ) {
+        this.studio = this.studioStore.getActive() as Studio;
+        this.markDates();
         this.getAvailableTimeslots();
       }
     });
@@ -106,9 +118,48 @@ export class TimeSelectionComponent {
 
     const isPast = inputDate < now;
     const dayOfWeek = inputDate.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
-    const isMonday = dayOfWeek === 1;
-    const isSunday = dayOfWeek === 0;
+    const isClosedDate = this.closedDates.includes(dayOfWeek);
+    return isPast || isClosedDate;
+  }
 
-    return isPast || isMonday || isSunday;
+  markDates() {
+    const marks = new Set<number>();
+    const CLOSED_TIME = '00:00:00';
+    if (
+      this.studio.mondayOpeningTime === CLOSED_TIME &&
+      this.studio.mondayClosingTime === CLOSED_TIME
+    )
+      marks.add(1);
+    if (
+      this.studio.tuesdayOpeningTime === CLOSED_TIME &&
+      this.studio.tuesdayClosingTime === CLOSED_TIME
+    )
+      marks.add(2);
+    if (
+      this.studio.wednesdayOpeningTime === CLOSED_TIME &&
+      this.studio.wednesdayClosingTime === CLOSED_TIME
+    )
+      marks.add(3);
+    if (
+      this.studio.thursdayOpeningTime === CLOSED_TIME &&
+      this.studio.thursdayClosingTime === CLOSED_TIME
+    )
+      marks.add(4);
+    if (
+      this.studio.fridayOpeningTime === CLOSED_TIME &&
+      this.studio.fridayClosingTime === CLOSED_TIME
+    )
+      marks.add(5);
+    if (
+      this.studio.saturdayOpeningTime === CLOSED_TIME &&
+      this.studio.saturdayClosingTime === CLOSED_TIME
+    )
+      marks.add(6);
+    if (
+      this.studio.sundayOpeningTime === CLOSED_TIME &&
+      this.studio.sundayClosingTime === CLOSED_TIME
+    )
+      marks.add(0);
+    this.closedDates = Array.from(marks);
   }
 }

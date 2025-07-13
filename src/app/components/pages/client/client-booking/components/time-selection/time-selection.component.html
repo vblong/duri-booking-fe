@@ -2,7 +2,7 @@
 <div class="time-selection-container">
   <app-week-calendar
     [pastDayMark]="true"
-    [weekDayMark]="[0, 1]"
+    [weekDayMark]="closedDates"
     (dateSelected)="onDateChanged($event)"
   ></app-week-calendar>
 

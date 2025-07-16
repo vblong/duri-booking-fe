@@ -1,11 +1,25 @@
 <div *ngIf="ALL_SERVICES.length; else noServicesAvailable" class="services">
-  <mat-accordion>
-    <ng-container *ngFor="let serviceCatalog of ALL_SERVICES">
-      <app-service-catalog
+  <mat-tab-group>
+    @for(serviceCatalog of ALL_SERVICES; track $index) {
+    <mat-tab [label]="serviceCatalog.name">
+      @if(getNumOfSelectedServices(serviceCatalog.id) > 0){
+      <ng-template mat-tab-label>
+        {{ serviceCatalog.name }}
+        <span
+          [matBadge]="getNumOfSelectedServices(serviceCatalog.id)"
+          matBadgeColor="accent"
+          matBadgeOverlap="false"
+          style="margin-left: 8px"
+        >
+        </span>
+      </ng-template>
+      }
+      <app-service-selection-service-catalog
         [serviceCatalog]="serviceCatalog"
-      ></app-service-catalog>
-    </ng-container>
-  </mat-accordion>
+      ></app-service-selection-service-catalog>
+    </mat-tab>
+    }
+  </mat-tab-group>
 </div>
 
 <ng-template #noServicesAvailable>

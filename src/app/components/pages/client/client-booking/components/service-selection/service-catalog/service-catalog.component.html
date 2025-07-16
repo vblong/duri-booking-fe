@@ -1,9 +1,0 @@
-<ng-container *ngIf="serviceCatalog">
-  <h2>{{ serviceCatalog.name }}</h2>
-  <ng-container *ngFor="let serviceGroup of serviceCatalog.serviceGroups">
-    <app-service-group
-      [serviceGroup]="serviceGroup"
-      [serviceCatalog]="serviceCatalog"
-    ></app-service-group>
-  </ng-container>
-</ng-container>

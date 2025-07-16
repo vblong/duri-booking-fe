@@ -10,16 +10,16 @@ import { AppModule } from '../../../../../../app.module';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ServiceService } from '../../../../../../services/service.service';
-import { ServiceCatalogComponent } from './service-catalog/service-catalog.component';
 import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
 import {
   ClientServiceCatalog,
   ClientServiceGroup,
 } from '../../../../../../models/client-service.model';
+import { ServiceSelectionServiceCatalogComponent } from './service-selection-service-catalog/service-catalog.component';
 
 @Component({
   selector: 'app-service-selection',
-  imports: [AppModule, ServiceCatalogComponent],
+  imports: [AppModule, ServiceSelectionServiceCatalogComponent],
   templateUrl: './service-selection.component.html',
   styleUrl: './service-selection.component.scss',
 })
@@ -43,6 +43,20 @@ export class ServiceSelectionComponent {
     effect(() => {
       this.ALL_SERVICES = this.clientBookingStore.services();
     });
+  }
+
+  getNumOfSelectedServices(serviceCatalogId: string) {
+    const sc =
+      this.clientBookingStore
+        .services()
+        .find((sc) => sc.id === serviceCatalogId) ?? null;
+    const count = sc?.serviceGroups.reduce((result, serviceGroup) => {
+      const numOfSelectedServices = serviceGroup.services.filter(
+        (s) => s.selected
+      ).length;
+      return result + numOfSelectedServices;
+    }, 0);
+    return count ?? 0;
   }
 
   selectedInCategory(categoryId: string) {

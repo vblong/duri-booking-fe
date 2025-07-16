@@ -1,22 +1,22 @@
 import { Component, inject, Input } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { environment } from '../../../../../../../../environments/environment';
 import { AppModule } from '../../../../../../../app.module';
-import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { ServiceComponent } from '../service/service.component';
+import { Constants } from '../../../../../../../constants';
 import {
   ClientServiceCatalog,
   ClientServiceGroup,
 } from '../../../../../../../models/client-service.model';
-import { Constants } from '../../../../../../../constants';
-import { environment } from '../../../../../../../../environments/environment';
+import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { ServiceSelectionServiceComponent } from '../service-selection-service/service.component';
 
 @Component({
-  selector: 'app-service-group',
-  imports: [AppModule],
+  selector: 'app-service-selection-service-group',
+  imports: [AppModule, ServiceSelectionServiceComponent],
   templateUrl: './service-group.component.html',
   styleUrl: './service-group.component.scss',
 })
-export class ServiceGroupComponent {
+export class ServiceSelectionServiceGroupComponent {
   EXCERPT_LENGTH = 50;
   bottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
@@ -58,12 +58,12 @@ export class ServiceGroupComponent {
       : this.serviceGroup?.description;
   }
 
-  openBottomSheet(): void {
-    this.bottomSheet.open(ServiceComponent, {
-      panelClass: 'full-height-bottom-sheet',
-      data: {
-        serviceGroup: this.serviceGroup,
-      },
-    });
-  }
+  // openBottomSheet(): void {
+  //   this.bottomSheet.open(ServiceSelectionServiceComponent, {
+  //     panelClass: 'full-height-bottom-sheet',
+  //     data: {
+  //       serviceGroup: this.serviceGroup,
+  //     },
+  //   });
+  // }
 }

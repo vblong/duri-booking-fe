@@ -1,15 +1,15 @@
 import { Component, Input } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 
-import { ServiceGroupComponent } from '../service-group/service-group.component';
 import { ClientServiceCatalog } from '../../../../../../../models/client-service.model';
+import { ServiceSelectionServiceGroupComponent } from '../service-selection-service-group/service-group.component';
 
 @Component({
-  selector: 'app-service-catalog',
-  imports: [AppModule, ServiceGroupComponent],
+  selector: 'app-service-selection-service-catalog',
+  imports: [AppModule, ServiceSelectionServiceGroupComponent],
   templateUrl: './service-catalog.component.html',
   styleUrl: './service-catalog.component.scss',
 })
-export class ServiceCatalogComponent {
+export class ServiceSelectionServiceCatalogComponent {
   @Input() serviceCatalog: ClientServiceCatalog | null = null;
 }

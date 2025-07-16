@@ -1,0 +1,12 @@
+.service-group-container {
+  padding: 5px;
+  margin: 20px 0px;
+  .header {
+    .service-group-image {
+      max-height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      width: 100%;
+    }
+  }
+}

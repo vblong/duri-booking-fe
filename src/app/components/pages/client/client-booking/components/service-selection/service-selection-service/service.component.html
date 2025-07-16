@@ -1,0 +1,25 @@
+@if(service) {
+<div class="container">
+  <div class="left">
+    <h5>{{ service.name }}</h5>
+    <div class="info">
+      <h5>
+        {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+        {{ service.durationInMinutes | timeFormatPipe : true }}
+      </h5>
+    </div>
+    <span class="description excerpt">{{ service.description }}</span>
+  </div>
+  <div class="right">
+    @if(service.selected) {
+    <button mat-flat-button (click)="onSelectService(service.id)">
+      Remove<mat-icon>remove_circle_outline</mat-icon>
+    </button>
+    }@else {
+    <button mat-button (click)="onSelectService(service.id)">
+      Select<mat-icon>add_circle_outline</mat-icon>
+    </button>
+    }
+  </div>
+</div>
+}

@@ -1,0 +1,22 @@
+.container {
+  display: flex;
+  padding: 20px 0px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--duri-disable);
+  div {
+    &.left {
+      width: 60%;
+    }
+    &.right {
+      width: 40%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .info {
+      display: flex;
+    }
+    .description {
+      font-size: small;
+    }
+  }
+}

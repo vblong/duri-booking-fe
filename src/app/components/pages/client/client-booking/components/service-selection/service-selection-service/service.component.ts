@@ -1,29 +1,34 @@
-import { Component, effect, inject } from '@angular/core';
-import {
-  MAT_BOTTOM_SHEET_DATA,
-  MatBottomSheetRef,
-} from '@angular/material/bottom-sheet';
+import { Component, effect, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 
-import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
-import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { ClientServiceGroup } from '../../../../../../../models/client-service.model';
 import { environment } from '../../../../../../../../environments/environment';
 import { Constants } from '../../../../../../../constants';
+import {
+  ClientService,
+  ClientServiceGroup,
+} from '../../../../../../../models/client-service.model';
+import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
+import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { SYMBOL } from '../../../../../../../enum/symbol.enum';
 
 @Component({
-  selector: 'app-service',
+  selector: 'app-service-selection-service',
   imports: [AppModule, TimeFormatPipePipe],
   templateUrl: './service.component.html',
   styleUrl: './service.component.scss',
 })
-export class ServiceComponent {
-  _bottomSheetRef =
-    inject<MatBottomSheetRef<ServiceComponent>>(MatBottomSheetRef);
-  sheetData = inject(MAT_BOTTOM_SHEET_DATA);
-  clientBookingStore = inject(ClientBookingStore);
+export class ServiceSelectionServiceComponent {
+  SYMBOL = SYMBOL;
 
-  serviceGroup: ClientServiceGroup | null = null;
+  @Input() serviceGroup: ClientServiceGroup | null = null;
+  @Input() service: ClientService | null = null;
+  // _bottomSheetRef =
+  //   inject<MatBottomSheetRef<ServiceSelectionServiceComponent>>(
+  //     MatBottomSheetRef
+  //   );
+  // sheetData = inject(MAT_BOTTOM_SHEET_DATA);
+  sheetData: any = {};
+  clientBookingStore = inject(ClientBookingStore);
 
   get serviceGroupImage() {
     if (this.serviceGroup?.image) {
@@ -102,6 +107,12 @@ export class ServiceComponent {
         this.serviceGroup.id,
         event?.source.value
       );
+    }
+  }
+
+  onSelectService(serviceId: string) {
+    if (this.serviceGroup) {
+      this.clientBookingStore.toggleService(this.serviceGroup.id, serviceId);
     }
   }
 }

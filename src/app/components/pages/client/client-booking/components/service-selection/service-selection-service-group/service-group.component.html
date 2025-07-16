@@ -1,0 +1,20 @@
+@if(serviceGroup){ @if(serviceGroup.services.length) {
+<div class="service-group-container">
+  <div class="header">
+    @if(serviceGroup.image){
+    <img
+      class="service-group-image"
+      [src]="serviceGroupImage"
+      alt="service-group-img"
+    />
+    }
+    <h2>{{ serviceGroup.name }}</h2>
+  </div>
+  @for(service of serviceGroup.services; track $index) {
+  <app-service-selection-service
+    [service]="service"
+    [serviceGroup]="serviceGroup"
+  ></app-service-selection-service>
+  }
+</div>
+} }

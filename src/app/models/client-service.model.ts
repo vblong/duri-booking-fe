@@ -1,6 +1,7 @@
 export interface ClientService {
   id: string;
   name: string;
+  description: string;
   price: number;
   durationInMinutes: number;
   extraServices?: ClientService[];

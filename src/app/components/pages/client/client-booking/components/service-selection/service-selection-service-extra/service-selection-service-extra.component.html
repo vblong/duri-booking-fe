@@ -1,0 +1,49 @@
+@if(service) { @if(serviceImage) {
+<img [src]="serviceImage" class="service-image" alt="service" />
+}
+
+<div class="header">
+  <h4>{{ service.name }}</h4>
+  <span
+    >{{ service.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+    {{ service.durationInMinutes | timeFormatPipe : true }}</span
+  >
+  <span>{{ service.description }}</span>
+</div>
+} @if(serviceExtras.length) {
+<div class="content">
+  <h4 class="title">Extras (Optional)</h4>
+  @for(se of serviceExtras; track $index) {
+  <div class="service-extra">
+    <div id="left" class="info">
+      <mat-checkbox
+        [checked]="isServiceExtraSelected(se.id)"
+        (change)="onToggleServiceExtra(se.id)"
+      ></mat-checkbox>
+      <div>
+        <h4>{{ se.name }}</h4>
+        <h5>+ {{ se.durationInMinutes | timeFormatPipe : true }}</h5>
+      </div>
+    </div>
+    <div id="right" class="info">
+      <h4>+{{ se.price }} {{ SYMBOL.EURO }}</h4>
+    </div>
+  </div>
+  }
+</div>
+}
+
+<div class="footer">
+  @if(updateMode) {
+  <button mat-button (click)="onRemove()">
+    Remove<mat-icon>delete</mat-icon>
+  </button>
+  <button mat-flat-button (click)="onUpdate()">
+    {{ "Update" }} {{ totalPrice }}{{ SYMBOL.EURO }}
+  </button>
+  } @else {<button mat-flat-button (click)="onSave()">
+    Add {{ totalPrice }}{{ SYMBOL.EURO }}</button
+  >}
+</div>
+
+<br />

@@ -7,6 +7,9 @@ import { ClientBookingService } from '../../../../../../services/client-booking.
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
+import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { getImageURLByFilename } from '../../../../../../helper/file.helper';
+import { Constants } from '../../../../../../constants';
 
 export interface PaymentOption {
   name: string;
@@ -22,6 +25,7 @@ export interface PaymentOption {
   styleUrl: './fill-details.component.scss',
 })
 export class FillDetailsComponent {
+  SYMBOL = SYMBOL;
   formBuilder = inject(FormBuilder);
   router = inject(Router);
   clientBookingStore = inject(ClientBookingStore);
@@ -32,7 +36,6 @@ export class FillDetailsComponent {
   selectedDate: Date | null = null;
   selectedTime: string = '';
   selectedPaymenOption: PaymentOption | null = null;
-  confirmTotalCost: number = 0;
   paymentOptions: PaymentOption[] = [
     {
       name: 'Vor Ort zahlen',
@@ -68,20 +71,18 @@ export class FillDetailsComponent {
         this.clientBookingStore.updateCustomerDetails(value);
     });
     effect(() => {
-      this.confirmTotalCost = 0;
       this.selectedServiceCatalogs =
         this.clientBookingStore.selectedServiceCatalogs();
-      this.selectedServiceCatalogs.forEach((serviceCatalog) => {
-        serviceCatalog.serviceGroups.forEach((serviceGroup) => {
-          serviceGroup.services.forEach((serivice) => {
-            this.confirmTotalCost += serivice?.price ?? 0;
-          });
-        });
-      });
       this.selectedDate = this.clientBookingStore.date();
       this.selectedTime = this.clientBookingStore.time();
       this.userForm.patchValue(this.clientBookingStore.customerDetails());
     });
     this.selectedPaymenOption = this.paymentOptions?.[0];
+  }
+
+  public getImageUrl(filename: string): string {
+    return filename
+      ? getImageURLByFilename(filename)
+      : Constants.PLACEHOLDER_IMAGE_URL;
   }
 }

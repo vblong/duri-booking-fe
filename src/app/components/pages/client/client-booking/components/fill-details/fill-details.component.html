@@ -11,33 +11,43 @@
         </div>
       </div>
     </div>
-    <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
-      <div
-        class="service-catalog"
-        *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
-      >
-        <div class="service-catalog-icon">
-          <mat-icon [svgIcon]="'nail'"></mat-icon>
-        </div>
-        <div class="service-catalog-details">
-          <div class="service-detail-info">
-            <h4>{{ serviceCatalog.name }}</h4>
-          </div>
-          <div class="service-detail-info">
-            <h5>
-              {{ serviceGroup.name }}
-            </h5>
-          </div>
-
-          <div class="service-detail-info">
-            <h5>
-              Henna • {{ serviceGroup.services[0].price }} € •
-              {{ serviceGroup.services[0].durationInMinutes | timeFormatPipe }}
-            </h5>
-          </div>
-        </div>
+    @for(serviceCatalog of selectedServiceCatalogs; track serviceCatalog.id) {
+    @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id) {
+    <div class="service-group">
+      <h3>{{ serviceGroup.name }}</h3>
+    </div>
+    @for(service of serviceGroup.services; track service.id) {
+    <div class="service-details">
+      <div class="avatar">
+        <img [src]="getImageUrl(service.image)" alt="avatar" />
       </div>
-    </ng-container>
+      <div class="details">
+        <div class="details-row">
+          <h3>
+            {{ service.name }} {{ SYMBOL.DOT }}
+            {{ service.durationInMinutes | timeFormatPipe : true }}
+          </h3>
+          <h4>{{ service.price }}{{ SYMBOL.EURO }}</h4>
+        </div>
+        @if(service.serviceExtras?.length){
+        <ul>
+          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
+          <li class="details-row">
+            <h5>
+              + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+            </h5>
+            <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
+          </li>
+          }
+        </ul>
+        }
+      </div>
+    </div>
+    } } }
+    <div class="subtotal">
+      <h4>Total: {{ clientBookingStore.totalPrice() }}{{ SYMBOL.EURO }}</h4>
+    </div>
   </div>
 </div>
 

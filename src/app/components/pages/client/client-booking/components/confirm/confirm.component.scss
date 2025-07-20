@@ -16,6 +16,9 @@
     margin-bottom: 10px;
 
     .booking-service-details {
+      flex-direction: column;
+      gap: 20px;
+      display: flex;
       width: 50%;
       @media (max-width: 500px) {
         width: 100%;
@@ -24,6 +27,7 @@
         display: flex;
         flex-direction: row;
         gap: 10px;
+        border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
         .service-catalog-details {
           margin-bottom: 10px;
           .service-detail-info {
@@ -31,6 +35,10 @@
             flex-direction: row;
             align-items: center;
             gap: 15px;
+          }
+          .service-extra {
+            display: list-item;
+            margin-left: 20px;
           }
         }
       }

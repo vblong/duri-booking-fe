@@ -9,6 +9,7 @@ import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pip
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
+import { SYMBOL } from '../../../../../../enum/symbol.enum';
 
 @Component({
   selector: 'app-confirm',
@@ -17,6 +18,8 @@ import { ClientServiceCatalog } from '../../../../../../models/client-service.mo
   styleUrl: './confirm.component.scss',
 })
 export class ConfirmComponent implements OnInit {
+  SYMBOL = SYMBOL;
+
   route = inject(ActivatedRoute);
   router = inject(Router);
   notification = inject(NotificationService);
@@ -28,8 +31,13 @@ export class ConfirmComponent implements OnInit {
   booking: any = null;
   selectedServiceCatalogs: ClientServiceCatalog[] = [];
 
-  showCancel = true;
-  showEdit = true;
+  canCancel = true;
+  canEdit = true;
+  cancelTooltip = '';
+  editTooltip = '';
+  get isCancelled() {
+    return this.booking?.status === 'cancel';
+  }
   constructor() {
     effect(() => {
       this.selectedServiceCatalogs = this.clientBookingStore.services();
@@ -49,12 +57,18 @@ export class ConfirmComponent implements OnInit {
           this.booking = result[0];
           this.clientBookingStore.updateServices(this.booking.serviceCatalogs);
           this.clientBookingStore.updateBackendBooking(this.booking);
-          this.showCancel =
+          this.canCancel =
             this.booking.status === 'open' &&
             this.isGreaterThan24Hours(this.booking.bookingTime);
-          this.showEdit =
+          this.cancelTooltip = this.canCancel
+            ? ''
+            : 'Cancellation is only possible 24 hours before your appoinment';
+          this.canEdit =
             this.isGreaterThan24Hours(this.booking.bookingTime) &&
             this.booking.status === 'open';
+          this.editTooltip = this.canEdit
+            ? ''
+            : 'Reschedule is only possible 24 hours before your appointment';
         }
       },
       (error) => {
@@ -83,12 +97,20 @@ export class ConfirmComponent implements OnInit {
   }
 
   onEditBooking() {
+    if (!this.canEdit) {
+      this.notification.show(this.editTooltip);
+      return;
+    }
     this.router.navigate([`/booking`], {
       queryParams: { action: 'edit' },
     });
   }
 
   onCancelBooking() {
+    if (!this.canCancel) {
+      this.notification.show(this.cancelTooltip);
+      return;
+    }
     const dialog = this.dialog.open(ConfirmationDialogComponent, {
       data: {
         title: 'Cancel booking',

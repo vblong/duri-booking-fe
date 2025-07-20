@@ -1,5 +1,4 @@
 import { Component, inject, Input } from '@angular/core';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { environment } from '../../../../../../../../environments/environment';
 import { AppModule } from '../../../../../../../app.module';
 import { Constants } from '../../../../../../../constants';
@@ -18,7 +17,6 @@ import { ServiceSelectionServiceComponent } from '../service-selection-service/s
 })
 export class ServiceSelectionServiceGroupComponent {
   EXCERPT_LENGTH = 50;
-  bottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
 
   @Input() serviceCatalog: ClientServiceCatalog | null = null;
@@ -57,13 +55,4 @@ export class ServiceSelectionServiceGroupComponent {
       ? this.serviceGroup?.description.substring(0, this.EXCERPT_LENGTH) + '...'
       : this.serviceGroup?.description;
   }
-
-  // openBottomSheet(): void {
-  //   this.bottomSheet.open(ServiceSelectionServiceComponent, {
-  //     panelClass: 'full-height-bottom-sheet',
-  //     data: {
-  //       serviceGroup: this.serviceGroup,
-  //     },
-  //   });
-  // }
 }

@@ -5,6 +5,7 @@ import { BookingType } from '../../../../models/booking-type.model';
 import {
   ClientService,
   ClientServiceCatalog,
+  ClientServiceExtra,
   ClientServiceGroup,
 } from '../../../../models/client-service.model';
 import { Studio } from '../../../../models/studio.model';
@@ -231,16 +232,20 @@ export class ClientBookingComponent implements OnInit {
         .map(Number);
       const date = this.clientBookingStore.date();
       date.setHours(hours, minutes, 0, 0);
-      const serviceIds: string[] = [];
+      const selectedServices: ClientService[] = [];
+      const selectedServiceExtras: ClientServiceExtra[] = [];
       this.clientBookingStore.services().forEach((serviceCatalog) => {
         serviceCatalog.serviceGroups.forEach((serviceGroup) => {
-          serviceIds.push(
-            ...serviceGroup.services
-              .filter((s) => s.selected)
-              .map((service) => service.id)
+          selectedServices.push(
+            ...serviceGroup.services.filter((s) => s.selected)
           );
         });
       });
+      selectedServices.forEach((s) =>
+        selectedServiceExtras.push(
+          ...(s?.serviceExtras?.filter((se) => se.selected) ?? [])
+        )
+      );
       const customerDetails = this.clientBookingStore.customerDetails();
       this.clientBookingService
         .makeBooking(
@@ -249,7 +254,10 @@ export class ClientBookingComponent implements OnInit {
           customerDetails?.phone,
           customerDetails?.notes,
           date,
-          serviceIds,
+          [
+            ...selectedServices.map((s) => s.id),
+            ...selectedServiceExtras.map((se) => se.id),
+          ],
           this.bookingTypeId,
           this.employeeId
         )
@@ -282,7 +290,14 @@ export class ClientBookingComponent implements OnInit {
       serviceCatalog.serviceGroups.forEach(
         (serviceGroup: ClientServiceGroup) => {
           serviceGroup.services.forEach((service: ClientService) => {
-            this.clientBookingStore.toggleService(serviceGroup.id, service.id);
+            const serviceExtraIds =
+              service.serviceExtras?.map((se) => se.id) ?? [];
+            this.clientBookingStore.toggleService(
+              serviceGroup.id,
+              service.id,
+              serviceExtraIds,
+              true
+            );
           });
         }
       );

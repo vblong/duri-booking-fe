@@ -11,12 +11,16 @@
     <span class="description excerpt">{{ service.description }}</span>
   </div>
   <div class="right">
-    @if(service.selected) {
-    <button mat-flat-button (click)="onSelectService(service.id)">
+    @if(service.selected) { @if(service.serviceExtras?.length) {
+    <button mat-flat-button (click)="onEditServices()">
+      Edit<mat-icon>edit</mat-icon>
+    </button>
+    } @else {
+    <button mat-flat-button (click)="onDeselectService()">
       Remove<mat-icon>remove_circle_outline</mat-icon>
     </button>
-    }@else {
-    <button mat-button (click)="onSelectService(service.id)">
+    } }@else {
+    <button mat-button (click)="onSelectService()">
       Select<mat-icon>add_circle_outline</mat-icon>
     </button>
     }

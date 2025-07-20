@@ -10,6 +10,7 @@ import {
   ClientServiceCatalog,
   ClientServiceGroup,
   ClientService,
+  ClientServiceExtra,
 } from '../models/client-service.model';
 
 export type ClientBookingState = {
@@ -45,7 +46,15 @@ export const ClientBookingStore = signalStore(
           if (services?.length) {
             serviceGroup.push({
               ...sg,
-              services: services,
+              services: services.map((s) => {
+                const serviceExtras = s.serviceExtras?.filter(
+                  (se) => se.selected
+                );
+                return {
+                  ...s,
+                  serviceExtras: serviceExtras,
+                };
+              }),
             });
           }
         });
@@ -65,6 +74,14 @@ export const ClientBookingStore = signalStore(
         sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
           sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.price;
+            const selectedServiceExtras = s.serviceExtras?.filter(
+              (se) => se.selected
+            );
+            total +=
+              selectedServiceExtras?.reduce(
+                (prev, curr) => prev + curr.price,
+                0
+              ) ?? 0;
           })
         );
       });
@@ -76,6 +93,14 @@ export const ClientBookingStore = signalStore(
         sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
           sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.durationInMinutes;
+            const selectedServiceExtras = s.serviceExtras?.filter(
+              (se) => se.selected
+            );
+            total +=
+              selectedServiceExtras?.reduce(
+                (prev, curr) => prev + curr.durationInMinutes,
+                0
+              ) ?? 0;
           })
         );
       });
@@ -83,41 +108,77 @@ export const ClientBookingStore = signalStore(
     }),
   })),
   withMethods((store) => ({
-    toggleService(serviceGroupId: string, serviceId: string) {
+    toggleService(
+      serviceGroupId: string,
+      serviceId: string,
+      serviceExtraIds: string[],
+      selected: boolean
+    ) {
       patchState(store, (state) => {
         const currentServiceCatalogs = store
           .services()
-          .map((serviceCatalog: ClientServiceCatalog) => {
+          .map((sc: ClientServiceCatalog) => {
             return {
-              ...serviceCatalog,
-              serviceGroups: serviceCatalog.serviceGroups.map(
-                (serviceGroup: ClientServiceGroup) => {
-                  return {
-                    ...serviceGroup,
-                    services: serviceGroup.services.map(
-                      (service: ClientService) => {
-                        let currentValue = service.selected;
-                        if (serviceGroup.id === serviceGroupId) {
-                          if (service.id === serviceId) {
-                            currentValue = !currentValue;
-                          } else {
-                            currentValue = false;
-                          }
-                        }
+              ...sc,
+              serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => {
+                const correctSG = serviceGroupId === sg.id;
+                return {
+                  ...sg,
+                  services: correctSG
+                    ? sg.services.map((s: ClientService) => {
+                        const serviceIdMatched = serviceId === s.id;
+                        const selectThisService = serviceIdMatched && selected;
                         return {
-                          ...service,
-                          selected: currentValue,
+                          ...s,
+                          selected: selectThisService,
+                          serviceExtras: s.serviceExtras?.map(
+                            (se: ClientServiceExtra) => {
+                              return {
+                                ...se,
+                                selected: selectThisService
+                                  ? serviceExtraIds.includes(se.id)
+                                  : false,
+                              };
+                            }
+                          ),
                         };
-                      }
-                    ),
-                  };
-                }
-              ),
+                      })
+                    : sg.services,
+                };
+              }),
             };
           });
         return {
           ...state,
           services: currentServiceCatalogs,
+        };
+      });
+    },
+    updateSelectedServiceExtra(serviceId: string, serviceExtraIds: string[]) {
+      patchState(store, (state) => {
+        const updatedServiceCatalogs = store
+          .services()
+          .map((sc: ClientServiceCatalog) => ({
+            ...sc,
+            serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => ({
+              ...sg,
+              services: sg.services.map((s: ClientService) => ({
+                ...s,
+                serviceExtras: s.serviceExtras?.map(
+                  (se: ClientServiceExtra) => {
+                    if (serviceId !== s.id) return { ...se };
+                    return {
+                      ...se,
+                      selected: serviceExtraIds.includes(se.id),
+                    };
+                  }
+                ),
+              })),
+            })),
+          }));
+        return {
+          ...state,
+          services: updatedServiceCatalogs,
         };
       });
     },

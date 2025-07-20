@@ -1,15 +1,17 @@
-import { Component, effect, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { environment } from '../../../../../../../../environments/environment';
 import { Constants } from '../../../../../../../constants';
+import { SYMBOL } from '../../../../../../../enum/symbol.enum';
 import {
   ClientService,
   ClientServiceGroup,
 } from '../../../../../../../models/client-service.model';
 import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { SYMBOL } from '../../../../../../../enum/symbol.enum';
+import { ServiceSelectionServiceExtraComponent } from '../service-selection-service-extra/service-selection-service-extra.component';
 
 @Component({
   selector: 'app-service-selection-service',
@@ -22,12 +24,8 @@ export class ServiceSelectionServiceComponent {
 
   @Input() serviceGroup: ClientServiceGroup | null = null;
   @Input() service: ClientService | null = null;
-  // _bottomSheetRef =
-  //   inject<MatBottomSheetRef<ServiceSelectionServiceComponent>>(
-  //     MatBottomSheetRef
-  //   );
-  // sheetData = inject(MAT_BOTTOM_SHEET_DATA);
-  sheetData: any = {};
+
+  matBottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
 
   get serviceGroupImage() {
@@ -83,36 +81,38 @@ export class ServiceSelectionServiceComponent {
     return this.clientBookingStore.totalDuration();
   }
 
-  constructor() {
-    effect(() => {
-      if (this.sheetData?.serviceGroup && this.clientBookingStore.services()) {
-        if (this.clientBookingStore.services()) {
-          const sc = this.clientBookingStore
-            .services()
-            .find(
-              (sc) => sc.id === this.sheetData?.serviceGroup?.serviceCatalogId
-            );
-          this.serviceGroup =
-            sc?.serviceGroups?.find(
-              (sg) => sg.id === this.sheetData?.serviceGroup.id
-            ) ?? null;
-        }
-      }
-    });
-  }
-
-  onServiceSelected(event: any) {
-    if (this.serviceGroup) {
+  onSelectService() {
+    if (!this.service || !this.serviceGroup) return;
+    if (this.service.serviceExtras?.length) {
+      this.onEditServices();
+    } else {
       this.clientBookingStore.toggleService(
         this.serviceGroup.id,
-        event?.source.value
+        this.service.id,
+        [],
+        true
       );
     }
   }
 
-  onSelectService(serviceId: string) {
-    if (this.serviceGroup) {
-      this.clientBookingStore.toggleService(this.serviceGroup.id, serviceId);
-    }
+  onEditServices(): void {
+    if (!this.service || !this.serviceGroup) return;
+    this.matBottomSheet.open(ServiceSelectionServiceExtraComponent, {
+      panelClass: 'full-height-bottom-sheet',
+      data: {
+        service: this.service,
+        serviceGroup: this.serviceGroup,
+      },
+    });
+  }
+
+  onDeselectService(): void {
+    if (!this.service || !this.serviceGroup) return;
+    this.clientBookingStore.toggleService(
+      this.serviceGroup.id,
+      this.service.id,
+      [],
+      false
+    );
   }
 }

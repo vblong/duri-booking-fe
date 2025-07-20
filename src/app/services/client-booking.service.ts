@@ -30,7 +30,7 @@ export class ClientBookingService {
     const mm = String(bookingTime.getMinutes()).padStart(2, '0');
 
     const bookingTimeStr = `${yyyy}-${MM}-${dd} ${hh}:${mm}`;
-    return this.http.post('make-booking', {
+    const payload = {
       name: name,
       email: email,
       phone: phone,
@@ -39,8 +39,9 @@ export class ClientBookingService {
       customerId: null,
       serviceIds: serviceIds,
       employeeId: employeeId,
-      bookingTypeId: bookingTypeId
-    });
+      bookingTypeId: bookingTypeId,
+    };
+    return this.http.post('make-booking', payload);
   }
 
   getBookingById(bookingId: string) {

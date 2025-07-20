@@ -1,0 +1,56 @@
+.service-image {
+  max-height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  span {
+    text-align: center;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  h4.title {
+    border-bottom: var(--duri-disable);
+    margin-bottom: 10px;
+  }
+
+  .service-extra {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-bottom: 1px solid var(--duri-disable);
+    background-color: var(--mat-sys-inverse-on-surface);
+    .info {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.header,
+.content,
+.footer {
+  padding: 10px;
+}
+::ng-deep .mat-bottom-sheet-container {
+  padding: 0;
+}

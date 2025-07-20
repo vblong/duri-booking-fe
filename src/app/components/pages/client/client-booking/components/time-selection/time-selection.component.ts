@@ -46,17 +46,18 @@ export class TimeSelectionComponent {
 
   get selectedServicesId(): string[] {
     const selectedServices = this.clientBookingStore.services();
-    const selectedServicesIds: string[] = [];
+    const selectedServicesIds: Set<string> = new Set();
     selectedServices.forEach((serviceCatalog) => {
       serviceCatalog.serviceGroups.forEach((serviceGroup) => {
-        selectedServicesIds.push(
-          ...serviceGroup.services
-            .filter((s) => s.selected)
-            .map((service) => service.id)
-        );
+        serviceGroup.services.forEach((s) => {
+          if (s.selected) selectedServicesIds.add(s.id);
+          s.serviceExtras?.forEach((se) => {
+            if (se.selected) selectedServicesIds.add(se.id);
+          });
+        });
       });
     });
-    return selectedServicesIds;
+    return Array.from(selectedServicesIds);
   }
 
   getAvailableTimeslots() {

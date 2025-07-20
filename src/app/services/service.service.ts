@@ -16,6 +16,7 @@ import { ClientBookingStore } from './client-booking.store';
 import {
   ClientService,
   ClientServiceCatalog,
+  ClientServiceExtra,
   ClientServiceGroup,
 } from '../models/client-service.model';
 import { Service } from '../models/service.model';
@@ -108,22 +109,19 @@ export class ServiceService {
       })
       .pipe(
         map((result) =>
-          result?.results.map((sc: ClientServiceCatalog) => {
-            return {
-              ...sc,
-              serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => {
-                return {
-                  ...sg,
-                  services: sg.services.map((s: ClientService) => {
-                    return {
-                      ...s,
-                      selected: false,
-                    };
-                  }),
-                };
-              }),
-            };
-          })
+          result?.results.map((sc: ClientServiceCatalog) => ({
+            ...sc,
+            serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => ({
+              ...sg,
+              services: sg.services.map((s: ClientService) => ({
+                ...s,
+                selected: false,
+                serviceExtras: s.serviceExtras?.map(
+                  (se: ClientServiceExtra) => ({ ...se, selected: false })
+                ),
+              })),
+            })),
+          }))
         ),
         tap((sc: ClientServiceCatalog[]) =>
           this.clientBookingStore.updateServices(sc)

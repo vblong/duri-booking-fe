@@ -2,31 +2,32 @@
   <div class="confirm-container">
     <ng-container *ngIf="booking">
       <div class="booking-details">
-        <h2>Thank you! Your booking is confirmed</h2>
+        <h2>
+          @if(isCancelled) { Booking has been cancelled } @else { Thank you!
+          Your booking is confirmed}
+        </h2>
       </div>
       <div class="booking-details">
-        <h3>Name: {{ booking?.customerName }}</h3>
+        <h4>Name: {{ booking?.customerName }}</h4>
       </div>
       <div class="booking-details">
-        <h3>Email: {{ booking?.customerEmail }}</h3>
+        <h4>Email: {{ booking?.customerEmail }}</h4>
       </div>
       <div class="booking-details">
-        <h3>Time: {{ booking?.bookingTime }}</h3>
+        <h4>Time: {{ booking?.bookingTime }}</h4>
       </div>
       <div class="booking-details">
-        <h3>Payment type: {{ booking?.paymentType }}</h3>
+        <h4>Payment type: {{ booking?.paymentType }}</h4>
       </div>
       <div *ngIf="booking?.status === 'open'" class="booking-details">
-        <h3>
-          A confirmation has been sent to your email, please not that it may be
+        <h4>
+          A confirmation has been sent to your email, please note that it may be
           contained inside a spam folder
-        </h3>
-      </div>
-      <div *ngIf="booking?.status === 'cancel'" class="booking-details">
-        <h2>Booking has been cancelled</h2>
+        </h4>
       </div>
 
-      <div *ngIf="selectedServiceCatalogs?.length" class="details-container">
+      @if(selectedServiceCatalogs.length){
+      <div class="details-container">
         <div class="booking-service-details">
           <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
             <div
@@ -40,39 +41,44 @@
                 <div class="service-detail-info">
                   <h4>{{ serviceGroup.name }}</h4>
                 </div>
-                <div class="service-detail-info">
-                  <h5>
-                    {{ serviceGroup.name }}
-                  </h5>
-                </div>
 
+                @for(service of serviceGroup.services; track $index) {
                 <div class="service-detail-info">
                   <h5>
-                    Henna • {{ serviceGroup.services[0].price }} € •
-                    {{
-                      serviceGroup.services[0].durationInMinutes
-                        | timeFormatPipe
-                    }}
+                    {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}
+                    {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+                    {{ service.durationInMinutes | timeFormatPipe }}
                   </h5>
                 </div>
+                @if(service.serviceExtras?.length) { @for(serviceExtra of
+                service.serviceExtras; track $index) {
+                <div class="service-extra">
+                  <h5>
+                    {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+                    {{ serviceExtra.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+                    {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+                  </h5>
+                </div>
+                } } }
               </div>
             </div>
           </ng-container>
         </div>
       </div>
-
+      }
       <div class="booking-details">
-        <button mat-raised-button (click)="router.navigate(['/'])">Home</button>
-        <button *ngIf="showEdit" mat-raised-button (click)="onEditBooking()">
-          Edit
+        <button mat-flat-button (click)="router.navigate(['/'])">Home</button>
+        @if(!isCancelled){
+        <button [matTooltip]="editTooltip" mat-button (click)="onEditBooking()">
+          Reschedule
         </button>
         <button
-          *ngIf="showCancel"
-          mat-raised-button
+          [matTooltip]="cancelTooltip"
+          mat-button
           (click)="onCancelBooking()"
         >
-          Cancel
-        </button>
+          Cancel</button
+        >}
       </div>
     </ng-container>
     <ng-container *ngIf="!booking">

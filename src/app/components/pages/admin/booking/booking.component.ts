@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
 import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
@@ -14,10 +14,16 @@ import {
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
 import { BookingNotesComponent } from './booking-notes/booking-notes.component';
 import { BookingAddComponent } from './booking-add/booking-add.component';
+import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 
 @Component({
   selector: 'app-booking',
-  imports: [AppModule, TimeFormatPipePipe, WeekCalendarComponent],
+  imports: [
+    AppModule,
+    TimeFormatPipePipe,
+    WeekCalendarComponent,
+    BookingCalendarComponent,
+  ],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss',
 })
@@ -28,6 +34,8 @@ export class BookingComponent implements OnInit {
   bookingService = inject(BookingService);
   clientBookingService = inject(ClientBookingService);
   notification = inject(NotificationService);
+
+  @ViewChild('calendar') calendarComponent!: BookingCalendarComponent;
 
   // currentDate: Date | null = null;
   currentWeek: BookingWeek[] = [];
@@ -41,16 +49,17 @@ export class BookingComponent implements OnInit {
   }
 
   loadBookings(from: Date, to: Date) {
-    this.bookingService.getBookingByDates(from, to).subscribe(
-      (result: any) => {
-        this.allBookings = result?.bookings;
-        this.setVisibleBookings();
-        this.setWeekDayNumOfBookings();
-      },
-      (err) => {
-        this.notification.showHttpErrorResponse(err);
-      }
-    );
+    console.log('DEPRECATED');
+    // this.bookingService.getBookingByDates(from, to).subscribe(
+    //   (result: any) => {
+    //     this.allBookings = result?.bookings;
+    //     this.setVisibleBookings();
+    //     this.setWeekDayNumOfBookings();
+    //   },
+    //   (err) => {
+    //     this.notification.showHttpErrorResponse(err);
+    //   }
+    // );
   }
 
   setVisibleBookings() {
@@ -286,10 +295,16 @@ export class BookingComponent implements OnInit {
     });
   }
 
-  onAddBooking() {
+  onAddBooking(date: Date) {
     const dialog = this.dialog.open(BookingAddComponent, {
       width: '80vw',
       height: 'auto',
+      data: {
+        date: date,
+      },
     });
+    dialog
+      .afterClosed()
+      .subscribe(() => this.calendarComponent.reloadBookings());
   }
 }

@@ -1,4 +1,9 @@
-<app-week-calendar
+<app-booking-calendar
+  #calendar
+  [bookings]="bookings"
+  (dateSelected)="onAddBooking($event)"
+></app-booking-calendar>
+<!-- <app-week-calendar
   [pastDayMark]="true"
   [weekDayMark]="[0, 1]"
   [weekBadge]="weekBadges"
@@ -114,4 +119,4 @@
     </mat-expansion-panel>
   </div>
 </mat-accordion>
-<h4 *ngIf="!bookings.length" style="text-align: center">No bookings</h4>
+<h4 *ngIf="!bookings.length" style="text-align: center">No bookings</h4> -->

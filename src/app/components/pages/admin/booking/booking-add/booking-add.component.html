@@ -1,8 +1,16 @@
-<h1 mat-dialog-title>Add booking</h1>
+<h1 mat-dialog-title>New booking: {{ bookingDate }}</h1>
 <mat-dialog-content>
   <form [formGroup]="form" class="form-grid form">
     @if(!selectedBookingType?.internal) {
+    <!-- Phone -->
     <div class="form-group col-12">
+      <mat-form-field class="max-width">
+        <mat-label>Phone</mat-label>
+        <input matInput type="number" formControlName="phone" />
+      </mat-form-field>
+    </div>
+    <!-- Name -->
+    <div class="form-group col-6">
       <mat-form-field class="max-width">
         <mat-label>Customer Name</mat-label>
         <input matInput formControlName="name" />
@@ -13,13 +21,6 @@
       <mat-form-field class="max-width">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" />
-      </mat-form-field>
-    </div>
-    <!-- Phone -->
-    <div class="form-group col-6">
-      <mat-form-field class="max-width">
-        <mat-label>Phone</mat-label>
-        <input matInput type="number" formControlName="phone" />
       </mat-form-field>
     </div>
     }
@@ -59,56 +60,36 @@
         </mat-select>
       </mat-form-field>
     </div>
-    <!-- Start DATE & TIME-->
-    <div class="form-group col-6">
-      <mat-form-field class="max-width">
-        <mat-label>Date</mat-label>
-        <input matInput [matDatepicker]="datePicker" formControlName="date" />
-        <mat-hint>DD/MM/YYYY</mat-hint>
-        <mat-datepicker-toggle
-          matIconSuffix
-          [for]="datePicker"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #datePicker></mat-datepicker>
-      </mat-form-field>
-    </div>
+    <!-- Start TIME-->
 
     <div class="form-group col-6">
       <mat-form-field class="max-width">
-        <mat-label>Time</mat-label>
-        <input matInput [matTimepicker]="timePicker" formControlName="time" />
+        <mat-label>From</mat-label>
+        <input
+          matInput
+          matTimepickerMin="9:00"
+          matTimepickerMax="19:00"
+          [matTimepicker]="timePicker"
+          formControlName="time"
+        />
         <mat-timepicker-toggle
           matIconSuffix
           [for]="timePicker"
         ></mat-timepicker-toggle>
-        <mat-timepicker #timePicker></mat-timepicker>
+        <mat-timepicker #timePicker [interval]="'15m'"></mat-timepicker>
       </mat-form-field>
     </div>
 
     <!-- END DATE TIME -->
     @if(selectedBookingType?.flexibleTime) {
-    <div class="form-group col-6">
-      <mat-form-field class="max-width">
-        <mat-label>End date</mat-label>
-        <input
-          matInput
-          [matDatepicker]="endDatePicker"
-          formControlName="endDate"
-        />
-        <mat-hint>DD/MM/YYYY</mat-hint>
-        <mat-datepicker-toggle
-          matIconSuffix
-          [for]="endDatePicker"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #endDatePicker></mat-datepicker>
-      </mat-form-field>
-    </div>
 
     <div class="form-group col-6">
       <mat-form-field class="max-width">
-        <mat-label>End time</mat-label>
+        <mat-label>To</mat-label>
         <input
           matInput
+          matTimepickerMin="9:00"
+          matTimepickerMax="19:00"
           [matTimepicker]="endTimePicker"
           formControlName="endTime"
         />
@@ -116,7 +97,7 @@
           matIconSuffix
           [for]="endTimePicker"
         ></mat-timepicker-toggle>
-        <mat-timepicker #endTimePicker></mat-timepicker>
+        <mat-timepicker #endTimePicker [interval]="'15m'"></mat-timepicker>
       </mat-form-field>
     </div>
     } @else {

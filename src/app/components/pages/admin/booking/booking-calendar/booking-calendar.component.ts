@@ -1,0 +1,187 @@
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+} from '@angular/core';
+import { CalendarComponent } from '@schedule-x/angular';
+import { createCalendar, createViewWeek } from '@schedule-x/calendar';
+import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
+import { createEventsServicePlugin } from '@schedule-x/events-service';
+import '@schedule-x/theme-default/dist/calendar.css';
+import { AppModule } from '../../../../../app.module';
+import { formatDate } from '../../../../../helper/datetime.helper';
+import { BookingService } from '../../../../../services/booking.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import { BookingTypeService } from '../../../../../services/booking-type.service';
+import { BookingType } from '../../../../../models/booking-type.model';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
+import { StudioService } from '../../../../../services/studio.service';
+
+export interface ScheduleXEvent {
+  id: any;
+  title: any;
+  start: string;
+  end: string;
+  description?: string;
+  location?: string;
+  people?: string[];
+  calendarId?: string;
+}
+
+@Component({
+  selector: 'app-booking-calendar',
+  imports: [AppModule, CalendarComponent],
+  templateUrl: './booking-calendar.component.html',
+  styleUrl: './booking-calendar.component.scss',
+})
+export class BookingCalendarComponent implements AfterViewInit {
+  private readonly studioStore = inject(StudioStore);
+  private readonly bookingService = inject(BookingService);
+  private readonly studioService = inject(StudioService);
+  private readonly notification = inject(NotificationService);
+  private readonly bookingTypeService = inject(BookingTypeService);
+
+  calendarApp: any;
+  allBookingTypes: BookingType[] = [];
+  activeStudio!: Studio;
+  eventIds: Set<string> = new Set();
+
+  @Input() bookings: any[] = [];
+  @Output() dateSelected: EventEmitter<Date> = new EventEmitter();
+  @Output() bookingIdSelected: EventEmitter<string> = new EventEmitter();
+
+  get currentWeek(): { start: string; end: string } {
+    return this.calendarApp.calendarControls.getRange();
+  }
+
+  public ngAfterViewInit(): void {
+    this.createCalendar();
+    this.init();
+  }
+
+  public reloadBookings() {
+    this.loadBookings();
+  }
+
+  private init(): void {
+    this.loadStudio();
+    this.loadBookingTypes();
+    this.loadBookings();
+  }
+
+  private changeDate(input: string) {
+    if (input) {
+      const parts = input.split('-');
+      if (parts.length < 3) {
+        this.notification.showWarnResponse('Error processing date');
+        return;
+      }
+      this.loadBookings();
+    }
+  }
+
+  private async loadStudio() {
+    if (this.studioStore.getActive())
+      this.activeStudio = this.studioStore.getActive() as Studio;
+  }
+
+  private async loadBookingTypes() {
+    this.allBookingTypes = await this.bookingTypeService.getByStudioId(
+      this.activeStudio.id
+    );
+  }
+
+  private async loadBookings() {
+    if (!this.currentWeek) {
+      this.notification.showWarnResponse('Cant find current week');
+      return;
+    }
+    this.bookings = await this.bookingService.getBookingByDateStr(
+      this.currentWeek.start.split(' ')[0],
+      this.currentWeek.end.split(' ')[0]
+    );
+    const events = this.calendarBookingEvents();
+    this.addEvents(events);
+  }
+
+  private addEvents(events: ScheduleXEvent[]) {
+    events.forEach((e) => {
+      if (!this.eventIds.has(e.id)) {
+        this.calendarApp.eventsService.add(e);
+        this.eventIds.add(e.id);
+      }
+    });
+  }
+
+  private createCalendar() {
+    const thisComponent = this;
+    this.calendarApp = createCalendar({
+      calendars: CALENDAR_BOOKING_COLORS,
+      dayBoundaries: {
+        start: '08:00',
+        end: '20:00',
+      },
+      weekOptions: {
+        gridHeight: 800,
+      },
+      events: [],
+      selectedDate: formatDate(new Date(), 'yyyy-MM-dd'),
+      views: [createViewWeek()],
+      callbacks: {
+        onEventClick(event, e) {
+          const id: string = event.id as string;
+          if (id.length) thisComponent.bookingIdSelected.emit(id);
+        },
+        onClickDateTime(dateTime, e) {
+          const asDate = new Date(dateTime);
+          thisComponent.dateSelected.emit(asDate);
+        },
+        onSelectedDateUpdate(date) {
+          thisComponent.changeDate(date);
+        },
+        onRangeUpdate() {
+          thisComponent.loadBookings();
+        },
+      },
+      plugins: [createEventsServicePlugin(), createCalendarControlsPlugin()],
+    });
+  }
+
+  private calendarBookingEvents(): ScheduleXEvent[] {
+    const xCalendarFormat = (datetime: string) => {
+      const lastIdx = datetime.lastIndexOf(':00');
+      return lastIdx === datetime.length - 3 ? datetime.slice(0, -3) : datetime;
+    };
+
+    return this.bookings.map((booking) => {
+      const start = booking.bookingTime;
+      let end = booking.bookingEndTime;
+
+      if (!end) {
+        const duration = booking.bookingDurationInMinutes ?? 0;
+        const endDate = new Date(start);
+        endDate.setMinutes(endDate.getMinutes() + duration);
+        end = formatDate(endDate, 'yyyy-MM-dd hh:mm');
+      }
+      const isBookingInternal = booking.serviceCatalogs.length === 0;
+      const calendarId = isBookingInternal ? 'block' : booking.status;
+      const title = isBookingInternal
+        ? this.allBookingTypes.find((bt) => bt.id === booking.bookingTypeId)
+            ?.name
+        : booking.customerName;
+      return {
+        id: booking.id,
+        title: title,
+        start: xCalendarFormat(start),
+        end: xCalendarFormat(end),
+        description: 'description here',
+        calendarId: calendarId,
+      };
+    });
+  }
+}

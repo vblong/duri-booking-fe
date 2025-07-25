@@ -33,8 +33,9 @@ import { ServiceService } from '../../../../../services/service.service';
 import { ServiceExtraService } from '../../../../../services/service-extra.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BookingType } from '../../../../../models/booking-type.model';
+import { formatDate } from '../../../../../helper/datetime.helper';
 
 @Component({
   selector: 'app-booking-add',
@@ -57,6 +58,7 @@ export class BookingAddComponent implements OnInit {
   notification = inject(NotificationService);
   matDialogRef = inject(MatDialogRef);
   cdr = inject(ChangeDetectorRef);
+  dialogData = inject(MAT_DIALOG_DATA);
 
   form!: FormGroup;
 
@@ -66,12 +68,18 @@ export class BookingAddComponent implements OnInit {
   services: Service[] = [];
   serviceExtras: ServiceExtra[] = [];
   bookingTypes: BookingType[] = [];
+  selectedDate!: Date;
 
   expandedServiceGroup = '';
 
   public get selectedBookingType() {
     const bookingTypeId = this.form.get('bookingTypeId')?.value;
     return this.bookingTypes.find((e) => e.id === bookingTypeId);
+  }
+
+  get bookingDate() {
+    if (!this.selectedDate) return '';
+    return formatDate(this.selectedDate, 'dd.MM.yyyy');
   }
 
   get serviceIds() {
@@ -93,6 +101,8 @@ export class BookingAddComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.selectedDate = this.dialogData.date;
+    this.selectedDate.setMinutes(0);
     this.createForm();
     this.reValidateForm();
   }
@@ -192,13 +202,13 @@ export class BookingAddComponent implements OnInit {
 
   private createForm() {
     this.form = new FormGroup({
-      name: new FormControl('', [Validators.required]),
+      name: new FormControl(''),
       email: new FormControl(''),
       phone: new FormControl(''),
       notes: new FormControl(''),
-      date: new FormControl('', [Validators.required]),
-      time: new FormControl('', [Validators.required]),
-      endDate: new FormControl(''),
+      date: new FormControl(this.selectedDate, [Validators.required]),
+      time: new FormControl(this.selectedDate, [Validators.required]),
+      endDate: new FormControl(this.selectedDate),
       endTime: new FormControl(''),
       customerId: new FormControl(null),
       serviceIds: new FormControl(new Set(), [this.minSetSizeValidator(1)]),
@@ -223,20 +233,14 @@ export class BookingAddComponent implements OnInit {
         serviceIdsControl?.addValidators([this.minSetSizeValidator(1)]);
       }
 
-      const nameControl = this.form.get('name');
-      const emailControl = this.form.get('email');
       const phoneControl = this.form.get('phone');
       const sendEmailControl = this.form.get('sendEmail');
 
       if (this.selectedBookingType?.internal) {
-        nameControl?.setValidators(null);
-        emailControl?.setValidators(null);
         phoneControl?.setValidators(null);
         serviceIdsControl?.setValidators(null);
         sendEmailControl?.patchValue(false);
       } else {
-        nameControl?.setValidators([Validators.required]);
-        emailControl?.setValidators([Validators.required]);
         phoneControl?.setValidators([Validators.required]);
         serviceIdsControl?.setValidators([this.minSetSizeValidator(1)]);
         sendEmailControl?.patchValue(true);
@@ -244,8 +248,6 @@ export class BookingAddComponent implements OnInit {
 
       dateControl?.updateValueAndValidity();
       timeControl?.updateValueAndValidity();
-      nameControl?.updateValueAndValidity();
-      emailControl?.updateValueAndValidity();
       phoneControl?.updateValueAndValidity();
       serviceIdsControl?.updateValueAndValidity();
       this.cdr.detectChanges();

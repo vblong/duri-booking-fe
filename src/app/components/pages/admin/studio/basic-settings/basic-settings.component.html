@@ -99,7 +99,7 @@
       <div class="closing">
         @if(date.enabled) {
         <mat-form-field class="max-width">
-          <mat-label>{{ date.label | capitalizeFirst }} opening time</mat-label>
+          <mat-label>{{ date.label | capitalizeFirst }} closing time</mat-label>
           <input
             [formControl]="getWeekdateTimeControl(date.label, 'ClosingTime')"
             matInput

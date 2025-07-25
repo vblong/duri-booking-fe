@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, lastValueFrom, map } from 'rxjs';
 import { BookingType } from '../models/booking-type.model';
 
 @Injectable({
@@ -22,10 +22,22 @@ export class BookingService {
   }
 
   getBookingByDates(from: Date, to: Date) {
-    return this.http.post('getBookingByDates', {
-      from: this.formatDate(from), //.toISOString().split('T')[0],
-      to: this.formatDate(to), //.toISOString().split('T')[0],
-    });
+    return lastValueFrom(
+      this.http
+        .post<any>('getBookingByDates', {
+          from: this.formatDate(from),
+          to: this.formatDate(to),
+        })
+        .pipe(map((result) => result.bookings))
+    );
+  }
+
+  getBookingByDateStr(from: string, to: string) {
+    return lastValueFrom(
+      this.http
+        .post<any>('getBookingByDates', { from, to })
+        .pipe(map((result) => result.bookings))
+    );
   }
 
   getBookingById(id: string) {

@@ -11,6 +11,8 @@ import { createCalendar, createViewWeek } from '@schedule-x/calendar';
 import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
 import '@schedule-x/theme-default/dist/calendar.css';
+import '@schedule-x/theme-default/dist/index.css'; // can alternatively be added in your angular.json
+
 import { AppModule } from '../../../../../app.module';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingService } from '../../../../../services/booking.service';

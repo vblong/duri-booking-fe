@@ -10,19 +10,17 @@ import { CalendarComponent } from '@schedule-x/angular';
 import { createCalendar, createViewWeek } from '@schedule-x/calendar';
 import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
-import '@schedule-x/theme-default/dist/calendar.css';
-import '@schedule-x/theme-default/dist/index.css'; // can alternatively be added in your angular.json
 
 import { AppModule } from '../../../../../app.module';
 import { formatDate } from '../../../../../helper/datetime.helper';
+import { BookingType } from '../../../../../models/booking-type.model';
+import { Studio } from '../../../../../models/studio.model';
+import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
-import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
-import { BookingTypeService } from '../../../../../services/booking-type.service';
-import { BookingType } from '../../../../../models/booking-type.model';
 import { StudioStore } from '../../../../../services/studio.store';
-import { Studio } from '../../../../../models/studio.model';
-import { StudioService } from '../../../../../services/studio.service';
+import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import { BookingTypeStore } from '../../../../../services/booking-type.store';
 
 export interface ScheduleXEvent {
   id: any;
@@ -44,9 +42,9 @@ export interface ScheduleXEvent {
 export class BookingCalendarComponent implements AfterViewInit {
   private readonly studioStore = inject(StudioStore);
   private readonly bookingService = inject(BookingService);
-  private readonly studioService = inject(StudioService);
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly bookingTypeStore = inject(BookingTypeStore);
 
   calendarApp: any;
   allBookingTypes: BookingType[] = [];

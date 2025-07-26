@@ -1,13 +1,14 @@
 @if(booking) {
 <div class="container">
-  <h3>Edit booking</h3>
+  <h3>Booking details</h3>
 
+  @if(isNormalBooking){
   <div class="booking-info">
-    <h3>Booking time</h3>
+    <div class="info-title">Change booking time</div>
     <div class="booking-time-edit-wrapper">
       @if(editMode) {
       <form [formGroup]="form">
-        <mat-form-field>
+        <mat-form-field appearance="outline">
           <mat-label>Choose a date</mat-label>
           <input matInput [matDatepicker]="datePicker" formControlName="date" />
           <mat-hint>MM/DD/YYYY</mat-hint>
@@ -17,7 +18,7 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #datePicker></mat-datepicker>
         </mat-form-field>
-        <mat-form-field>
+        <mat-form-field appearance="outline">
           <mat-label>Pick a time</mat-label>
           <input
             matInput
@@ -37,43 +38,86 @@
   </div>
 
   <div class="booking-info">
-    <h3>Customer info</h3>
-    <h5>Name: {{ booking.customerName }}</h5>
-    <h5>Phone: {{ booking.customerPhone }}</h5>
-    <h5>Email: {{ booking.customerEmail }}</h5>
-    <h5>
+    <div class="info-title">Customer</div>
+    <span class="info-data">Name: {{ booking.customerName }}</span>
+    <span class="info-data">Phone: {{ booking.customerPhone }}</span>
+    <span class="info-data">Email: {{ booking.customerEmail }}</span>
+    <span class="info-data">
       Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
-    </h5>
-    <h5>Notes: {{ booking.customerNotes }}</h5>
+    </span>
+    <span class="info-data">Notes: {{ booking.customerNotes }}</span>
   </div>
+  }
 
   <div class="booking-info">
-    <h3>Employee info</h3>
-    <h5>Name: {{ booking.employee.name }}</h5>
-    <h5>Email: {{ booking.employee.email }}</h5>
+    <div class="info-title">Employee</div>
+    <span class="info-data">Name: {{ booking.employee.name }}</span>
+    <span class="info-data">Email: {{ booking.employee.email }}</span>
   </div>
 
+  @if(isNormalBooking){
   <div class="booking-info">
-    <h3>Services</h3>
+    <div class="info-title">Services</div>
     @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
     @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id ) {
-    <h4>{{ serviceGroup.name }}</h4>
     @for(service of serviceGroup.services; track service.id) {
-    <h5>
-      {{ service.name }} · {{ service.price }}€ ·
+    <span class="info-data list-item">
+      {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}{{ SYMBOL.EURO }}
+      {{ SYMBOL.DOT }}
       {{ service.durationInMinutes | timeFormatPipe : true }}
-    </h5>
+      @if(service.serviceExtras.length) {
+      <ul>
+        @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
+        <li class="info-data service-data">
+          <span>
+            + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
+            }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+            {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+          </span>
+        </li>
+        }
+      </ul>
+      }
+    </span>
     } } }
   </div>
+  }
 
-  <h5>Id: {{ booking.id }}</h5>
+  <div class="booking-info">
+    <div class="info-title">Others</div>
+    <span class="info-data">Id: {{ booking.id }}</span>
+    <span class="info-data">Type: {{ bookingType.name }}</span>
+    <span class="info-data">Duration: {{ bookingDurationText }}</span>
+    <span
+      class="info-data"
+      [class.green]="booking.status === 'open'"
+      [class.red]="booking.status === 'cancel'"
+      >Status: {{ booking.status }}</span
+    >
+  </div>
 
   @if(editMode){
-  <mat-action-row>
-    <button mat-flat-button [disabled]="!form.dirty" (click)="onSave()">
-      Save
-    </button>
-    <button mat-raised-button mat-dialog-close>Close</button> </mat-action-row
-  >}
+  <mat-action-row class="action-buttons">
+    <div class="left">
+      @if(!isCancelled){
+      <button
+        class="action-button"
+        mat-flat-button
+        [disabled]="!form.dirty"
+        (click)="onSave()"
+      >
+        Save<mat-icon>save</mat-icon>
+      </button>
+      }
+      <button class="action-button" mat-button mat-dialog-close>Close</button>
+    </div>
+    <div class="right">
+      @if(!isCancelled){
+      <button mat-button class="action-button" (click)="onCancelBooking()">
+        Cancel<mat-icon>delete</mat-icon></button
+      >}
+    </div>
+  </mat-action-row>
+  }
 </div>
 }

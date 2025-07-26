@@ -36,6 +36,7 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BookingType } from '../../../../../models/booking-type.model';
 import { formatDate } from '../../../../../helper/datetime.helper';
+import { BookingTypeService } from '../../../../../services/booking-type.service';
 
 @Component({
   selector: 'app-booking-add',
@@ -55,6 +56,7 @@ export class BookingAddComponent implements OnInit {
   serviceService = inject(ServiceService);
   serviceExtraService = inject(ServiceExtraService);
   bookingService = inject(BookingService);
+  bookingTypeService = inject(BookingTypeService);
   notification = inject(NotificationService);
   matDialogRef = inject(MatDialogRef);
   cdr = inject(ChangeDetectorRef);
@@ -151,7 +153,7 @@ export class BookingAddComponent implements OnInit {
   private async loadBookingTypes() {
     const activeStudio = this.studioStore.getActive();
     if (activeStudio) {
-      this.bookingTypes = await this.bookingService.getBookingTypes(
+      this.bookingTypes = await this.bookingTypeService.getByStudioId(
         activeStudio.id
       );
       if (this.form && this.bookingTypes.length) {

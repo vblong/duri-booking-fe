@@ -15,12 +15,6 @@ export class BookingService {
     });
   }
 
-  getBookingTypes(studioId: string) {
-    return firstValueFrom(
-      this.http.get<BookingType[]>(`booking-type/${studioId}`)
-    );
-  }
-
   getBookingByDates(from: Date, to: Date) {
     return lastValueFrom(
       this.http

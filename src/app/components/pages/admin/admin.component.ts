@@ -1,9 +1,10 @@
 import { AfterViewInit, Component, effect, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AppModule } from '../../../app.module';
+import { BookingTypeService } from '../../../services/booking-type.service';
+import { StudioStore } from '../../../services/studio.store';
 import { SystemStore } from '../../../services/system.store';
 import { BasePageComponent } from '../../ui/base-page/base-page.component';
-import { StudioStore } from '../../../services/studio.store';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin',
@@ -14,6 +15,7 @@ import { Router } from '@angular/router';
 export class AdminComponent implements AfterViewInit {
   systemStore = inject(SystemStore);
   studioStore = inject(StudioStore);
+  bookingTypeService = inject(BookingTypeService);
   router = inject(Router);
 
   constructor() {

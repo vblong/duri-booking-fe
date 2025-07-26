@@ -1,31 +1,72 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { lastValueFrom, of, tap } from 'rxjs';
 import { BookingType } from '../models/booking-type.model';
+import { BookingTypeStore } from './booking-type.store';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BookingTypeService {
   private readonly http = inject(HttpClient);
+  private readonly bookingTypeStore = inject(BookingTypeStore);
 
   public async getByStudioId(studioId: string) {
-    return firstValueFrom(
-      this.http.get<BookingType[]>(`booking-type/${studioId}`)
+    const existing = this.bookingTypeStore.getByStudioId(studioId);
+    if (existing.length) return lastValueFrom(of(existing));
+    return lastValueFrom(
+      this.http.get<BookingType[]>(`booking-type/${studioId}`).pipe(
+        tap((bookingTypes: BookingType[]) => {
+          bookingTypes.forEach((bookingType) =>
+            this.bookingTypeStore.add(bookingType)
+          );
+        })
+      )
+    );
+  }
+
+  public async getById(id: string) {
+    const existing = this.bookingTypeStore.getById(id);
+    if (existing) return lastValueFrom(of(existing));
+
+    return lastValueFrom(
+      this.http.get<BookingType>(`booking-type/${id}`).pipe(
+        tap((bookingType: BookingType) => {
+          this.bookingTypeStore.add(bookingType);
+        })
+      )
     );
   }
 
   public async create(payload: { name: string }) {
-    return firstValueFrom(this.http.post<BookingType>('booking-type', payload));
+    return lastValueFrom(
+      this.http.post<BookingType>('booking-type', payload).pipe(
+        tap((bookingType: BookingType) => {
+          this.bookingTypeStore.add(bookingType);
+        })
+      )
+    );
   }
 
   public async update(bookingType: BookingType) {
-    return firstValueFrom(
-      this.http.put<BookingType>(`booking-type/${bookingType.id}`, bookingType)
+    return lastValueFrom(
+      this.http
+        .put<BookingType>(`booking-type/${bookingType.id}`, bookingType)
+        .pipe(
+          tap((bookingType: BookingType) =>
+            this.bookingTypeStore.update(bookingType)
+          )
+        )
     );
   }
 
   public async delete(bookingType: BookingType) {
-    return firstValueFrom(this.http.delete(`booking-type/${bookingType.id}`));
+    return lastValueFrom(
+      this.http.delete(`booking-type/${bookingType.id}`).pipe(
+        tap(() => {
+          this.bookingTypeStore.removeById(bookingType.id);
+        })
+      )
+    );
   }
 }

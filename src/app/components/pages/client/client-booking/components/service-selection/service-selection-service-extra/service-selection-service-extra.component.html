@@ -21,12 +21,12 @@
         (change)="onToggleServiceExtra(se.id)"
       ></mat-checkbox>
       <div>
-        <h4>{{ se.name }}</h4>
+        <h5>{{ se.name }}</h5>
         <h5>+ {{ se.durationInMinutes | timeFormatPipe : true }}</h5>
       </div>
     </div>
     <div id="right" class="info">
-      <h4>+{{ se.price }} {{ SYMBOL.EURO }}</h4>
+      <h5>+{{ se.price }} {{ SYMBOL.EURO }}</h5>
     </div>
   </div>
   }

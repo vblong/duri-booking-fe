@@ -1,4 +1,10 @@
 <app-base-page>
+  @if(unOperatedStudio) {
+  <div class="container">
+    <h4>Unoperated studio</h4>
+  </div>
+  } @else {
+
   <div class="container">
     <h3>{{ studio?.name }}</h3>
     <h4>{{ studio?.street }} {{ studio?.streetNumber }}</h4>
@@ -7,39 +13,28 @@
     <p></p>
 
     <!-- SERVICE SELECTION -->
-    <ng-container
-      *ngIf="
-        bookingStates[currentBookingStateIndex] === BOOKING_STATE.SELECT_SERVICE
-      "
-    >
-      <div class="step-container">
-        <app-service-selection [studioId]="studioId"></app-service-selection>
-      </div>
-    </ng-container>
+    @if(bookingStates[currentBookingStateIndex] ===
+    BOOKING_STATE.SELECT_SERVICE) {
+    <div class="step-container">
+      <app-service-selection [studioId]="studioId"></app-service-selection>
+    </div>
+    }
 
     <!-- TIME SELECTION -->
-    <ng-container
-      *ngIf="
-        bookingStates[currentBookingStateIndex] === BOOKING_STATE.SELECT_TIME
-      "
-    >
-      <div class="step-container">
-        <app-time-selection></app-time-selection>
-      </div>
-    </ng-container>
+    @if(bookingStates[currentBookingStateIndex] === BOOKING_STATE.SELECT_TIME){
+    <div class="step-container">
+      <app-time-selection></app-time-selection>
+    </div>
+    }
 
     <!-- FILL DETAILS -->
-    <ng-container
-      *ngIf="
-        bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS
-      "
-    >
-      <div class="step-container">
-        <app-fill-details
-          (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
-        ></app-fill-details>
-      </div>
-    </ng-container>
+    @if(bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS){
+    <div class="step-container">
+      <app-fill-details
+        (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"
+      ></app-fill-details>
+    </div>
+    }
   </div>
 
   <br />
@@ -93,4 +88,5 @@
       </button>
     </div>
   </div>
+  }
 </app-base-page>

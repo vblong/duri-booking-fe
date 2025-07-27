@@ -78,6 +78,10 @@ export class ClientBookingComponent implements OnInit {
   employees: User[] = [];
   studio: Studio | null = null;
 
+  get unOperatedStudio() {
+    return this.bookingTypeId === '' || this.employeeId === '';
+  }
+
   get canGoNext() {
     let canGo = false;
     if (
@@ -154,6 +158,7 @@ export class ClientBookingComponent implements OnInit {
 
     this.loadBookingTypes();
     this.loadEmployees();
+
     this.loadStudio();
   }
 

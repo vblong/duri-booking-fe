@@ -5,10 +5,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
-import {
-  dateToBookingString,
-  formatDate,
-} from '../../../../../helper/datetime.helper';
+import { formatDate } from '../../../../../helper/datetime.helper';
 import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { BookingService } from '../../../../../services/booking.service';
 import { ClientBookingService } from '../../../../../services/client-booking.service';
@@ -42,6 +39,7 @@ export class BookingEditComponent implements OnInit {
   form = this.fb.group({
     date: new FormControl(new Date()),
     time: new FormControl(new Date()),
+    sendNotification: new FormControl(true),
   });
   public dateControl = this.form.get('date');
   public timeControl = this.form.get('time');
@@ -107,14 +105,12 @@ export class BookingEditComponent implements OnInit {
       const hour = this.timeControl?.value.getHours();
       const minutes = this.timeControl?.value.getMinutes();
       const saveDate = new Date(year, month, day, hour, minutes);
-      const bookingTimeStr = dateToBookingString(saveDate);
       try {
-        await firstValueFrom(
-          this.clientBookingService.editBookingTime(
-            this.booking.id,
-            bookingTimeStr
-          )
-        );
+        await this.clientBookingService.editBookingTimeAdmin(this.booking.id, {
+          bookingTime: formatDate(saveDate, 'dd.MM.yyyy HH:mm'),
+          bookingDurationInMinutes: this.booking.bookingDurationInMinutes,
+          sendNotification: this.form.get('sendNotification')?.value ?? true,
+        });
         this.notification.showSaved();
         this.dialogRef.close(true);
       } catch (err) {

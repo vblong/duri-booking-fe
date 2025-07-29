@@ -7,29 +7,44 @@
     <div class="info-title">Change booking time</div>
     <div class="booking-time-edit-wrapper">
       @if(editMode) {
-      <form [formGroup]="form">
-        <mat-form-field appearance="outline">
-          <mat-label>Choose a date</mat-label>
-          <input matInput [matDatepicker]="datePicker" formControlName="date" />
-          <mat-hint>MM/DD/YYYY</mat-hint>
-          <mat-datepicker-toggle
-            matIconSuffix
-            [for]="datePicker"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #datePicker></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>Pick a time</mat-label>
-          <input
-            matInput
-            [matTimepicker]="timePicker"
-            formControlName="time"
-            matTimepickerMin="10:00"
-            matTimepickerMax="18:30"
-          />
-          <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-          <mat-timepicker interval="15m" #timePicker />
-        </mat-form-field>
+      <form [formGroup]="form" class="form-grid form">
+        <div class="form-group col-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Choose a date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="datePicker"
+              formControlName="date"
+            />
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="datePicker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #datePicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group col-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Pick a time</mat-label>
+            <input
+              matInput
+              [matTimepicker]="timePicker"
+              formControlName="time"
+              matTimepickerMin="10:00"
+              matTimepickerMax="18:30"
+            />
+            <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+            <mat-timepicker interval="15m" #timePicker />
+          </mat-form-field>
+        </div>
+
+        <div class="form-group col-12">
+          <mat-checkbox formControlName="sendNotification">
+            Send email notification
+          </mat-checkbox>
+        </div>
       </form>
       } @else {
       <h5>{{ booking?.bookingTime }}</h5>

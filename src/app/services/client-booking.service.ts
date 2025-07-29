@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { lastValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -54,5 +55,11 @@ export class ClientBookingService {
 
   editBookingTime(bookingId: string, bookingTime: string) {
     return this.http.post<any>(`booking-edit/${bookingId}`, { bookingTime });
+  }
+
+  editBookingTimeAdmin(id: string, input: any) {
+    return lastValueFrom(
+      this.http.post<any>(`booking-edit-admin/${id}`, input)
+    );
   }
 }

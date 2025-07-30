@@ -13,22 +13,12 @@
   border-bottom: 1px solid var(--duri-disable);
   text-decoration: none;
   &:hover {
-    color: var(--duri-secondary);
-    background-color: var(--duri-primary);
     cursor: pointer;
-
-    .item-icon,
-    .item-label {
-      color: var(--duri-secondary);
-    }
+    box-shadow: 1px 1px 10px var(--mat-sys-inverse-primary);
   }
 
   &.active-link {
-    background-color: var(--duri-primary);
-    .item-icon,
-    .item-label {
-      color: var(--duri-secondary);
-    }
+    box-shadow: 1px 1px 10px var(--mat-sys-inverse-primary);
   }
 
   .item-icon {

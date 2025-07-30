@@ -5,7 +5,6 @@ import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
 import { BookingService } from '../../../../services/booking.service';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { NotificationService } from '../../../../services/notification.service';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { BookingAddComponent } from './booking-add/booking-add.component';
 import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';

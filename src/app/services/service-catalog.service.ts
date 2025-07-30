@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
 import { ServiceCatalog } from '../models/service-catalog.model';
 
 @Injectable({
@@ -11,9 +11,17 @@ export class ServiceCatalogService {
 
   getAll(studioId: string) {
     return firstValueFrom(
-      this.http.get<ServiceCatalog[]>(`service-catalogs`, {
-        params: { studioId: studioId },
-      })
+      this.http
+        .get<ServiceCatalog[]>(`service-catalogs`, {
+          params: { studioId: studioId },
+        })
+        .pipe(
+          map((sc: ServiceCatalog[]) => {
+            const sorted = sc.slice();
+            sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+            return sorted;
+          })
+        )
     );
   }
 

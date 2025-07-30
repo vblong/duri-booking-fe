@@ -30,6 +30,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 const components = [
   // ButtonComponent,
@@ -73,6 +74,7 @@ const modules = [
   MatTabsModule,
   MatTreeModule,
   MatSlideToggleModule,
+  DragDropModule,
 ];
 const directives: never[] = [];
 @NgModule({

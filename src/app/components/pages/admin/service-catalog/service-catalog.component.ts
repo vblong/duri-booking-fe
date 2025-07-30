@@ -8,6 +8,7 @@ import { ServiceCatalogCreateComponent } from './service-catalog-create/service-
 import { NotificationService } from '../../../../services/notification.service';
 import { Router } from '@angular/router';
 import { ServiceCatalog } from '../../../../models/service-catalog.model';
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 @Component({
   selector: 'app-admin-service-catalog',
   imports: [AppModule],
@@ -22,7 +23,6 @@ export class ServiceCatalogComponent implements OnInit {
   router = inject(Router);
 
   serviceCatalogs: ServiceCatalog[] = [];
-  displayedColumns = ['name', 'updatedAt', 'actions'];
   public ngOnInit(): void {
     this.loadServiceCatalogs();
   }
@@ -43,7 +43,8 @@ export class ServiceCatalogComponent implements OnInit {
     this.router.navigateByUrl(`/admin/service-group/${id}`);
   }
 
-  onDelete(id: string) {
+  onDelete(id: string, event: any) {
+    event.stopPropagation();
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
         title: 'Delete dialog',
@@ -63,7 +64,8 @@ export class ServiceCatalogComponent implements OnInit {
     });
   }
 
-  onEdit(id: string) {
+  onEdit(id: string, event: any) {
+    event.stopPropagation();
     const d = this.matDialog.open(ServiceCatalogCreateComponent, {
       data: {
         serviceCatalog: this.serviceCatalogs.find((sc) => sc.id === id),
@@ -94,5 +96,21 @@ export class ServiceCatalogComponent implements OnInit {
         this.notification.showHttpErrorResponse(err);
       }
     });
+  }
+
+  public drop(event: any) {
+    moveItemInArray(
+      this.serviceCatalogs,
+      event.previousIndex,
+      event.currentIndex
+    );
+    this.serviceCatalogs = this.serviceCatalogs.map((sc, index: number) => ({
+      ...sc,
+      sortOrder: index,
+    }));
+    this.serviceCatalogs.forEach(async (sc) => {
+      await this.serviceCatalogService.update(sc);
+    });
+    this.notification.showSaved();
   }
 }

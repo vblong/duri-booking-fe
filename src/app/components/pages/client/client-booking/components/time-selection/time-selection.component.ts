@@ -72,7 +72,11 @@ export class TimeSelectionComponent {
     const selectedDate = this.clientBookingStore.date();
     if (this.selectedServicesId?.length) {
       this.clientBookingService
-        .getAvailableTimeSlot(this.selectedServicesId, selectedDate)
+        .getAvailableTimeSlot(
+          this.studio.id,
+          this.selectedServicesId,
+          selectedDate
+        )
         .subscribe(
           (result: { availableSlots: string[] }) => {
             this.availableTimeSlots = result.availableSlots;

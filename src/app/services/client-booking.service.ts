@@ -7,9 +7,10 @@ import { lastValueFrom } from 'rxjs';
 })
 export class ClientBookingService {
   http = inject(HttpClient);
-  getAvailableTimeSlot(serviceIds: string[], date: Date) {
+  getAvailableTimeSlot(studioId: string, serviceIds: string[], date: Date) {
     return this.http.post<{ availableSlots: string[] }>('available-timeslots', {
       serviceIds: serviceIds,
+      studioId: studioId,
       date: date.toLocaleDateString('en-CA'),
     });
   }

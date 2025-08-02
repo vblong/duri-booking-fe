@@ -19,7 +19,7 @@ import { Router } from '@angular/router';
   templateUrl: './service-list.component.html',
   styleUrl: './service-list.component.scss',
 })
-export class ServiceListComponent implements OnInit {
+export class ServiceListComponent {
   SYMBOL = SYMBOL;
 
   private readonly serviceService = inject(ServiceService);
@@ -27,7 +27,14 @@ export class ServiceListComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly router = inject(Router);
 
-  @Input() serviceGroupId: string = '';
+  private _serviceGroupId: string = '';
+  @Input() set serviceGroupId(param: string) {
+    this._serviceGroupId = param;
+    this.loadServices();
+  }
+  get serviceGroupId(): string {
+    return this._serviceGroupId;
+  }
 
   services: Service[] = [];
 
@@ -40,10 +47,6 @@ export class ServiceListComponent implements OnInit {
     'internal',
     'actions',
   ];
-
-  public ngOnInit(): void {
-    this.loadServices();
-  }
 
   public async loadServices(): Promise<void> {
     this.services = await this.serviceService.getByServiceGroupId(

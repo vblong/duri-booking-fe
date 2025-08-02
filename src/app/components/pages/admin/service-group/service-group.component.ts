@@ -1,18 +1,18 @@
 import { Location } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { AppModule } from '../../../../app.module';
-import { ServiceGroupService } from '../../../../services/service-group.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from '../../../../services/notification.service';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AppModule } from '../../../../app.module';
 import { ServiceGroup } from '../../../../models/service-group.model';
-import { environment } from '../../../../../environments/environment';
+import { NotificationService } from '../../../../services/notification.service';
+import { ServiceGroupService } from '../../../../services/service-group.service';
 import { ServiceListComponent } from '../service/service-list/service-list.component';
+import { ServiceGroupInfoComponent } from './service-group-info/service-group-info.component';
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-service-group',
-  imports: [AppModule, ServiceListComponent],
+  imports: [AppModule, ServiceListComponent, ServiceGroupInfoComponent],
   templateUrl: './service-group.component.html',
   styleUrl: './service-group.component.scss',
 })
@@ -26,6 +26,13 @@ export class ServiceGroupComponent implements OnInit {
 
   serviceCatalogId: string = '';
   serviceGroups: ServiceGroup[] = [];
+  selectedServiceGroupId: string = '';
+  get selectedServiceGroup(): ServiceGroup | null {
+    return (
+      this.serviceGroups.find((e) => e.id === this.selectedServiceGroupId) ??
+      null
+    );
+  }
   displayedColumns = ['name', 'image', 'updatedAt', 'actions'];
 
   readonly panelOpenState = signal(false);
@@ -45,48 +52,11 @@ export class ServiceGroupComponent implements OnInit {
       this.serviceGroups = await this.serviceGroupService.getByServiceCatalogId(
         this.serviceCatalogId
       );
+      if (this.serviceGroups.length)
+        this.selectedServiceGroupId = this.serviceGroups[0].id;
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
-  }
-
-  getServiceGroupImageUrl(id: string): string {
-    const img = this.serviceGroups.find((e) => e.id === id)?.image;
-    if (!img) return '';
-    return `${environment.apiUrl}uploads/${img}`;
-  }
-
-  async onFileSelected(event: Event, serviceGroupId: string): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      await this.saveImage(serviceGroupId, file);
-    }
-  }
-
-  private async saveImage(serviceGroupId: string, image: File) {
-    try {
-      const formData = new FormData();
-      formData.append('image', image);
-      await this.serviceGroupService.changeImage(serviceGroupId, formData);
-      this.notification.showSaved();
-      this.loadServiceGroups();
-    } catch (err) {
-      this.notification.showHttpErrorResponse(err);
-    }
-  }
-
-  onReadMore(serviceGroupId: string) {
-    const content = document.getElementById(`content-${serviceGroupId}`);
-    const toggleBtn = document.getElementById(
-      `collapsed-button-${serviceGroupId}`
-    );
-    if (!content) return;
-    content.classList.toggle('collapsed');
-    if (!toggleBtn) return;
-    toggleBtn.innerText = content.classList.contains('collapsed')
-      ? 'See more'
-      : 'See less';
   }
 
   onCreate() {
@@ -95,32 +65,19 @@ export class ServiceGroupComponent implements OnInit {
     );
   }
 
-  onEdit(id: string) {
-    this.router.navigateByUrl(
-      `/admin/service-group-create?serviceCatalogId=${this.serviceCatalogId}&serviceGroupId=${id}`
+  public drop(event: any) {
+    moveItemInArray(
+      this.serviceGroups,
+      event.previousIndex,
+      event.currentIndex
     );
-  }
-
-  onDetails(id: string) {}
-
-  onDelete(id: string) {
-    const d = this.matDialog.open(ConfirmationDialogComponent, {
-      data: {
-        title: 'Delete service group',
-        description:
-          'All services will be deleted, this action cannot be undone. Are you sure you want to delete? ',
-      },
+    this.serviceGroups = this.serviceGroups.map((sc, index: number) => ({
+      ...sc,
+      sortOrder: index,
+    }));
+    this.serviceGroups.forEach(async (sc) => {
+      await this.serviceGroupService.update(sc.id, sc);
     });
-    d.afterClosed().subscribe(async (result) => {
-      if (result) {
-        try {
-          await this.serviceGroupService.delete(id);
-          this.notification.showDeleted();
-          this.loadServiceGroups();
-        } catch (err) {
-          this.notification.showHttpErrorResponse(err);
-        }
-      }
-    });
+    this.notification.showSaved();
   }
 }

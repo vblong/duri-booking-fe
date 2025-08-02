@@ -1,0 +1,38 @@
+<div class="service-group-details">
+  <div class="description">
+    <div
+      class="collapsed"
+      [id]="'content-' + serviceGroup.id"
+      [innerHTML]="serviceGroup.description"
+    ></div>
+    <button
+      [id]="'collapsed-button-' + serviceGroup.id"
+      mat-button
+      (click)="onReadMore(serviceGroup.id)"
+    >
+      See more
+    </button>
+  </div>
+  <div class="image">
+    <img
+      *ngIf="getServiceGroupImageUrl().length"
+      [src]="getServiceGroupImageUrl()"
+      alt="service group avatar"
+    />
+
+    <input
+      hidden
+      #fileInput
+      type="file"
+      (change)="onFileSelected($event, serviceGroup.id)"
+    />
+
+    <button mat-flat-button (click)="fileInput.click()">Change image</button>
+  </div>
+</div>
+<div class="action-buttons">
+  <button mat-flat-button (click)="onEdit(serviceGroup.id)">Edit</button>
+  <button mat-flat-button (click)="onDelete(serviceGroup.id)">
+    Delete service group
+  </button>
+</div>

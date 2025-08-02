@@ -11,5 +11,18 @@ import { ServiceSelectionServiceGroupComponent } from '../service-selection-serv
   styleUrl: './service-catalog.component.scss',
 })
 export class ServiceSelectionServiceCatalogComponent {
-  @Input() serviceCatalog: ClientServiceCatalog | null = null;
+  private _serviceCatalog: ClientServiceCatalog | null = null;
+  @Input() set serviceCatalog(input: ClientServiceCatalog | null) {
+    if (!input) return;
+    this._serviceCatalog = input;
+    const sortedSg = input.serviceGroups.slice();
+    sortedSg.sort((a, b) => a.sortOrder - b.sortOrder);
+    this._serviceCatalog = {
+      ...input,
+      serviceGroups: sortedSg,
+    };
+  }
+  get serviceCatalog(): ClientServiceCatalog | null {
+    return this._serviceCatalog;
+  }
 }

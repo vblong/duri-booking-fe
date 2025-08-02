@@ -1,59 +1,50 @@
-<button mat-button (click)="location.back()">
-  <mat-icon>arrow_back</mat-icon>Back
-</button>
-
 <div class="container">
-  <button mat-button (click)="onCreate()">+ New service group</button>
-  <mat-accordion>
-    @for(sg of serviceGroups; track $index) {
-    <mat-expansion-panel [expanded]="$index === 0">
-      <mat-expansion-panel-header>
-        <mat-panel-title>{{ sg.name }}</mat-panel-title>
-      </mat-expansion-panel-header>
-
-      <div class="service-group-details">
-        <div class="description">
-          <div
-            class="collapsed"
-            [id]="'content-' + sg.id"
-            [innerHTML]="sg.description"
-          ></div>
-          <button
-            [id]="'collapsed-button-' + sg.id"
-            mat-button
-            (click)="onReadMore(sg.id)"
-          >
-            See more
-          </button>
-        </div>
-        <div class="image">
-          <img
-            *ngIf="getServiceGroupImageUrl(sg.id).length"
-            [src]="getServiceGroupImageUrl(sg.id)"
-            alt="service group avatar"
-          />
-
-          <input
-            hidden
-            #fileInput
-            type="file"
-            (change)="onFileSelected($event, sg.id)"
-          />
-
-          <button mat-flat-button (click)="fileInput.click()">
-            Change image
-          </button>
-        </div>
+  <div class="tools">
+    <div class="left">
+      <button mat-button (click)="location.back()">
+        <mat-icon>arrow_back</mat-icon>Back
+      </button>
+      <button mat-stroked-button (click)="onCreate()">
+        <mat-icon>add</mat-icon> New service group
+      </button>
+    </div>
+    <div class="right"></div>
+  </div>
+  <div class="content">
+    <div
+      class="service-group-list"
+      cdkDropList
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for(sg of serviceGroups; track sg.id) {
+      <div
+        cdkDrag
+        class="service-group-name excerpt"
+        [class.active]="selectedServiceGroupId === sg.id"
+        (click)="selectedServiceGroupId = sg.id"
+        (keypress)="selectedServiceGroupId = sg.id"
+      >
+        {{ sg.name }}
       </div>
-      <div class="action-buttons">
-        <button mat-flat-button (click)="onEdit(sg.id)">Edit</button>
-        <button mat-flat-button (click)="onDelete(sg.id)">
-          Delete service group
-        </button>
-      </div>
-      <hr />
-      <app-admin-service-list [serviceGroupId]="sg.id"></app-admin-service-list>
-    </mat-expansion-panel>
+      }
+      <h4>Click and hold to reorder</h4>
+    </div>
+    @if(selectedServiceGroup) {
+    <div class="service-group">
+      <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+        <mat-tab label="Info">
+          <app-service-group-info
+            [serviceGroup]="selectedServiceGroup"
+            [serviceCatalogId]="serviceCatalogId"
+          ></app-service-group-info>
+        </mat-tab>
+        <mat-tab label="Services">
+          <app-admin-service-list
+            [serviceGroupId]="selectedServiceGroupId"
+          ></app-admin-service-list>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
     }
-  </mat-accordion>
+  </div>
 </div>

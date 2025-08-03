@@ -13,10 +13,12 @@ import { ServiceEditComponent } from '../service-edit/service-edit.component';
 import { Router } from '@angular/router';
 import { TableColumn } from '../../../../../models/tableColumn.model';
 import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { ServiceDetailsComponent } from '../service-details/service-details.component';
+import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
 
 @Component({
   selector: 'app-admin-service-list',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [AppModule, TimeFormatPipePipe, ServiceExtraListComponent],
   standalone: true,
   templateUrl: './service-list.component.html',
   styleUrl: './service-list.component.scss',
@@ -39,6 +41,7 @@ export class ServiceListComponent {
   }
 
   services: Service[] = [];
+  selectedServiceId: string = '';
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 3 },
@@ -168,13 +171,19 @@ export class ServiceListComponent {
   }
 
   public async drop(event: any) {
-    moveItemInArray(this.services, event.previousIndex, event.currentIndex);
-    this.services = this.services.map((sc, index: number) => ({
-      ...sc,
-      sortOrder: index,
-    }));
-    await Promise.all(this.services.map((s) => this.serviceService.update(s)));
-    this.notification.showSaved();
-    this.loadServices();
+    try {
+      moveItemInArray(this.services, event.previousIndex, event.currentIndex);
+      this.services = this.services.map((sc, index: number) => ({
+        ...sc,
+        sortOrder: index,
+      }));
+      await Promise.all(
+        this.services.map((s) => this.serviceService.update(s))
+      );
+      this.notification.showSaved();
+      this.loadServices();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 }

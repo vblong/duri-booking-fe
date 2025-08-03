@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
 import { ServiceExtra } from '../models/service-extra.model';
 
 @Injectable({ providedIn: 'root' })
@@ -9,7 +9,15 @@ export class ServiceExtraService {
 
   getServiceExtraByServiceId(serviceId: string) {
     return firstValueFrom(
-      this.http.get<ServiceExtra[]>(`service-extra?serviceId=${serviceId}`)
+      this.http
+        .get<ServiceExtra[]>(`service-extra?serviceId=${serviceId}`)
+        .pipe(
+          map((se: ServiceExtra[]) => {
+            const sorted = se.slice();
+            sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+            return sorted;
+          })
+        )
     );
   }
 

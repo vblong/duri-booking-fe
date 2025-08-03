@@ -1,12 +1,11 @@
 <div class="container">
   <div class="heading">
-    <h4>Services</h4>
     <button mat-stroked-button (click)="onCreate()">+ New service</button>
   </div>
 
   <div class="form-grid form row-header">
     @for(col of displayedColumns; track $index) {
-    <div class="service-item form-group label" [class]="'col-' + col.span">
+    <div class="form-group label" [class]="'col-' + col.span">
       {{ col.columnLabel }}
     </div>
     }
@@ -17,7 +16,7 @@
     <div class="form-grid form row drag-item" cdkDrag>
       @for(col of displayedColumns; track $index) {
 
-      <div class="service-item form-group" [class]="'col-' + col.span">
+      <div class="form-group" [class]="'col-' + col.span">
         @switch (col.property) { @case('name') {
         {{ s.name }}
         } @case('image') {
@@ -59,14 +58,30 @@
         <button mat-icon-button (click)="onDelete(s.id)">
           <mat-icon>delete</mat-icon>
         </button>
-        <button mat-icon-button (click)="onDetails(s.id)">
-          <mat-icon>chevron_right</mat-icon>
+        @if(selectedServiceId === s.id) {
+        <button mat-icon-button (click)="selectedServiceId = ''">
+          <mat-icon>keyboard_arrow_up</mat-icon>
         </button>
-        } }
+        } @else {
+        <button
+          mat-icon-button
+          [matTooltip]="'Service extras'"
+          (click)="selectedServiceId = s.id"
+        >
+          <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+        } } }
       </div>
       }
     </div>
-    }
+
+    @if(selectedServiceId === s.id){
+    <div class="service-extra-list">
+      <app-admin-service-extra-list
+        [service]="s"
+      ></app-admin-service-extra-list>
+    </div>
+    } }
   </div>
 </div>
 <h4>Click and hold to reorder</h4>

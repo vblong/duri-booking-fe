@@ -11,6 +11,8 @@ import { SYMBOL } from '../../../../enum/symbol.enum';
 import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
+import { TableColumn } from '../../../../models/tableColumn.model';
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-admin-service-extra-list',
@@ -36,15 +38,16 @@ export class ServiceExtraListComponent {
     return this._service;
   }
 
-  serviceExtras: ServiceExtra[] = [];
-  displayedColumns = [
-    'name',
-    'price',
-    'durationInMinutes',
-    'active',
-    'internal',
-    'actions',
+  displayedColumns: TableColumn[] = [
+    { property: 'name', columnLabel: 'Name', span: 3 },
+    { property: 'price', columnLabel: 'Price', span: 1 },
+    { property: 'durationInMinutes', columnLabel: 'Duration', span: 2 },
+    { property: 'active', columnLabel: 'Enable', span: 1 },
+    { property: 'internal', columnLabel: 'Internal', span: 1 },
+    { property: 'actions', columnLabel: '', span: 3 },
   ];
+
+  serviceExtras: ServiceExtra[] = [];
 
   private async loadServiceExtras() {
     this.serviceExtras =
@@ -113,5 +116,26 @@ export class ServiceExtraListComponent {
         }
       }
     });
+  }
+
+  public async drop(event: any) {
+    try {
+      moveItemInArray(
+        this.serviceExtras,
+        event.previousIndex,
+        event.currentIndex
+      );
+      this.serviceExtras = this.serviceExtras.map((sc, index: number) => ({
+        ...sc,
+        sortOrder: index,
+      }));
+      await Promise.all(
+        this.serviceExtras.map((s) => this.serviceExtraService.update(s))
+      );
+      this.notification.showSaved();
+      this.loadServiceExtras();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 }

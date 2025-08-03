@@ -4,56 +4,40 @@
     <button mat-stroked-button (click)="onCreate()">+ New service extra</button>
   </div>
 
-  <table mat-table [dataSource]="serviceExtras" class="max-width">
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef>Name</th>
-      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-    </ng-container>
+  <div class="form-grid form row-header">
+    @for(col of displayedColumns; track $index) {
+    <div class="form-group label" [class]="'col-' + col.span">
+      {{ col.columnLabel }}
+    </div>
+    }
+  </div>
 
-    <ng-container matColumnDef="price">
-      <th mat-header-cell *matHeaderCellDef>Price</th>
-      <td mat-cell *matCellDef="let element">
-        {{ element.price + SYMBOL.EURO }}
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="durationInMinutes">
-      <th mat-header-cell *matHeaderCellDef>Duration</th>
-      <td mat-cell *matCellDef="let element">
-        {{ element.durationInMinutes | timeFormatPipe : true }}
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="active">
-      <th mat-header-cell *matHeaderCellDef>Active</th>
-      <td mat-cell *matCellDef="let element">
-        @if(element.enabled) {
+  <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
+    @for(se of serviceExtras; track se.id) {
+    <div class="form-grid form row drag-item" cdkDrag>
+      @for(col of displayedColumns; track $index) {
+      <div class="form-group" [class]="'col-' + col.span">
+        @switch (col.property) { @case('name') {
+        {{ se.name }}
+        } @case('price') {
+        {{ se.price }} {{ SYMBOL.EURO }}
+        } @case('durationInMinutes') {
+        {{ se.durationInMinutes | timeFormatPipe : true }}
+        } @case('active') { @if(se.enabled) {
         <mat-icon>check</mat-icon>
-        }
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="internal">
-      <th mat-header-cell *matHeaderCellDef>Internal only</th>
-      <td mat-cell *matCellDef="let element">
-        @if(element.internal) {
+        } } @case('internal') { @if(se.internal) {
         <mat-icon>check</mat-icon>
-        }
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let element">
-        <button mat-icon-button (click)="onEdit(element.id)">
+        } } @case('actions') {
+        <button mat-icon-button (click)="onEdit(se.id)">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button (click)="onDelete(element.id)">
+        <button mat-icon-button (click)="onDelete(se.id)">
           <mat-icon>delete</mat-icon>
         </button>
-      </td>
-    </ng-container>
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-  </table>
+        } }
+      </div>
+      }
+    </div>
+    }
+  </div>
 </div>

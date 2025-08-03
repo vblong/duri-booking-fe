@@ -1,4 +1,8 @@
 .container {
+  padding: 20px;
+  border: 1px solid var(--duri-disable);
+  border-radius: 10px;
+  box-shadow: 1px 1px 10px var(--mat-sys-error);
   .heading {
     display: flex;
     flex-direction: row;
@@ -15,4 +19,15 @@
       object-fit: contain;
     }
   }
+}
+
+.row {
+  margin: 10px 0px;
+  border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
+  padding: 10px 10px;
+}
+
+.row-header {
+  padding: 10px;
+  border-bottom: 1px solid var(--duri-primary);
 }

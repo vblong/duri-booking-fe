@@ -37,7 +37,10 @@ export class ServiceSelectionServiceExtraComponent {
     return this.sheetData.serviceGroup;
   }
   get serviceExtras(): ClientServiceExtra[] {
-    return this.service.serviceExtras ?? [];
+    if (!this.service?.serviceExtras) return [];
+    const sorted = this.service.serviceExtras?.slice();
+    sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+    return sorted;
   }
   get serviceImage(): string {
     if (this.service.image) return getImageURLByFilename(this.service.image);

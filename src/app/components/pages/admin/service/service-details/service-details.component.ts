@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { Location } from '@angular/common';
 import { ServiceService } from '../../../../../services/service.service';
@@ -29,15 +29,20 @@ export class ServiceDetailsComponent implements OnInit {
   SYMBOL = SYMBOL;
 
   service!: Service;
-  serviceId!: string;
+  @Input({ required: true }) serviceId!: string;
   public ngOnInit(): void {
-    if (this.route.snapshot.params?.['id']) {
-      this.serviceId = this.route.snapshot.params['id'];
-      this.loadService();
-    } else {
+    if (!this.serviceId) {
+      if (this.route.snapshot.params?.['id']) {
+        this.serviceId = this.route.snapshot.params['id'];
+      }
+    }
+
+    if (!this.serviceId) {
       this.notification.show('Service id must be provided');
       this.location.back();
+      return;
     }
+    this.loadService();
   }
 
   private async loadService(): Promise<void> {

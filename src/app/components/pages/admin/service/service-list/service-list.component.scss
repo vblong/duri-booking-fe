@@ -18,10 +18,6 @@
   object-fit: contain;
 }
 
-.table-header {
-  font-weight: bold;
-}
-
 .row {
   margin: 10px 0px;
   border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
@@ -31,4 +27,8 @@
 .row-header {
   padding: 10px;
   border-bottom: 1px solid var(--duri-primary);
+}
+
+.service-extra-list {
+  padding: 5px;
 }

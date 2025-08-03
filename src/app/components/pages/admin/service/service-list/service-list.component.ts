@@ -11,6 +11,8 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { ServiceCreateComponent } from '../service-create/service-create.component';
 import { ServiceEditComponent } from '../service-edit/service-edit.component';
 import { Router } from '@angular/router';
+import { TableColumn } from '../../../../../models/tableColumn.model';
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -38,14 +40,14 @@ export class ServiceListComponent {
 
   services: Service[] = [];
 
-  displayedColumns = [
-    'name',
-    'image',
-    'price',
-    'durationInMinutes',
-    'active',
-    'internal',
-    'actions',
+  displayedColumns: TableColumn[] = [
+    { property: 'name', columnLabel: 'Name', span: 3 },
+    { property: 'image', columnLabel: 'Image', span: 2 },
+    { property: 'price', columnLabel: 'Price', span: 1 },
+    { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
+    { property: 'active', columnLabel: 'Enable', span: 1 },
+    { property: 'internal', columnLabel: 'Internal', span: 1 },
+    { property: 'actions', columnLabel: '', span: 3 },
   ];
 
   public async loadServices(): Promise<void> {
@@ -163,5 +165,16 @@ export class ServiceListComponent {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  public async drop(event: any) {
+    moveItemInArray(this.services, event.previousIndex, event.currentIndex);
+    this.services = this.services.map((sc, index: number) => ({
+      ...sc,
+      sortOrder: index,
+    }));
+    await Promise.all(this.services.map((s) => this.serviceService.update(s)));
+    this.notification.showSaved();
+    this.loadServices();
   }
 }

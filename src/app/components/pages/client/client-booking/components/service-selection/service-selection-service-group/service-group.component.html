@@ -10,7 +10,7 @@
     }
     <h2>{{ serviceGroup.name }}</h2>
   </div>
-  @for(service of serviceGroup.services; track $index) {
+  @for(service of sortedServices; track $index) {
   <app-service-selection-service
     [service]="service"
     [serviceGroup]="serviceGroup"

@@ -373,3 +373,19 @@ html {
 .container.cdk-drop-list-dragging .service-catalog:not(.cdk-drag-placeholder) {
   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
 }
+
+.mat-mdc-tab-group {
+  width: 100%;
+}
+
+.drag-item {
+  cursor: move;
+  background-color: var(--duri-secondary);
+  box-sizing: border-box;
+  border-bottom: solid 1px #ccc;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.drag-list.cdk-drop-list-dragging .drag-item:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

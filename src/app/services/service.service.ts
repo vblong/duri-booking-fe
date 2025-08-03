@@ -39,9 +39,17 @@ export class ServiceService {
 
   getByServiceGroupId(serviceGroupId: string) {
     return firstValueFrom(
-      this.http.get<Service[]>('services', {
-        params: { serviceGroupId: serviceGroupId },
-      })
+      this.http
+        .get<Service[]>('services', {
+          params: { serviceGroupId: serviceGroupId },
+        })
+        .pipe(
+          map((s: Service[]) => {
+            const sorted = s.slice();
+            sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+            return sorted;
+          })
+        )
     );
   }
 

@@ -32,16 +32,16 @@
     @if(selectedServiceGroup) {
     <div class="service-group">
       <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+        <mat-tab label="Services">
+          <app-admin-service-list
+            [serviceGroupId]="selectedServiceGroupId"
+          ></app-admin-service-list>
+        </mat-tab>
         <mat-tab label="Info">
           <app-service-group-info
             [serviceGroup]="selectedServiceGroup"
             [serviceCatalogId]="serviceCatalogId"
           ></app-service-group-info>
-        </mat-tab>
-        <mat-tab label="Services">
-          <app-admin-service-list
-            [serviceGroupId]="selectedServiceGroupId"
-          ></app-admin-service-list>
         </mat-tab>
       </mat-tab-group>
     </div>

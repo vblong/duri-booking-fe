@@ -55,4 +55,11 @@ export class ServiceSelectionServiceGroupComponent {
       ? this.serviceGroup?.description.substring(0, this.EXCERPT_LENGTH) + '...'
       : this.serviceGroup?.description;
   }
+
+  get sortedServices() {
+    if (!this.serviceGroup) return [];
+    const sorted = this.serviceGroup.services.slice();
+    sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+    return sorted;
+  }
 }

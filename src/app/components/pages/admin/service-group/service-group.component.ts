@@ -9,6 +9,7 @@ import { ServiceGroupService } from '../../../../services/service-group.service'
 import { ServiceListComponent } from '../service/service-list/service-list.component';
 import { ServiceGroupInfoComponent } from './service-group-info/service-group-info.component';
 import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { ServiceCatalog } from '../../../../models/service-catalog.model';
 
 @Component({
   selector: 'app-service-group',
@@ -24,6 +25,7 @@ export class ServiceGroupComponent implements OnInit {
   notification = inject(NotificationService);
   matDialog = inject(MatDialog);
 
+  serviceCatalog!: ServiceCatalog;
   serviceCatalogId: string = '';
   serviceGroups: ServiceGroup[] = [];
   selectedServiceGroupId: string = '';
@@ -38,6 +40,7 @@ export class ServiceGroupComponent implements OnInit {
   readonly panelOpenState = signal(false);
 
   public ngOnInit(): void {
+    this.serviceCatalog = history?.state?.serviceCatalog ?? null;
     this.route.params.subscribe((params: any) => {
       if (params?.id) {
         this.serviceCatalogId = params?.id;

@@ -40,7 +40,12 @@ export class ServiceCatalogComponent implements OnInit {
   }
 
   onDetails(id: string) {
-    this.router.navigateByUrl(`/admin/service-group/${id}`);
+    const selectedSC = this.serviceCatalogs.find((sc) => sc.id === id);
+    this.router.navigate(['/admin/service-group', id], {
+      state: {
+        serviceCatalog: selectedSC,
+      },
+    });
   }
 
   onDelete(id: string, event: any) {
@@ -98,7 +103,7 @@ export class ServiceCatalogComponent implements OnInit {
     });
   }
 
-  public drop(event: any) {
+  public async drop(event: any) {
     moveItemInArray(
       this.serviceCatalogs,
       event.previousIndex,
@@ -108,9 +113,9 @@ export class ServiceCatalogComponent implements OnInit {
       ...sc,
       sortOrder: index,
     }));
-    this.serviceCatalogs.forEach(async (sc) => {
-      await this.serviceCatalogService.update(sc);
-    });
+    await Promise.all(
+      this.serviceCatalogs.map((sc) => this.serviceCatalogService.update(sc))
+    );
     this.notification.showSaved();
   }
 }

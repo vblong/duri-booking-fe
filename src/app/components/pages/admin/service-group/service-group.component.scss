@@ -5,12 +5,19 @@
     justify-content: space-between;
 
     .left {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      .label {
+        display: inline-block;
+      }
       button {
         margin-left: 5px;
       }
     }
     .right {
       display: flex;
+      align-items: center;
       gap: 5px;
     }
   }

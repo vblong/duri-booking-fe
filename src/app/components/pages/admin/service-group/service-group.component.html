@@ -8,7 +8,11 @@
         <mat-icon>add</mat-icon> New service group
       </button>
     </div>
-    <div class="right"></div>
+    <div class="right">
+      @if(serviceCatalog){
+      <div class="label">{{ serviceCatalog.name }}</div>
+      }
+    </div>
   </div>
   <div class="content">
     <div

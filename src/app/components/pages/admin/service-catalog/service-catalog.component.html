@@ -1,5 +1,5 @@
 <div class="container" cdkDropList (cdkDropListDropped)="drop($event)">
-  <button mat-button (click)="onCreate()">+ New service catalog</button>
+  <button mat-stroked-button (click)="onCreate()">+ New service catalog</button>
   @for(sc of serviceCatalogs; track sc.id) {
   <div
     class="service-catalog"

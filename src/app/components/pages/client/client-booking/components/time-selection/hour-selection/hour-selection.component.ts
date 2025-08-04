@@ -1,12 +1,4 @@
-import {
-  Component,
-  effect,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 

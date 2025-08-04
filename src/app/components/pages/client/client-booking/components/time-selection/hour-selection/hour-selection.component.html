@@ -3,13 +3,13 @@
     <mat-spinner></mat-spinner>
   </ng-container>
   <h3 *ngIf="hours.length === 0 && !loading">Ausgebucht</h3>
-  <ng-container *ngIf="hours.length > 0">
-    <ng-container *ngFor="let option of hours">
-      <mat-checkbox
-        [checked]="option.selected"
-        (click)="onTimeSelected(option.time)"
-        >{{ option.time }}</mat-checkbox
-      >
-    </ng-container>
-  </ng-container>
+  @if(hours.length) { @for(option of hours; track $index) {
+  <mat-checkbox
+    class="item"
+    [checked]="option.selected"
+    (click)="onTimeSelected(option.time)"
+    (keypress)="onTimeSelected(option.time)"
+    >{{ option.time }}</mat-checkbox
+  >
+  } }
 </div>

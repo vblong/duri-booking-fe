@@ -10,6 +10,7 @@ import { ServiceListComponent } from '../service/service-list/service-list.compo
 import { ServiceGroupInfoComponent } from './service-group-info/service-group-info.component';
 import { moveItemInArray } from '@angular/cdk/drag-drop';
 import { ServiceCatalog } from '../../../../models/service-catalog.model';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 
 @Component({
   selector: 'app-service-group',
@@ -82,5 +83,26 @@ export class ServiceGroupComponent implements OnInit {
       await this.serviceGroupService.update(sc.id, sc);
     });
     this.notification.showSaved();
+  }
+
+  onDelete(id: string) {
+    const d = this.matDialog.open(ConfirmationDialogComponent, {
+      data: {
+        title: 'Delete service group',
+        description:
+          'All services will be deleted, this action cannot be undone. Are you sure you want to delete? ',
+      },
+    });
+    d.afterClosed().subscribe(async (result) => {
+      if (result) {
+        try {
+          await this.serviceGroupService.delete(id);
+          this.notification.showDeleted();
+          this.loadServiceGroups();
+        } catch (err) {
+          this.notification.showHttpErrorResponse(err);
+        }
+      }
+    });
   }
 }

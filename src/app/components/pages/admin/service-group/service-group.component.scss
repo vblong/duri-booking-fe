@@ -44,6 +44,9 @@
         &:hover {
           color: var(--duri-secondary);
           background-color: var(--duri-primary);
+          button {
+            background-color: white;
+          }
         }
         &:hover {
           cursor: pointer;

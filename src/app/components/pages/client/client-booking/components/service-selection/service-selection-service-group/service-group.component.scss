@@ -10,3 +10,17 @@
     }
   }
 }
+
+h2 {
+  margin-bottom: 0px;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.excrpt-description {
+  font-size: smaller;
+  &:hover {
+    cursor: pointer;
+  }
+}

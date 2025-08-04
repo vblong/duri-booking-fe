@@ -8,6 +8,9 @@ import {
 } from '../../../../../../../models/client-service.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ServiceSelectionServiceComponent } from '../service-selection-service/service.component';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmationDialogComponent } from '../../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { InformationDialogComponent } from '../../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
 
 @Component({
   selector: 'app-service-selection-service-group',
@@ -18,6 +21,7 @@ import { ServiceSelectionServiceComponent } from '../service-selection-service/s
 export class ServiceSelectionServiceGroupComponent {
   EXCERPT_LENGTH = 50;
   clientBookingStore = inject(ClientBookingStore);
+  matDialog = inject(MatDialog);
 
   @Input() serviceCatalog: ClientServiceCatalog | null = null;
   @Input() serviceGroup: ClientServiceGroup | null = null;
@@ -61,5 +65,21 @@ export class ServiceSelectionServiceGroupComponent {
     const sorted = this.serviceGroup.services.slice();
     sorted.sort((a, b) => a.sortOrder - b.sortOrder);
     return sorted;
+  }
+
+  get plainTextDescription() {
+    if (!this.serviceGroup?.description) return '';
+    const div = document.createElement('div');
+    div.innerHTML = this.serviceGroup.description;
+    return div.textContent || div.innerText || '';
+  }
+
+  onViewDescription() {
+    this.matDialog.open(InformationDialogComponent, {
+      data: {
+        title: this.serviceGroup?.name,
+        description: this.serviceGroup?.description,
+      },
+    });
   }
 }

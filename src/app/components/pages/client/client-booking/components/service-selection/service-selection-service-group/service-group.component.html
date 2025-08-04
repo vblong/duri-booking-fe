@@ -8,7 +8,16 @@
       alt="service-group-img"
     />
     }
-    <h2>{{ serviceGroup.name }}</h2>
+    <h2 (click)="onViewDescription()" (keypress)="onViewDescription()">
+      {{ serviceGroup.name }}
+    </h2>
+    <div
+      (click)="onViewDescription()"
+      (keypress)="onViewDescription()"
+      class="excrpt-description excerpt"
+    >
+      {{ plainTextDescription }}
+    </div>
   </div>
   @for(service of sortedServices; track $index) {
   <app-service-selection-service

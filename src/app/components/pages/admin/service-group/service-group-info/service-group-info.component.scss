@@ -1,42 +1,31 @@
 .service-group-details {
+  margin-top: 10px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   margin-bottom: 5px;
+  gap: 10px;
   .description {
     width: 80%;
   }
   .image {
-    width: 20%;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 5px;
     img {
-      height: 200px;
+      width: 100%;
+      max-height: 100px;
+      border-radius: 25px;
+      object-fit: cover;
     }
   }
 }
 .action-buttons {
   display: flex;
-  gap: 10px;
+  justify-content: space-between;
 }
 
-[id^="content-"].collapsed {
-  max-height: 100px; /* Adjust height */
-  overflow: hidden;
-  position: relative;
-}
-
-[id^="content-"].collapsed::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 30px;
-  width: 100%;
-}
-
-[id^="collapsed-button-"] {
-  margin-top: 5px;
+.preview {
+  word-wrap: break-word;
 }

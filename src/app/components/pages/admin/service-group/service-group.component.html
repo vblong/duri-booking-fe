@@ -1,18 +1,14 @@
 <div class="container">
   <div class="tools">
     <div class="left">
-      <button mat-button (click)="location.back()">
+      <button mat-stroked-button (click)="location.back()">
         <mat-icon>arrow_back</mat-icon>Back
       </button>
-      <button mat-stroked-button (click)="onCreate()">
-        <mat-icon>add</mat-icon> New service group
-      </button>
-    </div>
-    <div class="right">
       @if(serviceCatalog){
-      <div class="label">{{ serviceCatalog.name }}</div>
+      <h3>{{ serviceCatalog.name }}</h3>
       }
     </div>
+    <div class="right"></div>
   </div>
   <div class="content">
     <div
@@ -28,24 +24,33 @@
         (click)="selectedServiceGroupId = sg.id"
         (keypress)="selectedServiceGroupId = sg.id"
       >
-        {{ sg.name }}
+        <div class="name">{{ sg.name }}</div>
+        <div class="delete-button">
+          <button mat-icon-button (click)="onDelete(sg.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
       </div>
       }
       <h4>Click and hold to reorder</h4>
+      <button mat-stroked-button (click)="onCreate()">
+        <mat-icon>add</mat-icon> New service group
+      </button>
     </div>
     @if(selectedServiceGroup) {
     <div class="service-group">
       <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+        <mat-tab label="Info">
+          <app-service-group-info
+            [serviceGroupId]="selectedServiceGroupId"
+            [serviceGroup]="selectedServiceGroup"
+            [serviceCatalogId]="serviceCatalogId"
+          ></app-service-group-info>
+        </mat-tab>
         <mat-tab label="Services">
           <app-admin-service-list
             [serviceGroupId]="selectedServiceGroupId"
           ></app-admin-service-list>
-        </mat-tab>
-        <mat-tab label="Info">
-          <app-service-group-info
-            [serviceGroup]="selectedServiceGroup"
-            [serviceCatalogId]="serviceCatalogId"
-          ></app-service-group-info>
         </mat-tab>
       </mat-tab-group>
     </div>

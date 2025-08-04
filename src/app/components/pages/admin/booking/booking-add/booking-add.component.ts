@@ -5,7 +5,6 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
 import {
   AbstractControl,
   FormControl,
@@ -15,28 +14,27 @@ import {
   Validators,
 } from '@angular/forms';
 import {
-  MAT_DATE_FORMATS,
   MAT_DATE_LOCALE,
-  MatDateFormats,
   provideNativeDateAdapter,
 } from '@angular/material/core';
-import { StudioStore } from '../../../../../services/studio.store';
-import { User } from '../../../../../models/user.model';
-import { StudioService } from '../../../../../services/studio.service';
-import { ServiceCatalogService } from '../../../../../services/service-catalog.service';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AppModule } from '../../../../../app.module';
+import { formatDate } from '../../../../../helper/datetime.helper';
+import { BookingType } from '../../../../../models/booking-type.model';
 import { ServiceCatalog } from '../../../../../models/service-catalog.model';
+import { ServiceExtra } from '../../../../../models/service-extra.model';
 import { ServiceGroup } from '../../../../../models/service-group.model';
 import { Service } from '../../../../../models/service.model';
-import { ServiceExtra } from '../../../../../models/service-extra.model';
-import { ServiceGroupService } from '../../../../../services/service-group.service';
-import { ServiceService } from '../../../../../services/service.service';
-import { ServiceExtraService } from '../../../../../services/service-extra.service';
+import { User } from '../../../../../models/user.model';
+import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { BookingType } from '../../../../../models/booking-type.model';
-import { formatDate } from '../../../../../helper/datetime.helper';
-import { BookingTypeService } from '../../../../../services/booking-type.service';
+import { ServiceCatalogService } from '../../../../../services/service-catalog.service';
+import { ServiceExtraService } from '../../../../../services/service-extra.service';
+import { ServiceGroupService } from '../../../../../services/service-group.service';
+import { ServiceService } from '../../../../../services/service.service';
+import { StudioService } from '../../../../../services/studio.service';
+import { StudioStore } from '../../../../../services/studio.store';
 
 @Component({
   selector: 'app-booking-add',

@@ -28,9 +28,9 @@ export class ServiceSelectionServiceComponent {
   matBottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
 
-  get serviceGroupImage() {
-    if (this.serviceGroup?.image) {
-      return `${environment.apiUrl}uploads/${this.serviceGroup.image}`;
+  get serviceImage() {
+    if (this.service?.image) {
+      return `${environment.apiUrl}uploads/${this.service.image}`;
     }
     return Constants.PLACEHOLDER_IMAGE_URL;
   }

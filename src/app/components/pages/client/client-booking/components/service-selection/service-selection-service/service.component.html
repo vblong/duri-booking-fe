@@ -1,14 +1,19 @@
 @if(service) {
 <div class="container">
   <div class="left">
-    <h5>{{ service.name }}</h5>
-    <div class="info">
-      <h5>
-        {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-        {{ service.durationInMinutes | timeFormatPipe : true }}
-      </h5>
+    <div class="image">
+      <img alt="avatar" class="service-image" [src]="serviceImage" />
     </div>
-    <span class="description excerpt">{{ service.description }}</span>
+    <div class="info-text">
+      <h5>{{ service.name }}</h5>
+      <div class="info">
+        <h5>
+          {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+          {{ service.durationInMinutes | timeFormatPipe : true }}
+        </h5>
+      </div>
+      <span class="description excerpt">{{ service.description }}</span>
+    </div>
   </div>
   <div class="right">
     @if(service.selected) { @if(service.serviceExtras?.length) {

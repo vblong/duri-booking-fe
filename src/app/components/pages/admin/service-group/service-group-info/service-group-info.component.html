@@ -26,9 +26,16 @@
       </div>
 
       <div class="form-group col-12">
-        <mat-label>Edit description</mat-label>
         @if(!previewMode){
-        <quill-editor formControlName="description"></quill-editor>} @else {
+        <div class="description-label">
+          <mat-label>Edit description</mat-label>
+        </div>
+        <quill-editor formControlName="description"></quill-editor>
+
+        } @else {
+        <div class="description-label">
+          <mat-label>Preview description</mat-label>
+        </div>
         <div class="preview" [innerHTML]="form.get('description')?.value"></div>
         }
       </div>

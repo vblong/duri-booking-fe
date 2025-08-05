@@ -5,6 +5,7 @@ import { BookingTypeService } from '../../../services/booking-type.service';
 import { StudioStore } from '../../../services/studio.store';
 import { SystemStore } from '../../../services/system.store';
 import { BasePageComponent } from '../../ui/base-page/base-page.component';
+import { DeviceService } from '../../../services/device.service';
 
 @Component({
   selector: 'app-admin',
@@ -17,6 +18,7 @@ export class AdminComponent implements AfterViewInit {
   studioStore = inject(StudioStore);
   bookingTypeService = inject(BookingTypeService);
   router = inject(Router);
+  deviceService = inject(DeviceService);
 
   constructor() {
     effect(() => {
@@ -26,6 +28,8 @@ export class AdminComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.systemStore.setSidebarOpen(true);
+    this.deviceService.isMobile$.subscribe((isMobile) => {
+      this.systemStore.setSidebarOpen(!isMobile);
+    });
   }
 }

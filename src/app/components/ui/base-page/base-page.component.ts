@@ -1,10 +1,13 @@
-import { Component, effect, inject, ViewChild } from '@angular/core';
+import { Component, effect, inject, OnInit, ViewChild } from '@angular/core';
 import { HeaderComponent } from '../header/header.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 import { AppModule } from '../../../app.module';
 import { SystemStore } from '../../../services/system.store';
 import { MatDrawer } from '@angular/material/sidenav';
 import { AuthService } from '../../../services/auth.service';
+import { DeviceService } from '../../../services/device.service';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-base-page',
@@ -12,11 +15,15 @@ import { AuthService } from '../../../services/auth.service';
   templateUrl: './base-page.component.html',
   styleUrl: './base-page.component.scss',
 })
-export class BasePageComponent {
+export class BasePageComponent implements OnInit {
   systemStore = inject(SystemStore);
   authService = inject(AuthService);
+  deviceService = inject(DeviceService);
+  router = inject(Router);
 
   @ViewChild('drawer', { static: true }) drawer!: MatDrawer;
+
+  isMobile = this.deviceService.isMobile$;
 
   constructor() {
     effect(() => {
@@ -25,5 +32,18 @@ export class BasePageComponent {
         sideBarOpen ? this.drawer.open() : this.drawer.close();
       }
     });
+  }
+
+  public ngOnInit(): void {
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        switchMap(() => this.deviceService.isMobile$)
+      )
+      .subscribe((isMobile) => {
+        if (isMobile && this.drawer.opened) {
+          this.systemStore.setSidebarOpen(false);
+        }
+      });
   }
 }

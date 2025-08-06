@@ -2,9 +2,14 @@
 <div class="container">
   <div class="left">
     <div class="image">
-      <img alt="avatar" class="service-image" [src]="serviceImage" />
+      @if(service.image){
+      <img alt="avatar" class="service-image" [src]="serviceImage" />}
     </div>
-    <div class="info-text">
+    <div
+      class="info-text"
+      (keypress)="onViewDescription()"
+      (click)="onViewDescription()"
+    >
       <h5>{{ service.name }}</h5>
       <div class="info">
         <h5>

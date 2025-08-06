@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AppModule } from '../../../../../app.module';
+import { getImageURLByFilename } from '../../../../../helper/file.helper';
 
 @Component({
   selector: 'app-information-dialog',
@@ -11,6 +12,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class InformationDialogComponent {
   dialogData = inject(MAT_DIALOG_DATA);
   dialogRef = inject(MatDialogRef<InformationDialogComponent>);
+
+  get imageUrl() {
+    return getImageURLByFilename(this.dialogData.image);
+  }
 
   onClose(result: boolean) {
     this.dialogRef.close(result);

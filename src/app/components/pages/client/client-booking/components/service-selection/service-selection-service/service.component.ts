@@ -12,6 +12,8 @@ import {
 import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ServiceSelectionServiceExtraComponent } from '../service-selection-service-extra/service-selection-service-extra.component';
+import { InformationDialogComponent } from '../../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-service-selection-service',
@@ -27,6 +29,7 @@ export class ServiceSelectionServiceComponent {
 
   matBottomSheet = inject(MatBottomSheet);
   clientBookingStore = inject(ClientBookingStore);
+  matDialog = inject(MatDialog);
 
   get serviceImage() {
     if (this.service?.image) {
@@ -114,5 +117,16 @@ export class ServiceSelectionServiceComponent {
       [],
       false
     );
+  }
+
+  onViewDescription() {
+    if (this.service?.description?.length)
+      this.matDialog.open(InformationDialogComponent, {
+        data: {
+          title: this.service?.name,
+          description: this.service?.description,
+          image: this.service?.image,
+        },
+      });
   }
 }

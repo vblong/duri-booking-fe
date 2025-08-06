@@ -79,6 +79,7 @@ export class ServiceSelectionServiceGroupComponent {
       data: {
         title: this.serviceGroup?.name,
         description: this.serviceGroup?.description,
+        image: this.serviceGroup?.image,
       },
     });
   }

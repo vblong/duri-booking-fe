@@ -1,5 +1,8 @@
 <h2 mat-dialog-title>{{ dialogData?.title }}</h2>
 <mat-dialog-content>
+  @if(dialogData?.image) {
+  <img class="image" [src]="imageUrl" alt="service-group" />
+  }
   <div class="description" [innerHTML]="dialogData?.description"></div>
 </mat-dialog-content>
 <mat-dialog-actions>

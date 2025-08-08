@@ -8,6 +8,7 @@
     align-items: center;
     gap: 10px;
     flex: 4;
+
     .image {
       .service-image {
         width: 50px;
@@ -17,6 +18,9 @@
       }
     }
     .info-text {
+      &:hover {
+        cursor: pointer;
+      }
       .info {
         display: flex;
       }

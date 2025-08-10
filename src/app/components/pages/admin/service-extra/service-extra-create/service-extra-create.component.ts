@@ -44,7 +44,7 @@ export class ServiceExtraCreateComponent implements OnInit {
     this.form = new FormGroup({
       name: new FormControl('', Validators.required),
       description: new FormControl(''),
-      price: new FormControl(1, [Validators.required, Validators.min(1)]),
+      price: new FormControl(0, [Validators.required, Validators.min(1)]),
       durationInMinutes: new FormControl(10, [Validators.required]),
       sortOrder: new FormControl(0),
       serviceId: new FormControl(this.serviceId),

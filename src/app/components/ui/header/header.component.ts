@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
@@ -14,6 +14,8 @@ export class HeaderComponent implements OnInit {
   authService = inject(AuthService);
   router = inject(Router);
   systemStore = inject(SystemStore);
+
+  @Input() haveSidebarToggle: boolean = true;
 
   welcomeText = '';
   ngOnInit(): void {
@@ -33,5 +35,9 @@ export class HeaderComponent implements OnInit {
 
   onToggleSidebar() {
     this.systemStore.setSidebarOpen(!this.systemStore.sideBarOpen());
+  }
+
+  onGotoSettings() {
+    this.router.navigate(['/settings']);
   }
 }

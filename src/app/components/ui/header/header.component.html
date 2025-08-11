@@ -1,6 +1,7 @@
 <div class="header-bar">
   <div class="left-buttons">
-    @if (['admin', 'manager'].includes((authService.user$ | async)?.role)) {
+    @if (['admin', 'manager'].includes((authService.user$ | async)?.role) &&
+    haveSidebarToggle) {
     <button mat-icon-button (click)="onToggleSidebar()">
       <mat-icon class="icon">menu</mat-icon>
     </button>
@@ -26,8 +27,16 @@
     >
       <mat-icon class="icon">dashboard</mat-icon>
     </button>
+    } @if(['admin', 'manager'].includes((authService.user$ | async).role)) {
+    <button
+      mat-icon-button
+      class="button-icon"
+      matTooltip="Setting"
+      (click)="onGotoSettings()"
+    >
+      <mat-icon class="icon">settings</mat-icon>
+    </button>
     }
-
     <button
       mat-icon-button
       class="button-icon"

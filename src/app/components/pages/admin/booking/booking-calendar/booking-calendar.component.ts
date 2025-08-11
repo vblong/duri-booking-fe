@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   inject,
@@ -45,6 +46,7 @@ export class BookingCalendarComponent implements AfterViewInit {
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
   private readonly bookingTypeStore = inject(BookingTypeStore);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   calendarApp: any;
   allBookingTypes: BookingType[] = [];

@@ -1,9 +1,10 @@
 <div class="container">
-  <app-header></app-header>
+  <app-header [haveSidebarToggle]="haveSideBar"></app-header>
   <div class="body">
     <mat-drawer-container class="drawer-container" autosize>
       <mat-drawer #drawer class="drawer-sidenav" mode="side">
-        <app-toolbar></app-toolbar>
+        @if(haveSideBar) {
+        <app-toolbar></app-toolbar> }
       </mat-drawer>
 
       <div class="drawer-sidenav-content">

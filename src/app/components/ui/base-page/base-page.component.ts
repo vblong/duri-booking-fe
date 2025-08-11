@@ -1,4 +1,11 @@
-import { Component, effect, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { HeaderComponent } from '../header/header.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 import { AppModule } from '../../../app.module';
@@ -22,6 +29,8 @@ export class BasePageComponent implements OnInit {
   router = inject(Router);
 
   @ViewChild('drawer', { static: true }) drawer!: MatDrawer;
+
+  @Input({ required: true }) haveSideBar!: boolean;
 
   isMobile = this.deviceService.isMobile$;
 

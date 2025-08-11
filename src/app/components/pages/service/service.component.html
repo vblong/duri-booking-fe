@@ -1,4 +1,4 @@
-<app-base-page>
+<app-base-page [haveSideBar]="false">
   <button mat-stroked-button (click)="onCreateDialog()">+ New category</button>
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
     <!--- Note that these columns can be defined in any order.

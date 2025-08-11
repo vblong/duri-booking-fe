@@ -16,7 +16,11 @@
     <div class="form-grid form row drag-item" cdkDrag>
       @for(col of displayedColumns; track $index) {
 
-      <div class="form-group" [class]="'col-' + col.span">
+      <div
+        class="form-group"
+        [class]="'col-' + col.span"
+        [class.action-cell]="col.property === 'actions'"
+      >
         @switch (col.property) { @case('name') {
         {{ s.name }}
         } @case('image') {
@@ -64,11 +68,12 @@
         </button>
         } @else {
         <button
-          mat-icon-button
+          mat-button
           [matTooltip]="'Service extras'"
           (click)="selectedServiceId = s.id"
         >
           <mat-icon>keyboard_arrow_down</mat-icon>
+          Extras
         </button>
         } } }
       </div>

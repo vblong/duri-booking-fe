@@ -1,1 +1,31 @@
-<p>payment-setting works!</p>
+<div class="container">
+  <div class="toolbar">
+    <div class="left"></div>
+
+    <div class="right">
+      <mat-form-field appearance="outline">
+        <mat-label>Select payment type</mat-label>
+        <mat-select [formControl]="selectedPaymentTypeId">
+          @for (pt of paymentTypes; track pt.id) {
+          <mat-option [value]="pt.id">{{ pt.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-icon-button (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+      </button>
+      @if(selectedPaymentTypeId.value > -1) {
+      <button mat-icon-button (click)="onEdit()">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button (click)="onDelete()">
+        <mat-icon>delete</mat-icon>
+      </button>
+      }
+    </div>
+  </div>
+
+  <div class="metadata-list">
+    <app-metadata-list [paymentType]="selectedPaymentType"></app-metadata-list>
+  </div>
+</div>

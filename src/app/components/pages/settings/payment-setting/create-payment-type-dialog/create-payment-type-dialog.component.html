@@ -1,0 +1,17 @@
+<h1 mat-dialog-title>
+  @if(editMode) { Save payment type } @else { Create payment type }
+</h1>
+<mat-dialog-content>
+  <form (ngSubmit)="onCreate()">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput type="string" [formControl]="name" />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-flat-button [disabled]="name.invalid" (click)="onCreate()">
+    @if(editMode) { Save } @else { Create }
+  </button>
+</mat-dialog-actions>

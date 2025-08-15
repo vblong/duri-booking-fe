@@ -4,18 +4,12 @@ import { Router } from '@angular/router';
 import { AppModule } from '../../../app.module';
 import { Studio } from '../../../models/studio.model';
 import { StudioStore } from '../../../services/studio.store';
-
-export interface NavigationItem {
-  label: string;
-  icon: string;
-  iconType: 'material' | 'custom';
-  link: string;
-  active: boolean;
-}
+import { NavigationItem } from '../../../models/navigation-item.model';
+import { VerticalNavigationComponent } from '../vertical-navigation/vertical-navigation.component';
 
 @Component({
   selector: 'app-toolbar',
-  imports: [AppModule],
+  imports: [AppModule, VerticalNavigationComponent],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss',
 })

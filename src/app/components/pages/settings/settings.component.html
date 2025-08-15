@@ -1,10 +1,18 @@
 <app-base-page [haveSideBar]="false">
   <div class="settings">
-    <mat-tab-group mat-align-tabs="center">
-      <mat-tab label="Payment settings">
-        <app-payment-setting></app-payment-setting>
-      </mat-tab>
-      <mat-tab label="User setting"> tba </mat-tab>
-    </mat-tab-group>
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      @for (link of links; track link) {
+      <a
+        mat-tab-link
+        [routerLink]="'/settings/' + link.link"
+        (click)="activeLink = link"
+        [active]="activeLink == link"
+      >
+        {{ link.label }}
+      </a>
+      }
+    </nav>
+    <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+    <router-outlet></router-outlet>
   </div>
 </app-base-page>

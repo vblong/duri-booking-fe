@@ -1,0 +1,13 @@
+<button mat-button (click)="goBack()">
+  <mat-icon>arrow_left</mat-icon>Back
+</button>
+
+<mat-drawer-container class="container" autosize>
+  <mat-drawer #drawer class="sidenav" mode="side" [opened]="true">
+    <app-vertical-navigation [navItems]="navItems"></app-vertical-navigation>
+  </mat-drawer>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</mat-drawer-container>

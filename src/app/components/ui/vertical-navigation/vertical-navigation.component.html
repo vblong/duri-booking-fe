@@ -1,0 +1,16 @@
+@for(item of navItems; track $index) {
+<a
+  class="nav-item-container"
+  [routerLink]="item.link"
+  routerLinkActive="active-link"
+  [routerLinkActiveOptions]="{ exact: true }"
+>
+  @if(item.iconType === 'material') {
+  <mat-icon class="item-icon">{{ item.icon }}</mat-icon>
+  } @else {
+  <mat-icon class="item-icon" [svgIcon]="item.icon"></mat-icon>
+  }
+
+  <p class="item-label">{{ item.label }}</p>
+</a>
+}

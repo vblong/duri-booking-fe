@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="form-grid form row-header">
+    @for(col of displayedColumns; track $index) {
+    <div class="form-group label" [class]="'col-' + col.span">
+      {{ col.columnLabel }}
+    </div>
+    }
+  </div>
+
+  @for(pt of paymentTypes; track pt.id) {
+  <div class="form-grid form row drag-item" cdkDrag>
+    @for(col of displayedColumns; track $index) {
+    <div class="form-group" [class]="'col-' + col.span">
+      @switch (col.property) { @case('name') {
+      {{ pt.name }}
+      } @case('active') {
+      <mat-slide-toggle
+        [checked]="paymentTypeActivated(pt)"
+        (change)="onPaymentTypeToggled(pt)"
+      ></mat-slide-toggle>
+      }}
+    </div>
+    }
+  </div>
+  }
+</div>

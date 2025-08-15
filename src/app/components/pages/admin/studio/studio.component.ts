@@ -7,6 +7,7 @@ import { StudioService } from '../../../../services/studio.service';
 import { BasicSettingsComponent } from './basic-settings/basic-settings.component';
 import { BookingSettingsComponent } from './booking-settings/booking-settings.component';
 import { ThemeSettingsComponent } from './theme-settings/theme-settings.component';
+import { ManagerPaymentSettingsComponent } from './manager-payment-settings/manager-payment-settings.component';
 
 @Component({
   selector: 'app-studio',
@@ -15,6 +16,7 @@ import { ThemeSettingsComponent } from './theme-settings/theme-settings.componen
     BasicSettingsComponent,
     ThemeSettingsComponent,
     BookingSettingsComponent,
+    ManagerPaymentSettingsComponent,
   ],
   templateUrl: './studio.component.html',
   styleUrl: './studio.component.scss',

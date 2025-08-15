@@ -17,6 +17,12 @@ import { ServiceGroupCreateEditComponent } from './components/pages/admin/servic
 import { ServiceDetailsComponent } from './components/pages/admin/service/service-details/service-details.component';
 import { SettingsComponent } from './components/pages/settings/settings.component';
 import { AdminGuard } from './guards/admin.guard';
+import { StudioDetailsComponent } from './components/pages/settings/studio-management/studio-details/studio-details.component';
+import { StudioManagementComponent } from './components/pages/settings/studio-management/studio-management.component';
+import { StudioListComponent } from './components/pages/settings/studio-management/studio-list/studio-list.component';
+import { PaymentSettingComponent } from './components/pages/settings/payment-setting/payment-setting.component';
+import { StudioInfoComponent } from './components/pages/settings/studio-management-studio-details/studio-info/studio-info.component';
+import { StudioPaymentMethodsComponent } from './components/pages/settings/studio-management-studio-details/studio-payment-methods/studio-payment-methods.component';
 
 export const routes: Routes = [
   {
@@ -62,6 +68,34 @@ export const routes: Routes = [
     path: 'settings',
     component: SettingsComponent,
     canActivate: [AdminGuard],
+    children: [
+      {
+        path: 'studio',
+        component: StudioManagementComponent,
+        children: [
+          { path: '', component: StudioListComponent },
+          {
+            path: ':id',
+            component: StudioDetailsComponent,
+            children: [
+              { path: '', redirectTo: 'info', pathMatch: 'prefix' },
+              {
+                path: 'info',
+                component: StudioInfoComponent,
+              },
+              {
+                path: 'payment-methods',
+                component: StudioPaymentMethodsComponent,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: 'payment',
+        component: PaymentSettingComponent,
+      },
+    ],
   },
   {
     path: 'booking',

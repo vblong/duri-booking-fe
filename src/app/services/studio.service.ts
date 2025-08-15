@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Studio } from '../models/studio.model';
-import { firstValueFrom, map, tap } from 'rxjs';
+import { firstValueFrom, lastValueFrom, map, tap } from 'rxjs';
 import { StudioStore } from './studio.store';
 import { User } from '../models/user.model';
 
@@ -9,6 +9,16 @@ import { User } from '../models/user.model';
 export class StudioService {
   http = inject(HttpClient);
   studioStore = inject(StudioStore);
+
+  getAll() {
+    return lastValueFrom(
+      this.http.get<Studio[]>('studio-all').pipe(
+        tap((studios: Studio[]) => {
+          this.studioStore.setStudios(studios);
+        })
+      )
+    );
+  }
 
   getMyStudios() {
     return this.http.get<Studio[]>('studio').pipe(

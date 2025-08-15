@@ -1,0 +1,30 @@
+<div class="form-grid form row-header">
+  @for(col of displayedColumns; track $index) {
+  <div class="form-group label" [class]="'col-' + col.span">
+    {{ col.columnLabel }}
+  </div>
+  }
+</div>
+
+<div class="drag-list">
+  @for(studio of studios; track studio.id) {
+  <div
+    class="form-grid form row"
+    (click)="onDetails(studio)"
+    (keypress)="onDetails(studio)"
+  >
+    @for(col of displayedColumns; track $index) {
+    <div class="form-group" [class]="'col-' + col.span">
+      @switch (col.property) { @case('name') {
+      {{ studio.name }}
+      } @case('email') {
+      {{ studio.email }}
+      } @case('street') {
+      {{ studio.street }} {{ studio.streetNumber }} {{ studio.postalCode }}
+      {{ studio.city }}
+      } }
+    </div>
+    }
+  </div>
+  }
+</div>

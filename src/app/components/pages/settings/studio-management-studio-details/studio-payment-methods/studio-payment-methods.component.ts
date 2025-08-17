@@ -57,11 +57,9 @@ export class StudioPaymentMethodsComponent implements OnInit {
 
   private async loadStudio() {
     this.studioId = this.route.parent?.snapshot?.params?.['id'];
-    console.log('got the id?', this.studioId);
     if (!this.studioId) this.notification.showWarnResponse("Can't load studio");
     else {
       this.studio = await this.studioService.getStudioById(this.studioId);
-      console.log('now i got ti', this.studio);
     }
   }
 
@@ -69,7 +67,6 @@ export class StudioPaymentMethodsComponent implements OnInit {
     this.paymentStudios = await this.paymentStudioService.getByStudioId(
       this.studioId
     );
-    console.log('got all assien', this.paymentStudios);
   }
 
   private async loadPaymentTypes() {

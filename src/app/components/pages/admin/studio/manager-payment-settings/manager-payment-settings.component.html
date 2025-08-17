@@ -1,1 +1,56 @@
-<p>payment-settings works!</p>
+<div class="toolbar">
+  <mat-form-field appearance="outline">
+    <mat-label>Payment method</mat-label>
+    <mat-select [formControl]="selectedPaymentTypeId">
+      @for(pt of paymentTypes; track pt.id) {
+      <mat-option [value]="pt.id">{{ pt.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+@if(paymentTypes.length === forms.length) { @for(pt of paymentTypes; track
+$index) { @if(!selectedPaymentStudio?.enable && selectedPaymentTypeId.value ===
+pt.id) {
+<h5>
+  This payment method is not activated on your studio. Please contact support
+</h5>
+}
+<form
+  [formGroup]="forms[$index]"
+  [class.hidden]="
+    selectedPaymentTypeId.value !== pt.id || !selectedPaymentStudio?.enable
+  "
+>
+  @for(field of formsFields[$index]; track $index) {
+  <div class="form-group col-12">
+    @switch(field.dataType) { @case('STRING') {
+    <mat-form-field class="max-width" appearance="outline">
+      <mat-label>{{ field.name }}</mat-label>
+      <input matInput [formControlName]="field.fieldName" />
+    </mat-form-field>
+    } @case('BOOLEAN') {
+    <mat-slide-toggle [formControlName]="field.fieldName">
+      {{ field.name }}
+    </mat-slide-toggle>
+    } @default {
+    <mat-form-field class="max-width" appearance="outline">
+      <mat-label>{{ field.name }}</mat-label>
+      <input matInput [formControlName]="field.fieldName" />
+    </mat-form-field>
+    } }
+  </div>
+  }
+</form>
+} } @if(selectedPaymentTypeId.value ?? -1 > -1) {
+<div class="action-buttons">
+  @if(selectedForm) {
+  <button
+    [disabled]="!selectedForm.dirty || selectedForm.invalid"
+    mat-stroked-button
+    (click)="onSave()"
+  >
+    <mat-icon>save</mat-icon>Save</button
+  >}
+</div>
+}

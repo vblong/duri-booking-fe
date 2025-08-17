@@ -10,7 +10,7 @@ export class PaymentMetadataService {
   private readonly http = inject(HttpClient);
 
   getAll(): Promise<PaymentMetadata[]> {
-    return lastValueFrom(this.http.get<PaymentMetadata[]>(`payment-type`));
+    return lastValueFrom(this.http.get<PaymentMetadata[]>(`payment-metadata`));
   }
 
   create(input: any) {

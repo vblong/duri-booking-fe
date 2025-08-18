@@ -180,10 +180,13 @@ export class BookingCalendarComponent implements AfterViewInit {
           })
         )
       );
-
+      const title = serviceNames.length
+        ? serviceNames.join(',')
+        : this.allBookingTypes?.find((bt) => bt.id === booking.bookingTypeId)
+            ?.name;
       return {
         id: booking.id,
-        title: serviceNames.join(','),
+        title: title,
         start: xCalendarFormat(start),
         end: xCalendarFormat(end),
         description: 'description here',

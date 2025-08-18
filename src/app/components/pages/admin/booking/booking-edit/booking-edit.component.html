@@ -1,138 +1,145 @@
-@if(booking) {
-<div class="container">
-  <h3>Booking details</h3>
+<h3 mat-dialog-title>Booking details</h3>
+<mat-dialog-content>
+  @if(booking) {
+  <div class="container">
+    @if(isNormalBooking){
+    <div class="booking-info">
+      <div class="info-title">Change booking time</div>
+      <div class="booking-time-edit-wrapper">
+        @if(editMode) {
+        <form [formGroup]="form" class="form-grid form">
+          <div
+            class="form-group"
+            [class.col-6]="!(deviceService.isMobile$ | async)"
+            [class.col-12]="deviceService.isMobile$ | async"
+          >
+            <mat-form-field appearance="outline">
+              <mat-label>Choose a date</mat-label>
+              <input
+                matInput
+                [matDatepicker]="datePicker"
+                formControlName="date"
+              />
+              <mat-hint>MM/DD/YYYY</mat-hint>
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="datePicker"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #datePicker></mat-datepicker>
+            </mat-form-field>
+          </div>
 
-  @if(isNormalBooking){
-  <div class="booking-info">
-    <div class="info-title">Change booking time</div>
-    <div class="booking-time-edit-wrapper">
-      @if(editMode) {
-      <form [formGroup]="form" class="form-grid form">
-        <div class="form-group col-6">
-          <mat-form-field appearance="outline">
-            <mat-label>Choose a date</mat-label>
-            <input
-              matInput
-              [matDatepicker]="datePicker"
-              formControlName="date"
-            />
-            <mat-hint>MM/DD/YYYY</mat-hint>
-            <mat-datepicker-toggle
-              matIconSuffix
-              [for]="datePicker"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #datePicker></mat-datepicker>
-          </mat-form-field>
-        </div>
+          <div
+            class="form-group"
+            [class.col-6]="!(deviceService.isMobile$ | async)"
+            [class.col-12]="deviceService.isMobile$ | async"
+          >
+            <mat-form-field appearance="outline">
+              <mat-label>Pick a time</mat-label>
+              <input
+                matInput
+                [matTimepicker]="timePicker"
+                formControlName="time"
+                matTimepickerMin="10:00"
+                matTimepickerMax="18:30"
+              />
+              <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+              <mat-timepicker interval="15m" #timePicker />
+            </mat-form-field>
+          </div>
 
-        <div class="form-group col-6">
-          <mat-form-field appearance="outline">
-            <mat-label>Pick a time</mat-label>
-            <input
-              matInput
-              [matTimepicker]="timePicker"
-              formControlName="time"
-              matTimepickerMin="10:00"
-              matTimepickerMax="18:30"
-            />
-            <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-            <mat-timepicker interval="15m" #timePicker />
-          </mat-form-field>
-        </div>
-
-        <div class="form-group col-12">
-          <mat-checkbox formControlName="sendNotification">
-            Send email notification
-          </mat-checkbox>
-        </div>
-      </form>
-      } @else {
-      <h5>{{ booking?.bookingTime }}</h5>
-      }
-    </div>
-  </div>
-
-  <div class="booking-info">
-    <div class="info-title">Customer</div>
-    <span class="info-data">Name: {{ booking.customerName }}</span>
-    <span class="info-data">Phone: {{ booking.customerPhone }}</span>
-    <span class="info-data">Email: {{ booking.customerEmail }}</span>
-    <span class="info-data">
-      Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
-    </span>
-    <span class="info-data">Notes: {{ booking.customerNotes }}</span>
-  </div>
-  }
-
-  <div class="booking-info">
-    <div class="info-title">Employee</div>
-    <span class="info-data">Name: {{ booking.employee.name }}</span>
-    <span class="info-data">Email: {{ booking.employee.email }}</span>
-  </div>
-
-  @if(isNormalBooking){
-  <div class="booking-info">
-    <div class="info-title">Services</div>
-    @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
-    @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id ) {
-    @for(service of serviceGroup.services; track service.id) {
-    <span class="info-data list-item">
-      {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}{{ SYMBOL.EURO }}
-      {{ SYMBOL.DOT }}
-      {{ service.durationInMinutes | timeFormatPipe : true }}
-      @if(service.serviceExtras.length) {
-      <ul>
-        @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
-        <li class="info-data service-data">
-          <span>
-            + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
-            }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-            {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
-          </span>
-        </li>
+          <div class="form-group col-12">
+            <mat-checkbox formControlName="sendNotification">
+              Send email notification
+            </mat-checkbox>
+          </div>
+        </form>
+        } @else {
+        <h5>{{ booking?.bookingTime }}</h5>
         }
-      </ul>
-      }
-    </span>
-    } } }
-  </div>
-  }
+      </div>
+    </div>
 
-  <div class="booking-info">
-    <div class="info-title">Others</div>
-    <span class="info-data">Id: {{ booking.id }}</span>
-    <span class="info-data">Type: {{ bookingType.name }}</span>
-    <span class="info-data">Duration: {{ bookingDurationText }}</span>
-    <span
-      class="info-data"
-      [class.green]="booking.status === 'open'"
-      [class.red]="booking.status === 'cancel'"
-      >Status: {{ booking.status }}</span
-    >
-  </div>
+    <div class="booking-info">
+      <div class="info-title">Customer</div>
+      <span class="info-data">Name: {{ booking.customerName }}</span>
+      <span class="info-data">Phone: {{ booking.customerPhone }}</span>
+      <span class="info-data">Email: {{ booking.customerEmail }}</span>
+      <span class="info-data">
+        Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
+      </span>
+      <span class="info-data">Notes: {{ booking.customerNotes }}</span>
+    </div>
+    }
 
-  @if(editMode){
-  <mat-action-row class="action-buttons">
-    <div class="left">
-      @if(!isCancelled){
-      <button
-        class="action-button"
-        mat-flat-button
-        [disabled]="!form.dirty"
-        (click)="onSave()"
+    <div class="booking-info">
+      <div class="info-title">Employee</div>
+      <span class="info-data">Name: {{ booking.employee.name }}</span>
+      <span class="info-data">Email: {{ booking.employee.email }}</span>
+    </div>
+
+    @if(isNormalBooking){
+    <div class="booking-info">
+      <div class="info-title">Services</div>
+      @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
+      @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id )
+      { @for(service of serviceGroup.services; track service.id) {
+      <span class="info-data list-item">
+        {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}{{ SYMBOL.EURO }}
+        {{ SYMBOL.DOT }}
+        {{ service.durationInMinutes | timeFormatPipe : true }}
+        @if(service.serviceExtras.length) {
+        <ul>
+          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
+          <li class="info-data service-data">
+            <span>
+              + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
+              }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+            </span>
+          </li>
+          }
+        </ul>
+        }
+      </span>
+      } } }
+    </div>
+    }
+
+    <div class="booking-info">
+      <div class="info-title">Others</div>
+      <span class="info-data">Type: {{ bookingType.name }}</span>
+      <span class="info-data">Duration: {{ bookingDurationText }}</span>
+      <span
+        class="info-data"
+        [class.green]="booking.status === 'open'"
+        [class.red]="booking.status === 'cancel'"
+        >Status: {{ booking.status }}</span
       >
-        Save<mat-icon>save</mat-icon>
-      </button>
-      }
-      <button class="action-button" mat-button mat-dialog-close>Close</button>
     </div>
-    <div class="right">
-      @if(!isCancelled){
-      <button mat-button class="action-button" (click)="onCancelBooking()">
-        Cancel<mat-icon>delete</mat-icon></button
-      >}
-    </div>
-  </mat-action-row>
+  </div>
   }
-</div>
-}
+</mat-dialog-content>
+<mat-dialog-actions class="action-buttons">
+  @if(editMode){
+  <div class="left">
+    @if(!isCancelled){
+    <button
+      class="action-button"
+      mat-flat-button
+      [disabled]="!form.dirty"
+      (click)="onSave()"
+    >
+      Save<mat-icon>save</mat-icon>
+    </button>
+    }
+    <button class="action-button" mat-button mat-dialog-close>Close</button>
+  </div>
+  <div class="right">
+    @if(!isCancelled){
+    <button mat-button class="action-button" (click)="onCancelBooking()">
+      Cancel<mat-icon>delete</mat-icon></button
+    >}
+  </div>
+  }
+</mat-dialog-actions>

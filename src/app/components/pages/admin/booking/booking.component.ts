@@ -34,22 +34,11 @@ export class BookingComponent {
         editMode: true,
       },
       width: '80%',
-      height: 'auto',
+      height: '80%',
     });
 
     dialog.afterClosed().subscribe(() => {
       this.calendarComponent.reloadBookings();
-    });
-  }
-
-  onViewBooking(id: string) {
-    this.dialog.open(BookingEditComponent, {
-      data: {
-        bookingId: id,
-        editMode: false,
-      },
-      width: '80%',
-      height: 'auto',
     });
   }
 

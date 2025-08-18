@@ -14,6 +14,7 @@ import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { BookingType } from '../../../../../models/booking-type.model';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { DeviceService } from '../../../../../services/device.service';
 
 @Component({
   selector: 'app-booking-edit',
@@ -29,6 +30,7 @@ export class BookingEditComponent implements OnInit {
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);
   notification = inject(NotificationService);
+  deviceService = inject(DeviceService);
   fb = inject(FormBuilder);
   dialogRef = inject(DialogRef);
   dialog = inject(MatDialog);

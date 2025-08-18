@@ -172,17 +172,23 @@ export class BookingCalendarComponent implements AfterViewInit {
       }
       const isBookingInternal = booking.serviceCatalogs.length === 0;
       const calendarId = isBookingInternal ? 'block' : booking.status;
-      const title = isBookingInternal
-        ? this.allBookingTypes.find((bt) => bt.id === booking.bookingTypeId)
-            ?.name
-        : booking.customerName;
+      const serviceNames: any[] = [];
+      booking.serviceCatalogs?.forEach((sc: any) =>
+        sc?.serviceGroups?.forEach((sg: any) =>
+          sg?.services?.forEach((s: any) => {
+            serviceNames.push(s.name);
+          })
+        )
+      );
+
       return {
         id: booking.id,
-        title: title,
+        title: serviceNames.join(','),
         start: xCalendarFormat(start),
         end: xCalendarFormat(end),
         description: 'description here',
         calendarId: calendarId,
+        people: [booking?.customerName ?? ''],
       };
     });
   }

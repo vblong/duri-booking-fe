@@ -12,12 +12,17 @@
       {{ serviceGroup.name }}
     </h2>
     <div
+      #excerptDescription
       (click)="onViewDescription()"
       (keypress)="onViewDescription()"
       class="excrpt-description excerpt"
     >
       {{ plainTextDescription }}
     </div>
+    @if(isDescriptionTruncated){
+    <button mat-button #showDescriptionButton (click)="onViewDescription()">
+      Show more</button
+    >}
   </div>
   @for(service of sortedServices; track $index) {
   <app-service-selection-service

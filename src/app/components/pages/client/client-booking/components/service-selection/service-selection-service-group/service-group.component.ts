@@ -1,4 +1,13 @@
-import { Component, inject, Input } from '@angular/core';
+import {
+  AfterViewChecked,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  inject,
+  Input,
+  ViewChild,
+} from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { environment } from '../../../../../../../../environments/environment';
 import { AppModule } from '../../../../../../../app.module';
 import { Constants } from '../../../../../../../constants';
@@ -7,10 +16,8 @@ import {
   ClientServiceGroup,
 } from '../../../../../../../models/client-service.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { ServiceSelectionServiceComponent } from '../service-selection-service/service.component';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '../../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { InformationDialogComponent } from '../../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
+import { ServiceSelectionServiceComponent } from '../service-selection-service/service.component';
 
 @Component({
   selector: 'app-service-selection-service-group',
@@ -18,15 +25,20 @@ import { InformationDialogComponent } from '../../../../../../ui/dialogs/informa
   templateUrl: './service-group.component.html',
   styleUrl: './service-group.component.scss',
 })
-export class ServiceSelectionServiceGroupComponent {
+export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
   EXCERPT_LENGTH = 50;
   clientBookingStore = inject(ClientBookingStore);
   matDialog = inject(MatDialog);
+  cdr = inject(ChangeDetectorRef);
+
+  @ViewChild('excerptDescription')
+  excerptDescription!: ElementRef<HTMLDivElement>;
 
   @Input() serviceCatalog: ClientServiceCatalog | null = null;
   @Input() serviceGroup: ClientServiceGroup | null = null;
 
   selectedServiceId: string | null = null;
+  isDescriptionTruncated: boolean = false;
 
   get serviceGroupImage() {
     if (this.serviceGroup?.image) {
@@ -53,13 +65,6 @@ export class ServiceSelectionServiceGroupComponent {
     );
   }
 
-  get excerptDescription() {
-    if (!this.serviceGroup?.description) return '';
-    return this.serviceGroup?.description.length > this.EXCERPT_LENGTH
-      ? this.serviceGroup?.description.substring(0, this.EXCERPT_LENGTH) + '...'
-      : this.serviceGroup?.description;
-  }
-
   get sortedServices() {
     if (!this.serviceGroup) return [];
     const sorted = this.serviceGroup.services.slice();
@@ -72,6 +77,15 @@ export class ServiceSelectionServiceGroupComponent {
     const div = document.createElement('div');
     div.innerHTML = this.serviceGroup.description;
     return div.textContent || div.innerText || '';
+  }
+
+  public ngAfterViewChecked(): void {
+    if (this.excerptDescription?.nativeElement) {
+      const container = this.excerptDescription.nativeElement;
+      this.isDescriptionTruncated =
+        container.scrollHeight > container.clientHeight;
+      this.cdr.detectChanges();
+    }
   }
 
   onViewDescription() {

@@ -26,6 +26,15 @@
 
 .info-data {
   font-size: medium;
+  margin-bottom: 5px;
+  strong {
+    word-spacing: 5px;
+  }
+  &#customer-note {
+    background-color: var(--mat-sys-inverse-on-surface);
+    padding: 10px;
+    border-radius: 10px;
+  }
 }
 .service-data {
   display: flex;

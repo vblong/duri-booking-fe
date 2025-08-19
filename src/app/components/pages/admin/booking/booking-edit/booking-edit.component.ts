@@ -56,7 +56,7 @@ export class BookingEditComponent implements OnInit {
     if (!this.booking) return '';
     const start = new Date(this.booking.bookingTime);
     const end = new Date(this.booking.bookingEndTime);
-    return `${formatDate(start, 'dd.MM.yyyy HH:mm')} to ${formatDate(
+    return `${formatDate(start, 'dd.MM.yyyy, HH:mm')} to ${formatDate(
       end,
       'HH:mm'
     )}`;

@@ -2,7 +2,56 @@
 <mat-dialog-content>
   @if(booking) {
   <div class="container">
+    <div class="booking-info">
+      <div class="info-title">Info</div>
+      <span class="info-data">
+        Duration: <strong>{{ bookingDurationText }}</strong>
+      </span>
+    </div>
+
     @if(isNormalBooking){
+    <div class="booking-info">
+      <div class="info-title">Services</div>
+      @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
+      @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id )
+      { @for(service of serviceGroup.services; track service.id) {
+      <span class="info-data list-item">
+        <em>{{ service.name }}</em> {{ SYMBOL.DOT }} {{ service.price
+        }}{{ SYMBOL.EURO }}
+        {{ SYMBOL.DOT }}
+        {{ service.durationInMinutes | timeFormatPipe : true }}
+        @if(service.serviceExtras.length) {
+        <ul>
+          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
+          <li class="info-data service-data">
+            <span>
+              + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
+              }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+            </span>
+          </li>
+          }
+        </ul>
+        }
+      </span>
+      } } }
+    </div>
+    } @if(isNormalBooking) {
+    <div class="booking-info">
+      <div class="info-title">Customer</div>
+      <span class="info-data">Name: {{ booking.customerName }}</span>
+      <span class="info-data">Phone: {{ booking.customerPhone }}</span>
+      <span class="info-data">Email: {{ booking.customerEmail }}</span>
+      <span class="info-data">
+        Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
+      </span>
+      @if(booking.customerNotes?.length) {
+      <span class="info-data" id="customer-note"
+        >Notes: {{ booking.customerNotes }}</span
+      >
+      }
+    </div>
+
     <div class="booking-info">
       <div class="info-title">Change booking time</div>
       <div class="booking-time-edit-wrapper">
@@ -60,62 +109,12 @@
       </div>
     </div>
 
-    <div class="booking-info">
-      <div class="info-title">Customer</div>
-      <span class="info-data">Name: {{ booking.customerName }}</span>
-      <span class="info-data">Phone: {{ booking.customerPhone }}</span>
-      <span class="info-data">Email: {{ booking.customerEmail }}</span>
-      <span class="info-data">
-        Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
-      </span>
-      <span class="info-data">Notes: {{ booking.customerNotes }}</span>
-    </div>
     }
 
     <div class="booking-info">
       <div class="info-title">Employee</div>
       <span class="info-data">Name: {{ booking.employee.name }}</span>
       <span class="info-data">Email: {{ booking.employee.email }}</span>
-    </div>
-
-    @if(isNormalBooking){
-    <div class="booking-info">
-      <div class="info-title">Services</div>
-      @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
-      @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id )
-      { @for(service of serviceGroup.services; track service.id) {
-      <span class="info-data list-item">
-        {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}{{ SYMBOL.EURO }}
-        {{ SYMBOL.DOT }}
-        {{ service.durationInMinutes | timeFormatPipe : true }}
-        @if(service.serviceExtras.length) {
-        <ul>
-          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
-          <li class="info-data service-data">
-            <span>
-              + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
-              }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
-            </span>
-          </li>
-          }
-        </ul>
-        }
-      </span>
-      } } }
-    </div>
-    }
-
-    <div class="booking-info">
-      <div class="info-title">Others</div>
-      <span class="info-data">Type: {{ bookingType.name }}</span>
-      <span class="info-data">Duration: {{ bookingDurationText }}</span>
-      <span
-        class="info-data"
-        [class.green]="booking.status === 'open'"
-        [class.red]="booking.status === 'cancel'"
-        >Status: {{ booking.status }}</span
-      >
     </div>
   </div>
   }

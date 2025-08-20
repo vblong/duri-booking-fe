@@ -22,6 +22,8 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { StudioStore } from '../../../../../services/studio.store';
 import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
 import { BookingTypeStore } from '../../../../../services/booking-type.store';
+import { StudioService } from '../../../../../services/studio.service';
+import { WEEKDATES_LOWERCASE } from '../../../../../constants';
 
 export interface ScheduleXEvent {
   id: any;
@@ -42,6 +44,7 @@ export interface ScheduleXEvent {
 })
 export class BookingCalendarComponent implements AfterViewInit {
   private readonly studioStore = inject(StudioStore);
+  private readonly studioService = inject(StudioService);
   private readonly bookingService = inject(BookingService);
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
@@ -62,17 +65,17 @@ export class BookingCalendarComponent implements AfterViewInit {
   }
 
   public ngAfterViewInit(): void {
-    this.createCalendar();
     this.init();
+    this.createCalendar();
   }
 
   public reloadBookings() {
     this.loadBookings();
   }
 
-  private init(): void {
-    this.loadStudio();
-    this.loadBookingTypes();
+  private async init(): Promise<void> {
+    await this.loadStudio();
+    await this.loadBookingTypes();
     this.loadBookings();
   }
 
@@ -88,14 +91,21 @@ export class BookingCalendarComponent implements AfterViewInit {
   }
 
   private async loadStudio() {
-    if (this.studioStore.getActive())
-      this.activeStudio = this.studioStore.getActive() as Studio;
+    if (this.studioStore.activeId()) {
+      const active = this.studioStore
+        .studios()
+        .find((s) => s.id === this.studioStore.activeId());
+      if (active) this.activeStudio = active;
+      return Promise.resolve(true);
+    }
+    return Promise.resolve(false);
   }
 
   private async loadBookingTypes() {
     this.allBookingTypes = await this.bookingTypeService.getByStudioId(
       this.activeStudio.id
     );
+    return Promise.resolve(true);
   }
 
   private async loadBookings() {
@@ -121,15 +131,16 @@ export class BookingCalendarComponent implements AfterViewInit {
   }
 
   private createCalendar() {
+    const minMaxBusinessHours = this.getMinMaxOpeningTime();
     const thisComponent = this;
     this.calendarApp = createCalendar({
       calendars: CALENDAR_BOOKING_COLORS,
       dayBoundaries: {
-        start: '08:00',
-        end: '20:00',
+        start: minMaxBusinessHours[0],
+        end: minMaxBusinessHours[1],
       },
       weekOptions: {
-        gridHeight: 800,
+        gridHeight: window.innerHeight - 250,
       },
       events: [],
       selectedDate: formatDate(new Date(), 'yyyy-MM-dd'),
@@ -196,5 +207,34 @@ export class BookingCalendarComponent implements AfterViewInit {
         people: [booking?.customerName ?? ''],
       };
     });
+  }
+
+  private getMinMaxOpeningTime(): string[] {
+    let result = ['08:00', '18:00'];
+    try {
+      const studio = this.activeStudio as any;
+      let minOpen = 1e9;
+      let maxClose = 0;
+      const CLOSED_DATE = '00:00:00';
+      WEEKDATES_LOWERCASE.forEach((weekdate) => {
+        let openingTime = studio[`${weekdate}OpeningTime`];
+        let closingTime = studio[`${weekdate}ClosingTime`];
+        if (openingTime === CLOSED_DATE && closingTime === CLOSED_DATE) return;
+        openingTime = parseInt(openingTime.slice(0, 2));
+        closingTime = parseInt(closingTime.slice(0, 2));
+        minOpen = Math.min(minOpen, openingTime);
+        maxClose = Math.max(maxClose, closingTime);
+      });
+      result = [
+        `${minOpen.toString().padStart(2, '0')}:00`,
+        `${maxClose.toString().padStart(2, '0')}:00`,
+      ];
+    } catch (err) {
+      console.error(
+        'Error while trying to find minimum opening time and maximum closing time',
+        err
+      );
+    }
+    return result;
   }
 }

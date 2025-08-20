@@ -34,7 +34,11 @@
         </ul>
         }
       </span>
-      } } }
+      } } } @if(booking.customerNotes?.length) {
+      <span class="info-data" id="customer-note"
+        >Notes: {{ booking.customerNotes }}</span
+      >
+      }
     </div>
     } @if(isNormalBooking) {
     <div class="booking-info">
@@ -45,11 +49,6 @@
       <span class="info-data">
         Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
       </span>
-      @if(booking.customerNotes?.length) {
-      <span class="info-data" id="customer-note"
-        >Notes: {{ booking.customerNotes }}</span
-      >
-      }
     </div>
 
     <div class="booking-info">

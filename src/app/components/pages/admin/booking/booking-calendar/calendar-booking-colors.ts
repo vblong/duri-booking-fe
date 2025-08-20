@@ -12,6 +12,19 @@ export const CALENDAR_BOOKING_COLORS: { [key: string]: any } = {
       container: '#42a297',
     },
   },
+  openWithNotes: {
+    colorName: 'openBookingWithNtes',
+    lightColors: {
+      main: '#1cf9b0',
+      container: '#a2ffdaff',
+      onContainer: '#004d3d',
+    },
+    darkColors: {
+      main: '#c0fff5',
+      onContainer: '#e6fff5',
+      container: '#42a297',
+    },
+  },
   cancel: {
     colorName: 'work',
     lightColors: {

@@ -63,8 +63,9 @@
           <mat-icon>delete</mat-icon>
         </button>
         @if(selectedServiceId === s.id) {
-        <button mat-icon-button (click)="selectedServiceId = ''">
+        <button mat-button (click)="selectedServiceId = ''">
           <mat-icon>keyboard_arrow_up</mat-icon>
+          Extras
         </button>
         } @else {
         <button

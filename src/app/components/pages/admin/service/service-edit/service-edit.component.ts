@@ -50,7 +50,7 @@ export class ServiceEditComponent implements OnInit {
       id: new FormControl('', Validators.required),
       name: new FormControl('', Validators.required),
       description: new FormControl(''),
-      price: new FormControl(1, [Validators.required, Validators.min(1)]),
+      price: new FormControl(0, [Validators.required, Validators.min(0)]),
       durationInMinutes: new FormControl(10, [Validators.required]),
       sortOrder: new FormControl(0),
       enabled: new FormControl(true, [Validators.required]),

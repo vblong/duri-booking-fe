@@ -1,20 +1,19 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
-import { ServiceService } from '../../../../../services/service.service';
-import { Service } from '../../../../../models/service.model';
+import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { Component, inject, Input } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { AppModule } from '../../../../../app.module';
-import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { getImageURLByFilename } from '../../../../../helper/file.helper';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { Service } from '../../../../../models/service.model';
+import { TableColumn } from '../../../../../models/tableColumn.model';
+import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceService } from '../../../../../services/service.service';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
 import { ServiceCreateComponent } from '../service-create/service-create.component';
 import { ServiceEditComponent } from '../service-edit/service-edit.component';
-import { Router } from '@angular/router';
-import { TableColumn } from '../../../../../models/tableColumn.model';
-import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { ServiceDetailsComponent } from '../service-details/service-details.component';
-import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
 
 @Component({
   selector: 'app-admin-service-list',

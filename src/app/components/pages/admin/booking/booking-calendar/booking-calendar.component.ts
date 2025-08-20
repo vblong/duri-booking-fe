@@ -172,7 +172,8 @@ export class BookingCalendarComponent implements AfterViewInit {
       }
       const isBookingInternal = booking.serviceCatalogs.length === 0;
       let calendarId = isBookingInternal ? 'block' : booking.status;
-      if (booking.customerNotes?.length) calendarId = 'openWithNotes';
+      if (booking.customerNotes?.length && calendarId === 'open')
+        calendarId = 'openWithNotes';
       const serviceNames: any[] = [];
       booking.serviceCatalogs?.forEach((sc: any) =>
         sc?.serviceGroups?.forEach((sg: any) =>

@@ -90,6 +90,12 @@ export class BookingAddComponent implements OnInit {
     return this.serviceIds?.value;
   }
 
+  get showServiceIdsHint() {
+    return (
+      !this.selectedBookingType?.flexibleTime && !this.selectedServiceIds?.size
+    );
+  }
+
   constructor() {
     effect(() => {
       if (this.studioStore.activeId()) {
@@ -223,32 +229,28 @@ export class BookingAddComponent implements OnInit {
       const dateControl = this.form.get('endDate');
       const timeControl = this.form.get('endTime');
       const serviceIdsControl = this.form.get('serviceIds');
-      if (this.selectedBookingType?.flexibleTime) {
-        dateControl?.addValidators([Validators.required]);
-        timeControl?.addValidators([Validators.required]);
-        serviceIdsControl?.removeValidators([this.minSetSizeValidator(1)]);
-      } else {
-        dateControl?.removeValidators([Validators.required]);
-        timeControl?.removeValidators([Validators.required]);
-        serviceIdsControl?.addValidators([this.minSetSizeValidator(1)]);
-      }
-
-      const phoneControl = this.form.get('phone');
       const sendEmailControl = this.form.get('sendEmail');
 
-      if (this.selectedBookingType?.internal) {
-        phoneControl?.setValidators(null);
+      const isFlexible: boolean | undefined =
+        this.selectedBookingType?.flexibleTime;
+      const isInternal: boolean | undefined =
+        this.selectedBookingType?.internal;
+
+      if (isFlexible) {
+        dateControl?.setValidators([Validators.required]);
+        timeControl?.setValidators([Validators.required]);
         serviceIdsControl?.setValidators(null);
-        sendEmailControl?.patchValue(false);
       } else {
-        phoneControl?.setValidators([Validators.required]);
+        dateControl?.setValidators(null);
+        timeControl?.setValidators(null);
         serviceIdsControl?.setValidators([this.minSetSizeValidator(1)]);
-        sendEmailControl?.patchValue(true);
       }
+
+      // Auto check `Send email` when booking type is normal (NOT flexible && NOT internal)
+      sendEmailControl?.patchValue(!isFlexible && !isInternal);
 
       dateControl?.updateValueAndValidity();
       timeControl?.updateValueAndValidity();
-      phoneControl?.updateValueAndValidity();
       serviceIdsControl?.updateValueAndValidity();
       this.cdr.detectChanges();
     });
@@ -283,6 +285,9 @@ export class BookingAddComponent implements OnInit {
       );
       this.form.get('serviceIds')?.patchValue(new Set());
     }
+    this.form
+      .get('sendEmail')
+      ?.patchValue(this.form.get('email')?.value?.length > 0);
     return {
       ...this.form.value,
       phone: `${this.form.get('phone')?.value}`,

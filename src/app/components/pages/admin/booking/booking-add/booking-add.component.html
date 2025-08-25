@@ -76,7 +76,7 @@
           matIconSuffix
           [for]="timePicker"
         ></mat-timepicker-toggle>
-        <mat-timepicker #timePicker [interval]="'15m'"></mat-timepicker>
+        <mat-timepicker #timePicker [interval]="'5m'"></mat-timepicker>
       </mat-form-field>
     </div>
 
@@ -97,7 +97,7 @@
           matIconSuffix
           [for]="endTimePicker"
         ></mat-timepicker-toggle>
-        <mat-timepicker #endTimePicker [interval]="'15m'"></mat-timepicker>
+        <mat-timepicker #endTimePicker [interval]="'5m'"></mat-timepicker>
       </mat-form-field>
     </div>
     } @else {
@@ -190,8 +190,15 @@
 </mat-dialog-content>
 
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close>Close</button>
-  <button mat-flat-button [disabled]="form.invalid" (click)="onSave()">
-    Save
-  </button>
+  <div class="actions">
+    <div class="left">
+      @if(showServiceIdsHint) { <mat-hint>Choose at least 1 service</mat-hint>}
+    </div>
+    <div class="right">
+      <button mat-button mat-dialog-close>Close</button>
+      <button mat-flat-button [disabled]="form.invalid" (click)="onSave()">
+        Save
+      </button>
+    </div>
+  </div>
 </mat-dialog-actions>

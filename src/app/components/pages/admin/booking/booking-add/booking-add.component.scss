@@ -23,3 +23,13 @@
   padding: 5px;
   border-radius: 10px;
 }
+
+.actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .left {
+    font-size: small;
+  }
+}

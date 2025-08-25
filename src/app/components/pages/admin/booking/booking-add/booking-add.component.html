@@ -93,6 +93,9 @@
           [matTimepicker]="endTimePicker"
           formControlName="endTime"
         />
+        @if (form?.get('endTime')?.invalid) {
+        <mat-error>End time invalid</mat-error>
+        }
         <mat-timepicker-toggle
           matIconSuffix
           [for]="endTimePicker"

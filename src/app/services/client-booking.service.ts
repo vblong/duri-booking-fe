@@ -50,8 +50,10 @@ export class ClientBookingService {
     return this.http.post<any>('getBookingById', { bookingId });
   }
 
-  cancelBooking(bookingId: string) {
-    return this.http.delete<any>(`booking-cancle/${bookingId}`);
+  cancelBooking(bookingId: string, sendNotification: boolean = true) {
+    return this.http.delete<any>(
+      `booking-cancle/${bookingId}?sendNotification=${sendNotification}`
+    );
   }
 
   editBookingTime(bookingId: string, bookingTime: string) {

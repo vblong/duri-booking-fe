@@ -5,16 +5,16 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../helper/datetime.helper';
+import { BookingType } from '../../../../../models/booking-type.model';
 import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
+import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { ClientBookingService } from '../../../../../services/client-booking.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import { SYMBOL } from '../../../../../enum/symbol.enum';
-import { BookingType } from '../../../../../models/booking-type.model';
-import { BookingTypeService } from '../../../../../services/booking-type.service';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { DeviceService } from '../../../../../services/device.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
 
 @Component({
   selector: 'app-booking-edit',
@@ -129,16 +129,17 @@ export class BookingEditComponent implements OnInit {
       );
       return;
     }
-    const dialog = this.dialog.open(ConfirmationDialogComponent, {
+    const dialog = this.dialog.open(BookingCancelConfirmationComponent, {
       data: {
         title: 'Cancel booking',
         description: 'Are you sure you want to cancel this booking?',
       },
     });
-    dialog.afterClosed().subscribe((result: boolean) => {
+    dialog.afterClosed().subscribe((res: any) => {
+      const { result, sendEmailNotification } = res;
       if (result)
         this.clientBookingService
-          .cancelBooking(this.booking.id)
+          .cancelBooking(this.booking.id, sendEmailNotification)
           .subscribe(() => {
             this.notification.showSaved();
             this.dialogRef.close();

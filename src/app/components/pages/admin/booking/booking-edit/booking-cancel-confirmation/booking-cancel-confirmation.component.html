@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>{{ dialogData?.title }}</h2>
+<mat-dialog-content class="container">
+  <p>{{ dialogData?.description }}</p>
+  <mat-checkbox [(ngModel)]="sendEmailNotification">
+    Send email notification
+  </mat-checkbox>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-flat-button mat-dialog-close (click)="onClose(false)">
+    {{ dialogData?.cancel ?? "No" }}
+  </button>
+  <button mat-button mat-dialog-close cdkFocusInitial (click)="onClose(true)">
+    {{ dialogData?.confirm ?? "Yes" }}
+  </button>
+</mat-dialog-actions>

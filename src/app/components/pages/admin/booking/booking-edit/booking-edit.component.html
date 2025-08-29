@@ -1,4 +1,10 @@
-<h3 mat-dialog-title>Booking details</h3>
+<div mat-dialog-title>
+  {{ bookingType?.name ?? "Booking details" }}
+  <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
+    Copy Id<mat-icon>content_copy</mat-icon>
+  </button>
+</div>
+
 <mat-dialog-content>
   @if(booking) {
   <div class="container">

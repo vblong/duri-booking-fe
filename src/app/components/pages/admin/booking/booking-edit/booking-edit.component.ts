@@ -15,10 +15,11 @@ import { ClientBookingService } from '../../../../../services/client-booking.ser
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
+import { ClipboardModule } from '@angular/cdk/clipboard';
 
 @Component({
   selector: 'app-booking-edit',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [AppModule, TimeFormatPipePipe, ClipboardModule],
   providers: [provideNativeDateAdapter()],
   templateUrl: './booking-edit.component.html',
   styleUrl: './booking-edit.component.scss',
@@ -145,5 +146,9 @@ export class BookingEditComponent implements OnInit {
             this.dialogRef.close();
           });
     });
+  }
+
+  public onCopyId() {
+    this.notification.show('Copied');
   }
 }

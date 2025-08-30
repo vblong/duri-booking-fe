@@ -1,10 +1,4 @@
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
+import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 import { BookingType } from '../models/booking-type.model';
 
 export interface BookingTypeState {
@@ -21,6 +15,9 @@ export const BookingTypeStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withMethods((store) => ({
+    reset() {
+      patchState(store, () => initialState);
+    },
     getByStudioId(id: string) {
       return store.items().filter((bt) => bt.studioId === id);
     },

@@ -13,6 +13,9 @@ export const CategoryStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withMethods((store) => ({
+    reset() {
+      patchState(store, () => initialState);
+    },
     setList(categories: Category[]) {
       patchState(store, (state) => ({
         items: categories,

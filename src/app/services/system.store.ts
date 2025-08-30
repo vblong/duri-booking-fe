@@ -13,6 +13,9 @@ export const SystemStore = signalStore(
   withState(initialState),
   withMethods((store) => {
     return {
+      reset() {
+        patchState(store, () => initialState);
+      },
       setSidebarOpen(open: boolean) {
         patchState(store, () => ({
           sideBarOpen: open,

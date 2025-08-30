@@ -3,14 +3,17 @@ import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, map, of, tap } from 'rxjs';
 import { NotificationService } from './notification.service';
 import { Router } from '@angular/router';
+import { SystemService } from './system.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  http = inject(HttpClient);
-  notification = inject(NotificationService);
-  router = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly notification = inject(NotificationService);
+  private readonly router = inject(Router);
+  private readonly systemService = inject(SystemService);
+
   user$ = new BehaviorSubject<any>(null);
 
   isAuthenticated(): boolean {
@@ -73,7 +76,7 @@ export class AuthService {
     localStorage.removeItem('token'); // Remove the token
     localStorage.removeItem('user');
     this.user$.next(null);
-    // this.sessionUserStore.logoutSession();
+    this.systemService.resetAllStore();
   }
 
   onTokenExpired() {

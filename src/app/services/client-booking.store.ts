@@ -108,6 +108,9 @@ export const ClientBookingStore = signalStore(
     }),
   })),
   withMethods((store) => ({
+    reset() {
+      patchState(store, () => initialState);
+    },
     toggleService(
       serviceGroupId: string,
       serviceId: string,

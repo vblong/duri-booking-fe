@@ -15,6 +15,9 @@ export const StudioStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withMethods((store) => ({
+    reset() {
+      patchState(store, () => initialState);
+    },
     setStudios(studio: Studio[]) {
       patchState(store, () => ({
         studios: studio,

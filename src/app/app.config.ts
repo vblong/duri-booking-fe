@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import {
@@ -11,6 +11,7 @@ import { routes } from './app.routes';
 import { apiRedirectInterceptor } from './interceptors/api-redirect.interceptor';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { provideQuillConfig } from 'ngx-quill';
+import { provideServiceWorker } from '@angular/service-worker';
 
 const QUILL_MODULE = {
   toolbar: [
@@ -48,6 +49,12 @@ export const appConfig: ApplicationConfig = {
     ),
     provideQuillConfig({
       modules: QUILL_MODULE,
-    }),
+    }), provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000'
+          }), provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000'
+          }),
   ],
 };

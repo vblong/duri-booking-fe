@@ -70,12 +70,16 @@ export class TimeSelectionComponent {
     }
 
     const selectedDate = this.clientBookingStore.date();
+    const excludeBookingIds = [];
+    const backendBooking = this.clientBookingStore.backendBooking();
+    if (backendBooking) excludeBookingIds.push(backendBooking?.id);
     if (this.selectedServicesId?.length) {
       this.clientBookingService
         .getAvailableTimeSlot(
           this.studio.id,
           this.selectedServicesId,
-          selectedDate
+          selectedDate,
+          excludeBookingIds
         )
         .subscribe(
           (result: { availableSlots: string[] }) => {

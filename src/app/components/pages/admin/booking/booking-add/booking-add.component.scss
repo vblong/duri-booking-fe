@@ -4,13 +4,15 @@
     align-items: center;
     justify-content: space-between;
     padding: 0px 10px;
+    margin-bottom: 5px;
 
     &#service-extra {
       padding: 0px 20px;
     }
 
     &.selected-service {
-      background-color: var(--duri-secondary);
+      background-color: var(--mat-sys-inverse-primary);
+      border-radius: 10px;
     }
     .service-data {
     }

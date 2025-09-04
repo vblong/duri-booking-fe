@@ -259,11 +259,28 @@ export class BookingAddComponent implements OnInit {
   public onRemoveServiceOrExtra(id: string) {
     this.serviceIds?.value.delete(id);
     this.serviceIds?.updateValueAndValidity();
+
+    // If a service is removed, all its children must be removed
+    const selectedService = this.services.find((s) => s.id === id);
+    if (selectedService) {
+      const childrenServiceExtras = this.serviceExtras.filter(
+        (se) => se.serviceId === id
+      );
+      childrenServiceExtras.forEach((se) =>
+        this.serviceIds?.value.delete(se.id)
+      );
+    }
   }
 
   public onAddServiceOrExtra(id: string) {
     this.serviceIds?.value.add(id);
     this.serviceIds?.updateValueAndValidity();
+
+    // If a service extra is added, its parent service must be added
+    const selectedServiceExtra = this.serviceExtras.find((se) => se.id === id);
+    if (selectedServiceExtra) {
+      this.serviceIds?.value.add(selectedServiceExtra.serviceId);
+    }
   }
 
   public async onSave() {

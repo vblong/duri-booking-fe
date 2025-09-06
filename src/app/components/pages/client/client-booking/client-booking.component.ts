@@ -1,4 +1,11 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import { BookingType } from '../../../../models/booking-type.model';
@@ -23,6 +30,9 @@ import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
+import { HttpClient } from '@angular/common/http';
+import { loadScript } from '@paypal/paypal-js';
+import { environment } from '../../../../../environments/environment';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -47,7 +57,7 @@ export enum BOOKING_STATE {
 export class ClientBookingComponent implements OnInit {
   studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
   BOOKING_STATE = BOOKING_STATE;
-
+  environment = environment;
   studioEmployeeService = inject(StudioEmployeeService);
   studioStore = inject(StudioStore);
   studioService = inject(StudioService);
@@ -56,9 +66,12 @@ export class ClientBookingComponent implements OnInit {
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
+  http = inject(HttpClient);
 
   route = inject(ActivatedRoute);
   router = inject(Router);
+
+  @ViewChild('paypal') paypal!: ElementRef;
 
   readonly panelOpenState = signal(false);
   bookingStates = [
@@ -308,5 +321,85 @@ export class ClientBookingComponent implements OnInit {
       );
     });
     this.backendServicesMapped = true;
+  }
+
+  public testPaypal() {
+    this.loadPaypalScript();
+  }
+
+  async loadPaypalScript() {
+    let paypal;
+    try {
+      paypal = await loadScript({
+        currency: 'EUR',
+        clientId:
+          'AZcb5zwOB_uTwjpY9_jpYPAdwwvreFMuFAC1heUbZFqzQRBp66B1-5-WeFhlKpkpnlkRfK0KRuqkHz49',
+      });
+    } catch (error) {
+      console.error('failed to load the PayPal JS SDK script', error);
+    }
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+    };
+    if (paypal) {
+      try {
+        await paypal
+          .Buttons?.({
+            createOrder: (data: any, actions: any) => {
+              return fetch(`${this.environment.apiUrl}paypal/create-order`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                  value: 10,
+                }),
+              })
+                .then((response) => response.json())
+                .then((order) => order.id);
+            },
+            onApprove: (data: any, actions: any) => {
+              return fetch(`${this.environment.apiUrl}paypal/capture-order`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ orderID: data.orderID }),
+              })
+                .then((response) => response.json())
+                .then((details) => {
+                  this.notification.show(
+                    'Thank you for your purchase!',
+                    '',
+                    10000,
+                    'vui-notification-success'
+                  );
+                  // this.authService.me().subscribe();
+                });
+            },
+            onError: (err: any) => {
+              console.error(err);
+              this.notification.showHttpErrorResponse(err);
+            },
+          })
+
+          .render('#paypal-button-container');
+
+        // 3. Trigger popup manually
+        const container = document.querySelector(
+          '#hidden-paypal-container'
+        ) as HTMLElement;
+        const button = container.querySelector(
+          'div > div > button'
+        ) as HTMLButtonElement;
+        console.log('found any button?', button);
+        button.click();
+      } catch (error) {
+        console.error('failed to render the PayPal Buttons', error);
+      }
+    }
+  }
+
+  scrollToPaypal() {
+    this.paypal.nativeElement.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
   }
 }

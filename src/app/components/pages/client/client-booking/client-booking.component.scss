@@ -37,3 +37,14 @@
     }
   }
 }
+
+#paypal-button-container {
+  width: 50vh;
+  margin-top: 50px;
+  @media (max-width: 500px) {
+    width: 35vh;
+  }
+}
+.paypal-hidden {
+  opacity: 0;
+}

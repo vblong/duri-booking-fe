@@ -10,6 +10,10 @@
     <h4>{{ studio?.street }} {{ studio?.streetNumber }}</h4>
     <h4>{{ studio?.postalCode }} {{ studio?.city }}</h4>
     <h4>{{ studio?.phone }}</h4>
+    <button mat-button (click)="testPaypal()">test paypal</button>
+    <div #paypal style="height: 50px">
+      <div id="paypal-button-container"></div>
+    </div>
     <p></p>
 
     <!-- SERVICE SELECTION -->

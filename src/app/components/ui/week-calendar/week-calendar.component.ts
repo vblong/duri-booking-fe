@@ -119,12 +119,14 @@ export class WeekCalendarComponent implements OnInit {
   onPreviousWeek() {
     this.offset -= 1;
     this.currentWeek = this.getCurrentWeek(this.offset);
+    this.onDateSelected(this.currentWeek[6]);
     this.weekChanged.emit(this.currentWeek);
   }
 
   onNextWeek() {
     this.offset += 1;
     this.currentWeek = this.getCurrentWeek(this.offset);
+    this.onDateSelected(this.currentWeek[0]);
     this.weekChanged.emit(this.currentWeek);
   }
 }

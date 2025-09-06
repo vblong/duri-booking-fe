@@ -1,13 +1,13 @@
-import { Component, effect, inject, model, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
+import { Component, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { HourSelectionComponent } from './hour-selection/hour-selection.component';
-import { ClientBookingStore } from '../../../../../../services/client-booking.store';
+import { AppModule } from '../../../../../../app.module';
+import { Studio } from '../../../../../../models/studio.model';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
-import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
+import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioStore } from '../../../../../../services/studio.store';
-import { Studio } from '../../../../../../models/studio.model';
+import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
+import { HourSelectionComponent } from './hour-selection/hour-selection.component';
 
 @Component({
   selector: 'app-time-selection',

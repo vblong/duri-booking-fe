@@ -49,9 +49,15 @@ export class HourSelectionComponent {
   }
 
   onTimeSelected(time: string) {
+    let isSelected = true;
     this.hours.forEach((selectableTime) => {
-      selectableTime.selected = selectableTime.time === time;
+      if (selectableTime.time === time) {
+        selectableTime.selected = !selectableTime.selected;
+        isSelected = selectableTime.selected;
+      } else {
+        selectableTime.selected = false;
+      }
     });
-    this.selectedTime.emit(time);
+    this.selectedTime.emit(isSelected ? time : '');
   }
 }

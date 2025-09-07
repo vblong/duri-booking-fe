@@ -2,6 +2,13 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 
+export interface BookingHour {
+  time: string;
+  selected: boolean;
+  asDate: Date;
+  unixTime: number;
+}
+
 @Component({
   selector: 'app-hour-selection',
   imports: [AppModule],
@@ -11,9 +18,7 @@ import { ClientBookingStore } from '../../../../../../../services/client-booking
 export class HourSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
 
-  hours: any[] = [];
-  START_TIME = 10;
-  END_TIME = 17;
+  hours: BookingHour[] = [];
   @Input() loading: boolean = false;
   _availableTimeSlots: string[] = [];
   @Input() set availableTimeSlots(input: string[]) {
@@ -25,7 +30,6 @@ export class HourSelectionComponent {
   }
 
   @Output() selectedTime: EventEmitter<string> = new EventEmitter();
-
   generateHours() {
     this.hours = this.availableTimeSlots.map((timeslot: string) => {
       const parts = timeslot.split('T');
@@ -33,31 +37,36 @@ export class HourSelectionComponent {
       return {
         time: parts[1].slice(0, 5),
         selected: false,
-        asDate: timeslot,
+        asDate: new Date(timeslot),
+        unixTime: new Date(timeslot).getTime(),
       };
     });
     this.checkSelectedTime();
   }
 
   checkSelectedTime() {
-    this.hours = this.hours.map((hour) => {
+    this.hours = this.hours.map((hour: BookingHour) => {
       return {
         ...hour,
-        selected: hour.time === this.clientBookingStore.time(),
+        selected:
+          hour.unixTime === this.clientBookingStore?.dateTime()?.getTime(),
       };
     });
   }
 
-  onTimeSelected(time: string) {
+  onTimeSelected(timeOption: BookingHour) {
     let isSelected = true;
-    this.hours.forEach((selectableTime) => {
-      if (selectableTime.time === time) {
-        selectableTime.selected = !selectableTime.selected;
-        isSelected = selectableTime.selected;
+    this.hours.forEach((selectableTime: BookingHour) => {
+      if (selectableTime.unixTime === timeOption.unixTime) {
+        isSelected = !selectableTime.selected;
+        selectableTime.selected = isSelected;
+        this.clientBookingStore.updateDateTime(
+          isSelected ? timeOption.asDate : null
+        );
       } else {
         selectableTime.selected = false;
       }
     });
-    this.selectedTime.emit(isSelected ? time : '');
+    this.selectedTime.emit(isSelected ? timeOption.time : '');
   }
 }

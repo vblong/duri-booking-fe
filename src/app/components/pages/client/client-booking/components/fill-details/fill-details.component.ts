@@ -71,10 +71,13 @@ export class FillDetailsComponent {
         this.clientBookingStore.updateCustomerDetails(value);
     });
     effect(() => {
+      const pad = (n: number) => n.toString().padStart(2, '0');
       this.selectedServiceCatalogs =
         this.clientBookingStore.selectedServiceCatalogs();
-      this.selectedDate = this.clientBookingStore.date();
-      this.selectedTime = this.clientBookingStore.time();
+      this.selectedDate = this.clientBookingStore.dateTime();
+      this.selectedTime = `${pad(this.selectedDate?.getUTCHours() ?? 0)}:${pad(
+        this.selectedDate?.getUTCMinutes() ?? 0
+      )}`;
       this.userForm.patchValue(this.clientBookingStore.customerDetails());
     });
     this.selectedPaymenOption = this.paymentOptions?.[0];

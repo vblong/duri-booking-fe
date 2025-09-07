@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import { BookingType } from '../../../../models/booking-type.model';
@@ -231,12 +231,11 @@ export class ClientBookingComponent implements OnInit {
 
   onBook() {
     if (this.canBook) {
-      const [hours, minutes] = this.clientBookingStore
-        .time()
-        .split(':')
-        .map(Number);
-      const date = this.clientBookingStore.date();
-      date.setHours(hours, minutes, 0, 0);
+      const date = this.clientBookingStore.dateTime();
+      if (!date) {
+        this.notification.showWarnResponse('Error: Date not found');
+        return;
+      }
       const selectedServices: ClientService[] = [];
       const selectedServiceExtras: ClientServiceExtra[] = [];
       this.clientBookingStore.services().forEach((serviceCatalog) => {

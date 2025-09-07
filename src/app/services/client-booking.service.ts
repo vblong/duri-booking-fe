@@ -34,8 +34,8 @@ export class ClientBookingService {
     const yyyy = bookingTime.getFullYear();
     const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
     const dd = String(bookingTime.getDate()).padStart(2, '0');
-    const hh = String(bookingTime.getHours()).padStart(2, '0');
-    const mm = String(bookingTime.getMinutes()).padStart(2, '0');
+    const hh = String(bookingTime.getUTCHours()).padStart(2, '0');
+    const mm = String(bookingTime.getUTCMinutes()).padStart(2, '0');
 
     const bookingTimeStr = `${yyyy}-${MM}-${dd} ${hh}:${mm}`;
     const payload = {

@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, lastValueFrom, map } from 'rxjs';
-import { BookingType } from '../models/booking-type.model';
 
 @Injectable({
   providedIn: 'root',

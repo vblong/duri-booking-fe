@@ -66,6 +66,12 @@ export class ClientBookingService {
     return this.http.post<any>(`booking-edit/${bookingId}`, { bookingTime });
   }
 
+  editBookingNotes(id: string, input: any) {
+    return lastValueFrom(
+      this.http.post<any>(`booking-edit-admin/${id}`, input)
+    );
+  }
+
   editBookingTimeAdmin(id: string, input: any) {
     return lastValueFrom(
       this.http.post<any>(`booking-edit-admin/${id}`, input)

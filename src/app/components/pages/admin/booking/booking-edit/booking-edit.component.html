@@ -40,11 +40,14 @@
         </ul>
         }
       </span>
-      } } } @if(booking.customerNotes?.length) {
-      <span class="info-data" id="customer-note"
-        >Notes: {{ booking.customerNotes }}</span
-      >
-      }
+      } } }
+
+      <span class="info-data" id="customer-note">
+        <app-edit-note
+          [booking]="booking"
+          (changed)="onNotesChanged()"
+        ></app-edit-note>
+      </span>
     </div>
     } @if(isNormalBooking) {
     <div class="booking-info">

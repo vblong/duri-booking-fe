@@ -20,10 +20,11 @@ import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
 import { ClipboardModule } from '@angular/cdk/clipboard';
+import { EditNoteComponent } from './edit-note/edit-note.component';
 
 @Component({
   selector: 'app-booking-edit',
-  imports: [AppModule, TimeFormatPipePipe, ClipboardModule],
+  imports: [AppModule, TimeFormatPipePipe, ClipboardModule, EditNoteComponent],
   providers: [provideNativeDateAdapter()],
   templateUrl: './booking-edit.component.html',
   styleUrl: './booking-edit.component.scss',
@@ -66,6 +67,7 @@ export class BookingEditComponent implements OnInit {
       'HH:mm'
     )}`;
   }
+
   ngOnInit() {
     this.editMode = this.dialogData?.editMode ?? false;
     this.loadBooking();
@@ -154,5 +156,9 @@ export class BookingEditComponent implements OnInit {
 
   public onCopyId() {
     this.notification.show('Copied');
+  }
+
+  public onNotesChanged() {
+    this.loadBooking();
   }
 }

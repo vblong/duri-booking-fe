@@ -37,8 +37,11 @@ export class BookingComponent {
       height: '80%',
     });
 
-    dialog.afterClosed().subscribe(() => {
+    dialog.afterClosed().subscribe((result: any) => {
       this.calendarComponent.reloadBookings();
+      if (result?.remove) {
+        this.calendarComponent.removeEvents(result?.remove);
+      }
     });
   }
 

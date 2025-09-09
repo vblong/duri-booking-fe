@@ -2,7 +2,11 @@ import { DialogRef } from '@angular/cdk/dialog';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
@@ -33,7 +37,7 @@ export class BookingEditComponent implements OnInit {
   notification = inject(NotificationService);
   deviceService = inject(DeviceService);
   fb = inject(FormBuilder);
-  dialogRef = inject(DialogRef);
+  dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
 
   booking: any;
@@ -143,7 +147,7 @@ export class BookingEditComponent implements OnInit {
           .cancelBooking(this.booking.id, sendEmailNotification)
           .subscribe(() => {
             this.notification.showSaved();
-            this.dialogRef.close();
+            this.dialogRef.close({ remove: this.booking.id });
           });
     });
   }

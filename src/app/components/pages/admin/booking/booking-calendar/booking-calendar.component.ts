@@ -1,6 +1,5 @@
 import {
   AfterViewInit,
-  ChangeDetectorRef,
   Component,
   EventEmitter,
   inject,
@@ -13,6 +12,7 @@ import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
 
 import { AppModule } from '../../../../../app.module';
+import { WEEKDATES_LOWERCASE } from '../../../../../constants';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
 import { Studio } from '../../../../../models/studio.model';
@@ -21,9 +21,6 @@ import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
 import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
-import { BookingTypeStore } from '../../../../../services/booking-type.store';
-import { StudioService } from '../../../../../services/studio.service';
-import { WEEKDATES_LOWERCASE } from '../../../../../constants';
 
 export interface ScheduleXEvent {
   id: any;
@@ -44,12 +41,9 @@ export interface ScheduleXEvent {
 })
 export class BookingCalendarComponent implements AfterViewInit {
   private readonly studioStore = inject(StudioStore);
-  private readonly studioService = inject(StudioService);
   private readonly bookingService = inject(BookingService);
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
-  private readonly bookingTypeStore = inject(BookingTypeStore);
-  private readonly cdr = inject(ChangeDetectorRef);
 
   calendarApp: any;
   allBookingTypes: BookingType[] = [];
@@ -119,6 +113,10 @@ export class BookingCalendarComponent implements AfterViewInit {
     );
     const events = this.calendarBookingEvents();
     this.addEvents(events);
+  }
+
+  public removeEvents(eventId: string) {
+    this.calendarApp.eventsService.remove(eventId);
   }
 
   private addEvents(events: ScheduleXEvent[]) {

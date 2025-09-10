@@ -1,5 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { AppModule } from '../../../app.module';
+import { ClientBookingStore } from '../../../services/client-booking.store';
 
 export interface BookingWeek {
   id: number;
@@ -16,10 +25,13 @@ export interface BookingWeek {
   styleUrl: './week-calendar.component.scss',
 })
 export class WeekCalendarComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
+
   currentWeek: BookingWeek[] = [];
   currentDate: Date | null = null;
   offset = 0;
 
+  @Input() initialDate!: Date;
   @Input() pastDayMark: boolean = false;
   @Input() weekDayMark: number[] = []; //
   @Input() weekBadge: string[] = ['', '', '', '', '', '', ''];
@@ -61,6 +73,7 @@ export class WeekCalendarComponent implements OnInit {
     this.currentDate = new Date();
     this.currentDate.setHours(0, 0, 0, 0);
     this.currentWeek = this.getCurrentWeek(this.offset);
+    if (this.initialDate) this.initInitialWeek();
     this.weekChanged.emit(this.currentWeek);
   }
 
@@ -100,6 +113,34 @@ export class WeekCalendarComponent implements OnInit {
       };
     });
     return theWeek;
+  }
+
+  private initInitialWeek() {
+    if (!this.initialDate) return;
+    const initialDateTime = this.initialDate.getTime();
+    while (
+      initialDateTime > this.currentWeek[6].date.getTime() ||
+      initialDateTime < this.currentWeek[0].date.getTime()
+    ) {
+      if (initialDateTime > this.currentWeek[6].date.getTime()) {
+        this.offset += 1;
+      }
+      if (initialDateTime < this.currentWeek[0].date.getTime()) {
+        this.offset -= 1;
+      }
+      this.currentWeek = this.getCurrentWeek(this.offset);
+      this.cdr.detectChanges();
+    }
+    const selectedDate = new Date(this.initialDate);
+    selectedDate.setHours(0, 0, 0, 0);
+    this.currentWeek.forEach((date: BookingWeek) => {
+      const weekDate = new Date(date.date);
+      weekDate.setHours(0, 0, 0, 0);
+      if (selectedDate.getTime() === weekDate.getTime()) {
+        this.onDateSelected(date);
+      }
+    });
+    this.weekChanged.emit(this.currentWeek);
   }
 
   onDateSelected(date: {

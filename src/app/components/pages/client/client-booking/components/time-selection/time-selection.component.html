@@ -1,6 +1,7 @@
 <h5>Datum und Uhrzeit für den Termin auswählen</h5>
 <div class="time-selection-container">
   <app-week-calendar
+    [initialDate]="initialWeekDate"
     [pastDayMark]="true"
     [weekDayMark]="closedDates"
     (dateSelected)="onDateChanged($event)"

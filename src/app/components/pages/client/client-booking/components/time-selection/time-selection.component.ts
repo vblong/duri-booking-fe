@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
@@ -22,6 +22,7 @@ export class TimeSelectionComponent {
   studioStore = inject(StudioStore);
   notification = inject(NotificationService);
 
+  initialWeekDate!: Date;
   isLoading = false;
   closedDates: number[] = [];
   availableTimeSlots: string[] = [];
@@ -41,6 +42,8 @@ export class TimeSelectionComponent {
         this.markDates();
         this.getAvailableTimeslots();
       }
+      const storedDateTime = this.clientBookingStore.dateTime();
+      if (storedDateTime) this.initialWeekDate = storedDateTime;
     });
   }
 

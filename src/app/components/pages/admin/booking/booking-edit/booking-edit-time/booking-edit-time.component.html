@@ -1,0 +1,56 @@
+<div class="booking-info">
+  <div class="booking-time-edit-wrapper">
+    <form [formGroup]="form" class="form-grid form">
+      <div
+        class="form-group"
+        [class.col-6]="!(deviceService.isMobile$ | async)"
+        [class.col-12]="deviceService.isMobile$ | async"
+      >
+        <mat-form-field appearance="outline">
+          <mat-label>Choose a date</mat-label>
+          <input matInput [matDatepicker]="datePicker" formControlName="date" />
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="datePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #datePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="form-group"
+        [class.col-6]="!(deviceService.isMobile$ | async)"
+        [class.col-12]="deviceService.isMobile$ | async"
+      >
+        <mat-form-field appearance="outline">
+          <mat-label>Pick a time</mat-label>
+          <input
+            matInput
+            [matTimepicker]="timePicker"
+            formControlName="time"
+            matTimepickerMin="10:00"
+            matTimepickerMax="18:30"
+          />
+          <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+          <mat-timepicker interval="15m" #timePicker />
+        </mat-form-field>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-checkbox formControlName="sendNotification">
+          Send email notification
+        </mat-checkbox>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="action-buttons">
+  <button mat-button (click)="cancelled.emit()">
+    <mat-icon>close</mat-icon>Cancel
+  </button>
+  <button [disabled]="!form.dirty" mat-flat-button (click)="onSave()">
+    <mat-icon>save</mat-icon>Save
+  </button>
+</div>

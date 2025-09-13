@@ -12,8 +12,13 @@
       margin-bottom: 5px;
     }
     .info-title {
-      font-weight: bold;
-      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      span {
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
     }
   }
 }

@@ -9,15 +9,31 @@
   @if(booking) {
   <div class="container">
     <div class="booking-info">
-      <div class="info-title">Info</div>
+      <div class="info-title">
+        <span>Time</span>
+        <button mat-button (click)="editTime = !editTime">
+          <mat-icon *ngIf="editTime">close</mat-icon>
+          <mat-icon *ngIf="!editTime">edit</mat-icon>
+          @if(!editTime) {Change time} @else { Close }
+        </button>
+      </div>
       <span class="info-data">
-        Duration: <strong>{{ bookingDurationText }}</strong>
+        @if(editTime) {
+        <app-booking-edit-time
+          [booking]="booking"
+          (cancelled)="editTime = false"
+          (changed)="loadBooking()"
+        ></app-booking-edit-time>
+        } @else { Duration: <strong>{{ bookingDurationText }}</strong>
+        }
       </span>
     </div>
 
     @if(isNormalBooking){
     <div class="booking-info">
-      <div class="info-title">Services</div>
+      <div class="info-title">
+        <span>Services</span>
+      </div>
       @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
       @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id )
       { @for(service of serviceGroup.services; track service.id) {
@@ -51,7 +67,9 @@
     </div>
     } @if(isNormalBooking) {
     <div class="booking-info">
-      <div class="info-title">Customer</div>
+      <div class="info-title">
+        <span>Customer</span>
+      </div>
       <span class="info-data">Name: {{ booking.customerName }}</span>
       <span class="info-data">Phone: {{ booking.customerPhone }}</span>
       <span class="info-data">Email: {{ booking.customerEmail }}</span>
@@ -59,64 +77,6 @@
         Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
       </span>
     </div>
-
-    <div class="booking-info">
-      <div class="info-title">Change booking time</div>
-      <div class="booking-time-edit-wrapper">
-        @if(editMode) {
-        <form [formGroup]="form" class="form-grid form">
-          <div
-            class="form-group"
-            [class.col-6]="!(deviceService.isMobile$ | async)"
-            [class.col-12]="deviceService.isMobile$ | async"
-          >
-            <mat-form-field appearance="outline">
-              <mat-label>Choose a date</mat-label>
-              <input
-                matInput
-                [matDatepicker]="datePicker"
-                formControlName="date"
-              />
-              <mat-hint>MM/DD/YYYY</mat-hint>
-              <mat-datepicker-toggle
-                matIconSuffix
-                [for]="datePicker"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #datePicker></mat-datepicker>
-            </mat-form-field>
-          </div>
-
-          <div
-            class="form-group"
-            [class.col-6]="!(deviceService.isMobile$ | async)"
-            [class.col-12]="deviceService.isMobile$ | async"
-          >
-            <mat-form-field appearance="outline">
-              <mat-label>Pick a time</mat-label>
-              <input
-                matInput
-                [matTimepicker]="timePicker"
-                formControlName="time"
-                matTimepickerMin="10:00"
-                matTimepickerMax="18:30"
-              />
-              <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-              <mat-timepicker interval="15m" #timePicker />
-            </mat-form-field>
-          </div>
-
-          <div class="form-group col-12">
-            <mat-checkbox formControlName="sendNotification">
-              Send email notification
-            </mat-checkbox>
-          </div>
-        </form>
-        } @else {
-        <h5>{{ booking?.bookingTime }}</h5>
-        }
-      </div>
-    </div>
-
     }
 
     <!-- TODO Ability to switch employee -->
@@ -131,16 +91,6 @@
 <mat-dialog-actions class="action-buttons">
   @if(editMode){
   <div class="left">
-    @if(!isCancelled){
-    <button
-      class="action-button"
-      mat-flat-button
-      [disabled]="!form.dirty"
-      (click)="onSave()"
-    >
-      Save<mat-icon>save</mat-icon>
-    </button>
-    }
     <button class="action-button" mat-button mat-dialog-close>Close</button>
   </div>
   <div class="right">

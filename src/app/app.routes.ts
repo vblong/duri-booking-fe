@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { RegisterComponent } from './components/pages/register/register.component';
 import { LoginComponent } from './components/pages/login/login.component';
-import { ServiceComponent } from './components/pages/service/service.component';
 import { BookingComponent } from './components/pages/admin/booking/booking.component';
 import { ClientBookingComponent } from './components/pages/client/client-booking/client-booking.component';
 import { ConfirmComponent } from './components/pages/client/client-booking/components/confirm/confirm.component';
@@ -110,10 +109,6 @@ export const routes: Routes = [
         // ],
       },
     ],
-  },
-  {
-    path: 'service',
-    component: ServiceComponent,
   },
   {
     path: 'login',

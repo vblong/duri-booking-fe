@@ -1,4 +1,4 @@
-import { DialogRef } from '@angular/cdk/dialog';
+import { ClipboardModule } from '@angular/cdk/clipboard';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -19,12 +19,18 @@ import { ClientBookingService } from '../../../../../services/client-booking.ser
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
-import { ClipboardModule } from '@angular/cdk/clipboard';
 import { EditNoteComponent } from './edit-note/edit-note.component';
+import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 
 @Component({
   selector: 'app-booking-edit',
-  imports: [AppModule, TimeFormatPipePipe, ClipboardModule, EditNoteComponent],
+  imports: [
+    AppModule,
+    TimeFormatPipePipe,
+    ClipboardModule,
+    EditNoteComponent,
+    BookingEditTimeComponent,
+  ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './booking-edit.component.html',
   styleUrl: './booking-edit.component.scss',
@@ -44,13 +50,7 @@ export class BookingEditComponent implements OnInit {
   booking: any;
   bookingType!: BookingType;
   editMode = false;
-  form = this.fb.group({
-    date: new FormControl(new Date()),
-    time: new FormControl(new Date()),
-    sendNotification: new FormControl(true),
-  });
-  public dateControl = this.form.get('date');
-  public timeControl = this.form.get('time');
+  editTime = false;
 
   get isNormalBooking() {
     return !this.bookingType?.internal;
@@ -81,7 +81,6 @@ export class BookingEditComponent implements OnInit {
         );
         if (booking?.length) this.booking = booking[0];
         this.loadBookingTypes();
-        this.mapBookingDateTime();
       }
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
@@ -92,41 +91,6 @@ export class BookingEditComponent implements OnInit {
     this.bookingType = await this.bookingTypeService.getById(
       this.booking.bookingTypeId
     );
-  }
-
-  private mapBookingDateTime() {
-    if (!this.booking) return;
-    const dateString = this.booking.bookingTime;
-    const date = new Date(dateString.replace(' ', 'T'));
-    this.dateControl?.patchValue(date);
-    this.timeControl?.patchValue(date);
-  }
-
-  public async onSave() {
-    if (!this.booking) return;
-    if (
-      this.dateControl?.value instanceof Date &&
-      this.timeControl?.value instanceof Date
-    ) {
-      const day = this.dateControl?.value.getDate();
-      const month = this.dateControl?.value.getMonth();
-      const year = this.dateControl?.value.getFullYear();
-      const hour = this.timeControl?.value.getHours();
-      const minutes = this.timeControl?.value.getMinutes();
-      const saveDate = new Date(year, month, day, hour, minutes);
-      try {
-        await this.clientBookingService.editBookingTimeAdmin(this.booking.id, {
-          bookingTime: formatDate(saveDate, 'dd.MM.yyyy HH:mm'),
-          bookingDurationInMinutes: this.booking.bookingDurationInMinutes,
-          sendNotification: this.form.get('sendNotification')?.value ?? true,
-        });
-        this.notification.showSaved();
-        this.dialogRef.close(true);
-      } catch (err) {
-        this.notification.showHttpErrorResponse(err);
-        this.dialogRef.close(false);
-      }
-    }
   }
 
   onCancelBooking() {
@@ -143,6 +107,7 @@ export class BookingEditComponent implements OnInit {
       },
     });
     dialog.afterClosed().subscribe((res: any) => {
+      if (!res) return;
       const { result, sendEmailNotification } = res;
       if (result)
         this.clientBookingService

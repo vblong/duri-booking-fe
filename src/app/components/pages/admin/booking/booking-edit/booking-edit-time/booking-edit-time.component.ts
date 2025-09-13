@@ -12,6 +12,7 @@ import { FormBuilder, FormControl } from '@angular/forms';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { formatDate } from '../../../../../../helper/datetime.helper';
+import { BookingType } from '../../../../../../models/booking-type.model';
 
 @Component({
   selector: 'app-booking-edit-time',
@@ -25,7 +26,8 @@ export class BookingEditTimeComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly clientBookingService = inject(ClientBookingService);
 
-  @Input() booking!: any;
+  @Input({ required: true }) booking!: any;
+  @Input({ required: true }) bookingType!: BookingType;
   @Output() cancelled = new EventEmitter();
   @Output() changed = new EventEmitter();
 
@@ -36,6 +38,10 @@ export class BookingEditTimeComponent implements OnInit {
   });
   public dateControl = this.form.get('date');
   public timeControl = this.form.get('time');
+  public notificationControl = this.form.get('sendNotification');
+  public get isNormalBooking() {
+    return !this.bookingType?.internal;
+  }
 
   public ngOnInit(): void {
     this.mapBookingDateTime();
@@ -47,6 +53,7 @@ export class BookingEditTimeComponent implements OnInit {
     const date = new Date(dateString.replace(' ', 'T'));
     this.dateControl?.patchValue(date);
     this.timeControl?.patchValue(date);
+    this.notificationControl?.patchValue(this.isNormalBooking);
     this.form.markAsPristine();
   }
 

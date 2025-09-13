@@ -21,6 +21,7 @@
         @if(editTime) {
         <app-booking-edit-time
           [booking]="booking"
+          [bookingType]="bookingType"
           (cancelled)="editTime = false"
           (changed)="loadBooking()"
         ></app-booking-edit-time>

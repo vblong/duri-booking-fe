@@ -37,11 +37,13 @@
         </mat-form-field>
       </div>
 
+      @if(isNormalBooking){
       <div class="form-group col-12">
         <mat-checkbox formControlName="sendNotification">
           Send email notification
         </mat-checkbox>
       </div>
+      }
     </form>
   </div>
 </div>

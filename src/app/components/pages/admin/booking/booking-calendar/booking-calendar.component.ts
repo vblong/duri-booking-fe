@@ -124,6 +124,8 @@ export class BookingCalendarComponent implements AfterViewInit {
       if (!this.eventIds.has(e.id)) {
         this.calendarApp.eventsService.add(e);
         this.eventIds.add(e.id);
+      } else {
+        this.calendarApp.eventsService.update(e);
       }
     });
   }

@@ -1,6 +1,6 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
   MAT_DIALOG_DATA,
@@ -19,8 +19,8 @@ import { ClientBookingService } from '../../../../../services/client-booking.ser
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
-import { EditNoteComponent } from './edit-note/edit-note.component';
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
+import { EditNoteComponent } from './edit-note/edit-note.component';
 
 @Component({
   selector: 'app-booking-edit',

@@ -164,8 +164,10 @@ export class ServiceListComponent {
       const formData = new FormData();
       formData.append('image', image);
       await this.serviceService.changeImage(serviceId, formData);
+      return Promise.resolve(true);
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
+      return Promise.reject(new Error('Unsupported image format'));
     }
   }
 

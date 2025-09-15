@@ -16,8 +16,9 @@ import {
 export type ClientBookingState = {
   employee: any;
   services: ClientServiceCatalog[];
-  date: Date;
-  time: string;
+  date: Date; // TODO
+  time: string; // TODO
+  // Clean up above `date` & `time` variable since we use `dateTime`
   dateTime: Date | null;
   customerDetails: any;
   backendBooking: any;

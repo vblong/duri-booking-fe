@@ -1,1 +1,10 @@
-@if(calendarApp){ <sx-calendar [calendarApp]="calendarApp"></sx-calendar>}
+@if(calendarApp){
+<div
+  class="zoom-area"
+  appPinchZoom
+  (zoomIn)="onZoomIn()"
+  (zoomOut)="onZoomOut()"
+>
+  <sx-calendar [calendarApp]="calendarApp"></sx-calendar>
+</div>
+}

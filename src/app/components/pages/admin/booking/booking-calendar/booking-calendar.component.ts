@@ -21,6 +21,7 @@ import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
 import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import { PinchZoomDirective } from '../../../../../directives/pinch-zoom.directive';
 
 export interface ScheduleXEvent {
   id: any;
@@ -35,7 +36,7 @@ export interface ScheduleXEvent {
 
 @Component({
   selector: 'app-booking-calendar',
-  imports: [AppModule, CalendarComponent],
+  imports: [AppModule, CalendarComponent, PinchZoomDirective],
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
@@ -53,6 +54,17 @@ export class BookingCalendarComponent implements AfterViewInit {
   @Input() bookings: any[] = [];
   @Output() dateSelected: EventEmitter<Date> = new EventEmitter();
   @Output() bookingIdSelected: EventEmitter<string> = new EventEmitter();
+
+  MIN_ZOOM = -250;
+  MAX_ZOOM = 1000;
+  ZOOM_SPEED = 50;
+  ZOOM = -250;
+
+  get calendarGridHeight() {
+    return window.innerHeight + this.ZOOM;
+  }
+
+  calendarControl = createCalendarControlsPlugin();
 
   get currentWeek(): { start: string; end: string } {
     return this.calendarApp.calendarControls.getRange();
@@ -140,7 +152,7 @@ export class BookingCalendarComponent implements AfterViewInit {
         end: minMaxBusinessHours[1],
       },
       weekOptions: {
-        gridHeight: window.innerHeight - 250,
+        gridHeight: this.calendarGridHeight,
       },
       events: [],
       selectedDate: formatDate(new Date(), 'yyyy-MM-dd'),
@@ -161,7 +173,7 @@ export class BookingCalendarComponent implements AfterViewInit {
           thisComponent.loadBookings();
         },
       },
-      plugins: [createEventsServicePlugin(), createCalendarControlsPlugin()],
+      plugins: [createEventsServicePlugin(), this.calendarControl],
     });
   }
 
@@ -237,5 +249,29 @@ export class BookingCalendarComponent implements AfterViewInit {
       );
     }
     return result;
+  }
+
+  public onZoomIn() {
+    this.ZOOM = this.ZOOM + this.ZOOM_SPEED;
+    if (this.ZOOM > this.MAX_ZOOM) this.ZOOM = this.MAX_ZOOM;
+
+    const updatedOptions = {
+      ...this.calendarControl,
+      gridHeight: this.calendarGridHeight,
+    };
+
+    this.calendarControl.setWeekOptions(updatedOptions);
+  }
+
+  public onZoomOut() {
+    this.ZOOM = this.ZOOM - this.ZOOM_SPEED;
+    if (this.ZOOM < this.MIN_ZOOM) this.ZOOM = this.MIN_ZOOM;
+
+    const updatedOptions = {
+      ...this.calendarControl,
+      gridHeight: this.calendarGridHeight,
+    };
+
+    this.calendarControl.setWeekOptions(updatedOptions);
   }
 }

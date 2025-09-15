@@ -31,6 +31,7 @@ import { MatTreeModule } from '@angular/material/tree';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 const components = [
   // ButtonComponent,
@@ -75,6 +76,7 @@ const modules = [
   MatTreeModule,
   MatSlideToggleModule,
   DragDropModule,
+  MatAutocompleteModule,
 ];
 const directives: never[] = [];
 @NgModule({

@@ -22,6 +22,7 @@ import { StudioListComponent } from './components/pages/settings/studio-manageme
 import { PaymentSettingComponent } from './components/pages/settings/payment-setting/payment-setting.component';
 import { StudioInfoComponent } from './components/pages/settings/studio-management-studio-details/studio-info/studio-info.component';
 import { StudioPaymentMethodsComponent } from './components/pages/settings/studio-management-studio-details/studio-payment-methods/studio-payment-methods.component';
+import { EmployeeComponent } from './components/pages/admin/employee/employee.component';
 
 export const routes: Routes = [
   {
@@ -59,6 +60,10 @@ export const routes: Routes = [
       {
         path: 'service-group-create',
         component: ServiceGroupCreateEditComponent,
+      },
+      {
+        path: 'employees',
+        component: EmployeeComponent,
       },
     ],
     canActivate: [AuthGuard],

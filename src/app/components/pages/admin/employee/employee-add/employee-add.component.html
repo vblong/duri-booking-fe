@@ -1,0 +1,45 @@
+<h1 mat-dialog-title>Search and add employee</h1>
+<mat-dialog-content>
+  <mat-form-field class="max-width" appearance="outline">
+    <mat-label>Search user</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [(ngModel)]="searchString" />
+  </mat-form-field>
+
+  <div class="form-grid form row-header">
+    @for(col of displayedColumns; track $index) {
+    <div class="form-group label" [class]="'col-' + col.span">
+      {{ col.columnLabel }}
+    </div>
+    }
+  </div>
+
+  <div class="drag-list">
+    @for(e of users; track e.id) {
+    <div class="form-grid form row">
+      @for(col of displayedColumns; track $index) {
+
+      <div
+        class="form-group"
+        [class]="'col-' + col.span"
+        [class.action-cell]="col.property === 'actions'"
+      >
+        @switch (col.property) { @case('name') {
+        {{ e.name }}
+        } @case('email') {
+        {{ e.email }}
+        } @case('actions') {
+        <button mat-button (click)="onAdd(e.id)">
+          <mat-icon>person_add</mat-icon>
+          Add
+        </button>
+        } }
+      </div>
+      }
+    </div>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close><mat-icon>close</mat-icon>Close</button>
+</mat-dialog-actions>

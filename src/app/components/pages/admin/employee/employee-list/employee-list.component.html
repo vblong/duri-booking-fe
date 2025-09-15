@@ -1,0 +1,41 @@
+<div class="heading">
+  <button mat-stroked-button (click)="onAdd()">
+    <mat-icon>search</mat-icon>Add employee
+  </button>
+</div>
+
+<div class="form-grid form row-header">
+  @for(col of displayedColumns; track $index) {
+  <div class="form-group label" [class]="'col-' + col.span">
+    {{ col.columnLabel }}
+  </div>
+  }
+</div>
+
+<div class="drag-list">
+  @for(e of employees; track e.id) {
+  <div class="form-grid form row drag-item" cdkDrag>
+    @for(col of displayedColumns; track $index) {
+
+    <div
+      class="form-group"
+      [class]="'col-' + col.span"
+      [class.action-cell]="col.property === 'actions'"
+    >
+      @switch (col.property) { @case('name') {
+      {{ e.name }}
+      } @case('email') {
+      {{ e.email }}
+      } @case('actions') {
+      <button mat-icon-button (click)="onEdit(e.id)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button (click)="onDelete(e)">
+        <mat-icon>delete</mat-icon>
+      </button>
+      } }
+    </div>
+    }
+  </div>
+  }
+</div>

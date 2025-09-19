@@ -55,6 +55,9 @@
         <mat-icon>check</mat-icon>
         } } @case('internal') { @if(s.internal) {
         <mat-icon>check</mat-icon>
+        } } @case('employees') { @for(employee of
+        getServiceResponsibleEmployees(s.id); track $index) {
+        <mat-chip class="employee">{{ employee.name }}</mat-chip>
         } } @case('actions') {
         <button mat-icon-button (click)="onEdit(s.id)">
           <mat-icon>edit</mat-icon>

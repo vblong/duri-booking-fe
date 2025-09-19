@@ -1,5 +1,5 @@
 import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { Component, inject, Input } from '@angular/core';
+import { Component, effect, inject, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AppModule } from '../../../../../app.module';
@@ -14,6 +14,14 @@ import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation
 import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
 import { ServiceCreateComponent } from '../service-create/service-create.component';
 import { ServiceEditComponent } from '../service-edit/service-edit.component';
+import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
+import {
+  StudioEmployeeService,
+  UserRelationship,
+} from '../../../../../services/studio-employee.service';
+import { ServiceEmployee } from '../../../../../models/service-employee.model';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -24,11 +32,13 @@ import { ServiceEditComponent } from '../service-edit/service-edit.component';
 })
 export class ServiceListComponent {
   SYMBOL = SYMBOL;
-
+  private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly serviceService = inject(ServiceService);
   private readonly matDialog = inject(MatDialog);
   private readonly notification = inject(NotificationService);
   private readonly router = inject(Router);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioEmployeeService = inject(StudioEmployeeService);
 
   private _serviceGroupId: string = '';
   @Input() set serviceGroupId(param: string) {
@@ -41,16 +51,39 @@ export class ServiceListComponent {
 
   services: Service[] = [];
   selectedServiceId: string = '';
+  studio!: Studio;
+  studioEmployees: UserRelationship[] = [];
+  serviceEmployees: ServiceEmployee[] = [];
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 3 },
-    { property: 'image', columnLabel: 'Image', span: 2 },
+    { property: 'image', columnLabel: 'Image', span: 1 },
     { property: 'price', columnLabel: 'Price', span: 1 },
     { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
     { property: 'active', columnLabel: 'Enable', span: 1 },
     { property: 'internal', columnLabel: 'Internal', span: 1 },
-    { property: 'actions', columnLabel: '', span: 3 },
+    { property: 'employees', columnLabel: 'Employees', span: 2 },
+    { property: 'actions', columnLabel: '', span: 2 },
   ];
+
+  constructor() {
+    effect(() => {
+      const studio = this.studioStore.getActive();
+      if (studio) {
+        this.studio = studio;
+        this.loadServiceEmployees();
+      }
+    });
+  }
+
+  private async loadServiceEmployees() {
+    this.serviceEmployees = await this.serviceEmployeeService.getByStudio(
+      this.studio.id
+    );
+    this.studioEmployees = await this.studioEmployeeService.getByStudioId(
+      this.studio.id
+    );
+  }
 
   public async loadServices(): Promise<void> {
     this.services = await this.serviceService.getByServiceGroupId(
@@ -95,7 +128,10 @@ export class ServiceListComponent {
     }
     const dialog = this.matDialog.open(ServiceEditComponent, {
       data: {
+        studio: this.studio,
         service: editingService,
+        serviceEmployees: this.serviceEmployees,
+        studioEmployees: this.studioEmployees,
       },
       width: '800px',
       height: '600px',
@@ -104,6 +140,7 @@ export class ServiceListComponent {
       if (result) {
         this.notification.showSaved();
         this.loadServices();
+        this.loadServiceEmployees();
       }
     });
   }
@@ -186,5 +223,12 @@ export class ServiceListComponent {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  public getServiceResponsibleEmployees(serviceId: string): UserRelationship[] {
+    const employeeIds = this.serviceEmployees
+      .filter((e) => e.serviceId === serviceId)
+      .map((e) => e.employeeId);
+    return this.studioEmployees.filter((se) => employeeIds.includes(se.id));
   }
 }

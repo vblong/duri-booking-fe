@@ -126,11 +126,14 @@ export class ServiceListComponent {
       );
       return;
     }
+    const editingServiceEmployees = this.serviceEmployees.filter(
+      (se: ServiceEmployee) => se.serviceId === editingService.id
+    );
     const dialog = this.matDialog.open(ServiceEditComponent, {
       data: {
         studio: this.studio,
         service: editingService,
-        serviceEmployees: this.serviceEmployees,
+        serviceEmployees: editingServiceEmployees,
         studioEmployees: this.studioEmployees,
       },
       width: '800px',

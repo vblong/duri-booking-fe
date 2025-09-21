@@ -117,11 +117,14 @@ export class ServiceExtraListComponent {
       );
       return;
     }
+    const editingServiceExtraEmployees = this.serviceExtraEployees.filter(
+      (see: ServiceExtraEmployee) => see.serviceExtraId === serviceExtra.id
+    );
     const dialog = this.matDialog.open(ServiceExtraEditComponent, {
       data: {
         serviceExtra: serviceExtra,
         studio: this.studio,
-        serviceExtraEmployees: this.serviceExtraEployees,
+        serviceExtraEmployees: editingServiceExtraEmployees,
         studioEmployees: this.studioEmployees,
       },
       width: '800px',

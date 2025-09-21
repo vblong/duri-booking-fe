@@ -45,12 +45,26 @@
     </div>
   </form>
   }
+
+  <h3>Employees</h3>
+  @for(employee of studioEmployees; track employee.id) {
+  <div>
+    <mat-checkbox
+      [checked]="isEmployeeAssigned(employee.id)"
+      (change)="onEmployeeChanged(employee.id, $event)"
+    ></mat-checkbox>
+    <span>{{ employee.name }}</span>
+  </div>
+  }
 </mat-dialog-content>
 <mat-dialog-actions>
   <div class="action-buttons">
     <button mat-button mat-dialog-close>Close</button>
     <button
-      [disabled]="!form.dirty || form.invalid"
+      [disabled]="
+        (!form.dirty || form.invalid) &&
+        (!employeeForm.dirty || employeeForm.invalid)
+      "
       mat-flat-button
       (click)="onSave()"
     >

@@ -72,7 +72,6 @@ export class ServiceEditComponent implements OnInit {
     this.employeeForm = new FormGroup({
       employees: new FormControl([...this.serviceEmployees]),
     });
-    this.employeeForm.valueChanges.subscribe((change) => {});
   }
 
   private fillForm(): void {

@@ -1,0 +1,32 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { lastValueFrom } from 'rxjs';
+import { ServiceExtraEmployee } from '../models/service-extra-employee.model';
+
+@Injectable({ providedIn: 'root' })
+export class ServiceExtraEmployeeService {
+  private readonly http = inject(HttpClient);
+
+  getByStudio(studioId: string) {
+    return lastValueFrom(
+      this.http.get<ServiceExtraEmployee[]>(
+        `service-extra-employee/studio/${studioId}`
+      )
+    );
+  }
+
+  create(studioId: string, input: Partial<ServiceExtraEmployee>) {
+    return lastValueFrom(
+      this.http.post<ServiceExtraEmployee>(`service-extra-employee`, {
+        ...input,
+        studioId,
+      })
+    );
+  }
+
+  delete(serviceExtraId: string, employeeId: string) {
+    return lastValueFrom(
+      this.http.delete(`service-extra-employee/${serviceExtraId}/${employeeId}`)
+    );
+  }
+}

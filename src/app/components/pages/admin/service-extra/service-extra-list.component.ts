@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, effect, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppModule } from '../../../../app.module';
 import { ServiceExtra } from '../../../../models/service-extra.model';
@@ -13,6 +13,14 @@ import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/co
 import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
 import { TableColumn } from '../../../../models/tableColumn.model';
 import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { StudioStore } from '../../../../services/studio.store';
+import { Studio } from '../../../../models/studio.model';
+import {
+  StudioEmployeeService,
+  UserRelationship,
+} from '../../../../services/studio-employee.service';
+import { ServiceExtraEmployee } from '../../../../models/service-extra-employee.model';
+import { ServiceExtraEmployeeService } from '../../../../services/service-extra-employee.service';
 
 @Component({
   selector: 'app-admin-service-extra-list',
@@ -23,9 +31,13 @@ import { moveItemInArray } from '@angular/cdk/drag-drop';
 })
 export class ServiceExtraListComponent {
   private readonly serviceExtraService = inject(ServiceExtraService);
-  private readonly router = inject(Router);
+  private readonly serviceExtraEmployeeService = inject(
+    ServiceExtraEmployeeService
+  );
   private readonly matDialog = inject(MatDialog);
   private readonly notification = inject(NotificationService);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioEmployeeService = inject(StudioEmployeeService);
 
   SYMBOL = SYMBOL;
 
@@ -41,13 +53,35 @@ export class ServiceExtraListComponent {
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 3 },
     { property: 'price', columnLabel: 'Price', span: 1 },
-    { property: 'durationInMinutes', columnLabel: 'Duration', span: 2 },
+    { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
     { property: 'active', columnLabel: 'Enable', span: 1 },
     { property: 'internal', columnLabel: 'Internal', span: 1 },
-    { property: 'actions', columnLabel: '', span: 3 },
+    { property: 'employees', columnLabel: 'Employees', span: 2 },
+    { property: 'actions', columnLabel: '', span: 2 },
   ];
 
+  studio!: Studio;
   serviceExtras: ServiceExtra[] = [];
+  studioEmployees: UserRelationship[] = [];
+  serviceExtraEployees: ServiceExtraEmployee[] = [];
+
+  constructor() {
+    effect(() => {
+      const studio = this.studioStore.getActive();
+      if (studio) {
+        this.studio = studio;
+        this.loadServiceExtraEmployees();
+      }
+    });
+  }
+
+  private async loadServiceExtraEmployees() {
+    this.serviceExtraEployees =
+      await this.serviceExtraEmployeeService.getByStudio(this.studio.id);
+    this.studioEmployees = await this.studioEmployeeService.getByStudioId(
+      this.studio.id
+    );
+  }
 
   private async loadServiceExtras() {
     this.serviceExtras =
@@ -86,6 +120,9 @@ export class ServiceExtraListComponent {
     const dialog = this.matDialog.open(ServiceExtraEditComponent, {
       data: {
         serviceExtra: serviceExtra,
+        studio: this.studio,
+        serviceExtraEmployees: this.serviceExtraEployees,
+        studioEmployees: this.studioEmployees,
       },
       width: '800px',
       height: '600px',
@@ -94,6 +131,7 @@ export class ServiceExtraListComponent {
       if (result) {
         this.notification.showSaved();
         this.loadServiceExtras();
+        this.loadServiceExtraEmployees();
       }
     });
   }
@@ -137,5 +175,14 @@ export class ServiceExtraListComponent {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  public getServiceResponsibleEmployees(
+    serviceExtraId: string
+  ): UserRelationship[] {
+    const employeeIds = this.serviceExtraEployees
+      .filter((e) => e.serviceExtraId === serviceExtraId)
+      .map((e) => e.employeeId);
+    return this.studioEmployees.filter((se) => employeeIds.includes(se.id));
   }
 }

@@ -32,6 +32,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatMenuModule } from '@angular/material/menu';
 
 const components = [
   // ButtonComponent,
@@ -77,6 +78,7 @@ const modules = [
   MatSlideToggleModule,
   DragDropModule,
   MatAutocompleteModule,
+  MatMenuModule,
 ];
 const directives: never[] = [];
 @NgModule({

@@ -21,6 +21,7 @@ import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
 import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import { AuthService } from '../../../../../services/auth.service';
 
 export interface ScheduleXEvent {
   id: any;
@@ -44,7 +45,9 @@ export class BookingCalendarComponent implements AfterViewInit {
   private readonly bookingService = inject(BookingService);
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly authService = inject(AuthService);
 
+  employeeId: string = '';
   calendarApp: any;
   allBookingTypes: BookingType[] = [];
   activeStudio!: Studio;
@@ -59,8 +62,11 @@ export class BookingCalendarComponent implements AfterViewInit {
   }
 
   public ngAfterViewInit(): void {
-    this.init();
-    this.createCalendar();
+    this.authService.user$.subscribe((u) => {
+      this.employeeId = u?.id ?? '';
+      this.init();
+      this.createCalendar();
+    });
   }
 
   public reloadBookings() {
@@ -107,9 +113,14 @@ export class BookingCalendarComponent implements AfterViewInit {
       this.notification.showWarnResponse('Cant find current week');
       return;
     }
+    if (!this.employeeId?.length) {
+      this.notification.showWarnResponse('Cannot find employee');
+      return;
+    }
     this.bookings = await this.bookingService.getBookingByDateStr(
       this.currentWeek.start.split(' ')[0],
-      this.currentWeek.end.split(' ')[0]
+      this.currentWeek.end.split(' ')[0],
+      this.employeeId
     );
     const events = this.calendarBookingEvents();
     this.addEvents(events);
@@ -211,31 +222,6 @@ export class BookingCalendarComponent implements AfterViewInit {
 
   private getMinMaxOpeningTime(): string[] {
     let result = ['09:00', '19:00'];
-    return result;
-    try {
-      const studio = this.activeStudio as any;
-      let minOpen = 1e9;
-      let maxClose = 0;
-      const CLOSED_DATE = '00:00:00';
-      WEEKDATES_LOWERCASE.forEach((weekdate) => {
-        let openingTime = studio[`${weekdate}OpeningTime`];
-        let closingTime = studio[`${weekdate}ClosingTime`];
-        if (openingTime === CLOSED_DATE && closingTime === CLOSED_DATE) return;
-        openingTime = parseInt(openingTime.slice(0, 2));
-        closingTime = parseInt(closingTime.slice(0, 2));
-        minOpen = Math.min(minOpen, openingTime);
-        maxClose = Math.max(maxClose, closingTime);
-      });
-      result = [
-        `${minOpen.toString().padStart(2, '0')}:00`,
-        `${maxClose.toString().padStart(2, '0')}:00`,
-      ];
-    } catch (err) {
-      console.error(
-        'Error while trying to find minimum opening time and maximum closing time',
-        err
-      );
-    }
     return result;
   }
 }

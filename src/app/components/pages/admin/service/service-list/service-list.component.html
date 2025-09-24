@@ -59,32 +59,20 @@
         getServiceResponsibleEmployees(s.id); track $index) {
         <mat-chip class="employee">{{ employee.name }}</mat-chip>
         } } @case('actions') {
-        <button mat-icon-button (click)="onEdit(s.id)">
-          <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-icon-button (click)="onDelete(s.id)">
-          <mat-icon>delete</mat-icon>
-        </button>
-        @if(selectedServiceId === s.id) {
-        <button mat-button (click)="selectedServiceId = ''">
-          <mat-icon>keyboard_arrow_up</mat-icon>
-          Extras
-        </button>
-        } @else {
         <button
-          mat-button
-          [matTooltip]="'Service extras'"
-          (click)="selectedServiceId = s.id"
+          mat-icon-button
+          [matMenuTriggerFor]="menu"
+          aria-label="Example icon-button with a menu"
+          (click)="onSelectService(s.id)"
         >
-          <mat-icon>keyboard_arrow_down</mat-icon>
-          Extras
+          <mat-icon>more_vert</mat-icon>
         </button>
-        } } }
+        } }
       </div>
       }
     </div>
 
-    @if(selectedServiceId === s.id){
+    @if(selectedServiceId === s.id && selectedExtras){
     <div class="service-extra-list">
       <app-admin-service-extra-list
         [service]="s"
@@ -94,3 +82,18 @@
   </div>
 </div>
 <h4>Click and hold to reorder</h4>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="onEdit(selectedServiceId)">
+    <mat-icon>edit</mat-icon>
+    <span>Edit</span>
+  </button>
+  <button mat-menu-item (click)="onDelete(selectedServiceId)">
+    <mat-icon>delete</mat-icon>
+    <span>Delete</span>
+  </button>
+  <button mat-menu-item (click)="selectedExtras = !selectedExtras">
+    <mat-icon>more_horiz</mat-icon>
+    <span>{{ selectedExtras ? "Close extras" : "View extras" }}</span>
+  </button>
+</mat-menu>

@@ -50,6 +50,7 @@ export class ServiceListComponent {
   }
 
   services: Service[] = [];
+  selectedExtras: boolean = false;
   selectedServiceId: string = '';
   studio!: Studio;
   studioEmployees: UserRelationship[] = [];
@@ -57,13 +58,13 @@ export class ServiceListComponent {
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 3 },
-    { property: 'image', columnLabel: 'Image', span: 1 },
+    { property: 'image', columnLabel: 'Image', span: 2 },
     { property: 'price', columnLabel: 'Price', span: 1 },
     { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
     { property: 'active', columnLabel: 'Enable', span: 1 },
     { property: 'internal', columnLabel: 'Internal', span: 1 },
     { property: 'employees', columnLabel: 'Employees', span: 2 },
-    { property: 'actions', columnLabel: '', span: 2 },
+    { property: 'actions', columnLabel: '', span: 1 },
   ];
 
   constructor() {
@@ -233,5 +234,12 @@ export class ServiceListComponent {
       .filter((e) => e.serviceId === serviceId)
       .map((e) => e.employeeId);
     return this.studioEmployees.filter((se) => employeeIds.includes(se.id));
+  }
+
+  public onSelectService(id: string) {
+    if (this.selectedServiceId !== id) {
+      this.selectedServiceId = id;
+      this.selectedExtras = false;
+    }
   }
 }

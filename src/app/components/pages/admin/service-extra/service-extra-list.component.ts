@@ -52,18 +52,19 @@ export class ServiceExtraListComponent {
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 3 },
-    { property: 'price', columnLabel: 'Price', span: 1 },
+    { property: 'price', columnLabel: 'Price', span: 2 },
     { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
     { property: 'active', columnLabel: 'Enable', span: 1 },
     { property: 'internal', columnLabel: 'Internal', span: 1 },
-    { property: 'employees', columnLabel: 'Employees', span: 2 },
-    { property: 'actions', columnLabel: '', span: 2 },
+    { property: 'employees', columnLabel: 'Employees', span: 3 },
+    { property: 'actions', columnLabel: '', span: 1 },
   ];
 
   studio!: Studio;
   serviceExtras: ServiceExtra[] = [];
   studioEmployees: UserRelationship[] = [];
   serviceExtraEployees: ServiceExtraEmployee[] = [];
+  selectedServiceExtraId: string = '';
 
   constructor() {
     effect(() => {

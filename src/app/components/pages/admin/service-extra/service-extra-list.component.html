@@ -31,12 +31,20 @@
         getServiceResponsibleEmployees(se.id); track $index) {
         <mat-chip class="employee">{{ employee.name }}</mat-chip>
         } } @case('actions') {
-        <button mat-icon-button (click)="onEdit(se.id)">
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="menu"
+          aria-label="Example icon-button with a menu"
+          (click)="selectedServiceExtraId = se.id"
+        >
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <!-- <button mat-icon-button (click)="onEdit(se.id)">
           <mat-icon>edit</mat-icon>
         </button>
         <button mat-icon-button (click)="onDelete(se.id)">
           <mat-icon>delete</mat-icon>
-        </button>
+        </button> -->
         } }
       </div>
       }
@@ -44,3 +52,14 @@
     }
   </div>
 </div>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="onEdit(selectedServiceExtraId)">
+    <mat-icon>edit</mat-icon>
+    <span>Edit</span>
+  </button>
+  <button mat-menu-item (click)="onDelete(selectedServiceExtraId)">
+    <mat-icon>delete</mat-icon>
+    <span>Delete</span>
+  </button>
+</mat-menu>

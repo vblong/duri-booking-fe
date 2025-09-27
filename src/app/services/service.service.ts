@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { firstValueFrom, map, tap } from 'rxjs';
+import { firstValueFrom, lastValueFrom, map, tap } from 'rxjs';
 import { Category } from '../models/category.model';
 import {
   ClientService,
@@ -101,5 +101,9 @@ export class ServiceService {
           this.clientBookingStore.updateServices(sc);
         })
       );
+  }
+
+  async getServicesByStudioV2(studioId: string) {
+    return lastValueFrom(this.http.get(`v2/services/studio/${studioId}`));
   }
 }

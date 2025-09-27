@@ -156,10 +156,21 @@ export class ClientBookingComponent implements OnInit {
         }
       });
 
+    this.loadServableServices();
     this.loadBookingTypes();
     this.loadEmployees();
 
     this.loadStudio();
+  }
+
+  async loadServableServices() {
+    if (!this.studioId) {
+      this.notification.showError('Studio not found');
+      return;
+    }
+    const servicesV2 = await this.serviceService.getServicesByStudioV2(
+      this.studioId
+    );
   }
 
   async loadEmployees() {

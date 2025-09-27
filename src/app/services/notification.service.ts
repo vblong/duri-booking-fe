@@ -74,6 +74,15 @@ export class NotificationService {
     );
   }
 
+  showError(message: string) {
+    if (!message.length) return;
+    this.snackBar.open(
+      message,
+      undefined,
+      this.getConfig('vui-notification-error')
+    );
+  }
+
   showSaved() {
     this.snackBar.open(
       'Saved',

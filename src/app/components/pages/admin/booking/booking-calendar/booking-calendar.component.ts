@@ -190,7 +190,7 @@ export class BookingCalendarComponent implements AfterViewInit {
         const duration = booking.bookingDurationInMinutes ?? 0;
         const endDate = new Date(start);
         endDate.setMinutes(endDate.getMinutes() + duration);
-        end = formatDate(endDate, 'yyyy-MM-dd hh:mm');
+        end = formatDate(endDate, 'yyyy-MM-dd HH:mm');
       }
       const isBookingInternal = booking.serviceCatalogs.length === 0;
       let calendarId = isBookingInternal ? 'block' : booking.status;

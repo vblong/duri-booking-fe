@@ -27,13 +27,13 @@
           <mat-label>Pick a time</mat-label>
           <input
             matInput
+            matTimepickerMin="09:00"
+            matTimepickerMax="19:00"
             [matTimepicker]="timePicker"
             formControlName="time"
-            matTimepickerMin="10:00"
-            matTimepickerMax="18:30"
           />
           <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-          <mat-timepicker interval="15m" #timePicker />
+          <mat-timepicker [interval]="'5m'" #timePicker />
         </mat-form-field>
       </div>
 

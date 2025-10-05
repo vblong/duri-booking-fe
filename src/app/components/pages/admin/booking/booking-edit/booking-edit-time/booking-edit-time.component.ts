@@ -13,10 +13,18 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { formatDate } from '../../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../../models/booking-type.model';
+import {
+  MAT_DATE_LOCALE,
+  provideNativeDateAdapter,
+} from '@angular/material/core';
 
 @Component({
   selector: 'app-booking-edit-time',
   imports: [AppModule],
+  providers: [
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },
+  ],
   templateUrl: './booking-edit-time.component.html',
   styleUrl: './booking-edit-time.component.scss',
 })

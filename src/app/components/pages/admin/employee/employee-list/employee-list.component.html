@@ -26,12 +26,13 @@
       {{ e.name }}
       } @case('email') {
       {{ e.email }}
-      } @case('actions') {
-      <button mat-icon-button (click)="onEdit(e.id)">
-        <mat-icon>edit</mat-icon>
-      </button>
-      <button mat-icon-button (click)="onDelete(e)">
-        <mat-icon>delete</mat-icon>
+      } @case('role') { {{ e.relationShip.role }}} @case('actions') {
+      <button
+        mat-icon-button
+        (click)="selectedEmployeeId = e.id"
+        [matMenuTriggerFor]="menu"
+      >
+        <mat-icon>more_horiz</mat-icon>
       </button>
       } }
     </div>
@@ -39,3 +40,12 @@
   </div>
   }
 </div>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
+    <mat-icon>edit</mat-icon>Change role
+  </button>
+  <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
+    <mat-icon>delete</mat-icon>Remove
+  </button>
+</mat-menu>

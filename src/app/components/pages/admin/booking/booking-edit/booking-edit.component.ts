@@ -1,5 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
@@ -21,6 +21,8 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 import { EditNoteComponent } from './edit-note/edit-note.component';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 
 @Component({
   selector: 'app-booking-edit',
@@ -38,6 +40,7 @@ import { EditNoteComponent } from './edit-note/edit-note.component';
 export class BookingEditComponent implements OnInit {
   SYMBOL = SYMBOL;
   dialogData = inject(MAT_DIALOG_DATA);
+  studioEmployeeStore = inject(StudioEmployeeStore);
   bookingService = inject(BookingService);
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);

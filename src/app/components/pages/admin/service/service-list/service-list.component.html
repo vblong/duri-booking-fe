@@ -65,7 +65,7 @@
           aria-label="Example icon-button with a menu"
           (click)="onSelectService(s.id)"
         >
-          <mat-icon>more_vert</mat-icon>
+          <mat-icon>more_horiz</mat-icon>
         </button>
         } }
       </div>
@@ -93,7 +93,7 @@
     <span>Delete</span>
   </button>
   <button mat-menu-item (click)="selectedExtras = !selectedExtras">
-    <mat-icon>more_horiz</mat-icon>
-    <span>{{ selectedExtras ? "Close extras" : "View extras" }}</span>
+    <mat-icon>{{ selectedExtras ? "expand_less" : "expand_more" }}</mat-icon>
+    <span>{{ selectedExtras ? "Hide extras" : "View extras" }}</span>
   </button>
 </mat-menu>

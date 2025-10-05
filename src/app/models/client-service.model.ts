@@ -1,3 +1,5 @@
+import { User } from './user.model';
+
 export interface ClientServiceExtra {
   id: string;
   name: string;
@@ -43,4 +45,16 @@ export interface ClientServiceCatalog {
   serviceGroups: ClientServiceGroup[];
   sortOrder: number;
   studioId: string;
+}
+
+export interface ClientServiceV2 {
+  employee: User;
+  serviceCatalogs: ClientServiceCatalog[];
+}
+
+export interface ClientBookingEmployee {
+  id: string;
+  selected: boolean;
+  name: string;
+  image: string;
 }

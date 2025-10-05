@@ -1,1 +1,10 @@
-@if(calendarApp){ <sx-calendar [calendarApp]="calendarApp"></sx-calendar>}
+@if(calendarApp){ @if([StudioEmployeeRole.owner,
+StudioEmployeeRole.manager].includes(currentRole)){
+<mat-form-field appearance="outline" class="max-with">
+  <mat-label>Select team member</mat-label>
+  <mat-select [(ngModel)]="employeeId" (ngModelChange)="onTeamMemberChange()">
+    @for(e of employees; track e.id) {
+    <mat-option [value]="e.id">{{ e.name }}</mat-option>
+    }
+  </mat-select> </mat-form-field
+>} <sx-calendar [calendarApp]="calendarApp"></sx-calendar>}

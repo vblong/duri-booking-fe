@@ -12,7 +12,7 @@
     <!-- Name -->
     <div class="form-group col-6">
       <mat-form-field class="max-width" appearance="outline">
-        <mat-label>Customer Name</mat-label>
+        <mat-label>Name</mat-label>
         <input matInput formControlName="name" />
       </mat-form-field>
     </div>
@@ -50,16 +50,15 @@
       </mat-form-field>
     </div>
     <!-- Employee -->
-    <div class="form-group col-6">
+    <!-- <div class="form-group col-6">
       <mat-form-field class="max-width" appearance="outline">
-        <mat-label>Employee</mat-label>
         <mat-select formControlName="employeeId">
           @for(employee of employees; track employee.id){
           <mat-option [value]="employee.id">{{ employee.name }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
-    </div>
+    </div> -->
     <!-- Start TIME-->
 
     <div class="form-group col-6">

@@ -1,6 +1,7 @@
 import {
   AfterViewInit,
   Component,
+  effect,
   EventEmitter,
   inject,
   Input,
@@ -12,16 +13,18 @@ import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
 
 import { AppModule } from '../../../../../app.module';
-import { WEEKDATES_LOWERCASE } from '../../../../../constants';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
 import { Studio } from '../../../../../models/studio.model';
+import { AuthService } from '../../../../../services/auth.service';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
 import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
-import { AuthService } from '../../../../../services/auth.service';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { User } from '../../../../../models/user.model';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 
 export interface ScheduleXEvent {
   id: any;
@@ -41,7 +44,10 @@ export interface ScheduleXEvent {
   styleUrl: './booking-calendar.component.scss',
 })
 export class BookingCalendarComponent implements AfterViewInit {
+  StudioEmployeeRole = StudioEmployeeRole;
+
   private readonly studioStore = inject(StudioStore);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly bookingService = inject(BookingService);
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
@@ -52,20 +58,39 @@ export class BookingCalendarComponent implements AfterViewInit {
   allBookingTypes: BookingType[] = [];
   activeStudio!: Studio;
   eventIds: Set<string> = new Set();
+  employees: User[] = [];
+  currentRole!: StudioEmployeeRole;
 
   @Input() bookings: any[] = [];
   @Output() dateSelected: EventEmitter<Date> = new EventEmitter();
   @Output() bookingIdSelected: EventEmitter<string> = new EventEmitter();
+  @Output() employeeIdSelected: EventEmitter<string> = new EventEmitter();
 
   get currentWeek(): { start: string; end: string } {
     return this.calendarApp.calendarControls.getRange();
   }
 
+  constructor() {
+    effect(() => {
+      const employees = this.studioEmployeeStore.employees();
+      if (employees.length) this.employees = employees;
+
+      this.currentRole = this.studioEmployeeStore.currentRole();
+    });
+  }
+
   public ngAfterViewInit(): void {
     this.authService.user$.subscribe((u) => {
       this.employeeId = u?.id ?? '';
-      this.init();
-      this.createCalendar();
+      if (!this.employeeId.length && this.employees.length)
+        this.employeeId = this.employees[0].id;
+      if (this.employeeId) {
+        this.init();
+        this.createCalendar();
+        this.employeeIdSelected.emit(this.employeeId);
+      } else {
+        this.notification.show('Select a team member to view');
+      }
     });
   }
 
@@ -124,6 +149,12 @@ export class BookingCalendarComponent implements AfterViewInit {
     );
     const events = this.calendarBookingEvents();
     this.addEvents(events);
+  }
+
+  private removeAllEvents() {
+    this.eventIds.forEach((id: string) =>
+      this.calendarApp.eventsService.remove(id)
+    );
   }
 
   public removeEvents(eventId: string) {
@@ -223,5 +254,11 @@ export class BookingCalendarComponent implements AfterViewInit {
   private getMinMaxOpeningTime(): string[] {
     let result = ['09:00', '19:00'];
     return result;
+  }
+
+  public onTeamMemberChange() {
+    this.removeAllEvents();
+    this.reloadBookings();
+    this.employeeIdSelected.emit(this.employeeId);
   }
 }

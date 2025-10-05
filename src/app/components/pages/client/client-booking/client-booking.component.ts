@@ -79,7 +79,9 @@ export class ClientBookingComponent implements OnInit {
   studio: Studio | null = null;
 
   get unOperatedStudio() {
-    return this.bookingTypeId === '' || this.employeeId === '';
+    return (
+      this.bookingTypeId === '' || this.clientBookingStore.employee()?.id === ''
+    );
   }
 
   get canGoNext() {
@@ -168,16 +170,13 @@ export class ClientBookingComponent implements OnInit {
       this.notification.showError('Studio not found');
       return;
     }
-    const servicesV2 = await this.serviceService.getServicesByStudioV2(
-      this.studioId
-    );
+    await this.serviceService.getServicesByStudioV2(this.studioId);
   }
 
   async loadEmployees() {
     this.employees = await this.studioEmployeeService.getByStudioId(
       this.studioId
     );
-    this.employeeId = this.employees?.[0]?.id ?? '';
   }
 
   async loadBookingTypes() {
@@ -261,6 +260,11 @@ export class ClientBookingComponent implements OnInit {
           ...(s?.serviceExtras?.filter((se) => se.selected) ?? [])
         )
       );
+      const employee = this.clientBookingStore.employee();
+      if (!employee) {
+        this.notification.showError('Error loading team member');
+        return;
+      }
       const customerDetails = this.clientBookingStore.customerDetails();
       this.clientBookingService
         .makeBooking(
@@ -274,7 +278,7 @@ export class ClientBookingComponent implements OnInit {
             ...selectedServiceExtras.map((se) => se.id),
           ],
           this.bookingTypeId,
-          this.employeeId
+          employee.id
         )
         .subscribe(
           (result: any) => {
@@ -284,6 +288,7 @@ export class ClientBookingComponent implements OnInit {
               this.notification.show(
                 'Your booking has been confirmed! Please check your email'
               );
+              this.clientBookingStore.reset();
             }
           },
           (error) => {
@@ -298,9 +303,9 @@ export class ClientBookingComponent implements OnInit {
   }
 
   toggleExistingBookingService() {
-    const bookingServices = this.clientBookingStore.backendBooking();
+    const backendBooking = this.clientBookingStore.backendBooking();
     const serviceCatalogs: ClientServiceCatalog[] =
-      bookingServices?.serviceCatalogs ?? [];
+      backendBooking?.serviceCatalogs ?? [];
     serviceCatalogs.forEach((serviceCatalog: ClientServiceCatalog) => {
       serviceCatalog.serviceGroups.forEach(
         (serviceGroup: ClientServiceGroup) => {

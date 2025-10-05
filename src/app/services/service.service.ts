@@ -8,6 +8,7 @@ import {
   ClientServiceCatalog,
   ClientServiceExtra,
   ClientServiceGroup,
+  ClientServiceV2,
 } from '../models/client-service.model';
 import { ServiceExtra } from '../models/service-extra.model';
 import { Service } from '../models/service.model';
@@ -98,12 +99,50 @@ export class ServiceService {
           return sorted;
         }),
         tap((sc: ClientServiceCatalog[]) => {
-          this.clientBookingStore.updateServices(sc);
+          // this.clientBookingStore.updateServices(sc);
         })
       );
   }
 
   async getServicesByStudioV2(studioId: string) {
-    return lastValueFrom(this.http.get(`v2/services/studio/${studioId}`));
+    return lastValueFrom(
+      this.http.get<ClientServiceV2[]>(`v2/services/studio/${studioId}`).pipe(
+        map((result: ClientServiceV2[]) =>
+          result?.map((r: ClientServiceV2) => ({
+            ...r,
+            serviceCatalogs: r.serviceCatalogs.map(
+              (sc: ClientServiceCatalog) => ({
+                ...sc,
+                serviceGroups: sc.serviceGroups.map(
+                  (sg: ClientServiceGroup) => ({
+                    ...sg,
+                    services: sg.services.map((s: ClientService) => ({
+                      ...s,
+                      selected: false,
+                      serviceExtras: s.serviceExtras?.map(
+                        (se: ClientServiceExtra) => ({
+                          ...se,
+                          selected: false,
+                        })
+                      ),
+                    })),
+                  })
+                ),
+              })
+            ),
+          }))
+        ),
+        map((result: ClientServiceV2[]) =>
+          result?.map((r: ClientServiceV2) => {
+            const sorted = r.serviceCatalogs.slice();
+            sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+            return { ...r, serviceCatalogs: sorted };
+          })
+        ),
+        tap((result: ClientServiceV2[]) => {
+          this.clientBookingStore.updateServicesV2(result);
+        })
+      )
+    );
   }
 }

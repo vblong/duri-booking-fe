@@ -56,6 +56,7 @@ export class ConfirmComponent implements OnInit {
         if (result?.length) {
           this.booking = result[0];
           this.clientBookingStore.updateServices(this.booking.serviceCatalogs);
+          this.clientBookingStore.selectEmployee(this.booking.employee);
           this.clientBookingStore.updateBackendBooking(this.booking);
           this.canCancel =
             this.booking.status === 'open' &&

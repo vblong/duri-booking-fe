@@ -1,8 +1,9 @@
 <div mat-dialog-title>
   {{ bookingType?.name ?? "Booking details" }}
+  @if(studioEmployeeStore.canManageBooking()) {
   <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
-    Copy Id<mat-icon>content_copy</mat-icon>
-  </button>
+    Copy Id<mat-icon>content_copy</mat-icon></button
+  >}
 </div>
 
 <mat-dialog-content>
@@ -11,11 +12,13 @@
     <div class="booking-info">
       <div class="info-title">
         <span>Time</span>
+        @if(studioEmployeeStore.canManageBooking()) {
         <button mat-button (click)="editTime = !editTime">
           <mat-icon *ngIf="editTime">close</mat-icon>
           <mat-icon *ngIf="!editTime">edit</mat-icon>
           @if(!editTime) {Change time} @else { Close }
         </button>
+        }
       </div>
       <span class="info-data">
         @if(editTime) {
@@ -66,7 +69,7 @@
         ></app-edit-note>
       </span>
     </div>
-    } @if(isNormalBooking) {
+    } @if(studioEmployeeStore.canManageBooking()) {
     <div class="booking-info">
       <div class="info-title">
         <span>Customer</span>
@@ -74,28 +77,24 @@
       <span class="info-data">Name: {{ booking.customerName }}</span>
       <span class="info-data">Phone: {{ booking.customerPhone }}</span>
       <span class="info-data">Email: {{ booking.customerEmail }}</span>
+    </div>
+    } @if(isNormalBooking) {
+    <div class="booking-info">
+      <div class="info-title"><span>Payment</span></div>
       <span class="info-data">
         Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
       </span>
     </div>
     }
-
-    <!-- TODO Ability to switch employee -->
-    <!-- <div class="booking-info">
-      <div class="info-title">Employee</div>
-      <span class="info-data">Name: {{ booking.employee.name }}</span>
-      <span class="info-data">Email: {{ booking.employee.email }}</span>
-    </div> -->
   </div>
   }
 </mat-dialog-content>
 <mat-dialog-actions class="action-buttons">
   @if(editMode){
-  <div class="left">
-    <button class="action-button" mat-button mat-dialog-close>Close</button>
-  </div>
+  <div class="left"></div>
   <div class="right">
-    @if(!isCancelled){
+    <button class="action-button" mat-button mat-dialog-close>Close</button>
+    @if(!isCancelled && studioEmployeeStore.canManageBooking()) {
     <button mat-button class="action-button" (click)="onCancelBooking()">
       Cancel<mat-icon>delete</mat-icon></button
     >}

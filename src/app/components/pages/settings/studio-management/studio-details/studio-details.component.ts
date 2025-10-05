@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { NavigationItem } from '../../../../../models/navigation-item.model';
 import { VerticalNavigationComponent } from '../../../../ui/vertical-navigation/vertical-navigation.component';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 
 @Component({
   selector: 'app-studio-details',
@@ -36,6 +37,7 @@ export class StudioDetailsComponent implements OnInit {
         label: 'Studio info',
         link: `/settings/studio/${this.studioId}/info`,
         active: false,
+        scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
       },
       {
         icon: 'payments',
@@ -43,6 +45,7 @@ export class StudioDetailsComponent implements OnInit {
         label: 'Payment methods',
         link: `/settings/studio/${this.studioId}/payment-methods`,
         active: false,
+        scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
       },
     ];
   }

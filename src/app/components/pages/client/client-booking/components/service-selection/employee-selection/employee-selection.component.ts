@@ -1,0 +1,61 @@
+import { Component, effect, inject } from '@angular/core';
+import { AppModule } from '../../../../../../../app.module';
+import { User } from '../../../../../../../models/user.model';
+import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+
+@Component({
+  selector: 'app-employee-selection',
+  imports: [AppModule],
+  templateUrl: './employee-selection.component.html',
+  styleUrl: './employee-selection.component.scss',
+})
+export class EmployeeSelectionComponent {
+  private readonly clientBookingStore = inject(ClientBookingStore);
+
+  selectableEmployees: User[] = [];
+  assignedEmployee = '0'; // id of the employee
+
+  constructor() {
+    effect(() => {
+      this.selectableEmployees =
+        this.clientBookingStore.selectableEmployee() ?? [];
+
+      // Selected employee from store
+      const storeEmployee = this.clientBookingStore.employee();
+      if (storeEmployee) this.assignedEmployee = storeEmployee.id;
+      else if (
+        this.clientBookingStore.employee() === null &&
+        this.selectableEmployees.length
+      ) {
+        this.assignedEmployee = this.selectableEmployees[1].id; // todo
+        this.onAssignEmployee();
+      }
+    });
+  }
+
+  getEmployeeProfession(id: string) {
+    const catalogs =
+      this.clientBookingStore.servicesV2().find((e) => e.employee.id === id)
+        ?.serviceCatalogs ?? [];
+    return catalogs?.map((e) => e.name).join(', ');
+  }
+
+  get triggerLabel() {
+    return (
+      this.selectableEmployees.find((e) => e.id === this.assignedEmployee)
+        ?.name ?? 'Error'
+    );
+  }
+
+  onAssignEmployee() {
+    console.log('the assigned employee', this.assignedEmployee);
+    const theEmployee = this.selectableEmployees.find(
+      (e) => e.id === this.assignedEmployee
+    );
+    if (theEmployee) {
+      this.clientBookingStore.selectEmployee(theEmployee);
+      this.clientBookingStore.resetTime();
+      this.clientBookingStore.updateSelectableServices(theEmployee);
+    }
+  }
+}

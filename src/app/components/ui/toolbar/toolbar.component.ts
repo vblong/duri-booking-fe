@@ -22,44 +22,7 @@ export class ToolbarComponent implements OnInit {
   studioControl = new FormControl('');
 
   @Input() isLoggedIn = false;
-
-  navItems: NavigationItem[] = [
-    {
-      icon: 'storefront',
-      iconType: 'material',
-      label: 'Studio setting',
-      link: '/admin/studio',
-      active: false,
-    },
-    {
-      icon: 'event',
-      iconType: 'material',
-      label: 'Bookings',
-      link: '/admin/booking',
-      active: false,
-    },
-    {
-      icon: 'nail',
-      iconType: 'custom',
-      label: 'Services',
-      link: '/admin/service-catalog',
-      active: false,
-    },
-    {
-      icon: 'badge',
-      iconType: 'material',
-      label: 'Employee',
-      link: '/admin/employees',
-      active: false,
-    },
-    {
-      icon: 'home',
-      iconType: 'material',
-      label: 'Client booking',
-      link: '/booking',
-      active: false,
-    },
-  ];
+  @Input({ required: true }) navItems: NavigationItem[] = [];
 
   constructor() {
     effect(() => {

@@ -15,6 +15,7 @@ import { AuthService } from '../../../services/auth.service';
 import { DeviceService } from '../../../services/device.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, switchMap } from 'rxjs';
+import { NavigationItem } from '../../../models/navigation-item.model';
 
 @Component({
   selector: 'app-base-page',
@@ -30,7 +31,8 @@ export class BasePageComponent implements OnInit {
 
   @ViewChild('drawer', { static: true }) drawer!: MatDrawer;
 
-  @Input({ required: true }) haveSideBar!: boolean;
+  @Input() haveSideBar!: boolean; // TODO deprecated
+  @Input() navigations: NavigationItem[] = [];
 
   isMobile = this.deviceService.isMobile$;
 

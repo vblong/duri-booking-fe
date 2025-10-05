@@ -35,6 +35,8 @@ import { ServiceGroupService } from '../../../../../services/service-group.servi
 import { ServiceService } from '../../../../../services/service.service';
 import { StudioService } from '../../../../../services/studio.service';
 import { StudioStore } from '../../../../../services/studio.store';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 
 @Component({
   selector: 'app-booking-add',
@@ -49,6 +51,7 @@ import { StudioStore } from '../../../../../services/studio.store';
 export class BookingAddComponent implements OnInit {
   studioStore = inject(StudioStore);
   studioService = inject(StudioService);
+  studioEmployeeStore = inject(StudioEmployeeStore);
   serviceCatalogService = inject(ServiceCatalogService);
   serviceGroupService = inject(ServiceGroupService);
   serviceService = inject(ServiceService);
@@ -63,6 +66,7 @@ export class BookingAddComponent implements OnInit {
   form!: FormGroup;
 
   employees: User[] = [];
+  selectedEmployeeId: string = '';
   serviceCatalogs: ServiceCatalog[] = [];
   serviceGroups: ServiceGroup[] = [];
   services: Service[] = [];
@@ -96,6 +100,13 @@ export class BookingAddComponent implements OnInit {
     );
   }
 
+  get employeeName() {
+    return (
+      this.employees.find((e) => e.id === this.selectedEmployeeId)?.name ??
+      'Unknown'
+    );
+  }
+
   constructor() {
     effect(() => {
       if (this.studioStore.activeId()) {
@@ -109,6 +120,7 @@ export class BookingAddComponent implements OnInit {
   ngOnInit(): void {
     this.selectedDate = this.dialogData.date;
     this.selectedDate.setMinutes(0);
+    this.selectedEmployeeId = this.dialogData.employeeId;
     this.createForm();
     this.reValidateForm();
   }
@@ -131,11 +143,6 @@ export class BookingAddComponent implements OnInit {
     const activeStudio = this.studioStore.getActive();
     if (activeStudio) {
       this.employees = await this.studioService.getEmployees(activeStudio);
-      if (this.form && this.employees.length) {
-        this.form.patchValue({
-          employeeId: this.employees[0].id,
-        });
-      }
     }
   }
 
@@ -160,10 +167,26 @@ export class BookingAddComponent implements OnInit {
       this.bookingTypes = await this.bookingTypeService.getByStudioId(
         activeStudio.id
       );
+      const currentRole = this.studioEmployeeStore.currentRole();
+      const managementRole = [
+        StudioEmployeeRole.manager,
+        StudioEmployeeRole.owner,
+      ].includes(currentRole);
+      if (!managementRole)
+        this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
+
       if (this.form && this.bookingTypes.length) {
-        const defaultType =
-          this.bookingTypes.find((e) => !e.flexibleTime && !e.internal) ??
-          this.bookingTypes[0];
+        let defaultType;
+        if (managementRole) {
+          defaultType = this.bookingTypes.find(
+            (e) => !e.flexibleTime && !e.internal
+          );
+        } else {
+          defaultType = this.bookingTypes.find((e) => e.internal);
+        }
+
+        defaultType ??= this.bookingTypes[0];
+
         this.form.patchValue({ bookingTypeId: defaultType.id });
       }
     }
@@ -218,7 +241,9 @@ export class BookingAddComponent implements OnInit {
       endTime: new FormControl(''),
       customerId: new FormControl(null),
       serviceIds: new FormControl(new Set(), [this.minSetSizeValidator(1)]),
-      employeeId: new FormControl('', [Validators.required]),
+      employeeId: new FormControl(this.selectedEmployeeId, [
+        Validators.required,
+      ]),
       bookingTypeId: new FormControl('', [Validators.required]),
       sendEmail: new FormControl(true),
     });

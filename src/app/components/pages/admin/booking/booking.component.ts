@@ -8,6 +8,7 @@ import { NotificationService } from '../../../../services/notification.service';
 import { BookingAddComponent } from './booking-add/booking-add.component';
 import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
+import { StudioEmployeeStore } from '../../../../services/studio-employee.store';
 
 @Component({
   selector: 'app-booking',
@@ -20,12 +21,14 @@ export class BookingComponent {
 
   dialog = inject(MatDialog);
   bookingService = inject(BookingService);
+  studioEmployeeStore = inject(StudioEmployeeStore);
   clientBookingService = inject(ClientBookingService);
   notification = inject(NotificationService);
 
   @ViewChild('calendar') calendarComponent!: BookingCalendarComponent;
 
   bookings: any[] = [];
+  employeeId: string = '';
 
   onEditBooking(id: string) {
     const dialog = this.dialog.open(BookingEditComponent, {
@@ -46,15 +49,21 @@ export class BookingComponent {
   }
 
   onAddBooking(date: Date) {
+    if (!this.studioEmployeeStore.canManageBooking()) return;
     const dialog = this.dialog.open(BookingAddComponent, {
       width: '80vw',
       height: 'auto',
       data: {
         date: date,
+        employeeId: this.employeeId,
       },
     });
     dialog
       .afterClosed()
       .subscribe(() => this.calendarComponent.reloadBookings());
+  }
+
+  onEmployeeSelected(employeeId: string) {
+    this.employeeId = employeeId;
   }
 }

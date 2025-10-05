@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
@@ -74,6 +74,11 @@ export class TimeSelectionComponent {
 
     const selectedDate = this.clientBookingStore.date();
     const excludeBookingIds = [];
+    const employee = this.clientBookingStore.employee();
+    if (!employee) {
+      this.notification.showError('Error loading technician');
+      return;
+    }
     const backendBooking = this.clientBookingStore.backendBooking();
     if (backendBooking) excludeBookingIds.push(backendBooking?.id);
     if (this.selectedServicesId?.length) {
@@ -82,7 +87,8 @@ export class TimeSelectionComponent {
           this.studio.id,
           this.selectedServicesId,
           selectedDate,
-          excludeBookingIds
+          excludeBookingIds,
+          employee.id
         )
         .subscribe(
           (result: { availableSlots: string[] }) => {

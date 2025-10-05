@@ -7,15 +7,19 @@ import {
   withState,
 } from '@ngrx/signals';
 import {
-  ClientServiceCatalog,
-  ClientServiceGroup,
   ClientService,
+  ClientServiceCatalog,
   ClientServiceExtra,
+  ClientServiceGroup,
+  ClientServiceV2,
 } from '../models/client-service.model';
+import { User } from '../models/user.model';
 
 export type ClientBookingState = {
-  employee: any;
+  employee: User | null;
+  selectableEmployee: User[];
   services: ClientServiceCatalog[];
+  servicesV2: ClientServiceV2[];
   date: Date;
   time: string;
   dateTime: Date | null;
@@ -30,15 +34,17 @@ const initialState: ClientBookingState = {
   dateTime: null,
   employee: null,
   services: [],
+  servicesV2: [],
   time: '',
   backendBooking: null,
   bookingTypeId: '',
+  selectableEmployee: [],
 };
 
 export const ClientBookingStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
-  withComputed(({ services }) => ({
+  withComputed(({ services, employee }) => ({
     selectedServiceCatalogs: computed(() => {
       let result: ClientServiceCatalog[] = [];
       services().forEach((sc: ClientServiceCatalog) => {
@@ -193,6 +199,13 @@ export const ClientBookingStore = signalStore(
         services: services,
       }));
     },
+    updateServicesV2(services: ClientServiceV2[]) {
+      patchState(store, (state) => ({
+        ...state,
+        servicesV2: services,
+      }));
+      this.updateSelectableEmployees();
+    },
     updateDate(date: Date) {
       patchState(store, (state) => ({
         ...state,
@@ -211,12 +224,6 @@ export const ClientBookingStore = signalStore(
         dateTime: date,
       }));
     },
-    updateEmployee(employee: any) {
-      patchState(store, (state) => ({
-        ...state,
-        employee: employee,
-      }));
-    },
     updateCustomerDetails(customerDetails: {}) {
       patchState(store, (state) => ({
         ...state,
@@ -233,6 +240,39 @@ export const ClientBookingStore = signalStore(
       patchState(store, (state) => ({
         ...state,
         bookingTypeId: bookingTypeId,
+      }));
+    },
+    selectEmployee(employee: User | null) {
+      patchState(store, (state) => ({
+        ...state,
+        employee: employee,
+      }));
+    },
+    updateSelectableServices(employee: User) {
+      const selectableServices = store
+        .servicesV2()
+        .find((cs) => cs.employee.id === employee.id);
+      if (selectableServices) {
+        this.updateServices(selectableServices.serviceCatalogs);
+      }
+    },
+    updateSelectableEmployees() {
+      const v2 = store.servicesV2();
+      const selectableEmployee: User[] = [];
+      v2.forEach((cs: ClientServiceV2) => {
+        selectableEmployee.push({ ...cs.employee });
+      });
+      patchState(store, (state) => ({
+        ...state,
+        selectableEmployee: selectableEmployee,
+      }));
+    },
+    resetTime() {
+      patchState(store, (state) => ({
+        ...state,
+        date: new Date(),
+        time: '',
+        dateTime: null,
       }));
     },
   }))

@@ -16,10 +16,15 @@ import {
   ClientServiceGroup,
 } from '../../../../../../models/client-service.model';
 import { ServiceSelectionServiceCatalogComponent } from './service-selection-service-catalog/service-catalog.component';
+import { EmployeeSelectionComponent } from './employee-selection/employee-selection.component';
 
 @Component({
   selector: 'app-service-selection',
-  imports: [AppModule, ServiceSelectionServiceCatalogComponent],
+  imports: [
+    AppModule,
+    ServiceSelectionServiceCatalogComponent,
+    EmployeeSelectionComponent,
+  ],
   templateUrl: './service-selection.component.html',
   styleUrl: './service-selection.component.scss',
 })
@@ -42,6 +47,7 @@ export class ServiceSelectionComponent {
   constructor() {
     effect(() => {
       this.ALL_SERVICES = this.clientBookingStore.services();
+      console.log('ALL_SERVICES', this.ALL_SERVICES);
     });
   }
 

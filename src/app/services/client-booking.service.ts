@@ -11,13 +11,15 @@ export class ClientBookingService {
     studioId: string,
     serviceIds: string[],
     date: Date,
-    excludeBookingIds: string[]
+    excludeBookingIds: string[],
+    employeeId: string
   ) {
     return this.http.post<{ availableSlots: string[] }>('available-timeslots', {
       serviceIds: serviceIds,
       studioId: studioId,
       date: date.toLocaleDateString('en-CA'),
       excludeBookingIds: excludeBookingIds,
+      employeeId: employeeId,
     });
   }
 

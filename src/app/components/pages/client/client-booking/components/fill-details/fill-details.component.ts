@@ -55,6 +55,10 @@ export class FillDetailsComponent {
 
   @Output() back: EventEmitter<void> = new EventEmitter();
 
+  get employeeName() {
+    return this.clientBookingStore.employee()?.name ?? '';
+  }
+
   constructor() {
     this.userForm = this.formBuilder.group({
       name: ['', Validators.required],

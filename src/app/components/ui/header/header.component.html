@@ -16,7 +16,7 @@
   </div>
 
   <div *ngIf="authService.user$ | async" class="right-buttons">
-    <h5>Hi, {{ welcomeText }}</h5>
+    <h5 class="welcome-text">Hi, {{ welcomeText }}</h5>
 
     @if (['admin', 'manager'].includes((authService.user$ | async).role)) {
     <button

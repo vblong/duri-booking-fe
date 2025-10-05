@@ -233,7 +233,7 @@ export class ClientBookingComponent implements OnInit {
           this.router.navigate([`/confirm/${backendBooking?.id}`]);
         },
         (err) => {
-          console.log('error', err);
+          console.error('error', err);
           this.notification.showHttpErrorResponse(err);
         }
       );

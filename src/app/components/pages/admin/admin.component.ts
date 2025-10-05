@@ -103,7 +103,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
             (e) => e.id === user.id
           );
           const role = currentRelationship?.relationShip.role;
-          console.log('gonna set current role', role);
           this.studioEmployeeStore.setCurrentRole(
             StudioEmployeeRole[role as keyof typeof StudioEmployeeRole]
           );

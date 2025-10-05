@@ -48,7 +48,6 @@ export class EmployeeSelectionComponent {
   }
 
   onAssignEmployee() {
-    console.log('the assigned employee', this.assignedEmployee);
     const theEmployee = this.selectableEmployees.find(
       (e) => e.id === this.assignedEmployee
     );

@@ -47,7 +47,6 @@ export class ServiceSelectionComponent {
   constructor() {
     effect(() => {
       this.ALL_SERVICES = this.clientBookingStore.services();
-      console.log('ALL_SERVICES', this.ALL_SERVICES);
     });
   }
 

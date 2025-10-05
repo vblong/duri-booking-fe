@@ -27,7 +27,7 @@ export class EmployeeSelectionComponent {
         this.clientBookingStore.employee() === null &&
         this.selectableEmployees.length
       ) {
-        this.assignedEmployee = this.selectableEmployees[1].id; // todo
+        this.assignedEmployee = this.selectableEmployees[0].id;
         this.onAssignEmployee();
       }
     });

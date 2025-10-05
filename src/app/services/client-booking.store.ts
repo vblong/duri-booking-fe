@@ -260,7 +260,8 @@ export const ClientBookingStore = signalStore(
       const v2 = store.servicesV2();
       const selectableEmployee: User[] = [];
       v2.forEach((cs: ClientServiceV2) => {
-        selectableEmployee.push({ ...cs.employee });
+        if (cs.serviceCatalogs.length)
+          selectableEmployee.push({ ...cs.employee });
       });
       patchState(store, (state) => ({
         ...state,

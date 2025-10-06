@@ -141,6 +141,7 @@ export class ServiceService {
         ),
         tap((result: ClientServiceV2[]) => {
           this.clientBookingStore.updateServicesV2(result);
+          this.clientBookingStore.updateSelectableEmployees();
         })
       )
     );

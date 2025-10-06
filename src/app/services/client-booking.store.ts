@@ -14,6 +14,7 @@ import {
   ClientServiceV2,
 } from '../models/client-service.model';
 import { User } from '../models/user.model';
+import { stat } from 'fs';
 
 export type ClientBookingState = {
   employee: User | null;
@@ -161,9 +162,10 @@ export const ClientBookingStore = signalStore(
           });
         return {
           ...state,
-          services: currentServiceCatalogs,
+          currentServiceCatalogs: currentServiceCatalogs,
         };
       });
+      this.copySelectionStateToServicesV2();
     },
     updateSelectedServiceExtra(serviceId: string, serviceExtraIds: string[]) {
       patchState(store, (state) => {
@@ -189,9 +191,28 @@ export const ClientBookingStore = signalStore(
           }));
         return {
           ...state,
-          services: updatedServiceCatalogs,
+          currentServiceCatalogs: updatedServiceCatalogs,
         };
       });
+      this.copySelectionStateToServicesV2();
+    },
+    copySelectionStateToServicesV2() {
+      const employee = store.employee();
+      if (!employee) return;
+      patchState(store, (state) => ({
+        ...state,
+        servicesV2: store.servicesV2().map((cs2: ClientServiceV2) => {
+          if (cs2.employee.id !== employee.id) {
+            return {
+              ...cs2,
+            };
+          }
+          return {
+            ...cs2,
+            serviceCatalogs: store.currentServiceCatalogs(),
+          };
+        }),
+      }));
     },
     updateCurrentServiceCatalogs(services: ClientServiceCatalog[]) {
       patchState(store, (state) => ({
@@ -204,7 +225,6 @@ export const ClientBookingStore = signalStore(
         ...state,
         servicesV2: services,
       }));
-      this.updateSelectableEmployees();
     },
     updateDate(date: Date) {
       patchState(store, (state) => ({
@@ -247,6 +267,7 @@ export const ClientBookingStore = signalStore(
         ...state,
         employee: employee,
       }));
+      if (employee) this.updateSelectableServices(employee);
     },
     updateSelectableServices(employee: User) {
       const selectableServices = store
@@ -263,8 +284,6 @@ export const ClientBookingStore = signalStore(
         if (cs.serviceCatalogs.length)
           selectableEmployee.push({ ...cs.employee });
       });
-      console.log('oaky the v2 are', v2);
-      console.log('okay patching this', selectableEmployee);
       patchState(store, (state) => ({
         ...state,
         selectableEmployee: selectableEmployee,

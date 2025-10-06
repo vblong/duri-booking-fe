@@ -22,11 +22,9 @@ export class EmployeeSelectionComponent {
 
       // Selected employee from store
       const storeEmployee = this.clientBookingStore.employee();
-      if (storeEmployee) this.assignedEmployee = storeEmployee.id;
-      else if (
-        this.clientBookingStore.employee() === null &&
-        this.selectableEmployees.length
-      ) {
+      if (storeEmployee) {
+        this.assignedEmployee = storeEmployee.id;
+      } else if (this.selectableEmployees.length) {
         this.assignedEmployee = this.selectableEmployees[0].id;
         this.onAssignEmployee();
       }
@@ -54,7 +52,6 @@ export class EmployeeSelectionComponent {
     if (theEmployee) {
       this.clientBookingStore.selectEmployee(theEmployee);
       this.clientBookingStore.resetTime();
-      this.clientBookingStore.updateSelectableServices(theEmployee);
     }
   }
 }

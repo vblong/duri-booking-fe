@@ -1,5 +1,5 @@
 <div class="container">
-  <app-header [haveSidebarToggle]="haveSideBar"></app-header>
+  <app-header [haveSidebarToggle]="navigations.length > 0"></app-header>
   <div class="body">
     <mat-drawer-container class="drawer-container" autosize>
       <mat-drawer #drawer class="drawer-sidenav" mode="side">

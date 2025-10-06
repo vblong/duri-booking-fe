@@ -1,22 +1,16 @@
-<app-base-page [haveSideBar]="false">
+<!-- <app-base-page [haveSideBar]="false">
   <button mat-stroked-button (click)="onCreateDialog()">+ New category</button>
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-    <!--- Note that these columns can be defined in any order.
-          The actual rendered columns are set as a property on the row definition" -->
-
-    <!-- Name Column -->
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef>Name</th>
       <td mat-cell *matCellDef="let element">{{ element.name }}</td>
     </ng-container>
 
-    <!-- Weight Column -->
     <ng-container matColumnDef="description">
       <th mat-header-cell *matHeaderCellDef>Description</th>
       <td mat-cell *matCellDef="let element">{{ element.description }}</td>
     </ng-container>
 
-    <!-- Symbol Column -->
     <ng-container matColumnDef="createdAt">
       <th mat-header-cell *matHeaderCellDef>Created at</th>
       <td mat-cell *matCellDef="let element">
@@ -37,21 +31,18 @@
           class="category-image"
           [alt]="element.name"
         />
-        <!-- [src]="getImageUrl(element.image)" -->
       </td>
     </ng-container>
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef></th>
       <td mat-cell *matCellDef="let element">
         <button mat-icon-button>
-          <!-- (click)="onAddService()" -->
           <mat-icon>add</mat-icon>
         </button>
         <button mat-icon-button>
           <mat-icon>edit</mat-icon>
         </button>
         <button mat-icon-button>
-          <!-- (click)="onDeleteCategory(element)" -->
           <mat-icon>delete</mat-icon>
         </button>
       </td>
@@ -62,4 +53,4 @@
   </table>
 </app-base-page>
 
-<!-- (click)="onUpdateCategory(element)" -->
+(click)="onUpdateCategory(element)" -->

@@ -31,7 +31,6 @@ export class BasePageComponent implements OnInit {
 
   @ViewChild('drawer', { static: true }) drawer!: MatDrawer;
 
-  @Input() haveSideBar!: boolean; // TODO deprecated
   @Input() navigations: NavigationItem[] = [];
 
   isMobile = this.deviceService.isMobile$;

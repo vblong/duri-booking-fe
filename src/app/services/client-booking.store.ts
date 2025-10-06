@@ -213,6 +213,7 @@ export const ClientBookingStore = signalStore(
           };
         }),
       }));
+      this.resetTime();
     },
     updateCurrentServiceCatalogs(services: ClientServiceCatalog[]) {
       patchState(store, (state) => ({

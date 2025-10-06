@@ -51,7 +51,7 @@ export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
     if (!this.serviceGroup) return 0;
     const sc =
       this.clientBookingStore
-        .services()
+        .currentServiceCatalogs()
         .find((sc) => sc.id === this.serviceCatalog?.id) ?? null;
     const sg =
       sc?.serviceGroups?.find((sg) => sg.id === this.serviceGroup?.id) ?? null;

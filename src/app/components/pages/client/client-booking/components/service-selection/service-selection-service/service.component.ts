@@ -47,7 +47,8 @@ export class ServiceSelectionServiceComponent {
   }
 
   get selectedServicePrice() {
-    const selectedServiceCatalogs = this.clientBookingStore.services();
+    const selectedServiceCatalogs =
+      this.clientBookingStore.currentServiceCatalogs();
 
     const serviceCatalog = selectedServiceCatalogs?.filter(
       (sc) =>
@@ -62,7 +63,8 @@ export class ServiceSelectionServiceComponent {
   }
 
   get selectedServiceDuration() {
-    const selectedServiceCatalogs = this.clientBookingStore.services();
+    const selectedServiceCatalogs =
+      this.clientBookingStore.currentServiceCatalogs();
 
     const serviceCatalog = selectedServiceCatalogs?.filter(
       (sc) =>

@@ -38,11 +38,14 @@ export class ConfirmComponent implements OnInit {
   get isCancelled() {
     return this.booking?.status === 'cancel';
   }
+
   constructor() {
     effect(() => {
-      this.selectedServiceCatalogs = this.clientBookingStore.services();
+      this.selectedServiceCatalogs =
+        this.clientBookingStore.currentServiceCatalogs();
     });
   }
+
   ngOnInit(): void {
     this.route.params.subscribe((params: any) => {
       this.bookingId = params?.id ?? '';
@@ -55,7 +58,9 @@ export class ConfirmComponent implements OnInit {
       (result) => {
         if (result?.length) {
           this.booking = result[0];
-          this.clientBookingStore.updateServices(this.booking.serviceCatalogs);
+          this.clientBookingStore.updateCurrentServiceCatalogs(
+            this.booking.serviceCatalogs
+          );
           this.clientBookingStore.selectEmployee(this.booking.employee);
           this.clientBookingStore.updateBackendBooking(this.booking);
           this.canCancel =
@@ -77,8 +82,6 @@ export class ConfirmComponent implements OnInit {
       }
     );
   }
-
-  saveToStore() {}
 
   private isGreaterThan24Hours(givenTimeStr: string) {
     // Parse the given time string to a Date object

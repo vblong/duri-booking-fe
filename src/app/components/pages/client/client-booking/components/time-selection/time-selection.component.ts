@@ -48,7 +48,7 @@ export class TimeSelectionComponent {
   }
 
   get selectedServicesId(): string[] {
-    const selectedServices = this.clientBookingStore.services();
+    const selectedServices = this.clientBookingStore.currentServiceCatalogs();
     const selectedServicesIds: Set<string> = new Set();
     selectedServices.forEach((serviceCatalog) => {
       serviceCatalog.serviceGroups.forEach((serviceGroup) => {

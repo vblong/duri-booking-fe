@@ -136,7 +136,7 @@ export class ClientBookingComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
         if (
-          this.clientBookingStore?.services() &&
+          this.clientBookingStore?.currentServiceCatalogs() &&
           this.clientBookingStore?.backendBooking()
         ) {
           this.bookingState = BOOKING_STATE.SELECT_TIME;
@@ -150,7 +150,7 @@ export class ClientBookingComponent implements OnInit {
       .getAllClientServicesByStudioId(this.studioId)
       .subscribe(() => {
         if (
-          this.clientBookingStore.services().length &&
+          this.clientBookingStore.currentServiceCatalogs().length &&
           this.editBookingMode &&
           !this.backendServicesMapped
         ) {
@@ -194,7 +194,7 @@ export class ClientBookingComponent implements OnInit {
   someServiceSelected() {
     let result = false;
     this.clientBookingStore
-      .services()
+      .currentServiceCatalogs()
       .forEach((serviceCatalog: ClientServiceCatalog) => {
         serviceCatalog.serviceGroups.forEach(
           (serviceGroup: ClientServiceGroup) => {
@@ -248,13 +248,15 @@ export class ClientBookingComponent implements OnInit {
       }
       const selectedServices: ClientService[] = [];
       const selectedServiceExtras: ClientServiceExtra[] = [];
-      this.clientBookingStore.services().forEach((serviceCatalog) => {
-        serviceCatalog.serviceGroups.forEach((serviceGroup) => {
-          selectedServices.push(
-            ...serviceGroup.services.filter((s) => s.selected)
-          );
+      this.clientBookingStore
+        .currentServiceCatalogs()
+        .forEach((serviceCatalog) => {
+          serviceCatalog.serviceGroups.forEach((serviceGroup) => {
+            selectedServices.push(
+              ...serviceGroup.services.filter((s) => s.selected)
+            );
+          });
         });
-      });
       selectedServices.forEach((s) =>
         selectedServiceExtras.push(
           ...(s?.serviceExtras?.filter((se) => se.selected) ?? [])

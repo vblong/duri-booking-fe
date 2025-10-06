@@ -46,14 +46,14 @@ export class ServiceSelectionComponent {
 
   constructor() {
     effect(() => {
-      this.ALL_SERVICES = this.clientBookingStore.services();
+      this.ALL_SERVICES = this.clientBookingStore.currentServiceCatalogs();
     });
   }
 
   getNumOfSelectedServices(serviceCatalogId: string) {
     const sc =
       this.clientBookingStore
-        .services()
+        .currentServiceCatalogs()
         .find((sc) => sc.id === serviceCatalogId) ?? null;
     const count = sc?.serviceGroups.reduce((result, serviceGroup) => {
       const numOfSelectedServices = serviceGroup.services.filter(

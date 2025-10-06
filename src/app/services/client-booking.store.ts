@@ -18,7 +18,7 @@ import { User } from '../models/user.model';
 export type ClientBookingState = {
   employee: User | null;
   selectableEmployee: User[];
-  services: ClientServiceCatalog[];
+  currentServiceCatalogs: ClientServiceCatalog[];
   servicesV2: ClientServiceV2[];
   date: Date;
   time: string;
@@ -33,7 +33,7 @@ const initialState: ClientBookingState = {
   date: new Date(),
   dateTime: null,
   employee: null,
-  services: [],
+  currentServiceCatalogs: [],
   servicesV2: [],
   time: '',
   backendBooking: null,
@@ -44,10 +44,10 @@ const initialState: ClientBookingState = {
 export const ClientBookingStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
-  withComputed(({ services, employee }) => ({
+  withComputed(({ currentServiceCatalogs, employee }) => ({
     selectedServiceCatalogs: computed(() => {
       let result: ClientServiceCatalog[] = [];
-      services().forEach((sc: ClientServiceCatalog) => {
+      currentServiceCatalogs().forEach((sc: ClientServiceCatalog) => {
         let serviceGroup: ClientServiceGroup[] = [];
         sc.serviceGroups.forEach((sg: ClientServiceGroup) => {
           const services = sg.services.filter((s) => s.selected);
@@ -78,7 +78,7 @@ export const ClientBookingStore = signalStore(
     }),
     totalPrice: computed(() => {
       let total = 0;
-      services().forEach((sc: ClientServiceCatalog) => {
+      currentServiceCatalogs().forEach((sc: ClientServiceCatalog) => {
         sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
           sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.price;
@@ -97,7 +97,7 @@ export const ClientBookingStore = signalStore(
     }),
     totalDuration: computed(() => {
       let total = 0;
-      services().forEach((sc: ClientServiceCatalog) => {
+      currentServiceCatalogs().forEach((sc: ClientServiceCatalog) => {
         sc.serviceGroups.forEach((sg: ClientServiceGroup) =>
           sg.services.forEach((s: ClientService) => {
             if (s.selected) total += s.durationInMinutes;
@@ -127,7 +127,7 @@ export const ClientBookingStore = signalStore(
     ) {
       patchState(store, (state) => {
         const currentServiceCatalogs = store
-          .services()
+          .currentServiceCatalogs()
           .map((sc: ClientServiceCatalog) => {
             return {
               ...sc,
@@ -168,7 +168,7 @@ export const ClientBookingStore = signalStore(
     updateSelectedServiceExtra(serviceId: string, serviceExtraIds: string[]) {
       patchState(store, (state) => {
         const updatedServiceCatalogs = store
-          .services()
+          .currentServiceCatalogs()
           .map((sc: ClientServiceCatalog) => ({
             ...sc,
             serviceGroups: sc.serviceGroups.map((sg: ClientServiceGroup) => ({
@@ -193,10 +193,10 @@ export const ClientBookingStore = signalStore(
         };
       });
     },
-    updateServices(services: ClientServiceCatalog[]) {
+    updateCurrentServiceCatalogs(services: ClientServiceCatalog[]) {
       patchState(store, (state) => ({
         ...state,
-        services: services,
+        currentServiceCatalogs: services,
       }));
     },
     updateServicesV2(services: ClientServiceV2[]) {
@@ -253,7 +253,7 @@ export const ClientBookingStore = signalStore(
         .servicesV2()
         .find((cs) => cs.employee.id === employee.id);
       if (selectableServices) {
-        this.updateServices(selectableServices.serviceCatalogs);
+        this.updateCurrentServiceCatalogs(selectableServices.serviceCatalogs);
       }
     },
     updateSelectableEmployees() {
@@ -263,6 +263,8 @@ export const ClientBookingStore = signalStore(
         if (cs.serviceCatalogs.length)
           selectableEmployee.push({ ...cs.employee });
       });
+      console.log('oaky the v2 are', v2);
+      console.log('okay patching this', selectableEmployee);
       patchState(store, (state) => ({
         ...state,
         selectableEmployee: selectableEmployee,

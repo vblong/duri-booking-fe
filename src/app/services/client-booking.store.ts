@@ -268,7 +268,6 @@ export const ClientBookingStore = signalStore(
         ...state,
         employee: employee,
       }));
-      if (employee) this.updateSelectableServices(employee);
     },
     updateSelectableServices(employee: User) {
       const selectableServices = store

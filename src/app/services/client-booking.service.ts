@@ -55,7 +55,7 @@ export class ClientBookingService {
   }
 
   getBookingById(bookingId: string) {
-    return this.http.post<any>('getBookingById', { bookingId });
+    return lastValueFrom(this.http.post<any>('getBookingById', { bookingId }));
   }
 
   cancelBooking(bookingId: string, sendNotification: boolean = true) {

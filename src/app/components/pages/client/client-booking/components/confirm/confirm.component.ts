@@ -53,34 +53,33 @@ export class ConfirmComponent implements OnInit {
     });
   }
 
-  loadBooking() {
-    this.clientBookingService.getBookingById(this.bookingId).subscribe(
-      (result) => {
-        if (result?.length) {
-          this.booking = result[0];
-          this.clientBookingStore.updateCurrentServiceCatalogs(
-            this.booking.serviceCatalogs
-          );
-          this.clientBookingStore.selectEmployee(this.booking.employee);
-          this.clientBookingStore.updateBackendBooking(this.booking);
-          this.canCancel =
-            this.booking.status === 'open' &&
-            this.isGreaterThan24Hours(this.booking.bookingTime);
-          this.cancelTooltip = this.canCancel
-            ? ''
-            : 'Cancellation is only possible 24 hours before your appoinment';
-          this.canEdit =
-            this.isGreaterThan24Hours(this.booking.bookingTime) &&
-            this.booking.status === 'open';
-          this.editTooltip = this.canEdit
-            ? ''
-            : 'Reschedule is only possible 24 hours before your appointment';
-        }
-      },
-      (error) => {
-        this.notification.showWarnResponse(error);
-      }
-    );
+  async loadBooking() {
+    try {
+      const result: any[] = await this.clientBookingService.getBookingById(
+        this.bookingId
+      );
+      if (!result.length) return;
+      this.booking = result[0];
+      this.clientBookingStore.updateCurrentServiceCatalogs(
+        this.booking.serviceCatalogs
+      );
+      this.clientBookingStore.selectEmployee(this.booking.employee);
+      this.clientBookingStore.updateBackendBooking(this.booking);
+      this.canCancel =
+        this.booking.status === 'open' &&
+        this.isGreaterThan24Hours(this.booking.bookingTime);
+      this.cancelTooltip = this.canCancel
+        ? ''
+        : 'Cancellation is only possible 24 hours before your appoinment';
+      this.canEdit =
+        this.isGreaterThan24Hours(this.booking.bookingTime) &&
+        this.booking.status === 'open';
+      this.editTooltip = this.canEdit
+        ? ''
+        : 'Reschedule is only possible 24 hours before your appointment';
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 
   private isGreaterThan24Hours(givenTimeStr: string) {
@@ -137,5 +136,10 @@ export class ConfirmComponent implements OnInit {
         );
       }
     });
+  }
+
+  onGoHome() {
+    this.clientBookingStore.reset();
+    this.router.navigate(['/']);
   }
 }

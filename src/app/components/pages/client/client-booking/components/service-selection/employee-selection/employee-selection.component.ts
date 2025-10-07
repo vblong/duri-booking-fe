@@ -28,6 +28,7 @@ export class EmployeeSelectionComponent {
         this.assignedEmployee = this.selectableEmployees[0].id;
         this.onAssignEmployee();
       }
+      this.updateTheSelectecServices();
     });
   }
 
@@ -52,6 +53,15 @@ export class EmployeeSelectionComponent {
     if (theEmployee) {
       this.clientBookingStore.selectEmployee(theEmployee);
       this.clientBookingStore.resetTime();
+    }
+  }
+
+  private updateTheSelectecServices() {
+    const theEmployee = this.selectableEmployees.find(
+      (e) => e.id === this.assignedEmployee
+    );
+    if (theEmployee) {
+      this.clientBookingStore.updateSelectableServices(theEmployee);
     }
   }
 }

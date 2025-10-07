@@ -12,6 +12,9 @@ import { StudioStore } from '../../../../../services/studio.store';
 import { EmployeeAddComponent } from '../employee-add/employee-add.component';
 import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { AuthService } from '../../../../../services/auth.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -24,7 +27,10 @@ export class EmployeeListComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly authService = inject(AuthService);
 
+  loggedInId: string = '';
   studio!: Studio;
   selectedEmployeeId = '';
   employees: UserRelationship[] = [];
@@ -36,7 +42,17 @@ export class EmployeeListComponent implements OnInit {
     { property: 'actions', columnLabel: '', span: 3 },
   ];
 
+  get selectedEmployeeOwner() {
+    return (
+      this.employees.find((e) => e.id === this.selectedEmployeeId)?.relationShip
+        .role === StudioEmployeeRole.owner
+    );
+  }
+
   public ngOnInit(): void {
+    this.authService.user$.subscribe((u) => {
+      if (u) this.loggedInId = u.id;
+    });
     this.loadEmployees();
   }
 
@@ -44,6 +60,32 @@ export class EmployeeListComponent implements OnInit {
     const studio = this.studioStore.getActive();
     if (!studio) return;
     this.employees = await this.studioEmployeeService.getByStudioId(studio.id);
+  }
+
+  public canManageEmployee(employeeId: string): boolean {
+    const theEmployee = this.employees.find((e) => e.id === employeeId);
+    if (!theEmployee) return false;
+
+    // Can't manage self
+    if (this.loggedInId === theEmployee.id) return false;
+
+    const currentRole = this.studioEmployeeStore.currentRole();
+
+    // Employee && observer can't manage other employee
+    if (
+      [StudioEmployeeRole.employee, StudioEmployeeRole.observer].includes(
+        currentRole
+      )
+    )
+      return false;
+    // Manager can't manage owner and other managers
+    if (
+      currentRole === StudioEmployeeRole.manager &&
+      [StudioEmployeeRole.owner].includes(theEmployee.relationShip.role)
+    )
+      return false;
+    // Otherwise you can
+    return true;
   }
 
   public onAdd() {

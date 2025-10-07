@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, map, of, tap } from 'rxjs';
+import { User } from '../models/user.model';
 import { NotificationService } from './notification.service';
-import { Router } from '@angular/router';
 import { SystemService } from './system.service';
 
 @Injectable({
@@ -11,10 +11,9 @@ import { SystemService } from './system.service';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly notification = inject(NotificationService);
-  private readonly router = inject(Router);
   private readonly systemService = inject(SystemService);
 
-  user$ = new BehaviorSubject<any>(null);
+  user$ = new BehaviorSubject<User | null>(null);
 
   isAuthenticated(): boolean {
     const token = localStorage.getItem('token');

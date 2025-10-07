@@ -32,9 +32,8 @@
         (click)="selectedEmployeeId = e.id"
         [matMenuTriggerFor]="menu"
       >
-        <mat-icon>more_horiz</mat-icon>
-      </button>
-      } }
+        <mat-icon>more_horiz</mat-icon></button
+      >} }
     </div>
     }
   </div>
@@ -42,10 +41,13 @@
 </div>
 
 <mat-menu #menu="matMenu">
+  <button mat-menu-item><mat-icon>info</mat-icon>Details</button>
+  @if(canManageEmployee(selectedEmployeeId)){
   <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>edit</mat-icon>Change role
   </button>
   <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
     <mat-icon>delete</mat-icon>Remove
   </button>
+  }
 </mat-menu>

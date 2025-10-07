@@ -3,6 +3,7 @@ import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
 import { SystemStore } from '../../../services/system.store';
+import { User } from '../../../models/user.model';
 
 @Component({
   selector: 'app-header',
@@ -15,13 +16,19 @@ export class HeaderComponent implements OnInit {
   router = inject(Router);
   systemStore = inject(SystemStore);
 
+  loggedInUser: User | null = null;
   @Input() haveSidebarToggle: boolean = true;
 
   welcomeText = '';
   ngOnInit(): void {
     this.authService.user$.subscribe((user) => {
       this.welcomeText = user?.name ?? '';
+      this.loggedInUser = user;
     });
+  }
+
+  get isManagementRole() {
+    return ['admin', 'manager'].includes(this.loggedInUser?.role ?? '');
   }
 
   onGotoDashboard() {

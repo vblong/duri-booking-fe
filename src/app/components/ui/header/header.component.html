@@ -1,14 +1,9 @@
 <div class="header-bar">
   <div class="left-buttons">
-    @if (['admin', 'manager'].includes((authService.user$ | async)?.role) &&
-    haveSidebarToggle) {
+    @if (isManagementRole && haveSidebarToggle) {
     <button mat-icon-button (click)="onToggleSidebar()">
       <mat-icon class="icon">menu</mat-icon>
     </button>
-    } @else {
-    <!-- <a style="display: flex" [routerLink]="'/'">
-      <img src="/favicon-32x32.png" alt="logo" />
-    </a> -->
     }
     <a [routerLink]="'/'">
       <h4>Duri Booking</h4>
@@ -18,32 +13,24 @@
   <div *ngIf="authService.user$ | async" class="right-buttons">
     <h5 class="welcome-text">Hi, {{ welcomeText }}</h5>
 
-    @if (['admin', 'manager'].includes((authService.user$ | async).role)) {
-    <button
-      mat-icon-button
-      class="button-icon"
-      [matTooltip]="'Admin'"
-      (click)="onGotoDashboard()"
-    >
-      <mat-icon class="icon">dashboard</mat-icon>
-    </button>
-    } @if(['admin', 'manager'].includes((authService.user$ | async).role)) {
-    <button
-      mat-icon-button
-      class="button-icon"
-      matTooltip="Setting"
-      (click)="onGotoSettings()"
-    >
-      <mat-icon class="icon">settings</mat-icon>
-    </button>
-    }
-    <button
-      mat-icon-button
-      class="button-icon"
-      [matTooltip]="'Logout'"
-      (click)="onLogout()"
-    >
-      <mat-icon class="icon">logout</mat-icon>
+    <button mat-icon-button class="button-icon" [matMenuTriggerFor]="menu">
+      <mat-icon class="icon">account_circle</mat-icon>
     </button>
   </div>
 </div>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item><mat-icon>account_circle</mat-icon>Profile</button>
+  @if (isManagementRole) {
+  <button mat-menu-item (click)="onGotoDashboard()">
+    <mat-icon>storefront</mat-icon>My studios
+  </button>
+  } @if(isManagementRole) {
+  <button mat-menu-item (click)="onGotoSettings()">
+    <mat-icon>settings</mat-icon>Settings
+  </button>
+  }
+  <button mat-menu-item class="button-icon" (click)="onLogout()">
+    <mat-icon>logout</mat-icon>Logout
+  </button>
+</mat-menu>

@@ -1,6 +1,6 @@
 import { Component, effect, inject, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../app.module';
 import { Studio } from '../../../models/studio.model';
 import { StudioStore } from '../../../services/studio.store';
@@ -16,6 +16,7 @@ import { VerticalNavigationComponent } from '../vertical-navigation/vertical-nav
 export class ToolbarComponent implements OnInit {
   router = inject(Router);
   studioStore = inject(StudioStore);
+  route = inject(ActivatedRoute);
 
   studios: Studio[] = [];
   studio!: Studio | null;
@@ -28,6 +29,11 @@ export class ToolbarComponent implements OnInit {
     effect(() => {
       this.studios = this.studioStore.studios() ?? [];
     });
+  }
+
+  get isStudioManagementRoute() {
+    const urlSegment = this.route?.snapshot?.url;
+    return urlSegment?.[0]?.path === 'admin';
   }
 
   ngOnInit(): void {

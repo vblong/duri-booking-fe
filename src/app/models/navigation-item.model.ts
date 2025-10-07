@@ -6,5 +6,5 @@ export interface NavigationItem {
   iconType: 'material' | 'custom';
   link: string;
   active: boolean;
-  scope: StudioEmployeeRole[];
+  scope?: StudioEmployeeRole[];
 }

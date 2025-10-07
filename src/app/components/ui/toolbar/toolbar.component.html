@@ -1,3 +1,4 @@
+@if(isStudioManagementRoute) {
 <div class="studio-selector">
   <mat-form-field class="max-width" appearance="outline">
     <mat-label>Studio</mat-label>
@@ -8,9 +9,9 @@
     </mat-select>
   </mat-form-field>
 </div>
-
-@if(studio) {
-<app-vertical-navigation [navItems]="navItems"></app-vertical-navigation>
-} @else {
+@if(!studio) {
 <div class="no-studio-wrapper"><h5>Choose a studio</h5></div>
+} } @if(navItems.length) {
+<app-vertical-navigation [navItems]="navItems"></app-vertical-navigation>
+
 }

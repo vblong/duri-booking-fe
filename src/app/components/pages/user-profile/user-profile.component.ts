@@ -1,0 +1,39 @@
+import { AfterViewInit, Component, inject } from '@angular/core';
+import { AppModule } from '../../../app.module';
+import { BasePageComponent } from '../../ui/base-page/base-page.component';
+import { NavigationItem } from '../../../models/navigation-item.model';
+import { DeviceService } from '../../../services/device.service';
+import { SystemStore } from '../../../services/system.store';
+
+@Component({
+  selector: 'app-user-profile',
+  imports: [AppModule, BasePageComponent],
+  templateUrl: './user-profile.component.html',
+  styleUrl: './user-profile.component.scss',
+})
+export class UserProfileComponent implements AfterViewInit {
+  private readonly systemStore = inject(SystemStore);
+  private readonly deviceService = inject(DeviceService);
+  navItems: NavigationItem[] = [
+    {
+      icon: 'info',
+      iconType: 'material',
+      label: 'Info',
+      active: false,
+      link: '/user-profile/info',
+    },
+    {
+      icon: 'key',
+      iconType: 'material',
+      label: 'Change password',
+      active: false,
+      link: '/user-profile/change-password',
+    },
+  ];
+
+  public ngAfterViewInit(): void {
+    this.deviceService.isMobile$.subscribe((isMobile) => {
+      this.systemStore.setSidebarOpen(!isMobile);
+    });
+  }
+}

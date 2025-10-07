@@ -23,6 +23,9 @@ import { PaymentSettingComponent } from './components/pages/settings/payment-set
 import { StudioInfoComponent } from './components/pages/settings/studio-management-studio-details/studio-info/studio-info.component';
 import { StudioPaymentMethodsComponent } from './components/pages/settings/studio-management-studio-details/studio-payment-methods/studio-payment-methods.component';
 import { EmployeeComponent } from './components/pages/admin/employee/employee.component';
+import { UserProfileComponent } from './components/pages/user-profile/user-profile.component';
+import { UserInfoComponent } from './components/pages/user-profile/user-info/user-info.component';
+import { UserChangePasswordComponent } from './components/pages/user-profile/user-change-password/user-change-password.component';
 
 export const routes: Routes = [
   {
@@ -67,6 +70,26 @@ export const routes: Routes = [
       },
     ],
     canActivate: [AuthGuard],
+  },
+  {
+    path: 'user-profile',
+    component: UserProfileComponent,
+    canActivate: [AuthGuard],
+    children: [
+      {
+        path: '',
+        redirectTo: 'info',
+        pathMatch: 'prefix',
+      },
+      {
+        path: 'info',
+        component: UserInfoComponent,
+      },
+      {
+        path: 'change-password',
+        component: UserChangePasswordComponent,
+      },
+    ],
   },
   {
     path: 'settings',

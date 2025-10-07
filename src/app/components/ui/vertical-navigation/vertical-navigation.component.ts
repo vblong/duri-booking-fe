@@ -26,10 +26,13 @@ export class VerticalNavigationComponent {
   }
 
   private filterNavItems(role: string) {
-    this.filteredNavItems = this.navItems.filter((e) =>
-      e.scope.includes(
-        StudioEmployeeRole[role as keyof typeof StudioEmployeeRole]
-      )
-    );
+    this.filteredNavItems = this.navItems.filter((e) => {
+      if (e.scope) {
+        return e.scope.includes(
+          StudioEmployeeRole[role as keyof typeof StudioEmployeeRole]
+        );
+      }
+      return true;
+    });
   }
 }

@@ -252,7 +252,7 @@ export class BookingCalendarComponent implements AfterViewInit {
   }
 
   private getMinMaxOpeningTime(): string[] {
-    let result = ['09:00', '19:00'];
+    let result = ['09:00', '21:00'];
     return result;
   }
 

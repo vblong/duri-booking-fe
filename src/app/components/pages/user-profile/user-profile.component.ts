@@ -18,7 +18,7 @@ export class UserProfileComponent implements AfterViewInit {
     {
       icon: 'info',
       iconType: 'material',
-      label: 'Info',
+      label: 'Profile',
       active: false,
       link: '/user-profile/info',
     },

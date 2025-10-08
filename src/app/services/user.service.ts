@@ -26,4 +26,8 @@ export class UserService {
         .pipe(map((v: UserResponse) => v.users))
     );
   }
+
+  update(input: User) {
+    return lastValueFrom(this.http.post<User>(`me`, input));
+  }
 }

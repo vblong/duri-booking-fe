@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, lastValueFrom, map, of, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import { NotificationService } from './notification.service';
 import { SystemService } from './system.service';
@@ -69,6 +69,10 @@ export class AuthService {
           return of(false);
         })
       );
+  }
+
+  changePassword(payload: { oldPassword: string; newPassword: string }) {
+    return lastValueFrom(this.http.post('change-pwd', payload));
   }
 
   logout() {

@@ -5,6 +5,7 @@ import {
   EventEmitter,
   inject,
   Input,
+  OnInit,
   Output,
 } from '@angular/core';
 import { CalendarComponent } from '@schedule-x/angular';
@@ -25,6 +26,7 @@ import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { User } from '../../../../../models/user.model';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 export interface ScheduleXEvent {
   id: any;
@@ -43,7 +45,7 @@ export interface ScheduleXEvent {
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
-export class BookingCalendarComponent implements AfterViewInit {
+export class BookingCalendarComponent implements OnInit, AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
 
   private readonly studioStore = inject(StudioStore);
@@ -52,6 +54,8 @@ export class BookingCalendarComponent implements AfterViewInit {
   private readonly notification = inject(NotificationService);
   private readonly bookingTypeService = inject(BookingTypeService);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   employeeId: string = '';
   calendarApp: any;
@@ -73,17 +77,33 @@ export class BookingCalendarComponent implements AfterViewInit {
   constructor() {
     effect(() => {
       const employees = this.studioEmployeeStore.employees();
-      if (employees.length) this.employees = employees;
+      if (employees.length) {
+        this.employees = employees;
+        if (
+          this.employeeId &&
+          !this.employees.find((e) => e.id === this.employeeId)
+        ) {
+          this.employeeId = '';
+        }
+      }
 
       this.currentRole = this.studioEmployeeStore.currentRole();
     });
   }
 
+  public ngOnInit(): void {
+    this.employeeId = this.route?.snapshot?.queryParams?.['employeeId'] ?? '';
+  }
+
   public ngAfterViewInit(): void {
     this.authService.user$.subscribe((u) => {
-      this.employeeId = u?.id ?? '';
-      if (!this.employeeId.length && this.employees.length)
-        this.employeeId = this.employees[0].id;
+      if (this.employeeId === '') {
+        this.employeeId = u?.id ?? '';
+        if (!this.employeeId.length && this.employees.length)
+          this.employeeId = this.employees[0].id;
+        this.updateTeamMemberToRoute();
+      }
+
       if (this.employeeId) {
         this.init();
         this.createCalendar();
@@ -155,6 +175,7 @@ export class BookingCalendarComponent implements AfterViewInit {
     this.eventIds.forEach((id: string) =>
       this.calendarApp.eventsService.remove(id)
     );
+    this.eventIds.clear();
   }
 
   public removeEvents(eventId: string) {
@@ -260,5 +281,13 @@ export class BookingCalendarComponent implements AfterViewInit {
     this.removeAllEvents();
     this.reloadBookings();
     this.employeeIdSelected.emit(this.employeeId);
+    this.updateTeamMemberToRoute();
+  }
+
+  private updateTeamMemberToRoute() {
+    this.router.navigate([], {
+      queryParams: { employeeId: this.employeeId },
+      queryParamsHandling: 'merge',
+    });
   }
 }

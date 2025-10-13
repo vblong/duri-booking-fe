@@ -1,19 +1,20 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ClientBookingService } from '../../../../../../services/client-booking.service';
-import { NotificationService } from '../../../../../../services/notification.service';
-import { ClientBookingStore } from '../../../../../../services/client-booking.store';
-import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import { DatePipe } from '@angular/common';
+import { Component, effect, inject, LOCALE_ID, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AppModule } from '../../../../../../app.module';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
+import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import { ClientBookingService } from '../../../../../../services/client-booking.service';
+import { ClientBookingStore } from '../../../../../../services/client-booking.store';
+import { NotificationService } from '../../../../../../services/notification.service';
+import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
+import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 
 @Component({
   selector: 'app-confirm',
-  imports: [AppModule, BasePageComponent, TimeFormatPipePipe],
+  imports: [AppModule, BasePageComponent, TimeFormatPipePipe, DatePipe],
   templateUrl: './confirm.component.html',
   styleUrl: './confirm.component.scss',
 })

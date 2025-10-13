@@ -14,7 +14,16 @@
         <h4>Email: {{ booking?.customerEmail }}</h4>
       </div>
       <div class="booking-details">
-        <h4>Time: {{ booking?.bookingTime }}</h4>
+        <h4>Time: {{ booking?.bookingTime | date : "dd.MM.yyyy HH:mm" }}</h4>
+      </div>
+      <div class="booking-details">
+        <h4>
+          Duration:
+          {{ booking?.bookingDurationInMinutes | timeFormatPipe : true }}
+        </h4>
+      </div>
+      <div class="booking-details">
+        <h4>Team member: {{ booking?.employee?.name }}</h4>
       </div>
       <div class="booking-details">
         <h4>Payment type: {{ booking?.paymentType }}</h4>
@@ -67,17 +76,23 @@
       </div>
       }
       <div class="booking-details">
-        <button mat-flat-button (click)="onGoHome()">Home</button>
+        <button mat-raised-button (click)="onGoHome()">
+          <mat-icon>home</mat-icon>Home
+        </button>
         @if(!isCancelled){
-        <button [matTooltip]="editTooltip" mat-button (click)="onEditBooking()">
-          Reschedule
+        <button
+          [matTooltip]="editTooltip"
+          mat-flat-button
+          (click)="onEditBooking()"
+        >
+          <mat-icon>access_time</mat-icon>Reschedule
         </button>
         <button
           [matTooltip]="cancelTooltip"
-          mat-button
+          mat-stroked-button
           (click)="onCancelBooking()"
         >
-          Cancel</button
+          <mat-icon>close</mat-icon>Cancel</button
         >}
       </div>
     </ng-container>

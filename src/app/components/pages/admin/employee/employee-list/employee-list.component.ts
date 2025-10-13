@@ -15,6 +15,7 @@ import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { AuthService } from '../../../../../services/auth.service';
+import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -62,12 +63,15 @@ export class EmployeeListComponent implements OnInit {
     this.employees = await this.studioEmployeeService.getByStudioId(studio.id);
   }
 
-  public canManageEmployee(employeeId: string): boolean {
+  public canManageEmployee(
+    employeeId: string,
+    allowManageSelf: boolean
+  ): boolean {
     const theEmployee = this.employees.find((e) => e.id === employeeId);
     if (!theEmployee) return false;
 
     // Can't manage self
-    if (this.loggedInId === theEmployee.id) return false;
+    if (!allowManageSelf && this.loggedInId === theEmployee.id) return false;
 
     const currentRole = this.studioEmployeeStore.currentRole();
 
@@ -99,6 +103,15 @@ export class EmployeeListComponent implements OnInit {
 
   public onEdit(employeeId: string) {
     const d = this.matDialog.open(EmployeeEditComponent, {
+      data: {
+        employee: this.employees.find((e) => e.id === employeeId),
+      },
+    });
+    d.afterClosed().subscribe(() => this.loadEmployees());
+  }
+
+  public onEditWorkingTime(employeeId: string) {
+    const d = this.matDialog.open(EmployeeEditWorkingTimeComponent, {
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },

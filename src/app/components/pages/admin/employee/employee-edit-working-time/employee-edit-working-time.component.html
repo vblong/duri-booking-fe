@@ -1,0 +1,107 @@
+<h1 mat-dialog-title>Working times</h1>
+<mat-dialog-content>
+  <div class="container">
+    @for(wt of form; track $index) {
+    <div class="working-time-entry">
+      <form [formGroup]="wt" class="form-grid form">
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>Weekdate</mat-label>
+            <mat-select formControlName="dayOfWeek">
+              @for(weekday of WEEK_DATES; track $index) {
+              <mat-option [value]="weekday">{{ weekday }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>Start</mat-label>
+            <input
+              matInput
+              formControlName="startTime"
+              type="time"
+              step="60"
+              pattern="[0-9]{2}:[0-9]{2}"
+            />
+          </mat-form-field>
+        </div>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>End</mat-label>
+            <input
+              matInput
+              formControlName="endTime"
+              type="time"
+              step="60"
+              pattern="[0-9]{2}:[0-9]{2}"
+            />
+          </mat-form-field>
+        </div>
+      </form>
+      <button
+        [disabled]="!wt.dirty || wt.invalid"
+        mat-button
+        (click)="onEditWorkingTime(wt.get('id')?.value)"
+      >
+        Save<mat-icon>save</mat-icon>
+      </button>
+      <button mat-button (click)="onRemoveWorkingTime(wt.get('id')?.value)">
+        Remove<mat-icon>delete</mat-icon>
+      </button>
+    </div>
+    } @if(addNew) {
+    <div class="working-time-entry">
+      <form [formGroup]="addForm" class="form-grid form">
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>Weekdate</mat-label>
+            <mat-select formControlName="dayOfWeek">
+              @for(weekday of WEEK_DATES; track $index) {
+              <mat-option [value]="weekday">{{ weekday }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>Start</mat-label>
+            <input
+              matInput
+              formControlName="startTime"
+              type="time"
+              step="60"
+              pattern="[0-9]{2}:[0-9]{2}"
+            />
+          </mat-form-field>
+        </div>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>End</mat-label>
+            <input
+              matInput
+              formControlName="endTime"
+              type="time"
+              step="60"
+              pattern="[0-9]{2}:[0-9]{2}"
+            />
+          </mat-form-field>
+        </div>
+      </form>
+      <button
+        [disabled]="!addForm.dirty || addForm.invalid"
+        mat-button
+        (click)="onAddWorkingTime()"
+      >
+        Add<mat-icon>save</mat-icon>
+      </button>
+      <button mat-button (click)="addNew = false; addForm.patchValue({})">
+        Cancel<mat-icon>close</mat-icon>
+      </button>
+    </div>
+    }
+    <button mat-stroked-button (click)="addNew = true">
+      + Add working time
+    </button>
+  </div>
+</mat-dialog-content>

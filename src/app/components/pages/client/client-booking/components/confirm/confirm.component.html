@@ -67,7 +67,7 @@
       </div>
       }
       <div class="booking-details">
-        <button mat-flat-button (click)="router.navigate(['/'])">Home</button>
+        <button mat-flat-button (click)="onGoHome()">Home</button>
         @if(!isCancelled){
         <button [matTooltip]="editTooltip" mat-button (click)="onEditBooking()">
           Reschedule

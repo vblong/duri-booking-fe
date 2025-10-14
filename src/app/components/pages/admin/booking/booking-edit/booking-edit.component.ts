@@ -1,5 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
@@ -18,11 +18,11 @@ import { BookingService } from '../../../../../services/booking.service';
 import { ClientBookingService } from '../../../../../services/client-booking.service';
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 import { EditNoteComponent } from './edit-note/edit-note.component';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
-import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { BookingEditEmployeeComponent } from './booking-edit-employee/booking-edit-employee.component';
 
 @Component({
   selector: 'app-booking-edit',
@@ -32,6 +32,7 @@ import { StudioEmployeeStore } from '../../../../../services/studio-employee.sto
     ClipboardModule,
     EditNoteComponent,
     BookingEditTimeComponent,
+    BookingEditEmployeeComponent,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './booking-edit.component.html',
@@ -54,6 +55,7 @@ export class BookingEditComponent implements OnInit {
   bookingType!: BookingType;
   editMode = false;
   editTime = false;
+  editEmployee = false;
 
   get isNormalBooking() {
     return !this.bookingType?.internal;
@@ -128,5 +130,9 @@ export class BookingEditComponent implements OnInit {
 
   public onNotesChanged() {
     this.loadBooking();
+  }
+
+  public onEmployeeChanged(event: { employeeId: string; bookingId: string }) {
+    this.dialogRef.close({ remove: event.bookingId });
   }
 }

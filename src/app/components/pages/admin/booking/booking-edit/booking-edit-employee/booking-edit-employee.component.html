@@ -1,0 +1,17 @@
+<mat-form-field appearance="outline" class="max-with">
+  <mat-label>Select member</mat-label>
+  <mat-select [(ngModel)]="employeeId">
+    @for(e of employees; track e.id) {
+    <mat-option [value]="e.id">{{ e.name }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<div class="action-buttons">
+  <button mat-button (click)="cancelled.emit()">
+    <mat-icon>close</mat-icon>Cancel
+  </button>
+  <button [disabled]="!employeeId.length" mat-flat-button (click)="onSave()">
+    <mat-icon>save</mat-icon>Save
+  </button>
+</div>

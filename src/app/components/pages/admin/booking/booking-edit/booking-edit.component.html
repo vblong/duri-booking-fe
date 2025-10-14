@@ -33,7 +33,7 @@
       </span>
     </div>
 
-    @if(isNormalBooking){
+    @if(isNormalBooking) {
     <div class="booking-info">
       <div class="info-title">
         <span>Services</span>
@@ -69,7 +69,31 @@
         ></app-edit-note>
       </span>
     </div>
-    } @if(studioEmployeeStore.canManageBooking()) {
+    }
+    <div class="booking-info">
+      <div class="info-title">
+        <span>Team member</span>
+        @if(studioEmployeeStore.canManageBooking()) {
+        <button mat-button (click)="editEmployee = !editEmployee">
+          <mat-icon *ngIf="editEmployee">close</mat-icon>
+          <mat-icon *ngIf="!editEmployee">edit</mat-icon>
+          @if(!editEmployee) {Change member} @else { Close }
+        </button>
+        }
+      </div>
+      <span class="info-data">
+        @if(editEmployee) {
+        <app-booking-edit-employee
+          [booking]="booking"
+          [bookingType]="bookingType"
+          (cancelled)="editEmployee = false"
+          (employeeIdChanged)="onEmployeeChanged($event)"
+        ></app-booking-edit-employee>
+        } @else { Name: {{ booking?.employee?.name }}}</span
+      >
+    </div>
+
+    @if(studioEmployeeStore.canManageBooking()) {
     <div class="booking-info">
       <div class="info-title">
         <span>Customer</span>

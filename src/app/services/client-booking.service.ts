@@ -79,4 +79,16 @@ export class ClientBookingService {
       this.http.post<any>(`booking-edit-admin/${id}`, input)
     );
   }
+
+  changeTeamMember(
+    bookingId: string,
+    employeeId: string,
+    sendNotification: boolean
+  ) {
+    return lastValueFrom(
+      this.http.post<any>(`booking-edit/${bookingId}/employee/${employeeId}`, {
+        sendNotification,
+      })
+    );
+  }
 }

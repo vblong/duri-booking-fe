@@ -8,12 +8,10 @@ import {
 } from '@angular/core';
 import { AppModule } from '../../../../../../app.module';
 import { BookingType } from '../../../../../../models/booking-type.model';
-import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
-import { User } from '../../../../../../models/user.model';
-import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
-import { formatDate } from '../../../../../../helper/datetime.helper';
+import { UserRelationship } from '../../../../../../services/studio-employee.service';
+import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
 
 @Component({
   selector: 'app-booking-edit-employee',
@@ -33,6 +31,7 @@ export class BookingEditEmployeeComponent {
 
   employeeId: string = '';
   employees: UserRelationship[] = [];
+  sendEmailNotification: boolean = true;
 
   constructor() {
     effect(() => {
@@ -49,15 +48,11 @@ export class BookingEditEmployeeComponent {
   public async onSave() {
     try {
       if (this.employeeId) {
-        await this.clientBookingService.editBookingTimeAdmin(this.booking.id, {
-          ...this.booking,
-          bookingTime: formatDate(
-            new Date(this.booking.bookingTime),
-            'dd.MM.yyyy HH:mm'
-          ),
-          employeeId: this.employeeId,
-          sendNotification: false,
-        });
+        await this.clientBookingService.changeTeamMember(
+          this.booking.id,
+          this.employeeId,
+          this.sendEmailNotification
+        );
         this.notification.showSaved();
         this.cancelled.emit();
         this.employeeIdChanged.emit({

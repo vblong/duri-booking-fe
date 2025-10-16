@@ -1,4 +1,4 @@
-<mat-form-field appearance="outline" class="max-with">
+<mat-form-field appearance="outline" class="max-width">
   <mat-label>Select member</mat-label>
   <mat-select [(ngModel)]="employeeId">
     @for(e of employees; track e.id) {
@@ -6,6 +6,11 @@
     }
   </mat-select>
 </mat-form-field>
+<div class="form-group col-12">
+  <mat-checkbox [(ngModel)]="sendEmailNotification">
+    Send email notification
+  </mat-checkbox>
+</div>
 
 <div class="action-buttons">
   <button mat-button (click)="cancelled.emit()">

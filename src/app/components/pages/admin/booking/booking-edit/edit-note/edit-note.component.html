@@ -19,7 +19,7 @@
   </button>
 </div>
 } @else { @if(booking.customerNotes?.length) {
-<div>Notes: {{ booking.customerNotes }}</div>
+<div>{{ booking.customerNotes }}</div>
 <button mat-button class="edit-button" (click)="editMode = true">
   <mat-icon>edit</mat-icon>Edit notes
 </button>

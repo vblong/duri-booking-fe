@@ -49,7 +49,6 @@ export class BookingComponent {
   }
 
   onAddBooking(date: Date) {
-    if (!this.studioEmployeeStore.canManageBooking()) return;
     const dialog = this.dialog.open(BookingAddComponent, {
       width: '80vw',
       height: 'auto',

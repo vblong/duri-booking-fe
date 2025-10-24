@@ -161,6 +161,16 @@ h3 {
   line-height: 1.5em;
 }
 
+.excerpt-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* number of lines to show */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 4.5em; /* adjust based on line-height */
+  line-height: 1.5em;
+}
+
 html {
   --mat-sys-background: #ffffff; /* light background */
   --mat-sys-error: #2b2b2b; /* dark gray for error */

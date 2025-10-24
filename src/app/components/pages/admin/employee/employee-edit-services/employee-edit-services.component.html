@@ -1,0 +1,79 @@
+<h2 mat-dialog-title>Edit services for {{ employee?.name }}</h2>
+<mat-dialog-content>
+  @for(sc of serviceCatalogs; track sc.id) {
+  <div class="sc">
+    <h3 class="sc-name">{{ sc.name }}</h3>
+    @for(sg of sc.serviceGroups; track sg.id) {
+    <div class="sg">
+      <h5 class="sg-name">{{ sg.name }}</h5>
+      @for(s of sg.services; track s.id) {
+      <div class="service">
+        <div id="left">
+          <mat-checkbox
+            id="check"
+            [checked]="serviceSelected(s.id, sc.id, sg.id, true)"
+            [indeterminate]="serviceSelected(s.id, sc.id, sg.id, false)"
+            (change)="onServiceCheckedChange($event, sc.id, sg.id, s.id, true)"
+          ></mat-checkbox>
+          <span id="name" class="s-name">{{ s.name }}</span>
+        </div>
+        <div id="right">
+          @if(assignedService(s.id)){
+          <span id="price">
+            {{ assignedService(s.id)?.price ?? 0 }}{{ SYMBOL.EURO }}
+          </span>
+          {{ SYMBOL.DOT }}
+          <span id="duration">{{
+            assignedService(s.id)?.durationInMinutes ?? 0
+              | timeFormatPipe : true
+          }}</span>
+          <button mat-icon-button (click)="onEdit(s.id, false)">
+            <mat-icon>edit</mat-icon></button
+          >}
+        </div>
+      </div>
+      @for(se of s.serviceExtras; track se.id) {
+      <div class="service-extra">
+        <div id="left">
+          <mat-checkbox
+            [checked]="assignedServiceExtra(se.id)"
+            (change)="
+              onServiceExtraCheckedChange(
+                $event,
+                sc.id,
+                sg.id,
+                s.id,
+                se.id,
+                true
+              )
+            "
+          ></mat-checkbox>
+          <span class="se-name">{{ se.name }}</span>
+        </div>
+        <div id="right">
+          @if(assignedServiceExtra(se.id)){
+          <span id="price">
+            {{ assignedServiceExtra(se.id)?.price ?? 0 }}{{ SYMBOL.EURO }}
+          </span>
+          {{ SYMBOL.DOT }}
+          <span id="duration">{{
+            assignedServiceExtra(se.id)?.durationInMinutes ?? 0
+              | timeFormatPipe : true
+          }}</span>
+          <button mat-icon-button (click)="onEdit(s.id, true)">
+            <mat-icon>edit</mat-icon></button
+          >}
+        </div>
+      </div>
+      } }
+    </div>
+    }
+  </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-flat-button [disabled]="!dirty" (click)="onSave()">
+    <mat-icon>save</mat-icon>Save
+  </button>
+</mat-dialog-actions>

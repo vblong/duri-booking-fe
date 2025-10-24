@@ -46,6 +46,9 @@
   <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
     <mat-icon>access_time</mat-icon>Working times
   </button>
+  <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
+    <mat-icon>work_history</mat-icon>Services
+  </button>
   } @if(canManageEmployee(selectedEmployeeId, false)){
   <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>edit</mat-icon>Change role

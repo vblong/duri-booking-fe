@@ -1,0 +1,43 @@
+.sc {
+  border: 1px solid var(--duri-disable);
+  border-radius: 10px;
+  padding: 0px 5px;
+  margin: 15px 0px;
+  box-shadow: 0px 0px 5px var(--duri-disable);
+  .sc-name {
+    border-bottom: 1px solid var(--duri-disable);
+    padding: 10px 0px;
+    font-weight: bold;
+  }
+
+  .sg {
+    margin: 5px 0px;
+    border-bottom: 1px solid var(--duri-disable);
+    .sg-name {
+      font-size: medium;
+      font-weight: 400;
+    }
+    .service {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      margin: 5px 0px;
+      #left {
+        width: 50%;
+      }
+      #right {
+        display: flex;
+        align-items: center;
+      }
+    }
+    .service-extra {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}

@@ -13,11 +13,28 @@ export class ServiceEmployeeService {
     );
   }
 
+  getByStudioEmployee(studioId: string, employeeId: string) {
+    return lastValueFrom(
+      this.http.get<ServiceEmployee[]>(
+        `service-employee/studio/${studioId}/employee/${employeeId}`
+      )
+    );
+  }
+
   create(studioId: string, input: Partial<ServiceEmployee>) {
     return lastValueFrom(
       this.http.post<ServiceEmployee>(`service-employee`, {
         ...input,
         studioId,
+      })
+    );
+  }
+
+  multiUpdate(studioId: string, changedServices: ServiceEmployee[]) {
+    return lastValueFrom(
+      this.http.post<boolean>(`service-employee/multi-update`, {
+        studioId,
+        changedServices,
       })
     );
   }

@@ -16,6 +16,7 @@ import { StudioEmployeeRole } from '../../../../../models/studio-employee.model'
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { AuthService } from '../../../../../services/auth.service';
 import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
+import { EmployeeEditServicesComponent } from '../employee-edit-services/employee-edit-services.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -112,6 +113,17 @@ export class EmployeeListComponent implements OnInit {
 
   public onEditWorkingTime(employeeId: string) {
     const d = this.matDialog.open(EmployeeEditWorkingTimeComponent, {
+      data: {
+        employee: this.employees.find((e) => e.id === employeeId),
+      },
+    });
+    d.afterClosed().subscribe(() => this.loadEmployees());
+  }
+
+  public onEditServices(employeeId: string) {
+    const d = this.matDialog.open(EmployeeEditServicesComponent, {
+      width: '80vw',
+      height: 'auto',
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },

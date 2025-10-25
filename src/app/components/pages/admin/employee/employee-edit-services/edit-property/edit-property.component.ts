@@ -33,4 +33,8 @@ export class EditPropertyComponent implements OnInit {
   public onConfirm() {
     this.dialogRef.close(this.form.value);
   }
+
+  public onResetBaseValue() {
+    this.form.patchValue(this.dialogData?.base);
+  }
 }

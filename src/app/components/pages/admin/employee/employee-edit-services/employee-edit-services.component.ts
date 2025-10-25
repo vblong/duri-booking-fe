@@ -16,6 +16,8 @@ import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { ServiceExtraEmployee } from '../../../../../models/service-extra-employee.model';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { EditPropertyComponent } from './edit-property/edit-property.component';
+import { ServiceExtra } from '../../../../../models/service-extra.model';
+import { Service } from '../../../../../models/service.model';
 
 @Component({
   selector: 'app-employee-edit-services',
@@ -338,13 +340,23 @@ export class EmployeeEditServicesComponent implements OnInit {
     return changedServices;
   }
 
-  public onEdit(id: string, isExtra: boolean) {
-    const theService: ServiceEmployee | ServiceExtraEmployee | undefined =
-      isExtra
-        ? this.serviceExtraEmployees.find((e) => e.serviceExtraId === id)
-        : this.serviceEmployees.find((e) => e.serviceId === id);
+  public onEdit(scId: string, sgId: string, sId: string, seId: string | null) {
+    const theService: ServiceEmployee | ServiceExtraEmployee | undefined = seId
+      ? this.serviceExtraEmployees.find((e) => e.serviceExtraId === seId)
+      : this.serviceEmployees.find((e) => e.serviceId === sId);
+
     if (!theService) {
       this.notification.showError("Error: can't determine the service");
+      return;
+    }
+
+    const sc = this.serviceCatalogs.find((e) => e.id === scId);
+    const sg = sc?.serviceGroups.find((e) => e.id === sgId);
+    const s = sg?.services.find((e) => e.id === sId);
+    let se = null;
+    if (seId) se = s?.serviceExtras?.find((e) => e.id === seId);
+    if (!s && !se) {
+      this.notification.showError('Service or service extra not found');
       return;
     }
 
@@ -352,18 +364,22 @@ export class EmployeeEditServicesComponent implements OnInit {
       data: {
         price: theService.price,
         durationInMinutes: theService.durationInMinutes,
+        base: {
+          price: se?.price ?? s?.price,
+          durationInMinutes: se?.durationInMinutes ?? s?.durationInMinutes,
+        },
       },
     });
     d.afterClosed().subscribe(
       (result: { price: number; durationInMinutes: number }) => {
         if (result) {
-          if (isExtra) {
+          if (seId) {
             this.serviceExtraEmployees = this.serviceExtraEmployees.map(
               (e) => ({
                 ...e,
-                price: e.serviceExtraId === id ? result.price : e.price,
+                price: e.serviceExtraId === seId ? result.price : e.price,
                 durationInMinutes:
-                  e.serviceExtraId === id
+                  e.serviceExtraId === seId
                     ? result.durationInMinutes
                     : e.durationInMinutes,
               })
@@ -371,9 +387,9 @@ export class EmployeeEditServicesComponent implements OnInit {
           } else {
             this.serviceEmployees = this.serviceEmployees.map((e) => ({
               ...e,
-              price: e.serviceId === id ? result.price : e.price,
+              price: e.serviceId === sId ? result.price : e.price,
               durationInMinutes:
-                e.serviceId === id
+                e.serviceId === sId
                   ? result.durationInMinutes
                   : e.durationInMinutes,
             }));

@@ -1,3 +1,18 @@
 .container {
   padding: 5px 0px;
 }
+
+.helper {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  .tool {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    // justify-content: space-between;
+    align-items: center;
+    .description {
+    }
+  }
+}

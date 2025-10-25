@@ -48,7 +48,7 @@
             assignedService(s.id)?.durationInMinutes ?? 0
               | timeFormatPipe : true
           }}</span>
-          <button mat-icon-button (click)="onEdit(s.id, false)">
+          <button mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, null)">
             <mat-icon>edit</mat-icon></button
           >}
         </div>
@@ -81,7 +81,7 @@
             assignedServiceExtra(se.id)?.durationInMinutes ?? 0
               | timeFormatPipe : true
           }}</span>
-          <button mat-icon-button (click)="onEdit(s.id, true)">
+          <button mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, se.id)">
             <mat-icon>edit</mat-icon></button
           >}
         </div>

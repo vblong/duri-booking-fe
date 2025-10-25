@@ -7,15 +7,27 @@
   .sc-name {
     border-bottom: 1px solid var(--duri-disable);
     padding: 10px 0px;
-    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    .sc-label {
+      font-size: large;
+      font-weight: 500;
+    }
   }
 
   .sg {
     margin: 5px 0px;
     border-bottom: 1px solid var(--duri-disable);
     .sg-name {
-      font-size: medium;
-      font-weight: 400;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      .sg-label {
+        width: 70%;
+        font-size: small;
+        font-weight: 400;
+      }
     }
     .service {
       display: flex;
@@ -40,4 +52,12 @@
       align-items: center;
     }
   }
+}
+
+.s-name,
+.se-name,
+#price,
+#duration,
+button {
+  font-size: small;
 }

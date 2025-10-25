@@ -2,10 +2,31 @@
 <mat-dialog-content>
   @for(sc of serviceCatalogs; track sc.id) {
   <div class="sc">
-    <h3 class="sc-name">{{ sc.name }}</h3>
+    <div class="sc-name">
+      <h3 class="sc-label">{{ sc.name }}</h3>
+      @if(isAllChecked(sc.id, null)) {
+      <button mat-raised-button (click)="onChangeAll(sc.id, null, false)">
+        Deselect all
+      </button>
+      } @else {
+      <button mat-raised-button (click)="onChangeAll(sc.id, null, true)">
+        Select all
+      </button>
+      }
+    </div>
     @for(sg of sc.serviceGroups; track sg.id) {
     <div class="sg">
-      <h5 class="sg-name">{{ sg.name }}</h5>
+      <div class="sg-name">
+        <h5 class="sg-label">{{ sg.name }}</h5>
+        @if(isAllChecked(sc.id, sg.id)) {
+        <button mat-raised-button (click)="onChangeAll(sc.id, sg.id, false)">
+          Deselect all
+        </button>
+        } @else {
+        <button mat-raised-button (click)="onChangeAll(sc.id, sg.id, true)">
+          Select all</button
+        >}
+      </div>
       @for(s of sg.services; track s.id) {
       <div class="service">
         <div id="left">

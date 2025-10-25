@@ -383,4 +383,102 @@ export class EmployeeEditServicesComponent implements OnInit {
       }
     );
   }
+
+  public onChangeAll(scId: string, sgId: string | null, checked: boolean) {
+    const sc = this.serviceCatalogs.find((e) => e.id === scId);
+    if (!sc) return;
+    if (sgId) {
+      const sg = sc.serviceGroups.find((e) => e.id === sgId);
+      if (!sg) return;
+      for (const s of sg.services) {
+        this.onServiceCheckedChange(
+          { checked: checked } as MatCheckboxChange,
+          scId,
+          sgId,
+          s.id,
+          true
+        );
+      }
+    } else {
+      for (const sg of sc.serviceGroups) {
+        for (const s of sg.services) {
+          this.onServiceCheckedChange(
+            { checked: checked } as MatCheckboxChange,
+            scId,
+            sg.id,
+            s.id,
+            true
+          );
+        }
+      }
+    }
+  }
+
+  public isAllChecked(scId: string, sgId: string | null) {
+    const sc = this.serviceCatalogs.find((e) => e.id === scId);
+    if (!sc) return false;
+    if (sgId) {
+      const sg = sc.serviceGroups.find((e) => e.id === sgId);
+      if (!sg) return false;
+      for (const s of sg.services) {
+        if (!this.serviceEmployees.some((e) => e.serviceId === s.id))
+          return false;
+        for (const se of s?.serviceExtras ?? []) {
+          if (
+            !this.serviceExtraEmployees.some((e) => e.serviceExtraId === se.id)
+          )
+            return false;
+        }
+      }
+    } else {
+      for (const sg of sc.serviceGroups) {
+        for (const s of sg.services) {
+          if (!this.serviceEmployees.some((e) => e.serviceId === s.id))
+            return false;
+          for (const se of s.serviceExtras ?? []) {
+            if (
+              !this.serviceExtraEmployees.some(
+                (e) => e.serviceExtraId === se.id
+              )
+            )
+              return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  public isAllUnchecked(scId: string, sgId: string | null) {
+    const sc = this.serviceCatalogs.find((e) => e.id === scId);
+    if (!sc) return false;
+    if (sgId) {
+      const sg = sc.serviceGroups.find((e) => e.id === sgId);
+      if (!sg) return false;
+      for (const s of sg.services) {
+        if (this.serviceEmployees.find((e) => e.serviceId === s.id))
+          return false;
+        for (const se of s?.serviceExtras ?? []) {
+          if (
+            this.serviceExtraEmployees.find((e) => e.serviceExtraId === se.id)
+          )
+            return false;
+        }
+      }
+    } else {
+      for (const sg of sc.serviceGroups) {
+        for (const s of sg.services) {
+          if (this.serviceEmployees.find((e) => e.serviceId === s.id))
+            return false;
+          for (const se of s.serviceExtras ?? []) {
+            if (
+              this.serviceExtraEmployees.find((e) => e.serviceExtraId === se.id)
+            )
+              return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
 }

@@ -1,23 +1,20 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
+import { MatCheckboxChange } from '@angular/material/checkbox';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { AppModule } from '../../../../../app.module';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
+import { ClientServiceCatalog } from '../../../../../models/client-service.model';
+import { ServiceEmployee } from '../../../../../models/service-employee.model';
+import { ServiceExtraEmployee } from '../../../../../models/service-extra-employee.model';
+import { Studio } from '../../../../../models/studio.model';
+import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
+import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
 import { ServiceExtraEmployeeService } from '../../../../../services/service-extra-employee.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import { UserRelationship } from '../../../../../services/studio-employee.service';
-import { ClientBookingService } from '../../../../../services/client-booking.service';
-import { ClientServiceCatalog } from '../../../../../models/client-service.model';
 import { ServiceService } from '../../../../../services/service.service';
+import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { Studio } from '../../../../../models/studio.model';
-import { ServiceEmployee } from '../../../../../models/service-employee.model';
-import { SYMBOL } from '../../../../../enum/symbol.enum';
-import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
-import { ServiceExtraEmployee } from '../../../../../models/service-extra-employee.model';
-import { MatCheckboxChange } from '@angular/material/checkbox';
 import { EditPropertyComponent } from './edit-property/edit-property.component';
-import { ServiceExtra } from '../../../../../models/service-extra.model';
-import { Service } from '../../../../../models/service.model';
 
 @Component({
   selector: 'app-employee-edit-services',
@@ -51,16 +48,20 @@ export class EmployeeEditServicesComponent implements OnInit {
       this.studio = this.studioStore.getActive();
       if (this.studio) {
         this.loadServices();
-        if (this.employee) {
-          this.loadServiceEmployees();
-          this.loadServiceExtraEmployees();
-        }
+        this.loadData();
       }
     });
   }
 
   public ngOnInit(): void {
     this.employee = this.dialogData?.employee;
+  }
+
+  private loadData() {
+    if (this.employee) {
+      this.loadServiceEmployees();
+      this.loadServiceExtraEmployees();
+    }
   }
 
   private async loadServices() {
@@ -214,7 +215,7 @@ export class EmployeeEditServicesComponent implements OnInit {
       // Also check its parent service if not checked yet
       if (
         triggerRelative &&
-        !this.serviceEmployees.find((e) => e.serviceId === s.id)
+        !this.serviceEmployees.some((e) => e.serviceId === s.id)
       ) {
         this.onServiceCheckedChange(
           { checked: true } as MatCheckboxChange,
@@ -249,6 +250,8 @@ export class EmployeeEditServicesComponent implements OnInit {
       );
 
       this.notification.showSaved();
+      this.dirty = false;
+      this.loadData();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

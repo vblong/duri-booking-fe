@@ -30,4 +30,8 @@ export class UserService {
   update(input: User) {
     return lastValueFrom(this.http.post<User>(`me`, input));
   }
+
+  setPassword(userId: string, pwd: string) {
+    return lastValueFrom(this.http.post(`user/pwd/set`, { userId, pwd }));
+  }
 }

@@ -26,6 +26,7 @@ import { EmployeeComponent } from './components/pages/admin/employee/employee.co
 import { UserProfileComponent } from './components/pages/user-profile/user-profile.component';
 import { UserInfoComponent } from './components/pages/user-profile/user-info/user-info.component';
 import { UserChangePasswordComponent } from './components/pages/user-profile/user-change-password/user-change-password.component';
+import { UsersManagementComponent } from './components/pages/settings/users-management/users-management.component';
 
 export const routes: Routes = [
   {
@@ -97,6 +98,11 @@ export const routes: Routes = [
     canActivate: [AdminGuard],
     children: [
       {
+        path: '',
+        redirectTo: 'studio',
+        pathMatch: 'full',
+      },
+      {
         path: 'studio',
         component: StudioManagementComponent,
         children: [
@@ -121,6 +127,10 @@ export const routes: Routes = [
       {
         path: 'payment',
         component: PaymentSettingComponent,
+      },
+      {
+        path: 'users',
+        component: UsersManagementComponent,
       },
     ],
   },

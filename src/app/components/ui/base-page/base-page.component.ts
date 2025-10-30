@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   effect,
   inject,
@@ -23,7 +24,7 @@ import { NavigationItem } from '../../../models/navigation-item.model';
   templateUrl: './base-page.component.html',
   styleUrl: './base-page.component.scss',
 })
-export class BasePageComponent implements OnInit {
+export class BasePageComponent implements OnInit, AfterViewInit {
   systemStore = inject(SystemStore);
   authService = inject(AuthService);
   deviceService = inject(DeviceService);
@@ -55,5 +56,15 @@ export class BasePageComponent implements OnInit {
           this.systemStore.setSidebarOpen(false);
         }
       });
+  }
+
+  public ngAfterViewInit(): void {
+    this.deviceService.isMobile$.subscribe((isMobile) => {
+      if (!this.navigations.length) {
+        this.systemStore.setSidebarOpen(false);
+        return;
+      }
+      this.systemStore.setSidebarOpen(!isMobile);
+    });
   }
 }

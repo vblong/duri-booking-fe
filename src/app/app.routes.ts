@@ -157,6 +157,13 @@ export const routes: Routes = [
     component: RegisterComponent,
   },
   {
+    path: 'reset-password',
+    loadComponent: () =>
+      import(
+        './components/pages/auth/forget-password/forget-password.component'
+      ).then((m) => m.ForgetPasswordComponent),
+  },
+  {
     path: 'confirm/:id',
 
     children: [{ path: '', component: ConfirmComponent }],

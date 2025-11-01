@@ -16,3 +16,10 @@ h1 {
 .register-button {
   margin-top: 10px;
 }
+
+.alternative {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 10px;
+}

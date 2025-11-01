@@ -2,7 +2,7 @@
 <mat-card class="login-card">
   <h1>Login</h1>
   <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <mat-form-field appearance="fill" class="full-width">
+    <mat-form-field appearance="outline" class="full-width">
       <mat-label>Email</mat-label>
       <input
         matInput
@@ -19,7 +19,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
+    <mat-form-field appearance="outline" class="full-width">
       <mat-label>Password</mat-label>
       <input
         matInput
@@ -38,7 +38,7 @@
     </mat-form-field>
 
     <button
-      mat-raised-button
+      mat-flat-button
       color="primary"
       class="full-width"
       [disabled]="loginForm.invalid"
@@ -46,20 +46,22 @@
       Login
     </button>
   </form>
-  <button
-    mat-flat-button
-    color="accent"
-    class="full-width register-button"
-    (click)="router.navigate(['register'])"
-  >
-    Register
-  </button>
-  <button
-    mat-flat-button
-    color="accent"
-    class="full-width register-button"
-    (click)="router.navigate(['/booking'])"
-  >
-    To booking
-  </button>
+  <div class="alternative">
+    <button
+      mat-raised-button
+      color="accent"
+      class="full-width register-button"
+      (click)="router.navigate(['register'])"
+    >
+      Sign up
+    </button>
+    <button
+      mat-button
+      color="accent"
+      class="full-width register-button"
+      (click)="router.navigate(['reset-password'])"
+    >
+      Forget password?
+    </button>
+  </div>
 </mat-card>

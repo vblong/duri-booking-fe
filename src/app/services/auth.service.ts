@@ -85,4 +85,17 @@ export class AuthService {
   onTokenExpired() {
     this.logout();
   }
+
+  resetPassword(
+    payload: {
+      email: string;
+      token: string;
+      newPassword: string;
+    },
+    step = 1
+  ) {
+    if (step === 1)
+      return lastValueFrom(this.http.post('user/forget-pwd', payload));
+    return lastValueFrom(this.http.post('user/forget-pwd/verify', payload));
+  }
 }

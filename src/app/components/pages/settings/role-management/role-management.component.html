@@ -1,0 +1,49 @@
+<div class="heading">
+  <button mat-stroked-button (click)="onAdd()">+ Create role</button>
+</div>
+
+<div class="form-grid form row-header">
+  @for(col of tableColumns; track $index) {
+  <div class="form-group label" [class]="'col-' + col.span">
+    {{ col.columnLabel }}
+  </div>
+  }
+</div>
+
+<div class="drag-list">
+  @for(e of roles; track e.id) {
+  <div class="form-grid form row">
+    @for(col of tableColumns; track $index) {
+
+    <div
+      class="form-group"
+      [class]="'col-' + col.span"
+      [class.action-cell]="col.property === 'actions'"
+    >
+      @switch (col.property) { @case('name') { {{ e.name }} } @case('slug') {
+      {{ e.slug }} } @case('level') { {{ e.level }} } @case('isSystem') {
+      @if(e.isSystem) {
+      <mat-icon>check</mat-icon>
+      } } @case('actions') {
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        (click)="sRoleId = e.id"
+      >
+        <mat-icon>more_horiz</mat-icon>
+      </button>
+      } }
+    </div>
+    }
+  </div>
+  }
+</div>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="onEdit()">
+    <mat-icon>edit</mat-icon>Edit
+  </button>
+  <button mat-menu-item (click)="onDelete()">
+    <mat-icon>delete</mat-icon>Delete
+  </button>
+</mat-menu>

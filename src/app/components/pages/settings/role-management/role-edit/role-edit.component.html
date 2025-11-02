@@ -1,0 +1,46 @@
+<h1 mat-dialog-title>Edit role {{ role?.name }}</h1>
+<mat-dialog-content>
+  <div class="container">
+    <form [formGroup]="form" class="form-grid form" (ngSubmit)="onSave()">
+      <!-- Name -->
+      <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-label>Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+      </mat-form-field>
+      <!-- Slug -->
+      <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-label>Slug</mat-label>
+        <input matInput type="text" formControlName="slug" />
+      </mat-form-field>
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="form-group col-12">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          [rows]="3"
+          type="text"
+          formControlName="description"
+        ></textarea>
+      </mat-form-field>
+      <!-- is system -->
+      <div class="form-group col-6">
+        <mat-checkbox formControlName="isSystem">System role</mat-checkbox>
+      </div>
+      <!-- Level -->
+      <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-label>Level</mat-label>
+        <input matInput type="number" [min]="1" formControlName="level" />
+      </mat-form-field>
+      <button type="submit" hidden></button>
+    </form>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button
+    mat-button
+    [disabled]="!form.dirty || form.invalid"
+    (click)="onSave()"
+  >
+    <mat-icon>save</mat-icon>Save
+  </button>
+</mat-dialog-actions>

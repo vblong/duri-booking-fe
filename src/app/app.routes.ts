@@ -132,6 +132,13 @@ export const routes: Routes = [
         path: 'users',
         component: UsersManagementComponent,
       },
+      {
+        path: 'role',
+        loadComponent: () =>
+          import(
+            './components/pages/settings/role-management/role-management.component'
+          ).then((m) => m.RoleManagementComponent),
+      },
     ],
   },
   {

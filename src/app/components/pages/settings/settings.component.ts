@@ -37,5 +37,12 @@ export class SettingsComponent {
       link: '/settings/users',
       active: false,
     },
+    {
+      icon: 'add_moderator',
+      iconType: 'material',
+      label: 'Roles',
+      link: '/settings/role',
+      active: false,
+    },
   ];
 }

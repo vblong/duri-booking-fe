@@ -48,8 +48,4 @@ export class UsersManagementComponent {
       data: this.selectedUser,
     });
   }
-
-  public onResetPassword() {
-    console.log('let reset the password', this.selectedUserId);
-  }
 }

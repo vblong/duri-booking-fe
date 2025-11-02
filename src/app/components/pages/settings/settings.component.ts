@@ -38,7 +38,7 @@ export class SettingsComponent {
       active: false,
     },
     {
-      icon: 'add_moderator',
+      icon: 'admin_panel_settings',
       iconType: 'material',
       label: 'Roles',
       link: '/settings/role',

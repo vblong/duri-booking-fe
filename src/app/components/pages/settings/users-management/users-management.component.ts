@@ -5,6 +5,7 @@ import { User } from '../../../../models/user.model';
 import { TableColumn } from '../../../../models/tableColumn.model';
 import { MatDialog } from '@angular/material/dialog';
 import { SetPasswordComponent } from './set-password/set-password.component';
+import { ChangeRolesComponent } from './change-roles/change-roles.component';
 
 @Component({
   selector: 'app-users-management',
@@ -45,6 +46,12 @@ export class UsersManagementComponent {
 
   public onSetPassword() {
     this.dialog.open(SetPasswordComponent, {
+      data: this.selectedUser,
+    });
+  }
+
+  public onChangeRoles() {
+    this.dialog.open(ChangeRolesComponent, {
       data: this.selectedUser,
     });
   }

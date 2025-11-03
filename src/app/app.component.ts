@@ -30,7 +30,11 @@ export class AppComponent implements OnInit {
         });
     }
 
-    const lastReload = Number(localStorage.getItem('lastReload') || 0);
+    let lastReload = Number(localStorage.getItem('lastReload') || 0);
+    if (lastReload === 0) {
+      lastReload = Date.now();
+      localStorage.setItem('lastReloadl', lastReload.toString());
+    }
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {

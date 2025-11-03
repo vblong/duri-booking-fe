@@ -20,6 +20,7 @@ import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmat
 })
 export class ConfirmComponent implements OnInit {
   SYMBOL = SYMBOL;
+  HOURS_BEFORE_EDIT = 6;
 
   route = inject(ActivatedRoute);
   router = inject(Router);
@@ -68,22 +69,22 @@ export class ConfirmComponent implements OnInit {
       this.clientBookingStore.updateBackendBooking(this.booking);
       this.canCancel =
         this.booking.status === 'open' &&
-        this.isGreaterThan24Hours(this.booking.bookingTime);
+        this.isGreaterThanEditHours(this.booking.bookingTime);
       this.cancelTooltip = this.canCancel
         ? ''
-        : 'Cancellation is only possible 24 hours before your appoinment';
+        : `Cancellation is only possible ${this.HOURS_BEFORE_EDIT} hours before your appoinment`;
       this.canEdit =
-        this.isGreaterThan24Hours(this.booking.bookingTime) &&
+        this.isGreaterThanEditHours(this.booking.bookingTime) &&
         this.booking.status === 'open';
       this.editTooltip = this.canEdit
         ? ''
-        : 'Reschedule is only possible 24 hours before your appointment';
+        : `Reschedule is only possible ${this.HOURS_BEFORE_EDIT} hours before your appointment`;
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
   }
 
-  private isGreaterThan24Hours(givenTimeStr: string) {
+  private isGreaterThanEditHours(givenTimeStr: string) {
     // Parse the given time string to a Date object
     const givenTime = new Date(givenTimeStr);
 
@@ -93,10 +94,11 @@ export class ConfirmComponent implements OnInit {
     // Calculate the time difference in milliseconds
     const timeDifference = givenTime.getTime() - currentTime.getTime();
 
-    // Convert 24 hours into milliseconds
-    const twentyFourHoursInMilliseconds = 24 * 60 * 60 * 1000;
+    // Convert hours into milliseconds
+    const twentyFourHoursInMilliseconds =
+      this.HOURS_BEFORE_EDIT * 60 * 60 * 1000;
 
-    // Check if the time difference is less than 24 hours
+    // Check if the time difference is less than hours
     return timeDifference > twentyFourHoursInMilliseconds;
   }
 
@@ -118,8 +120,7 @@ export class ConfirmComponent implements OnInit {
     const dialog = this.dialog.open(ConfirmationDialogComponent, {
       data: {
         title: 'Cancel booking',
-        description:
-          'You can cancel your booking up to 24 hours before your appointment. Do you really want to cancel?',
+        description: `You can cancel your booking up to ${this.HOURS_BEFORE_EDIT} hours before your appointment. Do you really want to cancel?`,
       },
     });
     dialog.afterClosed().subscribe((result) => {

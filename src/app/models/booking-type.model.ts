@@ -6,4 +6,5 @@ export interface BookingType extends BaseModel {
   studioId: string;
   flexibleTime: boolean;
   internal: boolean;
+  default: boolean;
 }

@@ -1,10 +1,15 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { BookingTypeService } from '../../../../../../services/booking-type.service';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
 import { BookingType } from '../../../../../../models/booking-type.model';
+import { NotificationService } from '../../../../../../services/notification.service';
 
 @Component({
   selector: 'app-booking-type-create',
@@ -14,8 +19,10 @@ import { BookingType } from '../../../../../../models/booking-type.model';
 })
 export class BookingTypeCreateComponent implements OnInit {
   private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly matDialog = inject(MatDialog);
   private readonly dialogRef = inject(MatDialogRef);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
+  private readonly notification = inject(NotificationService);
 
   form!: FormGroup;
   studio!: Studio;
@@ -34,6 +41,7 @@ export class BookingTypeCreateComponent implements OnInit {
       studioId: new FormControl(this.studio.id, [Validators.required]),
       flexibleTime: new FormControl(false, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      default: new FormControl(false, [Validators.required]),
     });
 
     if (this.bookingType) {
@@ -47,12 +55,17 @@ export class BookingTypeCreateComponent implements OnInit {
   }
 
   public async onSave() {
-    let bookingType;
-    if (!this.editMode) {
-      bookingType = await this.bookingTypeService.create(this.form.value);
-    } else {
-      bookingType = await this.bookingTypeService.update(this.form.value);
+    try {
+      let bookingType;
+      if (this.editMode) {
+        bookingType = await this.bookingTypeService.update(this.form.value);
+      } else {
+        bookingType = await this.bookingTypeService.create(this.form.value);
+      }
+      this.dialogRef.close(bookingType);
+      this.notification.showSaved();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
     }
-    this.dialogRef.close(bookingType);
   }
 }

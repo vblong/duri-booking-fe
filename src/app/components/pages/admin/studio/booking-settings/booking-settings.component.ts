@@ -25,13 +25,7 @@ export class BookingSettingsComponent implements OnInit {
   form!: FormGroup;
 
   bookingTypes: BookingType[] = [];
-  displayedColumns = [
-    'name',
-    'updatedAt',
-    'flexibleTime',
-    'internal',
-    'actions',
-  ];
+  displayedColumns = ['name', 'default', 'flexibleTime', 'internal', 'actions'];
 
   public ngOnInit(): void {
     this.createForm();
@@ -89,10 +83,14 @@ export class BookingSettingsComponent implements OnInit {
       });
 
       d.afterClosed().subscribe(async (result) => {
-        if (result) {
-          await this.bookingTypeService.delete(bookingType);
-          this.notification.showSaved();
-          this.loadBookingTypes();
+        try {
+          if (result) {
+            await this.bookingTypeService.delete(bookingType);
+            this.notification.showSaved();
+            this.loadBookingTypes();
+          }
+        } catch (err) {
+          this.notification.showHttpErrorResponse(err);
         }
       });
     } catch (err) {

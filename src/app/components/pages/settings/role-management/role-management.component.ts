@@ -7,6 +7,7 @@ import { TableColumn } from '../../../../models/tableColumn.model';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { RoleEditComponent } from './role-edit/role-edit.component';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-role-management',
@@ -22,10 +23,11 @@ export class RoleManagementComponent implements OnInit {
   sRoleId: string = '';
   roles: Role[] = [];
   tableColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 3 },
-    { property: 'slug', columnLabel: 'Slug', span: 3 },
+    { property: 'name', columnLabel: 'Name', span: 2 },
+    { property: 'slug', columnLabel: 'Slug', span: 2 },
     { property: 'isSystem', columnLabel: 'System role', span: 2 },
     { property: 'level', columnLabel: 'Level', span: 2 },
+    { property: 'default', columnLabel: 'Default', span: 2 },
     { property: 'actions', columnLabel: '', span: 2 },
   ];
 
@@ -66,9 +68,13 @@ export class RoleManagementComponent implements OnInit {
       if (e) {
         const role = this.selectedRole;
         if (role) {
-          await this.roleService.delete(role);
-          this.notification.showDeleted();
-          this.loadRole();
+          try {
+            await this.roleService.delete(role);
+            this.notification.showDeleted();
+            this.loadRole();
+          } catch (err: any) {
+            this.notification.showHttpErrorResponse(err);
+          }
         }
       }
     });

@@ -43,6 +43,9 @@ export class RoleEditComponent implements OnInit {
       isSystem: new FormControl(this.role?.isSystem ?? false, [
         Validators.required,
       ]),
+      default: new FormControl(this.role?.default ?? false, [
+        Validators.required,
+      ]),
     });
   }
 

@@ -24,7 +24,8 @@
       {{ e.slug }} } @case('level') { {{ e.level }} } @case('isSystem') {
       @if(e.isSystem) {
       <mat-icon>check</mat-icon>
-      } } @case('actions') {
+      } } @case('default'){
+      <mat-icon *ngIf="e.default">check</mat-icon>} @case('actions') {
       <button
         mat-icon-button
         [matMenuTriggerFor]="menu"

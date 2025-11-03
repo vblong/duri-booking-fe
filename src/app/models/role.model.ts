@@ -6,6 +6,7 @@ export interface Role extends BaseModel {
   slug: string;
   description: string;
   level: number;
+  default: boolean;
   isSystem: boolean;
   createdBy: string;
 }

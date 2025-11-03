@@ -33,7 +33,7 @@ export class AppComponent implements OnInit {
     let lastReload = Number(localStorage.getItem('lastReload') || 0);
     if (lastReload === 0) {
       lastReload = Date.now();
-      localStorage.setItem('lastReloadl', lastReload.toString());
+      localStorage.setItem('lastReload', lastReload.toString());
     }
 
     document.addEventListener('visibilitychange', () => {

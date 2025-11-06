@@ -1,0 +1,243 @@
+import {
+  AfterViewInit,
+  Component,
+  effect,
+  EventEmitter,
+  inject,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  MAT_DATE_LOCALE,
+  provideNativeDateAdapter,
+} from '@angular/material/core';
+import { AppModule } from '../../../../../../app.module';
+import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
+import { User } from '../../../../../../models/user.model';
+import { AuthService } from '../../../../../../services/auth.service';
+import { BookingService } from '../../../../../../services/booking.service';
+import { NotificationService } from '../../../../../../services/notification.service';
+import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import {
+  DayViewComponent,
+  Event,
+  GroupEvents,
+} from '../../../../../ui/calendar/day-view/day-view.component';
+import { AvailableViews, CalendarView } from '../calendar-views';
+import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
+import { MatDialog } from '@angular/material/dialog';
+import { BookingAddComponent } from '../../booking-add/booking-add.component';
+import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
+
+@Component({
+  selector: 'app-booking-calendar-day',
+  imports: [AppModule, DayViewComponent],
+  providers: [
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },
+  ],
+  templateUrl: './booking-calendar-day.component.html',
+  styleUrl: './booking-calendar-day.component.scss',
+})
+export class BookingCalendarDayComponent implements AfterViewInit {
+  StudioEmployeeRole = StudioEmployeeRole;
+  views = AvailableViews;
+  private readonly matDialog = inject(MatDialog);
+  private readonly bookingService = inject(BookingService);
+  private readonly authService = inject(AuthService);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly notification = inject(NotificationService);
+
+  @ViewChild(DayViewComponent)
+  dayView!: DayViewComponent;
+
+  @Output() viewChanged: EventEmitter<CalendarView> = new EventEmitter();
+
+  bookings: { [key: string]: any[] } = {};
+  calendarGroupEvents: GroupEvents[] = [];
+  selectedDate: Date = new Date();
+  selectedView: CalendarView = CalendarView.DAY;
+  selectedEmployeeIds: string[] = [];
+  employees: User[] = [];
+  currentRole!: StudioEmployeeRole;
+
+  constructor() {
+    effect(() => {
+      const employees = this.studioEmployeeStore.employees();
+      if (employees.length) {
+        this.employees = employees;
+        for (const e of this.employees) {
+          this.bookings[e.id] = [];
+        }
+      }
+
+      this.currentRole = this.studioEmployeeStore.currentRole();
+    });
+  }
+
+  public ngAfterViewInit(): void {
+    this.authService.user$.subscribe((u) => {
+      if (!u) return;
+      if (!this.selectedEmployeeIds.includes(u.id)) {
+        this.selectedEmployeeIds.push(u.id);
+        this.loadBookings();
+      }
+    });
+  }
+
+  private async loadBookings() {
+    if (!this.selectedDate) {
+      this.notification.showError("Can't extract date");
+      return;
+    }
+
+    if (!this.selectedEmployeeIds.length) return;
+
+    let nextdate = new Date(this.selectedDate);
+    nextdate.setDate(nextdate.getDate() + 1);
+
+    await Promise.all(
+      this.selectedEmployeeIds.map(async (eId: string) => {
+        this.bookings[eId] = await this.bookingService.getBookingByDateStr(
+          this.dateToString(this.selectedDate),
+          this.dateToString(this.selectedDate),
+          eId
+        );
+        return true;
+      })
+    );
+    this.createGroupEvents();
+  }
+
+  public onDateChange() {
+    this.loadBookings();
+  }
+
+  public onEmployeeSelected() {
+    this.loadBookings();
+  }
+
+  public onViewChange() {
+    this.viewChanged.emit(this.selectedView);
+  }
+
+  private dateToString(date: Date) {
+    const d = date.getDate().toString().padStart(2, '0');
+    const m = (date.getMonth() + 1).toString().padStart(2, '0');
+    const y = date.getFullYear().toString().padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  private createGroupEvents() {
+    const groupEvents = [];
+    for (const eId of this.selectedEmployeeIds) {
+      const employee = this.employees.find((e) => e.id === eId);
+      if (!employee) continue;
+      const events: Event[] = [];
+      for (const b of this.bookings[eId]) {
+        const coverted = this.convertBookingToEvent(b);
+        events.push(coverted);
+      }
+
+      const groupEvent: GroupEvents = {
+        header: employee.name,
+        groupId: eId,
+        events: events,
+      };
+
+      groupEvents.push(groupEvent);
+    }
+    this.dayView?.setGroupEvent(groupEvents);
+    this.calendarGroupEvents = [...groupEvents];
+  }
+
+  private convertBookingToEvent(booking: any): Event {
+    const timeStrToMinutes = (input: string) => {
+      const parts = input.split(' ');
+      if (parts.length !== 2) return 0;
+      const time = parts[1];
+      const [h, m, _] = time.split(':');
+      return (Number.parseInt(h) + 1) * 60 + Number.parseInt(m);
+    };
+    const timeStrShorter = (input: string) => {
+      const parts = input.split(' ');
+      if (parts.length !== 2) return 0;
+      const time = parts[1];
+      const [h, m, _] = time.split(':');
+      return `${h.toString().padStart(2, '0')}:${m
+        .toString()
+        .padStart(2, '0')}`;
+    };
+    const isBookingInternal = booking.serviceCatalogs?.length === 0;
+    let calendarId = isBookingInternal ? 'block' : booking.status;
+    if (booking.customerNotes?.length && calendarId === 'open')
+      calendarId = 'openWithNotes';
+    const color = CALENDAR_BOOKING_COLORS[calendarId]?.lightColors.container;
+    const serviceNames = [];
+
+    for (const sc of booking?.serviceCatalogs ?? []) {
+      for (const sg of sc?.serviceGroups ?? []) {
+        for (const s of sg?.services ?? []) {
+          serviceNames.push(s?.name);
+        }
+      }
+    }
+    return {
+      id: booking?.id,
+      people: booking.customerName,
+      start: timeStrToMinutes(booking?.bookingTime ?? ''),
+      end: timeStrToMinutes(booking?.bookingEndTime ?? ''),
+      timeStr: `${timeStrShorter(booking?.bookingTime)}-${timeStrShorter(
+        booking?.bookingEndTime
+      )}`,
+      color: color,
+      zIndex: 0,
+      name: serviceNames.join(','),
+    };
+  }
+
+  onDayShifted(shift: number) {
+    this.selectedDate.setDate(this.selectedDate.getDate() + shift);
+    this.onDateChange();
+  }
+
+  onDayResetted() {
+    this.selectedDate = new Date();
+    this.onDateChange();
+  }
+
+  public onEventClicked(bookingId: string) {
+    const dialog = this.matDialog.open(BookingEditComponent, {
+      data: {
+        bookingId: bookingId,
+        editMode: true,
+      },
+      width: '80%',
+      height: '80%',
+    });
+    dialog.afterClosed().subscribe((result: any) => {
+      this.loadBookings();
+    });
+  }
+
+  public onTimeClicked(event: {
+    groupId: string;
+    time: number;
+    timeLabel: string;
+  }) {
+    const date = new Date();
+    date.setHours(event.time / 60 - 1);
+    date.setMinutes(event.time % 60);
+    const dialog = this.matDialog.open(BookingAddComponent, {
+      width: '80vw',
+      height: 'auto',
+      data: {
+        date: date,
+        employeeId: event.groupId,
+      },
+    });
+    dialog.afterClosed().subscribe((result) => {
+      if (result) this.loadBookings();
+    });
+  }
+}

@@ -1,0 +1,45 @@
+<div class="toolbar">
+  <mat-form-field appearance="outline">
+    <mat-label>Select view</mat-label>
+    <mat-select [(ngModel)]="selectedView" (ngModelChange)="onViewChange()">
+      @for(v of views; track v.value) {
+      <mat-option [value]="v.value">{{ v.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Calendar</mat-label>
+    <input
+      matInput
+      [matDatepicker]="picker"
+      [(ngModel)]="selectedDate"
+      (ngModelChange)="onDateChange()"
+    />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  @if([StudioEmployeeRole.owner,
+  StudioEmployeeRole.manager].includes(currentRole)){
+  <mat-form-field appearance="outline">
+    <mat-label>Select team member</mat-label>
+    <mat-select
+      multiple
+      [(ngModel)]="selectedEmployeeIds"
+      (ngModelChange)="onEmployeeSelected()"
+    >
+      @for(e of employees; track e.id) {
+      <mat-option [value]="e.id">{{ e.name }}</mat-option>
+      }
+    </mat-select> </mat-form-field
+  >}
+</div>
+<app-day-view
+  [currentDate]="selectedDate"
+  [groupEvents]="calendarGroupEvents"
+  (dayResetted)="onDayResetted()"
+  (dayShifted)="onDayShifted($event)"
+  (eventClicked)="onEventClicked($event)"
+  (timeClicked)="onTimeClicked($event)"
+  #dayView
+></app-day-view>

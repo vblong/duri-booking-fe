@@ -27,6 +27,10 @@ import { StudioEmployeeStore } from '../../../../../services/studio-employee.sto
 import { User } from '../../../../../models/user.model';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { DayViewComponent } from '../../../../ui/calendar/day-view/day-view.component';
+import { NgIf } from '@angular/common';
+import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
+import { AvailableViews, CalendarView } from './calendar-views';
 
 export interface ScheduleXEvent {
   id: any;
@@ -41,12 +45,23 @@ export interface ScheduleXEvent {
 
 @Component({
   selector: 'app-booking-calendar',
-  imports: [AppModule, CalendarComponent],
+  imports: [
+    AppModule,
+    CalendarComponent,
+    DayViewComponent,
+    BookingCalendarDayComponent,
+    NgIf,
+  ],
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
 export class BookingCalendarComponent implements OnInit, AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
+  CalendarView = CalendarView;
+  views = [
+    { label: 'Day', value: CalendarView.DAY },
+    { label: 'Week', value: CalendarView.WEEK },
+  ];
 
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
@@ -56,6 +71,8 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+
+  selectedView: CalendarView = CalendarView.DAY;
 
   employeeId: string = '';
   calendarApp: any;
@@ -93,15 +110,17 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
 
   public ngOnInit(): void {
     this.employeeId = this.route?.snapshot?.queryParams?.['employeeId'] ?? '';
+    this.selectedView =
+      this.route?.snapshot?.queryParams?.['view'] ?? CalendarView.DAY;
   }
 
   public ngAfterViewInit(): void {
-    this.authService.user$.subscribe((u) => {
+    this.authService.user$.subscribe(async (u) => {
       if (this.employeeId === '') {
         this.employeeId = u?.id ?? '';
         if (!this.employeeId.length && this.employees.length)
           this.employeeId = this.employees[0].id;
-        this.updateTeamMemberToRoute();
+        await this.updateTeamMemberToRoute();
       }
 
       if (this.employeeId) {
@@ -111,6 +130,8 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
       } else {
         this.notification.show('Select a team member to view');
       }
+
+      await this.updateViewToRoute();
     });
   }
 
@@ -141,16 +162,16 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
         .studios()
         .find((s) => s.id === this.studioStore.activeId());
       if (active) this.activeStudio = active;
-      return Promise.resolve(true);
+      return true;
     }
-    return Promise.resolve(false);
+    return false;
   }
 
   private async loadBookingTypes() {
     this.allBookingTypes = await this.bookingTypeService.getByStudioId(
       this.activeStudio.id
     );
-    return Promise.resolve(true);
+    return true;
   }
 
   private async loadBookings() {
@@ -172,9 +193,7 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
   }
 
   private removeAllEvents() {
-    this.eventIds.forEach((id: string) =>
-      this.calendarApp.eventsService.remove(id)
-    );
+    for (const id of this.eventIds) this.calendarApp.eventsService.remove(id);
     this.eventIds.clear();
   }
 
@@ -183,14 +202,14 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
   }
 
   private addEvents(events: ScheduleXEvent[]) {
-    events.forEach((e) => {
-      if (!this.eventIds.has(e.id)) {
+    for (const e of events) {
+      if (this.eventIds.has(e.id)) {
+        this.calendarApp.eventsService.update(e);
+      } else {
         this.calendarApp.eventsService.add(e);
         this.eventIds.add(e.id);
-      } else {
-        this.calendarApp.eventsService.update(e);
       }
-    });
+    }
   }
 
   private createCalendar() {
@@ -249,13 +268,13 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
       if (booking.customerNotes?.length && calendarId === 'open')
         calendarId = 'openWithNotes';
       const serviceNames: any[] = [];
-      booking.serviceCatalogs?.forEach((sc: any) =>
-        sc?.serviceGroups?.forEach((sg: any) =>
-          sg?.services?.forEach((s: any) => {
+      for (const sc of booking.serviceCatalogs) {
+        for (const sg of sc?.serviceGroups ?? []) {
+          for (const s of sg?.services ?? []) {
             serviceNames.push(s.name);
-          })
-        )
-      );
+          }
+        }
+      }
       const title = serviceNames.length
         ? serviceNames.join(',')
         : this.allBookingTypes?.find((bt) => bt.id === booking.bookingTypeId)
@@ -284,10 +303,22 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
     this.updateTeamMemberToRoute();
   }
 
-  private updateTeamMemberToRoute() {
-    this.router.navigate([], {
+  private async updateTeamMemberToRoute() {
+    return this.router.navigate([], {
       queryParams: { employeeId: this.employeeId },
       queryParamsHandling: 'merge',
     });
+  }
+
+  private async updateViewToRoute() {
+    return this.router.navigate([], {
+      queryParams: { view: this.selectedView },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  public onViewChange(view: CalendarView) {
+    this.selectedView = view;
+    this.updateViewToRoute();
   }
 }

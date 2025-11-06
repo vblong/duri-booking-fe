@@ -120,7 +120,6 @@ export class BookingAddComponent implements OnInit {
     effect(() => {
       if (this.studioStore.activeId()) {
         this.loadEmployees();
-        // this.loadServiceCatalogs();
         this.loadServableServices();
         this.loadBookingTypes();
       }
@@ -185,19 +184,6 @@ export class BookingAddComponent implements OnInit {
     }
   }
 
-  // private async loadServiceCatalogs() {
-  //   const activeStudio = this.studioStore.getActive();
-  //   if (activeStudio) {
-  //     const serviceCatalogs = await this.serviceCatalogService.getAll(
-  //       activeStudio.id
-  //     );
-  //     this.serviceCatalogs = serviceCatalogs.filter(
-  //       (sc) => !this.serviceCatalogs.map((ssc) => ssc.id).includes(sc.id)
-  //     );
-  //     this.serviceCatalogs.forEach((sc) => this.loadServiceGroups(sc));
-  //   }
-  // }
-
   private async loadBookingTypes() {
     const activeStudio = this.studioStore.getActive();
     if (activeStudio) {
@@ -228,47 +214,6 @@ export class BookingAddComponent implements OnInit {
       }
     }
   }
-
-  // private async loadServiceGroups(serviceCatalog: ServiceCatalog) {
-  //   const serviceGroups = await this.serviceGroupService.getByServiceCatalogId(
-  //     serviceCatalog.id
-  //   );
-  //   const existingServiceGroupIds = this.serviceGroups.map((sg) => sg.id);
-  //   this.serviceGroups = [
-  //     ...this.serviceGroups,
-  //     ...serviceGroups.filter((sg) => !existingServiceGroupIds.includes(sg.id)),
-  //   ];
-  //   serviceGroups.forEach((sg) => this.loadServices(sg));
-  // }
-
-  // private async loadServices(serviceGroup: ServiceGroup) {
-  //   const services = await this.serviceService.getByServiceGroupId(
-  //     serviceGroup.id
-  //   );
-  //   this.services = [
-  //     ...this.services,
-  //     ...services.filter(
-  //       (s) => !this.services.map((ss) => ss.id).includes(s.id)
-  //     ),
-  //   ];
-
-  //   services.forEach((s) => this.loadServiceExtras(s));
-  // }
-
-  // private async loadServiceExtras(service: Service) {
-  //   const serviceExtras =
-  //     await this.serviceExtraService.getServiceExtraByServiceId(service.id);
-  //   this.serviceExtras = [
-  //     ...this.serviceExtras,
-  //     ...serviceExtras.filter(
-  //       (se) => !this.serviceExtras.map((sse) => sse.id).includes(se.id)
-  //     ),
-  //   ];
-  //   console.log('so after loading all sc', this.serviceCatalogs);
-  //   console.log('so after loading all sg', this.serviceGroups);
-  //   console.log('so after loading all s', this.services);
-  //   console.log('so after loading all se', this.serviceExtras);
-  // }
 
   private createForm() {
     this.form = new FormGroup({
@@ -353,7 +298,7 @@ export class BookingAddComponent implements OnInit {
     try {
       await this.bookingService.create(this.makeCreateObject());
       this.notification.showSaved();
-      this.matDialogRef.close();
+      this.matDialogRef.close(true);
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

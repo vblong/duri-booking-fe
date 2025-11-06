@@ -1,0 +1,112 @@
+.calendar-day-view-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 90vh;
+  border: 1px solid var(--sx-color-neutral);
+  border-radius: 10px;
+  padding: 30px 0px;
+  .toolbar {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: medium;
+    font-weight: 600;
+    letter-spacing: 2px;
+    .current-date {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      align-items: center;
+    }
+    .button-icon-suffix {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      mat-icon {
+        margin-left: 8px;
+        margin-right: 0px;
+      }
+    }
+  }
+  .list-header {
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    .header {
+      display: block;
+      font-size: larger;
+      @media (max-width: 500px) {
+        font-size: medium;
+      }
+    }
+    margin: 10px 0px;
+  }
+  .block {
+    width: 80%;
+    display: flex;
+    position: relative;
+    height: 75px;
+    gap: 10px;
+    flex-direction: row;
+    &.top-tick {
+      border-top: 1px dashed var(--sx-color-neutral);
+    }
+    &.bottom-tick {
+      border-bottom: 1px dashed var(--sx-color-neutral);
+    }
+
+    .ticks {
+      flex: 1;
+      position: absolute;
+      top: -12px;
+      left: -35px;
+      span {
+        font-size: small;
+        color: var(--sx-color-neutral);
+      }
+    }
+    .events {
+      flex: 10;
+    }
+    .event {
+      padding-left: 5px;
+      border-style: solid;
+      border-width: 1px;
+      border-left-width: 5px;
+      border-color: #d1d1d1;
+      position: absolute;
+      overflow: hidden;
+      font-size: small;
+
+      &.zoom {
+        transform: scale(0.8);
+        transition: transform 0.4s ease;
+      }
+      &.show-zoom {
+        transform: scale(1);
+      }
+    }
+    .divider {
+      position: absolute;
+      border-left: 1px dashed var(--sx-color-neutral);
+    }
+    .event-info {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      .material-icons {
+        font-size: medium;
+      }
+    }
+    .title {
+      font-size: medium;
+      font-weight: bold;
+    }
+  }
+}

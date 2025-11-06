@@ -28,7 +28,9 @@ export class AdminGuard implements CanActivate {
             'vui-notification-error'
           );
           this.router.navigate(['/login']);
+          return of(false);
         }
+        return of(true);
       }),
       catchError((err: any) => {
         localStorage.removeItem('token');

@@ -53,6 +53,18 @@ export class AuthService {
     );
   }
 
+  loginPromise(loginPayload: { email: string; password: string }) {
+    return lastValueFrom(
+      this.http.post('login', loginPayload).pipe(
+        tap((result: any) => {
+          if (result?.token) {
+            localStorage.setItem('token', result?.token);
+          }
+        })
+      )
+    );
+  }
+
   register(registerPayload: any) {
     return this.http
       .post('register', {

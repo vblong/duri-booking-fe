@@ -1,7 +1,7 @@
 <app-header></app-header>
 <mat-card class="login-card">
   <h1>Login</h1>
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="loginForm" (ngSubmit)="onAsyncSubmit()">
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Email</mat-label>
       <input
@@ -41,7 +41,7 @@
       mat-flat-button
       color="primary"
       class="full-width"
-      [disabled]="loginForm.invalid"
+      [disabled]="!loginForm.dirty || loginForm.invalid"
     >
       Login
     </button>

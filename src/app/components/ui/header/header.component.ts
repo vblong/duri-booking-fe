@@ -27,8 +27,27 @@ export class HeaderComponent implements OnInit {
     });
   }
 
+  get roles(): Set<string> {
+    if (!this.loggedInUser) return new Set();
+    const roles: string[] = [
+      ...(this.loggedInUser?.roles ?? []).map((e: any) =>
+        e.detail.name.toLowerCase()
+      ),
+      this.loggedInUser.role,
+    ];
+    return new Set(roles);
+  }
+
+  get isSysAdminRole() {
+    return this.roles.has('admin');
+  }
+
   get isManagementRole() {
-    return ['admin', 'manager'].includes(this.loggedInUser?.role ?? '');
+    return this.roles.has('manager');
+  }
+
+  onGoToProfile() {
+    this.router.navigate(['/user-profile']);
   }
 
   onGotoDashboard() {

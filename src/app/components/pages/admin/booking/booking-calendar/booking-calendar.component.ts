@@ -5,6 +5,7 @@ import {
   EventEmitter,
   inject,
   Input,
+  OnDestroy,
   OnInit,
   Output,
 } from '@angular/core';
@@ -13,24 +14,24 @@ import { createCalendar, createViewWeek } from '@schedule-x/calendar';
 import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
 
+import { NgIf } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
+import { User } from '../../../../../models/user.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { NotificationService } from '../../../../../services/notification.service';
-import { StudioStore } from '../../../../../services/studio.store';
-import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
-import { User } from '../../../../../models/user.model';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
-import { ActivatedRoute, Router } from '@angular/router';
-import { DayViewComponent } from '../../../../ui/calendar/day-view/day-view.component';
-import { NgIf } from '@angular/common';
+import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
-import { AvailableViews, CalendarView } from './calendar-views';
+import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import { CalendarView } from './calendar-views';
 
 export interface ScheduleXEvent {
   id: any;
@@ -45,17 +46,13 @@ export interface ScheduleXEvent {
 
 @Component({
   selector: 'app-booking-calendar',
-  imports: [
-    AppModule,
-    CalendarComponent,
-    DayViewComponent,
-    BookingCalendarDayComponent,
-    NgIf,
-  ],
+  imports: [AppModule, CalendarComponent, BookingCalendarDayComponent, NgIf],
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
-export class BookingCalendarComponent implements OnInit, AfterViewInit {
+export class BookingCalendarComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   StudioEmployeeRole = StudioEmployeeRole;
   CalendarView = CalendarView;
   views = [
@@ -91,6 +88,8 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
     return this.calendarApp.calendarControls.getRange();
   }
 
+  $destroyed = new Subject<void>();
+
   constructor() {
     effect(() => {
       const employees = this.studioEmployeeStore.employees();
@@ -115,24 +114,31 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
   }
 
   public ngAfterViewInit(): void {
-    this.authService.user$.subscribe(async (u) => {
-      if (this.employeeId === '') {
-        this.employeeId = u?.id ?? '';
-        if (!this.employeeId.length && this.employees.length)
-          this.employeeId = this.employees[0].id;
-        await this.updateTeamMemberToRoute();
-      }
+    this.authService.user$
+      .pipe(takeUntil(this.$destroyed))
+      .subscribe(async (u) => {
+        if (this.employeeId === '') {
+          this.employeeId = u?.id ?? '';
+          if (!this.employeeId.length && this.employees.length)
+            this.employeeId = this.employees[0].id;
+          await this.updateTeamMemberToRoute();
+        }
 
-      if (this.employeeId) {
-        this.init();
-        this.createCalendar();
-        this.employeeIdSelected.emit(this.employeeId);
-      } else {
-        this.notification.show('Select a team member to view');
-      }
+        if (this.employeeId) {
+          this.init();
+          this.createCalendar();
+          this.employeeIdSelected.emit(this.employeeId);
+        } else {
+          this.notification.show('Select a team member to view');
+        }
 
-      await this.updateViewToRoute();
-    });
+        await this.updateViewToRoute();
+      });
+  }
+
+  public ngOnDestroy(): void {
+    this.$destroyed.next();
+    this.$destroyed.complete();
   }
 
   public reloadBookings() {
@@ -311,10 +317,13 @@ export class BookingCalendarComponent implements OnInit, AfterViewInit {
   }
 
   private async updateViewToRoute() {
-    return this.router.navigate([], {
-      queryParams: { view: this.selectedView },
-      queryParamsHandling: 'merge',
-    });
+    if (this.route.snapshot.queryParams?.['view'] !== this.selectedView) {
+      return this.router.navigate([], {
+        queryParams: { view: this.selectedView },
+        queryParamsHandling: 'merge',
+      });
+    }
+    return false;
   }
 
   public onViewChange(view: CalendarView) {

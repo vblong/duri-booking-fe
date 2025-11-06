@@ -7,6 +7,7 @@ export interface User {
   image: string;
   description: string;
   role: string;
+  roles?: any[];
   createdAt: Date;
   updatedAt: Date;
 }

@@ -20,14 +20,14 @@
 </div>
 
 <mat-menu #menu="matMenu">
-  <button mat-menu-item (click)="this.router.navigate(['/user-profile'])">
+  <button mat-menu-item (click)="onGoToProfile()">
     <mat-icon>account_circle</mat-icon>Profile
   </button>
   @if (isManagementRole) {
   <button mat-menu-item (click)="onGotoDashboard()">
     <mat-icon>storefront</mat-icon>My studios
   </button>
-  } @if(isManagementRole) {
+  } @if(isSysAdminRole) {
   <button mat-menu-item (click)="onGotoSettings()">
     <mat-icon>settings</mat-icon>Settings
   </button>

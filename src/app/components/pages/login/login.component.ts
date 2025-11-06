@@ -5,6 +5,7 @@ import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { NotificationService } from '../../../services/notification.service';
 import { HeaderComponent } from '../../ui/header/header.component';
+import { lastValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -38,11 +39,37 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  async onAsyncSubmit() {
+    try {
+      await this.authService.loginPromise(this.loginForm.value as any);
+      const me = await lastValueFrom(this.authService.me());
+      if (!me) {
+        this.notification.showError('An unexpected error has occured');
+        return;
+      }
+      const roles = new Set([
+        ...me.roles.map((e: any) => e.detail?.name?.toLowerCase()),
+        me?.role,
+      ]);
+      if (roles.has('admin')) {
+        this.router.navigate(['/settings']);
+      } else if (roles.has('manager')) {
+        this.router.navigate(['/admin']);
+      } else {
+        this.router.navigate(['/']);
+      }
+    } catch (err: any) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
   onSubmit() {
     if (this.loginForm.valid) {
       this.authService
         .login(this.loginForm.getRawValue())
-        .subscribe(() => this.router.navigate(['/admin']));
+        .subscribe((result: any) => {
+          this.router.navigate(['/admin']);
+        });
     }
   }
 }

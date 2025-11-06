@@ -95,7 +95,7 @@ export const routes: Routes = [
   {
     path: 'settings',
     component: SettingsComponent,
-    canActivate: [AdminGuard],
+    canActivate: [AuthGuard, AdminGuard],
     children: [
       {
         path: '',

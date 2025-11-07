@@ -224,7 +224,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     // Calculate width
     const ownColumn = 1 / (maxColumn + 1);
     let relativeWidth = groupWidth;
-    if (maxColumn > 1 && event.zIndex)
+    if (maxColumn + 1 > 1 && event.zIndex)
       relativeWidth = relativeWidth * ownColumn;
     relativeWidth *= 100;
     node.style.width = `calc(${relativeWidth}% - 10px)`;

@@ -1,6 +1,7 @@
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
   effect,
   EventEmitter,
   inject,
@@ -48,6 +49,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private readonly authService = inject(AuthService);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly notification = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
@@ -217,7 +219,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       height: '80%',
     });
     dialog.componentInstance.dirty$
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((dirty: boolean) => {
         if (dirty) this.loadBookings();
       });

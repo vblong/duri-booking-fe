@@ -28,6 +28,8 @@ import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
 import { MatDialog } from '@angular/material/dialog';
 import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
+import { takeUntil } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -215,9 +217,11 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       width: '80%',
       height: '80%',
     });
-    dialog.afterClosed().subscribe((result: any) => {
-      this.loadBookings();
-    });
+    dialog.componentInstance.dirty$
+      .pipe(takeUntilDestroyed())
+      .subscribe((dirty: boolean) => {
+        if (dirty) this.loadBookings();
+      });
   }
 
   public onTimeClicked(event: {

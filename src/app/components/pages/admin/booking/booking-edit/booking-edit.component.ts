@@ -7,7 +7,7 @@ import {
   MatDialog,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Subject } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../helper/datetime.helper';
@@ -56,6 +56,8 @@ export class BookingEditComponent implements OnInit {
   editMode = false;
   editTime = false;
   editEmployee = false;
+
+  dirty$ = new Subject<boolean>();
 
   get isNormalBooking() {
     return !this.bookingType?.internal;
@@ -118,6 +120,7 @@ export class BookingEditComponent implements OnInit {
         this.clientBookingService
           .cancelBooking(this.booking.id, sendEmailNotification)
           .subscribe(() => {
+            this.dirty$.next(true);
             this.notification.showSaved();
             this.dialogRef.close({ remove: this.booking.id });
           });
@@ -128,11 +131,18 @@ export class BookingEditComponent implements OnInit {
     this.notification.show('Copied');
   }
 
+  onTimeChanged() {
+    this.dirty$.next(true);
+    this.loadBooking();
+  }
+
   public onNotesChanged() {
+    this.dirty$.next(true);
     this.loadBooking();
   }
 
   public onEmployeeChanged(event: { employeeId: string; bookingId: string }) {
+    this.dirty$.next(true);
     this.dialogRef.close({ remove: event.bookingId });
   }
 }

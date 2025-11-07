@@ -1,5 +1,7 @@
 <div mat-dialog-title>
-  {{ bookingType?.name ?? "Booking details" }}
+  <ng-container *ngIf="bookingType">
+    {{ bookingType.name }}
+  </ng-container>
   @if(studioEmployeeStore.canManageBooking()) {
   <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
     Copy Id<mat-icon>content_copy</mat-icon></button
@@ -10,6 +12,7 @@
   @if(booking) {
   <div class="container">
     <div class="booking-info">
+      <!-- Time -->
       <div class="info-title">
         <span>Time</span>
         @if(studioEmployeeStore.canManageBooking()) {
@@ -26,13 +29,14 @@
           [booking]="booking"
           [bookingType]="bookingType"
           (cancelled)="editTime = false"
-          (changed)="loadBooking()"
+          (changed)="onTimeChanged()"
         ></app-booking-edit-time>
         } @else { Duration: <strong>{{ bookingDurationText }}</strong>
         }
       </span>
     </div>
 
+    <!-- Services -->
     @if(isNormalBooking) {
     <div class="booking-info">
       <div class="info-title">
@@ -64,6 +68,7 @@
     </div>
     }
 
+    <!-- Notes -->
     <div class="booking-info">
       <div class="info-title"><span>Notes</span></div>
       <span class="info-data" id="customer-note">
@@ -74,6 +79,7 @@
       </span>
     </div>
 
+    <!-- Team member -->
     <div class="booking-info">
       <div class="info-title">
         <span>Team member</span>
@@ -97,6 +103,7 @@
       >
     </div>
 
+    <!-- Customer -->
     @if(studioEmployeeStore.canManageBooking()) {
     <div class="booking-info">
       <div class="info-title">

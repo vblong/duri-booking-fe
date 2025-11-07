@@ -7,10 +7,12 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../../app.module';
 import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
 import { User } from '../../../../../../models/user.model';
@@ -23,13 +25,10 @@ import {
   Event,
   GroupEvents,
 } from '../../../../../ui/calendar/day-view/day-view.component';
-import { AvailableViews, CalendarView } from '../calendar-views';
-import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
-import { MatDialog } from '@angular/material/dialog';
 import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
-import { takeUntil } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
+import { AvailableViews, CalendarView } from '../calendar-views';
 
 @Component({
   selector: 'app-booking-calendar-day',

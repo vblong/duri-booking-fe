@@ -14,6 +14,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { AppModule } from '../../../../app.module';
+import { WEEKDATES_LOWERCASE } from '../../../../constants';
 
 export interface GroupEvents {
   groupId: string;
@@ -88,7 +89,10 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     const y = this.currentDate.getFullYear();
     const m = this.currentDate.getMonth() + 1;
     const d = this.currentDate.getDate();
-    return `${d.toString().padStart(2, '0')}.${m
+    const weekdate = this.currentDate.toLocaleDateString('de-DE', {
+      weekday: 'short',
+    });
+    return `${weekdate} ${d.toString().padStart(2, '0')}.${m
       .toString()
       .padStart(2, '0')}.${y.toString().padStart(2, '0')}`;
   }

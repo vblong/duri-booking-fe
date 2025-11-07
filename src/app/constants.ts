@@ -3,11 +3,11 @@ export const Constants = {
 };
 
 export const WEEKDATES_LOWERCASE = [
+  'sunday',
   'monday',
   'tuesday',
   'wednesday',
   'thursday',
   'friday',
   'saturday',
-  'sunday',
 ];

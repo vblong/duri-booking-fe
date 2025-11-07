@@ -57,16 +57,24 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   @ViewChild('containerRef', { static: true }) containerElement!: ElementRef;
   @ViewChildren('block') blockElements!: QueryList<ElementRef>;
 
-  private _groupEvents: GroupEvents[] = [];
-  @Input() set groupEvents(input: GroupEvents[]) {
-    this._groupEvents = input;
-  }
-  get groupEvents() {
-    return this._groupEvents;
-  }
+  @Input() groupEvents: GroupEvents[] = [];
   @Input() START_HOUR = 9;
   @Input() END_HOUR = 21;
-  @Input() currentDate!: Date;
+  private _currentDate!: Date;
+  @Input() set currentDate(input: Date) {
+    const today = new Date();
+    const d1 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const d2 = new Date(input.getFullYear(), input.getMonth(), input.getDate());
+
+    const diffTime = d2.getTime() - d1.getTime(); // difference in milliseconds
+    const diffDays = diffTime / (1000 * 60 * 60 * 24); // convert to days
+
+    this.shift = diffDays;
+    this._currentDate = input;
+  }
+  get currentDate(): Date {
+    return this._currentDate;
+  }
 
   @Output() eventClicked: EventEmitter<string> = new EventEmitter();
   @Output() timeClicked: EventEmitter<{

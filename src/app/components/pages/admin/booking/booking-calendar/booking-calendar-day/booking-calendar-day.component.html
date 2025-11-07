@@ -37,6 +37,8 @@
 <app-day-view
   [currentDate]="selectedDate"
   [groupEvents]="calendarGroupEvents"
+  [START_HOUR]="BUSINESS_HOURS.START"
+  [END_HOUR]="BUSINESS_HOURS.END"
   (dayResetted)="onDayResetted()"
   (dayShifted)="onDayShifted($event)"
   (eventClicked)="onEventClicked($event)"

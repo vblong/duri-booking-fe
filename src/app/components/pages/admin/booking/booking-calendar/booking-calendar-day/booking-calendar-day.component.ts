@@ -5,7 +5,6 @@ import {
   effect,
   EventEmitter,
   inject,
-  OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
@@ -15,6 +14,7 @@ import {
   provideNativeDateAdapter,
 } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
 import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
 import { User } from '../../../../../../models/user.model';
@@ -31,7 +31,9 @@ import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
 import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
 import { AvailableViews, CalendarView } from '../calendar-views';
-import { ActivatedRoute, Router } from '@angular/router';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { Studio } from '../../../../../../models/studio.model';
+import { Constants } from '../../../../../../constants';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -46,6 +48,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class BookingCalendarDayComponent implements AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
   views = AvailableViews;
+  private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
   private readonly bookingService = inject(BookingService);
   private readonly authService = inject(AuthService);
@@ -67,6 +70,43 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   selectedEmployeeIds: string[] = [];
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
+
+  get studio(): Studio | null | undefined {
+    return this.studioStore.getActive();
+  }
+
+  get START_HOUR() {
+    if (!this.studio) return Constants.DEFAULT_OPENING_HOUR;
+    const weekdate = this.selectedDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+    });
+    let openingTimeStr = this.getBusinessHourString(weekdate, true);
+    const parts = openingTimeStr.split(':');
+    if (parts.length !== 3) return Constants.DEFAULT_OPENING_HOUR;
+    return Number.parseInt(parts[0]);
+  }
+
+  get END_HOUR() {
+    if (!this.studio) return Constants.DEFAULT_CLOSING_HOUR;
+    const weekdate = this.selectedDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+    });
+    let closingTimeStr = this.getBusinessHourString(weekdate, false);
+    const parts = closingTimeStr.split(':');
+    if (parts.length !== 3) return Constants.DEFAULT_CLOSING_HOUR;
+    return Number.parseInt(parts[0]);
+  }
+
+  get BUSINESS_HOURS() {
+    const open = this.START_HOUR;
+    const close = this.END_HOUR;
+    if (Math.abs(close - open) < Constants.MIN_WORKING_DAY_HOURS)
+      return {
+        START: Constants.DEFAULT_OPENING_HOUR,
+        END: Constants.DEFAULT_CLOSING_HOUR,
+      };
+    return { START: open, END: close };
+  }
 
   constructor() {
     effect(() => {
@@ -280,5 +320,14 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       queryParams: { eId: this.selectedEmployeeIds.join(',') },
       queryParamsHandling: 'merge',
     });
+  }
+
+  private getBusinessHourString(weekdate: string, opening: boolean) {
+    if (!this.studio) return '';
+    const day = weekdate.toLowerCase();
+    const property = `${day}${
+      opening ? 'OpeningTime' : 'ClosingTime'
+    }` as keyof typeof this.studio;
+    return (this.studio as any)[property] ?? '';
   }
 }

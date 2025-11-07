@@ -5,6 +5,7 @@ import {
   effect,
   EventEmitter,
   inject,
+  OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
@@ -30,6 +31,7 @@ import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
 import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
 import { AvailableViews, CalendarView } from '../calendar-views';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -50,6 +52,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
@@ -74,6 +78,21 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         }
       }
 
+      const eId = this.route.snapshot.queryParams?.['eId'];
+      if (eId) {
+        const ids = eId.split(',');
+        const markRemove = new Set();
+        for (const id of ids) {
+          if (!this.employees.some((e) => e.id === id)) {
+            markRemove.add(id);
+          }
+        }
+        this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
+          (e) => !markRemove.has(e)
+        );
+        if (markRemove.size) this.loadBookings();
+      }
+
       this.currentRole = this.studioEmployeeStore.currentRole();
     });
   }
@@ -83,6 +102,15 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       if (!u) return;
       if (!this.selectedEmployeeIds.includes(u.id)) {
         this.selectedEmployeeIds.push(u.id);
+        const eId = this.route.snapshot.queryParams?.['eId'];
+        if (eId) {
+          const ids = eId.split(',');
+          for (const id of ids) {
+            if (!this.selectedEmployeeIds.includes(id)) {
+              this.selectedEmployeeIds.push(id);
+            }
+          }
+        }
         this.loadBookings();
       }
     });
@@ -110,6 +138,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       })
     );
     this.createGroupEvents();
+    await this.updateTeamMemberToRoute();
   }
 
   public onDateChange() {
@@ -243,6 +272,13 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     });
     dialog.afterClosed().subscribe((result) => {
       if (result) this.loadBookings();
+    });
+  }
+
+  private async updateTeamMemberToRoute() {
+    return this.router.navigate([], {
+      queryParams: { eId: this.selectedEmployeeIds.join(',') },
+      queryParamsHandling: 'merge',
     });
   }
 }

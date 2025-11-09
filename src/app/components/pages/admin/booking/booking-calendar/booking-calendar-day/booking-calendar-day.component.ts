@@ -299,7 +299,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     time: number;
     timeLabel: string;
   }) {
-    const date = new Date();
+    const date = new Date(this.selectedDate);
     date.setHours(event.time / 60 - 1);
     date.setMinutes(event.time % 60);
     const dialog = this.matDialog.open(BookingAddComponent, {

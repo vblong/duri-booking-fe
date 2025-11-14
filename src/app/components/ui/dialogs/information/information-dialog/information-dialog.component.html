@@ -1,5 +1,19 @@
 <h2 mat-dialog-title>{{ dialogData?.title }}</h2>
 <mat-dialog-content>
+  <div class="meta">
+    @if(dialogData?.price !== undefined){
+    <div class="meta-data">
+      <mat-icon>euro</mat-icon>
+      <p>{{ dialogData?.price }}</p>
+    </div>
+    } @if(dialogData?.durationInMinutes !== undefined){
+    <div class="meta-data">
+      <mat-icon>access_time</mat-icon>
+      <p>{{ dialogData?.durationInMinutes | timeFormatPipe : true }}</p>
+    </div>
+    }
+  </div>
+
   @if(dialogData?.image) {
   <img class="image" [src]="imageUrl" alt="service-group" />
   }

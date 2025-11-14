@@ -17,6 +17,7 @@ export class EmployeeSelectionComponent {
 
   constructor() {
     effect(() => {
+      // Create selectable employees
       this.selectableEmployees =
         this.clientBookingStore.selectableEmployee() ?? [];
 
@@ -28,7 +29,7 @@ export class EmployeeSelectionComponent {
         this.assignedEmployee = this.selectableEmployees[0].id;
         this.onAssignEmployee();
       }
-      this.updateTheSelectecServices();
+      this.updateTheSelectedServices();
     });
   }
 
@@ -56,7 +57,7 @@ export class EmployeeSelectionComponent {
     }
   }
 
-  private updateTheSelectecServices() {
+  private updateTheSelectedServices() {
     const theEmployee = this.selectableEmployees.find(
       (e) => e.id === this.assignedEmployee
     );

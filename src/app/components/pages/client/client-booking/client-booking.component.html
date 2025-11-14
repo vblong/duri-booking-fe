@@ -52,6 +52,11 @@
       </button>
     </div>
     <div id="right">
+      @if(clientBookingStore.employee()?.id === '0') {
+      <button mat-icon-button (click)="onShowDynamicPricing()">
+        <mat-icon class="info-icon">info</mat-icon>
+      </button>
+      }
       <h4>
         {{
           totalDuration

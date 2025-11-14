@@ -13,7 +13,7 @@
     </div>
     <div class="service-catalog">
       <div class="service-catalog-icon">
-        <mat-icon>schedule</mat-icon>
+        <mat-icon>calendar_month</mat-icon>
       </div>
       <div class="service-catalog-details">
         <div class="service-detail-info">
@@ -21,10 +21,20 @@
         </div>
       </div>
     </div>
+    <div class="service-catalog">
+      <div class="service-catalog-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div class="service-catalog-details">
+        <div class="service-detail-info">
+          <h4>{{ clientBookingStore.totalDuration() | timeFormatPipe }}</h4>
+        </div>
+      </div>
+    </div>
     @for(serviceCatalog of selectedServiceCatalogs; track serviceCatalog.id) {
     @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id) {
     <div class="service-group">
-      <h3>{{ serviceGroup.name }}</h3>
+      <h4>{{ serviceGroup.name }}</h4>
     </div>
     @for(service of serviceGroup.services; track service.id) {
     <div class="service-details">
@@ -33,25 +43,22 @@
       </div>
       <div class="details">
         <div class="details-row">
-          <h3>
+          <h5>
             {{ service.name }} {{ SYMBOL.DOT }}
             {{ service.durationInMinutes | timeFormatPipe : true }}
-          </h3>
-          <h4>{{ service.price }}{{ SYMBOL.EURO }}</h4>
+          </h5>
+          <h5>{{ service.price }}{{ SYMBOL.EURO }}</h5>
         </div>
-        @if(service.serviceExtras?.length){
-        <ul>
-          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
-          <li class="details-row">
-            <h5>
-              + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
-              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
-            </h5>
-            <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
-          </li>
-          }
-        </ul>
-        }
+        @if(service.serviceExtras?.length){ @for(serviceExtra of
+        service.serviceExtras; track serviceExtra.id) {
+        <div class="details-row service-extra">
+          <h5>
+            + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+            {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+          </h5>
+          <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
+        </div>
+        } }
       </div>
     </div>
     } } }

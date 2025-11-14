@@ -34,8 +34,13 @@
     z-index: 2;
     h4,
     button {
-      margin: 10px;
+      margin: 5px;
       z-index: 2;
     }
   }
+}
+
+.info-icon {
+  font-size: unset;
+  color: teal;
 }

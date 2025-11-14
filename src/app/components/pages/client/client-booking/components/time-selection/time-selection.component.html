@@ -9,7 +9,8 @@
 
   <app-hour-selection
     [loading]="isLoading"
-    [availableTimeSlots]="availableTimeSlots"
+    [availableTimeSlots]="selectableTimeslots"
+    [bookingsOfEmploees]="bookingsOfEmployees"
     (selectedTime)="onTimeSelected($event)"
   ></app-hour-selection>
 </div>

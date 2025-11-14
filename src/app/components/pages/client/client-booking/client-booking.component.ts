@@ -23,6 +23,8 @@ import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
+import { MatDialog } from '@angular/material/dialog';
+import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -48,6 +50,7 @@ export class ClientBookingComponent implements OnInit {
   studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
   BOOKING_STATE = BOOKING_STATE;
 
+  matDialog = inject(MatDialog);
   studioEmployeeService = inject(StudioEmployeeService);
   studioStore = inject(StudioStore);
   studioService = inject(StudioService);
@@ -126,6 +129,13 @@ export class ClientBookingComponent implements OnInit {
     return this.clientBookingStore.totalPrice();
   }
 
+  constructor() {
+    effect(() => {
+      const correct =
+        this.clientBookingStore.correctedSelectedServiceCatalogs();
+    });
+  }
+
   ngOnInit() {
     if (this.route?.snapshot?.firstChild?.params?.['id']) {
       this.router.navigateByUrl(
@@ -175,7 +185,8 @@ export class ClientBookingComponent implements OnInit {
 
   async loadEmployees() {
     this.employees = await this.studioEmployeeService.getByStudioId(
-      this.studioId
+      this.studioId,
+      true
     );
   }
 
@@ -267,6 +278,11 @@ export class ClientBookingComponent implements OnInit {
         this.notification.showError('Error loading team member');
         return;
       }
+      const autoAssignedEmployeeId =
+        this.clientBookingStore.autoAssignedEmployeeId();
+      const employeeId =
+        employee.id === '0' ? autoAssignedEmployeeId : employee.id;
+
       const customerDetails = this.clientBookingStore.customerDetails();
       this.clientBookingService
         .makeBooking(
@@ -280,7 +296,7 @@ export class ClientBookingComponent implements OnInit {
             ...selectedServiceExtras.map((se) => se.id),
           ],
           this.bookingTypeId,
-          employee.id
+          employeeId
         )
         .subscribe(
           (result: any) => {
@@ -325,5 +341,18 @@ export class ClientBookingComponent implements OnInit {
       );
     });
     this.backendServicesMapped = true;
+  }
+
+  public onShowDynamicPricing() {
+    this.matDialog.open(InformationDialogComponent, {
+      data: {
+        title: 'Dynamic pricing',
+        description: `
+          <div>Preise und Behandlungsdauer können je nach ausgewähltem Mitarbeiter variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.</div>
+          <br>
+          <div>Prices and service duration may vary depending on the selected employee. The final price and duration will be clearly shown on the last step before you confirm your booking.</div>
+          `,
+      },
+    });
   }
 }

@@ -1,3 +1,18 @@
+.meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+
+  .meta-data {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: medium;
+  }
+}
+
 .description {
   word-wrap: break-word;
 }

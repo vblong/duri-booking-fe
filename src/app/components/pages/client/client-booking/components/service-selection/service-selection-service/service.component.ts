@@ -78,14 +78,6 @@ export class ServiceSelectionServiceComponent {
     return this.selectedService?.durationInMinutes ?? 0;
   }
 
-  get totalPrice() {
-    return this.clientBookingStore.totalPrice();
-  }
-
-  get totalDuration() {
-    return this.clientBookingStore.totalDuration();
-  }
-
   onSelectService() {
     if (!this.service || !this.serviceGroup) return;
     if (this.service.serviceExtras?.length) {
@@ -122,13 +114,14 @@ export class ServiceSelectionServiceComponent {
   }
 
   onViewDescription() {
-    if (this.service?.description?.length)
-      this.matDialog.open(InformationDialogComponent, {
-        data: {
-          title: this.service?.name,
-          description: this.service?.description,
-          image: this.service?.image,
-        },
-      });
+    this.matDialog.open(InformationDialogComponent, {
+      data: {
+        title: this.service?.name,
+        description: this.service?.description ?? '',
+        image: this.service?.image ?? '',
+        price: this.service?.price ?? 0,
+        durationInMinutes: this.service?.durationInMinutes ?? 0,
+      },
+    });
   }
 }

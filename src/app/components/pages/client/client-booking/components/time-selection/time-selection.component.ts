@@ -2,13 +2,25 @@ import { Component, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
-import { ClientBookingService } from '../../../../../../services/client-booking.service';
+import {
+  AvailableTimeslotsResponseObject,
+  ClientBookingService,
+} from '../../../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
-import { HourSelectionComponent } from './hour-selection/hour-selection.component';
+import {
+  BookingHour,
+  HourSelectionComponent,
+} from './hour-selection/hour-selection.component';
+import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { UserRelationship } from '../../../../../../services/studio-employee.service';
 
+export interface SelectableTimeslot {
+  time: string;
+  employeeId: string;
+}
 @Component({
   selector: 'app-time-selection',
   imports: [AppModule, HourSelectionComponent, WeekCalendarComponent],
@@ -19,13 +31,18 @@ import { HourSelectionComponent } from './hour-selection/hour-selection.componen
 export class TimeSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
+  studioEmployeeStore = inject(StudioEmployeeStore);
   studioStore = inject(StudioStore);
   notification = inject(NotificationService);
 
+  employees: UserRelationship[] = [];
   initialWeekDate!: Date;
   isLoading = false;
   closedDates: number[] = [];
-  availableTimeSlots: string[] = [];
+
+  allAvailableTimeSlots: AvailableTimeslotsResponseObject[] = [];
+  bookingsOfEmployees: { [key: string]: number } = {};
+  selectableTimeslots: SelectableTimeslot[] = [];
   selectedDate: Date = new Date();
   selectedTime: string = '';
   today = new Date();
@@ -36,9 +53,11 @@ export class TimeSelectionComponent {
       if (
         this.selectedServicesId.length &&
         this.clientBookingStore.date() &&
-        this.studioStore.activeId()
+        this.studioStore.activeId() &&
+        this.studioEmployeeStore.employees().length
       ) {
         this.studio = this.studioStore.getActive() as Studio;
+        this.employees = this.studioEmployeeStore.employees();
         this.markDates();
         this.getAvailableTimeslots();
       }
@@ -67,7 +86,7 @@ export class TimeSelectionComponent {
     this.isLoading = true;
 
     if (this.invalidDate(this.clientBookingStore.date())) {
-      this.availableTimeSlots = [];
+      this.allAvailableTimeSlots = [];
       this.isLoading = false;
       return;
     }
@@ -76,23 +95,39 @@ export class TimeSelectionComponent {
     const excludeBookingIds = [];
     const employee = this.clientBookingStore.employee();
     if (!employee) {
-      this.notification.showError('Error loading technician');
+      this.notification.showError('Error loading team member');
       return;
     }
     const backendBooking = this.clientBookingStore.backendBooking();
     if (backendBooking) excludeBookingIds.push(backendBooking?.id);
     if (this.selectedServicesId?.length) {
+      let eIds: string[] =
+        employee.id === '0'
+          ? this.employees.filter((e) => e.id !== '0').map((e) => e.id)
+          : [employee.id];
       this.clientBookingService
         .getAvailableTimeSlot(
           this.studio.id,
           this.selectedServicesId,
           selectedDate,
           excludeBookingIds,
-          employee.id
+          employee.id,
+          eIds
         )
         .subscribe(
-          (result: { availableSlots: string[] }) => {
-            this.availableTimeSlots = result.availableSlots;
+          (result: AvailableTimeslotsResponseObject[]) => {
+            this.allAvailableTimeSlots = result ?? [];
+            const selectableTimeslots = [];
+            for (const ats of this.allAvailableTimeSlots) {
+              for (const slot of ats.availableSlots) {
+                selectableTimeslots.push({
+                  employeeId: ats.employeeId,
+                  time: slot,
+                });
+              }
+              this.bookingsOfEmployees[ats.employeeId] = ats.numOfBookings;
+            }
+            this.selectableTimeslots = [...selectableTimeslots];
             this.isLoading = false;
           },
           (err) => {
@@ -122,9 +157,13 @@ export class TimeSelectionComponent {
     }
   }
 
-  onTimeSelected(time: string) {
-    this.selectedTime = time;
-    this.clientBookingStore.updateTime(time);
+  onTimeSelected(timeslot: BookingHour) {
+    this.selectedTime = timeslot.time;
+    this.clientBookingStore.updateTime(timeslot.time);
+    const currentSelectedEmployee = this.clientBookingStore.employee();
+    if (currentSelectedEmployee?.id === '0' || !currentSelectedEmployee) {
+      this.clientBookingStore.updateAutoAssignedEmployeeId(timeslot.employeeId);
+    }
   }
 
   private invalidDate(date: Date) {

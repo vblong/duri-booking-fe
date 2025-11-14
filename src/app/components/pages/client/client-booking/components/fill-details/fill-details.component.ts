@@ -56,7 +56,15 @@ export class FillDetailsComponent {
   @Output() back: EventEmitter<void> = new EventEmitter();
 
   get employeeName() {
-    return this.clientBookingStore.employee()?.name ?? '';
+    if (this.clientBookingStore.employee()?.id !== '0')
+      return this.clientBookingStore.employee()?.name ?? '';
+    const autoAssignedEmployee = this.clientBookingStore
+      .selectableEmployee()
+      .find((e) => e.id === this.clientBookingStore.autoAssignedEmployeeId());
+    if (autoAssignedEmployee) {
+      return `${autoAssignedEmployee.name} (Auto assigned)`;
+    }
+    return '';
   }
 
   constructor() {

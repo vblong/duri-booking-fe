@@ -4,8 +4,10 @@
 
 <div class="header">
   <h4>{{ service.name }}</h4>
-  <span
-    >{{ service.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+  <span>
+    {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
+    {{ service.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+    {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
     {{ service.durationInMinutes | timeFormatPipe : true }}</span
   >
   <span>{{ service.description }}</span>

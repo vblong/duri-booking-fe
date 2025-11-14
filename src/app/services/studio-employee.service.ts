@@ -1,32 +1,42 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom, lastValueFrom, tap } from 'rxjs';
+import { firstValueFrom, lastValueFrom, map, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import {
   StudioEmployee,
   StudioEmployeeRole,
 } from '../models/studio-employee.model';
 import { StudioEmployeeStore } from './studio-employee.store';
+import { ClientBookingStore } from './client-booking.store';
 
 export interface UserRelationship extends User {
   relationShip: StudioEmployee;
 }
+
 @Injectable({
   providedIn: 'root',
 })
 export class StudioEmployeeService {
   private readonly http = inject(HttpClient);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly clientBookingStore = inject(ClientBookingStore);
 
-  getByStudioId(id: string) {
+  getByStudioId(id: string, forBooking: boolean = false) {
     return firstValueFrom(
-      this.http
-        .get<UserRelationship[]>(`studio-employee/${id}`)
-        .pipe(
-          tap((ur: UserRelationship[]) =>
-            this.studioEmployeeStore.setEmployees(ur)
-          )
-        )
+      this.http.get<UserRelationship[]>(`studio-employee/${id}`).pipe(
+        map((ur: UserRelationship[]) => {
+          if (forBooking) {
+            const toBeSaved = [this.createDefaultAnyoneUser(id)];
+            toBeSaved.push(...ur);
+            return toBeSaved;
+          }
+          return ur;
+        }),
+        tap((ur: UserRelationship[]) => {
+          this.studioEmployeeStore.setEmployees(ur);
+          this.clientBookingStore.updateSelectableEmployees();
+        })
+      )
     );
   }
 
@@ -60,5 +70,28 @@ export class StudioEmployeeService {
 
   deleteRelationship(relationshipId: string) {
     return lastValueFrom(this.http.delete(`studio-employee/${relationshipId}`));
+  }
+
+  private createDefaultAnyoneUser(studioId: string): UserRelationship {
+    return {
+      address: '',
+      description: '',
+      email: '',
+      id: '0',
+      image: '',
+      name: 'Anyone',
+      phoneNumber: '',
+      role: '',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      relationShip: {
+        employeeId: '0',
+        id: '0',
+        role: StudioEmployeeRole.employee,
+        studioId: studioId,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    };
   }
 }

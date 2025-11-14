@@ -98,9 +98,9 @@ export class ServiceService {
           sorted.sort((a, b) => a.sortOrder - b.sortOrder);
           return sorted;
         }),
-        tap((sc: ClientServiceCatalog[]) => {
-          // this.clientBookingStore.updateServices(sc);
-        })
+        tap((sc: ClientServiceCatalog[]) =>
+          this.clientBookingStore.updateAllServiceCatalogs(sc)
+        )
       );
   }
 
@@ -139,10 +139,9 @@ export class ServiceService {
             return { ...r, serviceCatalogs: sorted };
           })
         ),
-        tap((result: ClientServiceV2[]) => {
-          this.clientBookingStore.updateServicesV2(result);
-          this.clientBookingStore.updateSelectableEmployees();
-        })
+        tap((result: ClientServiceV2[]) =>
+          this.clientBookingStore.updateServicesV2(result)
+        )
       )
     );
   }

@@ -1,7 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { lastValueFrom } from 'rxjs';
+import { lastValueFrom, of } from 'rxjs';
 
+export interface AvailableTimeslotsResponseObject {
+  employeeId: string;
+  availableSlots: string[];
+  numOfBookings: number;
+}
 @Injectable({
   providedIn: 'root',
 })
@@ -12,15 +17,20 @@ export class ClientBookingService {
     serviceIds: string[],
     date: Date,
     excludeBookingIds: string[],
-    employeeId: string
+    employeeId: string,
+    employeeIds: string[]
   ) {
-    return this.http.post<{ availableSlots: string[] }>('available-timeslots', {
-      serviceIds: serviceIds,
-      studioId: studioId,
-      date: date.toLocaleDateString('en-CA'),
-      excludeBookingIds: excludeBookingIds,
-      employeeId: employeeId,
-    });
+    return this.http.post<AvailableTimeslotsResponseObject[]>(
+      'available-timeslots',
+      {
+        serviceIds: serviceIds,
+        studioId: studioId,
+        date: date.toLocaleDateString('en-CA'),
+        excludeBookingIds: excludeBookingIds,
+        employeeId: employeeId,
+        employeeIds: employeeIds,
+      }
+    );
   }
 
   makeBooking(

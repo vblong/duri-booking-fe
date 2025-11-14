@@ -1,18 +1,19 @@
 @if(service) {
 <div class="container">
-  <div class="left">
+  <div
+    class="left"
+    (keypress)="onViewDescription()"
+    (click)="onViewDescription()"
+  >
     <div class="image">
       @if(service.image){
       <img alt="avatar" class="service-image" [src]="serviceImage" />}
     </div>
-    <div
-      class="info-text"
-      (keypress)="onViewDescription()"
-      (click)="onViewDescription()"
-    >
+    <div class="info-text">
       <h5>{{ service.name }}</h5>
       <div class="info">
         <h5>
+          {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
           {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
           {{ service.durationInMinutes | timeFormatPipe : true }}
         </h5>

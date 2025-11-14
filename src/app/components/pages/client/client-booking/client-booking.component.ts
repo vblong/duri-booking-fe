@@ -348,9 +348,9 @@ export class ClientBookingComponent implements OnInit {
       data: {
         title: 'Dynamic pricing',
         description: `
-          <div>Preise und Behandlungsdauer können je nach ausgewähltem Mitarbeiter variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.</div>
+          <div>Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.</div>
           <br>
-          <div>Prices and service duration may vary depending on the selected employee. The final price and duration will be clearly shown on the last step before you confirm your booking.</div>
+          <div>Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.</div>
           `,
       },
     });

@@ -52,6 +52,10 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   form: FormGroup[] = [];
   addForm!: FormGroup;
 
+  get employeeName() {
+    return this.employee?.name ?? '';
+  }
+
   public ngOnInit(): void {
     this.employee = this.dialogData?.employee;
     this.createForm();

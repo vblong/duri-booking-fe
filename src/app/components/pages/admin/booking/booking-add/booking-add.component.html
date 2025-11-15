@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>New booking: {{ bookingDate }}</h1>
+<h1 mat-dialog-title>New booking: {{ bookingDate }} - {{ employeeName }}</h1>
 <mat-dialog-content>
   <form [formGroup]="form" class="form-grid form">
     @if(!selectedBookingType?.internal) {
@@ -49,18 +49,8 @@
         </mat-select>
       </mat-form-field>
     </div>
-    <!-- Employee -->
-    <!-- <div class="form-group col-6">
-      <mat-form-field class="max-width" appearance="outline">
-        <mat-select formControlName="employeeId">
-          @for(employee of employees; track employee.id){
-          <mat-option [value]="employee.id">{{ employee.name }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div> -->
-    <!-- Start TIME-->
 
+    <!-- Start TIME-->
     <div class="form-group col-6">
       <mat-form-field class="max-width" appearance="outline">
         <mat-label>From</mat-label>
@@ -105,7 +95,7 @@
     } @else {
     <div class="form-group col-12">
       <h2>Select services</h2>
-      <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+      <mat-tab-group mat-align-tabs="center">
         @for(sc of serviceCatalogs; track sc.id) {
 
         <mat-tab [label]="sc.name">

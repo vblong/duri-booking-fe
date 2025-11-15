@@ -27,6 +27,14 @@
   display: flex;
   gap: 5px;
   justify-content: space-between;
+  .left {
+    .audit {
+      p {
+        font-size: small;
+        margin: 0;
+      }
+    }
+  }
 }
 
 .info-data {

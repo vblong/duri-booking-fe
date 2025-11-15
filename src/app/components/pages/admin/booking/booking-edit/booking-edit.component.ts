@@ -1,5 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
@@ -23,6 +23,7 @@ import { BookingCancelConfirmationComponent } from './booking-cancel-confirmatio
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 import { EditNoteComponent } from './edit-note/edit-note.component';
 import { BookingEditEmployeeComponent } from './booking-edit-employee/booking-edit-employee.component';
+import { UserRelationship } from '../../../../../services/studio-employee.service';
 
 @Component({
   selector: 'app-booking-edit',
@@ -53,6 +54,7 @@ export class BookingEditComponent implements OnInit {
 
   booking: any;
   bookingType!: BookingType;
+  employees!: UserRelationship[];
   editMode = false;
   editTime = false;
   editEmployee = false;
@@ -73,6 +75,27 @@ export class BookingEditComponent implements OnInit {
       end,
       'HH:mm'
     )}`;
+  }
+
+  get bookedAt() {
+    if (!this.booking?.createdAt) return '';
+    return `${formatDate(
+      new Date(this.booking.createdAt),
+      'dd.MM.yyyy, HH:mm'
+    )}`;
+  }
+
+  get bookedBy() {
+    if (!this.booking?.createdBy) return '';
+    const em = this.employees.find((e) => e.id === this.booking?.createdBy);
+    if (!em) return '';
+    return em.name;
+  }
+
+  constructor() {
+    effect(() => {
+      this.employees = this.studioEmployeeStore.employees() ?? [];
+    });
   }
 
   ngOnInit() {

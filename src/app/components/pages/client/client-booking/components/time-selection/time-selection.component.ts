@@ -84,9 +84,9 @@ export class TimeSelectionComponent {
 
   getAvailableTimeslots() {
     this.isLoading = true;
-
     if (this.invalidDate(this.clientBookingStore.date())) {
       this.allAvailableTimeSlots = [];
+      this.selectableTimeslots = [];
       this.isLoading = false;
       return;
     }

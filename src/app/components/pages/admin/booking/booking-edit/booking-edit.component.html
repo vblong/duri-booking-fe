@@ -126,7 +126,12 @@
 </mat-dialog-content>
 <mat-dialog-actions class="action-buttons">
   @if(editMode){
-  <div class="left"></div>
+  <div class="left">
+    <div class="audit">
+      <p *ngIf="bookedAt.length">Booked at {{ bookedAt }}</p>
+      <p *ngIf="bookedBy.length">By {{ bookedBy }}</p>
+    </div>
+  </div>
   <div class="right">
     <button class="action-button" mat-button mat-dialog-close>Close</button>
     @if(!isCancelled && studioEmployeeStore.canManageBooking()) {

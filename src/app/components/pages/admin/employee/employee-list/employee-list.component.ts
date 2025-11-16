@@ -29,7 +29,7 @@ export class EmployeeListComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
-  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  protected readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly authService = inject(AuthService);
 
   loggedInId: string = '';
@@ -38,10 +38,10 @@ export class EmployeeListComponent implements OnInit {
   employees: UserRelationship[] = [];
 
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 6 },
-    // { property: 'email', columnLabel: 'Email', span: 3 },
+    { property: 'name', columnLabel: 'Name', span: 4 },
+    { property: 'alias', columnLabel: 'Nickname', span: 4 },
     { property: 'role', columnLabel: 'Role', span: 3 },
-    { property: 'actions', columnLabel: '', span: 3 },
+    { property: 'actions', columnLabel: '', span: 1 },
   ];
 
   get selectedEmployeeOwner() {

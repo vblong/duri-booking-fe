@@ -65,12 +65,16 @@ export class AdminComponent implements OnInit, AfterViewInit {
       scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
     },
     {
-      icon: 'badge',
+      icon: 'groups',
       iconType: 'material',
-      label: 'Team members',
+      label: 'Team',
       link: '/admin/employees',
       active: false,
-      scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+      scope: [
+        StudioEmployeeRole.manager,
+        StudioEmployeeRole.owner,
+        StudioEmployeeRole.employee,
+      ],
     },
     {
       icon: 'home',
@@ -82,7 +86,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         StudioEmployeeRole.manager,
         StudioEmployeeRole.owner,
         StudioEmployeeRole.employee,
-        StudioEmployeeRole.owner,
+        StudioEmployeeRole.observer,
       ],
     },
   ];

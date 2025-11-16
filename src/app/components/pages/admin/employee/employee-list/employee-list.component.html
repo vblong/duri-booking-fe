@@ -1,4 +1,4 @@
-<div class="heading">
+<div *ngIf="studioEmployeeStore.canManageBooking()" class="heading">
   <button mat-stroked-button (click)="onAdd()">
     <mat-icon>search</mat-icon>Add employee
   </button>
@@ -24,8 +24,8 @@
     >
       @switch (col.property) { @case('name') {
       {{ e.name }}
-      } @case('email') {
-      {{ e.email }}
+      } @case('alias') {
+      {{ e.relationShip.alias }}
       } @case('role') { {{ e.relationShip.role }}} @case('actions') {
       <ng-container *ngIf="canManageEmployee(e.id, true)">
         <button
@@ -43,10 +43,10 @@
 </div>
 
 <mat-menu #menu="matMenu">
-  @if(canManageEmployee(selectedEmployeeId, true)){
   <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
-    <mat-icon>edit</mat-icon>Edit
+    <mat-icon>manage_accounts</mat-icon>Details
   </button>
+  @if(canManageEmployee(selectedEmployeeId, true)){
   <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
     <mat-icon>access_time</mat-icon>Working times
   </button>

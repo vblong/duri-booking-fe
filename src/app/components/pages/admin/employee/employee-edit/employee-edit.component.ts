@@ -36,7 +36,6 @@ export class EmployeeEditComponent implements OnInit {
     this.authService.user$.subscribe((u) => {
       if (u) this.loggedInId = u.id;
     });
-    console.log('edit this', this.employee);
     this.createForm();
     this.fillForm();
   }

@@ -12,9 +12,9 @@
   }
 </div>
 
-<div class="drag-list">
+<div>
   @for(e of employees; track e.id) {
-  <div class="form-grid form row drag-item" cdkDrag>
+  <div class="form-grid form row">
     @for(col of displayedColumns; track $index) {
 
     <div
@@ -27,12 +27,14 @@
       } @case('email') {
       {{ e.email }}
       } @case('role') { {{ e.relationShip.role }}} @case('actions') {
-      <button
-        mat-icon-button
-        (click)="selectedEmployeeId = e.id"
-        [matMenuTriggerFor]="menu"
-      >
-        <mat-icon>more_horiz</mat-icon></button
+      <ng-container *ngIf="canManageEmployee(e.id, true)">
+        <button
+          mat-icon-button
+          (click)="selectedEmployeeId = e.id"
+          [matMenuTriggerFor]="menu"
+        >
+          <mat-icon>more_horiz</mat-icon>
+        </button> </ng-container
       >} }
     </div>
     }
@@ -41,8 +43,10 @@
 </div>
 
 <mat-menu #menu="matMenu">
-  <button mat-menu-item><mat-icon>info</mat-icon>Details</button>
   @if(canManageEmployee(selectedEmployeeId, true)){
+  <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
+    <mat-icon>edit</mat-icon>Edit
+  </button>
   <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
     <mat-icon>access_time</mat-icon>Working times
   </button>
@@ -50,9 +54,7 @@
     <mat-icon>work_history</mat-icon>Services
   </button>
   } @if(canManageEmployee(selectedEmployeeId, false)){
-  <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
-    <mat-icon>edit</mat-icon>Change role
-  </button>
+
   <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
     <mat-icon>delete</mat-icon>Remove
   </button>

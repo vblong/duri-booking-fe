@@ -47,7 +47,7 @@ export class EmployeeAddComponent implements OnInit {
         this.notification.showWarnResponse('Studio not found');
         return;
       }
-      await this.studioEmployeeService.addEmployee(studio.id, userId);
+      await this.studioEmployeeService.addEmployee(studio.id, userId, '', '');
       this.notification.showSaved();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);

@@ -1,7 +1,39 @@
-<h1 mat-dialog-title>Change role</h1>
+<h1 mat-dialog-title>Edit {{ employee.name }}</h1>
 <mat-dialog-content>
-  <form [formGroup]="form">
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-6">
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>Name</mat-label>
+        <input matInput [value]="employee.name" disabled />
+      </mat-form-field>
+    </div>
+
+    <div class="form-group col-6">
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>Email</mat-label>
+        <input matInput [value]="employee.email" disabled />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="form-group col-12">
+      <mat-label>Alias/Nickname</mat-label>
+      <input matInput formControlName="alias" />
+      <mat-hint>
+        Nickname will be displayed instead of account's name if provided
+      </mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-group col-12">
+      <mat-label>Description</mat-label>
+      <textarea [rows]="3" matInput formControlName="description"></textarea>
+      <mat-hint>
+        Write descriptive text to show customer your team member's best values
+      </mat-hint>
+    </mat-form-field>
+
+    @if(canManageEmployee(false)) {
     <mat-radio-group formControlName="role" class="radio-group">
+      <h4>Change role</h4>
       <mat-radio-button
         [value]="StudioEmployeeRole.manager"
         class="radio-button"
@@ -14,6 +46,7 @@
         Employee </mat-radio-button
       >}
     </mat-radio-group>
+    }
   </form>
 </mat-dialog-content>
 <mat-dialog-actions>

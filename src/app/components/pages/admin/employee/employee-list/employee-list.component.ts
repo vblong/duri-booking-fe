@@ -1,22 +1,22 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
 import { TableColumn } from '../../../../../models/tableColumn.model';
+import { AuthService } from '../../../../../services/auth.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
-import { StudioStore } from '../../../../../services/studio.store';
-import { EmployeeAddComponent } from '../employee-add/employee-add.component';
-import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
-import { AuthService } from '../../../../../services/auth.service';
-import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
+import { StudioStore } from '../../../../../services/studio.store';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { EmployeeAddComponent } from '../employee-add/employee-add.component';
 import { EmployeeEditServicesComponent } from '../employee-edit-services/employee-edit-services.component';
+import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
+import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -116,6 +116,7 @@ export class EmployeeListComponent implements OnInit {
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },
+      height: '80vh',
     });
     d.afterClosed().subscribe(() => this.loadEmployees());
   }

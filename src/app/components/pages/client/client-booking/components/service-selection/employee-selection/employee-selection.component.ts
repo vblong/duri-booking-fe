@@ -2,6 +2,8 @@ import { Component, effect, inject } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 import { User } from '../../../../../../../models/user.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { StudioEmployeeStore } from '../../../../../../../services/studio-employee.store';
+import { UserRelationship } from '../../../../../../../services/studio-employee.service';
 
 @Component({
   selector: 'app-employee-selection',
@@ -11,7 +13,9 @@ import { ClientBookingStore } from '../../../../../../../services/client-booking
 })
 export class EmployeeSelectionComponent {
   private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
 
+  employees!: UserRelationship[];
   selectableEmployees: User[] = [];
   assignedEmployee = '0'; // id of the employee
 
@@ -31,6 +35,10 @@ export class EmployeeSelectionComponent {
       }
       this.updateTheSelectedServices();
     });
+
+    effect(() => {
+      this.employees = this.studioEmployeeStore.employees();
+    });
   }
 
   getEmployeeProfession(id: string) {
@@ -45,6 +53,15 @@ export class EmployeeSelectionComponent {
       this.selectableEmployees.find((e) => e.id === this.assignedEmployee)
         ?.name ?? 'Error'
     );
+  }
+
+  getAlias(eId: string): string | null {
+    const rela = this.employees.find((e) => e.id === eId);
+    if (rela) {
+      const alias = rela.relationShip.alias;
+      if (alias) return `(${alias})`;
+    }
+    return null;
   }
 
   onAssignEmployee() {

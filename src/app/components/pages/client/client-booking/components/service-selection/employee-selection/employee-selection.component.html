@@ -12,7 +12,7 @@
       @for(e of selectableEmployees; track e.id) {
       <mat-option [value]="e.id">
         <div class="employee">
-          <span class="name">{{ e.name }}</span>
+          <span class="name">{{ e.name }} {{ getAlias(e.id) }} </span>
           <span class="profession">{{ getEmployeeProfession(e.id) }}</span>
         </div>
       </mat-option>

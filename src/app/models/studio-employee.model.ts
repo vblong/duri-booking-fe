@@ -12,4 +12,6 @@ export interface StudioEmployee extends BaseModel {
   employeeId: string;
   studioId: string;
   role: StudioEmployeeRole;
+  alias: string;
+  description: string;
 }

@@ -40,21 +40,36 @@ export class StudioEmployeeService {
     );
   }
 
-  addEmployee(studioId: string, employeeId: string) {
+  addEmployee(
+    studioId: string,
+    employeeId: string,
+    alias: string,
+    description: string
+  ) {
     return lastValueFrom(
       this.http.post<StudioEmployee>('studio-employee', {
         studioId,
         employeeId,
+        alias,
+        description,
       })
     );
   }
 
-  update(studioId: string, employeeId: string, role: StudioEmployeeRole) {
+  update(
+    studioId: string,
+    employeeId: string,
+    role: StudioEmployeeRole,
+    alias: string,
+    description: string
+  ) {
     return lastValueFrom(
       this.http.put<UserRelationship>('studio-employee', {
         studioId,
         employeeId,
         role,
+        alias,
+        description,
       })
     );
   }
@@ -91,6 +106,8 @@ export class StudioEmployeeService {
         studioId: studioId,
         createdAt: new Date(),
         updatedAt: new Date(),
+        alias: '',
+        description: '',
       },
     };
   }

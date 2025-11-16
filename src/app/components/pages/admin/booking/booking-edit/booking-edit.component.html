@@ -99,7 +99,8 @@
           (cancelled)="editEmployee = false"
           (employeeIdChanged)="onEmployeeChanged($event)"
         ></app-booking-edit-employee>
-        } @else { Name: {{ booking?.employee?.name }}}</span
+        } @else { Name: {{ booking?.employee?.name }}}
+        {{ booking?.dynamic_employee ? "(Auto assigned)" : "" }}</span
       >
     </div>
 

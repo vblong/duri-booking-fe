@@ -41,7 +41,8 @@ export class ClientBookingService {
     bookingTime: Date,
     serviceIds: string[],
     bookingTypeId: string,
-    employeeId: string
+    employeeId: string,
+    dynamicEmployee: boolean
   ) {
     const yyyy = bookingTime.getFullYear();
     const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
@@ -60,6 +61,7 @@ export class ClientBookingService {
       serviceIds: serviceIds,
       employeeId: employeeId,
       bookingTypeId: bookingTypeId,
+      dynamicEmployee: dynamicEmployee,
     };
     return this.http.post('make-booking', payload);
   }

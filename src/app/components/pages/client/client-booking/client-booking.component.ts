@@ -296,7 +296,8 @@ export class ClientBookingComponent implements OnInit {
             ...selectedServiceExtras.map((se) => se.id),
           ],
           this.bookingTypeId,
-          employeeId
+          employeeId,
+          this.clientBookingStore.employee()?.id === '0'
         )
         .subscribe(
           (result: any) => {

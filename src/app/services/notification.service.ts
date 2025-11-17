@@ -49,6 +49,17 @@ export class NotificationService {
     }
   }
 
+  getHttpErrorMessage(err: any) {
+    const errorMsgs = this.parseHttpErrorResponse(err);
+    let message = '';
+    if (errorMsgs) {
+      for (const msg of errorMsgs) {
+        message += msg + '\n';
+      }
+    }
+    return message;
+  }
+
   showHttpErrorResponse(err: any, frontendAction?: string) {
     const errorMsgs = this.parseHttpErrorResponse(err);
     let message = '';
@@ -56,7 +67,6 @@ export class NotificationService {
       for (const msg of errorMsgs) {
         message += msg + '\n';
       }
-      // } else if (frontendAction) {
     }
     message = message || 'An unexpected error has occured';
     this.snackBar.open(

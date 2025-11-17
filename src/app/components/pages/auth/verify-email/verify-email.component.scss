@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .error {
+    color: red;
+  }
+
+  .success {
+    color: green;
+  }
+  .actions {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+  }
+}

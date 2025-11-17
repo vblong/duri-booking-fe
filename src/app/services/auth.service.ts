@@ -110,4 +110,8 @@ export class AuthService {
       return lastValueFrom(this.http.post('user/forget-pwd', payload));
     return lastValueFrom(this.http.post('user/forget-pwd/verify', payload));
   }
+
+  verifyEmail(payload: { email: string; token: string }): Promise<User> {
+    return lastValueFrom(this.http.post<User>('user/email/verify', payload));
+  }
 }

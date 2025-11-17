@@ -171,6 +171,13 @@ export const routes: Routes = [
       ).then((m) => m.ForgetPasswordComponent),
   },
   {
+    path: 'verify-email',
+    loadComponent: () =>
+      import(
+        './components/pages/auth/verify-email/verify-email.component'
+      ).then((m) => m.VerifyEmailComponent),
+  },
+  {
     path: 'confirm/:id',
 
     children: [{ path: '', component: ConfirmComponent }],

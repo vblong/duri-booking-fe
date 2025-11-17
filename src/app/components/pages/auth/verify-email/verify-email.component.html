@@ -1,0 +1,21 @@
+<app-base-page>
+  <div class="container">
+    @if(success === true) {
+    <h3 class="success">Your email has been verified successfully.</h3>
+    } @else {
+    <h3 class="error">Email verification failed: {{ message }}</h3>
+    }
+    <div class="actions">
+      <button
+        *ngIf="success === true"
+        mat-stroked-button
+        (click)="router.navigate(['/login'])"
+      >
+        <mat-icon>login</mat-icon>Login
+      </button>
+      <button mat-stroked-button (click)="router.navigate(['/'])">
+        <mat-icon>home</mat-icon>Home
+      </button>
+    </div>
+  </div>
+</app-base-page>

@@ -1,92 +1,95 @@
-<mat-card class="register-card">
-  <h1>Register</h1>
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Email</mat-label>
-      <input
-        matInput
-        formControlName="email"
-        type="email"
-        placeholder="Enter your email"
-      />
-      <mat-error
-        *ngIf="
-          registerForm.get('email')?.invalid &&
-          registerForm.get('email')?.touched
-        "
-      >
-        Please enter a valid email
-      </mat-error>
-    </mat-form-field>
+<app-base-page>
+  <mat-card class="register-card">
+    <h1>Register</h1>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          formControlName="email"
+          type="email"
+          placeholder="Enter your email"
+        />
+        <mat-error
+          *ngIf="
+            registerForm.get('email')?.invalid &&
+            registerForm.get('email')?.touched
+          "
+        >
+          Please enter a valid email
+        </mat-error>
+      </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Name</mat-label>
-      <input
-        matInput
-        formControlName="name"
-        type="text"
-        placeholder="Enter your name"
-      />
-      <mat-error
-        *ngIf="
-          registerForm.get('name')?.invalid && registerForm.get('name')?.touched
-        "
-      >
-        Name is required
-      </mat-error>
-    </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          type="text"
+          placeholder="Enter your name"
+        />
+        <mat-error
+          *ngIf="
+            registerForm.get('name')?.invalid &&
+            registerForm.get('name')?.touched
+          "
+        >
+          Name is required
+        </mat-error>
+      </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Password</mat-label>
-      <input
-        matInput
-        formControlName="password"
-        type="password"
-        placeholder="Enter your password"
-      />
-      <mat-error
-        *ngIf="
-          registerForm.get('password')?.invalid &&
-          registerForm.get('password')?.touched
-        "
-      >
-        Password is required
-      </mat-error>
-    </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          formControlName="password"
+          type="password"
+          placeholder="Enter your password"
+        />
+        <mat-error
+          *ngIf="
+            registerForm.get('password')?.invalid &&
+            registerForm.get('password')?.touched
+          "
+        >
+          Password is required
+        </mat-error>
+      </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Repeat Password</mat-label>
-      <input
-        matInput
-        formControlName="repeatPassword"
-        type="password"
-        placeholder="Repeat your password"
-      />
-      <mat-error
-        *ngIf="
-          registerForm.get('repeatPassword')?.invalid &&
-          registerForm.get('repeatPassword')?.touched
-        "
-      >
-        Passwords must match
-      </mat-error>
-    </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Repeat Password</mat-label>
+        <input
+          matInput
+          formControlName="repeatPassword"
+          type="password"
+          placeholder="Repeat your password"
+        />
+        <mat-error
+          *ngIf="
+            registerForm.get('repeatPassword')?.invalid &&
+            registerForm.get('repeatPassword')?.touched
+          "
+        >
+          Passwords must match
+        </mat-error>
+      </mat-form-field>
 
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        [disabled]="registerForm.invalid"
+      >
+        Register
+      </button>
+    </form>
     <button
-      mat-raised-button
-      color="primary"
-      class="full-width"
-      [disabled]="registerForm.invalid"
+      mat-flat-button
+      color="accent"
+      class="full-width login-button"
+      (click)="router.navigate(['login'])"
     >
-      Register
+      Login
     </button>
-  </form>
-  <button
-    mat-flat-button
-    color="accent"
-    class="full-width login-button"
-    (click)="router.navigate(['login'])"
-  >
-    Login
-  </button>
-</mat-card>
+  </mat-card>
+</app-base-page>

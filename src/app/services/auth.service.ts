@@ -66,21 +66,23 @@ export class AuthService {
   }
 
   register(registerPayload: any) {
-    return this.http
-      .post('register', {
-        ...registerPayload,
-        role: 'customer',
-      })
-      .pipe(
-        catchError((err: any) => {
-          if (err?.error?.error) {
-            this.notification.showWarnResponse(err?.error?.error);
-          } else {
-            this.notification.showHttpErrorResponse(err);
-          }
-          return of(false);
+    return lastValueFrom(
+      this.http
+        .post('register', {
+          ...registerPayload,
+          role: 'customer',
         })
-      );
+        .pipe(
+          catchError((err: any) => {
+            if (err?.error?.error) {
+              this.notification.showWarnResponse(err?.error?.error);
+            } else {
+              this.notification.showHttpErrorResponse(err);
+            }
+            return of(false);
+          })
+        )
+    );
   }
 
   changePassword(payload: { oldPassword: string; newPassword: string }) {

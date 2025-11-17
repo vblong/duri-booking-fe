@@ -22,8 +22,17 @@ export class HeaderComponent implements OnInit {
   welcomeText = '';
   ngOnInit(): void {
     this.authService.user$.subscribe((user) => {
-      this.welcomeText = user?.name ?? '';
-      this.loggedInUser = user;
+      if (user) {
+        this.welcomeText = user?.name ?? '';
+        this.loggedInUser = user;
+      } else {
+        const localSavedUser = JSON.parse(localStorage.getItem('user') ?? '{}');
+        const userName = localSavedUser?.name ?? null;
+        if (userName) {
+          this.welcomeText = userName;
+          this.loggedInUser = localSavedUser;
+        }
+      }
     });
   }
 

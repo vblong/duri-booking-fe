@@ -7,4 +7,5 @@ export interface BookingType extends BaseModel {
   flexibleTime: boolean;
   internal: boolean;
   default: boolean;
+  multi_days: boolean;
 }

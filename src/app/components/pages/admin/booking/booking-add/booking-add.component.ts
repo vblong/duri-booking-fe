@@ -38,6 +38,7 @@ import { StudioStore } from '../../../../../services/studio.store';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { ClientServiceV2 } from '../../../../../models/client-service.model';
+import { Studio } from '../../../../../models/studio.model';
 
 @Component({
   selector: 'app-booking-add',
@@ -66,6 +67,7 @@ export class BookingAddComponent implements OnInit {
 
   form!: FormGroup;
 
+  activeStudio!: Studio;
   employees: User[] = [];
   selectedEmployeeId: string = '';
   serviceCatalogs: ServiceCatalog[] = [];
@@ -118,7 +120,9 @@ export class BookingAddComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      if (this.studioStore.activeId()) {
+      const activeStudio = this.studioStore.getActive();
+      if (activeStudio) {
+        this.activeStudio = activeStudio;
         this.loadEmployees();
         this.loadServableServices();
         this.loadBookingTypes();
@@ -223,7 +227,7 @@ export class BookingAddComponent implements OnInit {
       notes: new FormControl(''),
       date: new FormControl(this.selectedDate, [Validators.required]),
       time: new FormControl(this.selectedDate, [Validators.required]),
-      endDate: new FormControl(this.selectedDate),
+      endDate: new FormControl(this.selectedDate, [Validators.required]),
       endTime: new FormControl(''),
       customerId: new FormControl(null),
       serviceIds: new FormControl(new Set(), [this.minSetSizeValidator(1)]),
@@ -241,6 +245,8 @@ export class BookingAddComponent implements OnInit {
       const timeControl = this.form.get('endTime');
       const serviceIdsControl = this.form.get('serviceIds');
       const sendEmailControl = this.form.get('sendEmail');
+      dateControl?.patchValue(this.selectedDate);
+      timeControl?.patchValue('');
 
       const isFlexible: boolean | undefined =
         this.selectedBookingType?.flexibleTime;

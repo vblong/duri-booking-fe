@@ -42,6 +42,7 @@ export class BookingTypeCreateComponent implements OnInit {
       flexibleTime: new FormControl(false, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
       default: new FormControl(false, [Validators.required]),
+      multi_days: new FormControl(false, [Validators.required]),
     });
 
     if (this.bookingType) {

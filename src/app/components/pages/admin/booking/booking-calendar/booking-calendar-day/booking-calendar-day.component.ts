@@ -34,6 +34,12 @@ import { AvailableViews, CalendarView } from '../calendar-views';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { Studio } from '../../../../../../models/studio.model';
 import { Constants } from '../../../../../../constants';
+import {
+  dateParser,
+  formatDate,
+} from '../../../../../../helper/datetime.helper';
+import { BookingTypeStore } from '../../../../../../services/booking-type.store';
+import { BookingType } from '../../../../../../models/booking-type.model';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -57,6 +63,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly bookingTypeStore = inject(BookingTypeStore);
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
@@ -70,6 +77,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   selectedEmployeeIds: string[] = [];
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
+  bookingTypes: BookingType[] = [];
 
   get studio(): Studio | null | undefined {
     return this.studioStore.getActive();
@@ -134,6 +142,11 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       }
 
       this.currentRole = this.studioEmployeeStore.currentRole();
+    });
+
+    effect(() => {
+      const allBookingTypes = this.bookingTypeStore.items();
+      this.bookingTypes = allBookingTypes;
     });
   }
 
@@ -208,6 +221,10 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       const events: Event[] = [];
       for (const b of this.bookings[eId]) {
         const coverted = this.convertBookingToEvent(b);
+        if (!coverted) {
+          this.notification.showWarnResponse('Error while mapping booking(s)');
+          continue;
+        }
         events.push(coverted);
       }
 
@@ -223,7 +240,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     this.calendarGroupEvents = [...groupEvents];
   }
 
-  private convertBookingToEvent(booking: any): Event {
+  private convertBookingToEvent(booking: any): Event | null {
     const timeStrToMinutes = (input: string) => {
       const parts = input.split(' ');
       if (parts.length !== 2) return 0;
@@ -240,6 +257,33 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         .toString()
         .padStart(2, '0')}`;
     };
+    const getParts = (input: string) => {
+      const parts = input.split(' ');
+      const timeParts = parts[1].split(':');
+      const dateParts = parts[0].split('-');
+      return {
+        date: Number.parseInt(dateParts[2] ?? 1),
+        month: Number.parseInt(dateParts[1] ?? 1),
+        year: Number.parseInt(dateParts[0] ?? 1000),
+        hours: Number.parseInt(timeParts[0] ?? 1),
+        minutes: Number.parseInt(timeParts[1] ?? 0),
+        seconds: Number.parseInt(timeParts[2] ?? 0),
+      };
+    };
+    const stringifyParts = (input: {
+      date: number;
+      month: number;
+      year: number;
+      hours: number;
+      minutes: number;
+      seconds: number;
+    }) => {
+      const pad = (value: number, pos: number = 2) =>
+        value.toString().padStart(pos, '0');
+      return `${pad(input.year, 4)}-${pad(input.month)}-${pad(
+        input.date
+      )} ${pad(input.hours)}:${pad(input.minutes)}:${pad(input.seconds)}`;
+    };
     const isBookingInternal = booking.serviceCatalogs?.length === 0;
     let calendarId = isBookingInternal ? 'block' : booking.status;
     if (booking.customerNotes?.length && calendarId === 'open')
@@ -254,17 +298,48 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         }
       }
     }
+
+    // Adjust startTime and endTime if booking span multiple days & timeStr
+    let inputStartStr = booking?.bookingTime;
+    let inputEndStr = booking?.bookingEndTime;
+    const startParts = getParts(inputStartStr);
+    const endParts = getParts(inputEndStr);
+    if (startParts.date !== endParts.date) {
+      if (startParts.date !== this.selectedDate.getUTCDate()) {
+        inputStartStr = stringifyParts({
+          ...startParts,
+          hours: this.BUSINESS_HOURS.START,
+        });
+      }
+      if (endParts.date !== this.selectedDate.getUTCDate()) {
+        inputEndStr = stringifyParts({
+          ...endParts,
+          hours: this.BUSINESS_HOURS.END,
+        });
+      }
+    }
+
+    // Adjust timeStr
+    let timeStr = `${timeStrShorter(booking?.bookingTime)}-${timeStrShorter(
+      booking?.bookingEndTime
+    )}`;
+    if (startParts.date !== endParts.date)
+      timeStr = `+${endParts.date - startParts.date} days`;
+
+    let name = serviceNames.join(', ');
+    if (!serviceNames.length)
+      name =
+        this.bookingTypes.find((e) => e.id === booking?.bookingTypeId)?.name ??
+        '';
     return {
       id: booking?.id,
       people: booking.customerName,
-      start: timeStrToMinutes(booking?.bookingTime ?? ''),
-      end: timeStrToMinutes(booking?.bookingEndTime ?? ''),
-      timeStr: `${timeStrShorter(booking?.bookingTime)}-${timeStrShorter(
-        booking?.bookingEndTime
-      )}`,
+      start: timeStrToMinutes(inputStartStr),
+      end: timeStrToMinutes(inputEndStr),
+      timeStr: timeStr,
       color: color,
       zIndex: 0,
-      name: serviceNames.join(','),
+      name: name,
     };
   }
 

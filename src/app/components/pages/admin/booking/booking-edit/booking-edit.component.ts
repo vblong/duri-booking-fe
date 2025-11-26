@@ -70,11 +70,14 @@ export class BookingEditComponent implements OnInit {
   get bookingDurationText() {
     if (!this.booking) return '';
     const start = new Date(this.booking.bookingTime);
+    const startStr = formatDate(start, 'dd.MM.yyyy, HH:mm');
     const end = new Date(this.booking.bookingEndTime);
-    return `${formatDate(start, 'dd.MM.yyyy, HH:mm')} to ${formatDate(
+    const endStr = formatDate(
       end,
-      'HH:mm'
-    )}`;
+      `${start.getUTCDate() == end.getUTCDate() ? '' : 'dd.MM.yyyy'} HH:mm`
+    );
+
+    return `${startStr} to ${endStr}`;
   }
 
   get bookedAt() {

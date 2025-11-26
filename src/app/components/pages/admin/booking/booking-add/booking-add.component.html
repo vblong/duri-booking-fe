@@ -1,4 +1,7 @@
-<h1 mat-dialog-title>New booking: {{ bookingDate }} - {{ employeeName }}</h1>
+<h1 mat-dialog-title>
+  New booking: {{ selectedBookingType?.multi_days ? "" : bookingDate }} -
+  {{ employeeName }}
+</h1>
 <mat-dialog-content>
   <form [formGroup]="form" class="form-grid form">
     @if(!selectedBookingType?.internal) {
@@ -37,7 +40,7 @@
       </mat-form-field>
     </div>
     <!-- Booking type -->
-    <div class="form-group col-6">
+    <div class="form-group col-12">
       <mat-form-field class="max-width" appearance="outline">
         <mat-label>Booking type</mat-label>
         <mat-select formControlName="bookingTypeId">
@@ -50,17 +53,40 @@
       </mat-form-field>
     </div>
 
+    <!-- Start DATE -->
+    <div *ngIf="selectedBookingType?.multi_days" class="form-group col-6">
+      <mat-form-field class="max-width" appearance="outline">
+        <mat-label>From date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="startDatePicker"
+          formControlName="date"
+        />
+        @if (form?.get('date')?.invalid) {
+        <mat-error>Start date invalid</mat-error>
+        }
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="startDatePicker"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #startDatePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
     <!-- Start TIME-->
     <div class="form-group col-6">
       <mat-form-field class="max-width" appearance="outline">
         <mat-label>From</mat-label>
         <input
           matInput
-          matTimepickerMin="9:00"
-          matTimepickerMax="19:00"
+          matTimepickerMin="0:00"
+          matTimepickerMax="23:59"
           [matTimepicker]="timePicker"
           formControlName="time"
         />
+        @if (form?.get('time')?.invalid) {
+        <mat-error>Start time invalid</mat-error>
+        }
         <mat-timepicker-toggle
           matIconSuffix
           [for]="timePicker"
@@ -71,14 +97,34 @@
 
     <!-- END DATE TIME -->
     @if(selectedBookingType?.flexibleTime) {
+    <!-- END DATE -->
+    <div *ngIf="selectedBookingType?.multi_days" class="form-group col-6">
+      <mat-form-field class="max-width" appearance="outline">
+        <mat-label>To date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="endDatePicker"
+          formControlName="endDate"
+        />
+        @if (form?.get('endDate')?.invalid) {
+        <mat-error>To date invalid</mat-error>
+        }
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="endDatePicker"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #endDatePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
 
+    <!-- END TIME -->
     <div class="form-group col-6">
       <mat-form-field class="max-width" appearance="outline">
         <mat-label>To</mat-label>
         <input
           matInput
-          matTimepickerMin="9:00"
-          matTimepickerMax="19:00"
+          matTimepickerMin="0:00"
+          matTimepickerMax="23:59"
           [matTimepicker]="endTimePicker"
           formControlName="endTime"
         />
@@ -184,7 +230,8 @@
 <mat-dialog-actions>
   <div class="actions">
     <div class="left">
-      @if(showServiceIdsHint) { <mat-hint>Choose at least 1 service</mat-hint>}
+      @if(showServiceIdsHint) {
+      <mat-error>Choose at least 1 service</mat-error>}
     </div>
     <div class="right">
       <button mat-button mat-dialog-close>Close</button>

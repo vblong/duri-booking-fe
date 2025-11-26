@@ -415,3 +415,7 @@ html {
   border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
   padding: 10px 10px;
 }
+
+mat-error.mat-mdc-form-field-error {
+  color: red;
+}

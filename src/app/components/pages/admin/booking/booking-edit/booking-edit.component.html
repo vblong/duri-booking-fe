@@ -105,7 +105,7 @@
     </div>
 
     <!-- Customer -->
-    @if(studioEmployeeStore.canManageBooking()) {
+    @if(studioEmployeeStore.canManageBooking() && isNormalBooking) {
     <div class="booking-info">
       <div class="info-title">
         <span>Customer</span>

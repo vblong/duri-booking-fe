@@ -27,6 +27,15 @@
       </td>
     </ng-container>
 
+    <ng-container matColumnDef="multi_days">
+      <th mat-header-cell *matHeaderCellDef>Multiple days</th>
+      <td mat-cell *matCellDef="let element">
+        @if(element.multi_days) {
+        <mat-icon>check</mat-icon>
+        }
+      </td>
+    </ng-container>
+
     <ng-container matColumnDef="default">
       <th mat-header-cell *matHeaderCellDef>Default</th>
       <td mat-cell *matCellDef="let element">

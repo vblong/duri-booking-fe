@@ -4,6 +4,12 @@ import { BehaviorSubject, catchError, lastValueFrom, map, of, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import { NotificationService } from './notification.service';
 import { SystemService } from './system.service';
+import { TokenService } from './token.service';
+
+export type LoginResponse = {
+  token: string;
+  refreshToken: string;
+};
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +18,7 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly notification = inject(NotificationService);
   private readonly systemService = inject(SystemService);
+  private readonly tokenService = inject(TokenService);
 
   user$ = new BehaviorSubject<User | null>(null);
 
@@ -29,22 +36,17 @@ export class AuthService {
       }),
       tap((me: any) => {
         if (me) {
-          localStorage.setItem('user', JSON.stringify(me));
-        } else {
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
+          this.tokenService.setUser(JSON.stringify(me));
+          this.user$.next(me);
         }
-        this.user$.next(me);
       })
     );
   }
 
   login(loginPayload: any) {
-    return this.http.post('login', { ...loginPayload }).pipe(
-      tap((result: any) => {
-        if (result?.token) {
-          localStorage.setItem('token', result?.token);
-        }
+    return this.http.post<LoginResponse>('login', { ...loginPayload }).pipe(
+      tap((result: LoginResponse) => {
+        this.tokenService.setTokens(result.token, result.refreshToken);
       }),
       catchError(() => {
         this.notification.showWarnResponse('Wrong email or password');
@@ -55,11 +57,9 @@ export class AuthService {
 
   loginPromise(loginPayload: { email: string; password: string }) {
     return lastValueFrom(
-      this.http.post('login', loginPayload).pipe(
-        tap((result: any) => {
-          if (result?.token) {
-            localStorage.setItem('token', result?.token);
-          }
+      this.http.post<LoginResponse>('login', loginPayload).pipe(
+        tap((result: LoginResponse) => {
+          this.tokenService.setTokens(result.token, result.refreshToken);
         })
       )
     );
@@ -90,8 +90,7 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.removeItem('token'); // Remove the token
-    localStorage.removeItem('user');
+    this.tokenService.clear();
     this.user$.next(null);
     this.systemService.resetAllStore();
   }
@@ -115,5 +114,15 @@ export class AuthService {
 
   verifyEmail(payload: { email: string; token: string }): Promise<User> {
     return lastValueFrom(this.http.post<User>('user/email/verify', payload));
+  }
+
+  refreshToken() {
+    const refreshToken = this.tokenService.getRefreshToken() ?? 'a';
+    const user = this.tokenService.getUser() ?? { id: '0' };
+
+    return this.http.post<LoginResponse>('user/auth/refresh', {
+      refreshToken,
+      user,
+    });
   }
 }

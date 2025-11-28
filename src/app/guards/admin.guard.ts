@@ -33,8 +33,6 @@ export class AdminGuard implements CanActivate {
         return of(true);
       }),
       catchError((err: any) => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
         if (
           err?.error?.message === 'Invalid tokenTokenExpiredError: jwt expired'
         ) {

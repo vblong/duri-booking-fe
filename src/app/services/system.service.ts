@@ -25,6 +25,6 @@ export class SystemService {
   }
 
   resetAllStore() {
-    this.stores.forEach((s) => s.reset());
+    for (const store of this.stores) store.reset();
   }
 }

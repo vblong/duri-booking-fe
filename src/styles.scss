@@ -419,3 +419,11 @@ html {
 mat-error.mat-mdc-form-field-error {
   color: red;
 }
+
+.cdk-overlay-pane {
+  max-width: 100vw !important;
+}
+
+.mat-dialog-container {
+  width: 80vw !important;
+}

@@ -1,22 +1,103 @@
 import {
+  HttpErrorResponse,
+  HttpEvent,
   HttpHandlerFn,
   HttpInterceptorFn,
   HttpRequest,
 } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { TokenService } from '../services/token.service';
+import {
+  BehaviorSubject,
+  catchError,
+  filter,
+  map,
+  Observable,
+  switchMap,
+  take,
+  throwError,
+} from 'rxjs';
+import { AuthService, LoginResponse } from '../services/auth.service';
+import { Router } from '@angular/router';
+
+let isRefreshing = false;
+const refreshTokenSubject = new BehaviorSubject<LoginResponse | null>(null);
+
 export const authInterceptor: HttpInterceptorFn = (
   req: HttpRequest<any>,
   next: HttpHandlerFn
-) => {
-  const token = localStorage.getItem('token');
+): Observable<HttpEvent<any>> => {
+  const tokenService = inject(TokenService);
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
+  const accessToken = tokenService.getAccessToken();
+
+  let authReq = req;
   // Clone the request and add the Authorization header if token exists
-  if (token) {
-    const newReq = req.clone({
-      headers: req.headers.append('authorization', `Bearer ${token}`),
+  if (accessToken) {
+    authReq = req.clone({
+      headers: req.headers.append('authorization', `Bearer ${accessToken}`),
     });
-    return next(newReq);
   }
 
-  // If no token, pass the request as is
-  return next(req);
+  return next(authReq).pipe(
+    catchError((error: HttpErrorResponse) => {
+      if (error.status === 403) {
+        return handle403Error(authReq, next, authService, tokenService, router);
+      }
+      return throwError(() => error);
+    })
+  );
 };
+
+function handle403Error(
+  req: any,
+  next: any,
+  authService: AuthService,
+  tokenService: TokenService,
+  router: Router
+): Observable<HttpEvent<any>> {
+  if (!isRefreshing) {
+    isRefreshing = true;
+    refreshTokenSubject.next(null);
+
+    return authService.refreshToken().pipe(
+      map((response: LoginResponse) => {
+        isRefreshing = false;
+        tokenService.setTokens(response.token, response.refreshToken);
+        refreshTokenSubject.next(response);
+
+        globalThis.location.reload();
+
+        return next(req);
+      }),
+      catchError((err: any) => {
+        isRefreshing = false;
+        authService.logout();
+        tokenService.clear();
+        router.navigate(['/login']);
+        return throwError(() => err);
+      })
+    );
+  }
+
+  // Wait until refrehsTokenSubject has a non null token
+  return refreshTokenSubject.pipe(
+    filter((token) => token !== null),
+    take(1),
+    map((response: LoginResponse) => {
+      isRefreshing = false;
+      tokenService.setTokens(response.token, response.refreshToken);
+      refreshTokenSubject.next(response);
+      return next(req);
+    }),
+    catchError((err) => {
+      isRefreshing = false;
+      authService.logout();
+      tokenService.clear();
+      router.navigate(['/login']);
+      return throwError(() => err);
+    })
+  );
+}

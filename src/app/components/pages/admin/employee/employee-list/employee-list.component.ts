@@ -107,6 +107,8 @@ export class EmployeeListComponent implements OnInit {
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },
+      width: '90vw',
+      maxWidth: '100vw',
     });
     d.afterClosed().subscribe(() => this.loadEmployees());
   }

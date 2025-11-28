@@ -3,6 +3,7 @@ export const Constants = {
   MIN_WORKING_DAY_HOURS: 8,
   DEFAULT_OPENING_HOUR: 8,
   DEFAULT_CLOSING_HOUR: 20,
+  RELOAD_INTERVAL_MINUTES: 900000, // 15 minutes  | 15 * 60 * 1000
 };
 
 export const WEEKDATES_LOWERCASE = [

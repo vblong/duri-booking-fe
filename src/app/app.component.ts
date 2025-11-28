@@ -1,9 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter } from 'rxjs';
+import { Constants } from './constants';
 
 @Component({
   selector: 'app-root',
@@ -14,13 +16,14 @@ import { filter } from 'rxjs';
 export class AppComponent implements OnInit {
   iconRegistry = inject(MatIconRegistry);
   sanitizer = inject(DomSanitizer);
+  lastReload: number = 0;
   private readonly swUpdate = inject(SwUpdate);
-  private readonly reloadIntervalMinutes = 15;
 
   constructor() {
     if (this.swUpdate.isEnabled) {
       this.swUpdate.versionUpdates
         .pipe(
+          takeUntilDestroyed(),
           filter(
             (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'
           )
@@ -30,16 +33,16 @@ export class AppComponent implements OnInit {
         });
     }
 
-    let lastReload = Number(localStorage.getItem('lastReload') || 0);
-    if (lastReload === 0) {
-      lastReload = Date.now();
-      localStorage.setItem('lastReload', lastReload.toString());
-    }
+    this.lastReload = Date.now();
+    localStorage.setItem('lastReload', this.lastReload.toString());
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
         const now = Date.now();
-        if (now - lastReload > this.reloadIntervalMinutes * 60 * 1000) {
+        this.lastReload = Number.parseInt(
+          localStorage.getItem('lastReload') ?? Date.now().toString()
+        );
+        if (now - this.lastReload > Constants.RELOAD_INTERVAL_MINUTES) {
           localStorage.setItem('lastReload', now.toString());
           document.location.reload();
         }

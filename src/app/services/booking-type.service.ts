@@ -17,9 +17,9 @@ export class BookingTypeService {
     return lastValueFrom(
       this.http.get<BookingType[]>(`booking-type/${studioId}`).pipe(
         tap((bookingTypes: BookingType[]) => {
-          bookingTypes.forEach((bookingType) =>
-            this.bookingTypeStore.add(bookingType)
-          );
+          for (const bookingType of bookingTypes) {
+            this.bookingTypeStore.add(bookingType);
+          }
         })
       )
     );

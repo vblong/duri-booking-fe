@@ -43,6 +43,9 @@ export class BookingTypeCreateComponent implements OnInit {
       internal: new FormControl(false, [Validators.required]),
       default: new FormControl(false, [Validators.required]),
       multi_days: new FormControl(false, [Validators.required]),
+      borderColor: new FormControl('#3d3d3d', [Validators.required]),
+      backgroundColor: new FormControl('#949494', [Validators.required]),
+      fontColor: new FormControl('#f7f7f7', [Validators.required]),
     });
 
     if (this.bookingType) {

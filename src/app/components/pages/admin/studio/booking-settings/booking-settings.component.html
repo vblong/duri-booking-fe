@@ -6,7 +6,16 @@
   <table mat-table [dataSource]="bookingTypes" class="max-width">
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef>Name</th>
-      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+      <td mat-cell *matCellDef="let element">
+        <div class="name-container">
+          <p class="name">{{ element.name }}</p>
+          <div class="colors">
+            <div [style.background-color]="element.borderColor"></div>
+            <div [style.background-color]="element.backgroundColor"></div>
+            <div [style.background-color]="element.fontColor"></div>
+          </div>
+        </div>
+      </td>
     </ng-container>
 
     <ng-container matColumnDef="flexibleTime">

@@ -16,12 +16,17 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
+import { Constants } from '../../../../../../constants';
+import { BookingType } from '../../../../../../models/booking-type.model';
 import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
+import { Studio } from '../../../../../../models/studio.model';
 import { User } from '../../../../../../models/user.model';
 import { AuthService } from '../../../../../../services/auth.service';
+import { BookingTypeStore } from '../../../../../../services/booking-type.store';
 import { BookingService } from '../../../../../../services/booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { StudioStore } from '../../../../../../services/studio.store';
 import {
   DayViewComponent,
   Event,
@@ -29,17 +34,12 @@ import {
 } from '../../../../../ui/calendar/day-view/day-view.component';
 import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
-import { CALENDAR_BOOKING_COLORS } from '../calendar-booking-colors';
-import { AvailableViews, CalendarView } from '../calendar-views';
-import { StudioStore } from '../../../../../../services/studio.store';
-import { Studio } from '../../../../../../models/studio.model';
-import { Constants } from '../../../../../../constants';
 import {
-  dateParser,
-  formatDate,
-} from '../../../../../../helper/datetime.helper';
-import { BookingTypeStore } from '../../../../../../services/booking-type.store';
-import { BookingType } from '../../../../../../models/booking-type.model';
+  CALENDAR_BOOKING_COLORS,
+  createCalendarColors,
+  EVENT_COLOR,
+} from '../calendar-booking-colors';
+import { AvailableViews, CalendarView } from '../calendar-views';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -71,6 +71,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   @Output() viewChanged: EventEmitter<CalendarView> = new EventEmitter();
 
   bookings: { [key: string]: any[] } = {};
+  calendarColors: { [key: string]: EVENT_COLOR } = {};
   calendarGroupEvents: GroupEvents[] = [];
   selectedDate: Date = new Date();
   selectedView: CalendarView = CalendarView.DAY;
@@ -147,6 +148,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     effect(() => {
       const allBookingTypes = this.bookingTypeStore.items();
       this.bookingTypes = allBookingTypes;
+      this.calendarColors = createCalendarColors(this.bookingTypes);
+      this.loadBookings();
     });
   }
 
@@ -170,6 +173,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   }
 
   private async loadBookings() {
+    if (!Object.keys(this.calendarColors).length) return;
+
     if (!this.selectedDate) {
       this.notification.showError("Can't extract date");
       return;
@@ -284,11 +289,15 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         input.date
       )} ${pad(input.hours)}:${pad(input.minutes)}:${pad(input.seconds)}`;
     };
-    const isBookingInternal = booking.serviceCatalogs?.length === 0;
-    let calendarId = isBookingInternal ? 'block' : booking.status;
-    if (booking.customerNotes?.length && calendarId === 'open')
-      calendarId = 'openWithNotes';
+    const bookingType = this.bookingTypes.find(
+      (e) => e.id === booking?.bookingTypeId
+    );
+    const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
     const color = CALENDAR_BOOKING_COLORS[calendarId]?.lightColors.container;
+    const borderColor = this.calendarColors[calendarId].lightColors.main;
+    const backgroundColor =
+      this.calendarColors[calendarId].lightColors.container;
+    const fontColor = this.calendarColors[calendarId].lightColors.onContainer;
     const serviceNames = [];
 
     for (const sc of booking?.serviceCatalogs ?? []) {
@@ -331,6 +340,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       name =
         this.bookingTypes.find((e) => e.id === booking?.bookingTypeId)?.name ??
         '';
+    if (booking?.customerNotes) name = '📝' + name;
     return {
       id: booking?.id,
       people: booking.customerName,
@@ -338,6 +348,9 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       end: timeStrToMinutes(inputEndStr),
       timeStr: timeStr,
       color: color,
+      borderColor: borderColor,
+      backgroundColor: backgroundColor,
+      fontColor: fontColor,
       zIndex: 0,
       name: name,
     };

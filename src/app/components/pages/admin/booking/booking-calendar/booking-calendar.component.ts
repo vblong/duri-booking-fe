@@ -30,7 +30,11 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
-import { CALENDAR_BOOKING_COLORS } from './calendar-booking-colors';
+import {
+  CALENDAR_BOOKING_COLORS,
+  createCalendarColors,
+  EVENT_COLOR,
+} from './calendar-booking-colors';
 import { CalendarView } from './calendar-views';
 
 export interface ScheduleXEvent {
@@ -73,6 +77,7 @@ export class BookingCalendarComponent
 
   employeeId: string = '';
   calendarApp: any;
+  calendarColors: { [key: string]: EVENT_COLOR } = {};
   allBookingTypes: BookingType[] = [];
   activeStudio!: Studio;
   eventIds: Set<string> = new Set();
@@ -85,7 +90,7 @@ export class BookingCalendarComponent
   @Output() employeeIdSelected: EventEmitter<string> = new EventEmitter();
 
   get currentWeek(): { start: string; end: string } {
-    return this.calendarApp.calendarControls.getRange();
+    return this.calendarApp?.calendarControls?.getRange();
   }
 
   $destroyed = new Subject<void>();
@@ -125,8 +130,7 @@ export class BookingCalendarComponent
         }
 
         if (this.employeeId) {
-          this.init();
-          this.createCalendar();
+          await this.init();
           this.employeeIdSelected.emit(this.employeeId);
         } else {
           this.notification.show('Select a team member to view');
@@ -148,7 +152,9 @@ export class BookingCalendarComponent
   private async init(): Promise<void> {
     await this.loadStudio();
     await this.loadBookingTypes();
-    this.loadBookings();
+    this.calendarColors = createCalendarColors(this.allBookingTypes);
+    this.createCalendar();
+    await this.loadBookings();
   }
 
   private changeDate(input: string) {
@@ -222,7 +228,7 @@ export class BookingCalendarComponent
     const minMaxBusinessHours = this.getMinMaxOpeningTime();
     const thisComponent = this;
     this.calendarApp = createCalendar({
-      calendars: CALENDAR_BOOKING_COLORS,
+      calendars: this.calendarColors,
       dayBoundaries: {
         start: minMaxBusinessHours[0],
         end: minMaxBusinessHours[1],
@@ -269,10 +275,10 @@ export class BookingCalendarComponent
         endDate.setMinutes(endDate.getMinutes() + duration);
         end = formatDate(endDate, 'yyyy-MM-dd HH:mm');
       }
-      const isBookingInternal = booking.serviceCatalogs.length === 0;
-      let calendarId = isBookingInternal ? 'block' : booking.status;
-      if (booking.customerNotes?.length && calendarId === 'open')
-        calendarId = 'openWithNotes';
+      const bookingType = this.allBookingTypes.find(
+        (e) => e.id === booking?.bookingTypeId
+      );
+      const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
       const serviceNames: any[] = [];
       for (const sc of booking.serviceCatalogs) {
         for (const sg of sc?.serviceGroups ?? []) {
@@ -281,17 +287,18 @@ export class BookingCalendarComponent
           }
         }
       }
-      const title = serviceNames.length
+      let title = serviceNames.length
         ? serviceNames.join(',')
         : this.allBookingTypes?.find((bt) => bt.id === booking.bookingTypeId)
             ?.name;
+      if (booking?.customerNotes) title = '📝' + title;
       return {
         id: booking.id,
         title: title,
         start: xCalendarFormat(start),
         end: xCalendarFormat(end),
         description: 'description here',
-        calendarId: calendarId,
+        calendarId: calendarId, // calendarId is used to determine the color of the event on the calendar
         people: [booking?.customerName ?? ''],
       };
     });

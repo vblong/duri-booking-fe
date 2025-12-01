@@ -55,14 +55,16 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef></th>
       <td mat-cell *matCellDef="let element">
-        <ng-container *ngIf="!element.default">
-          <button mat-icon-button (click)="onEdit(element)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button mat-icon-button (click)="onDelete(element)">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </ng-container>
+        <button mat-icon-button (click)="onEdit(element)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          *ngIf="!element.default"
+          mat-icon-button
+          (click)="onDelete(element)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
       </td>
     </ng-container>
 

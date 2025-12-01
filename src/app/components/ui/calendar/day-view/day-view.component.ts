@@ -14,7 +14,6 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { AppModule } from '../../../../app.module';
-import { WEEKDATES_LOWERCASE } from '../../../../constants';
 
 export interface GroupEvents {
   groupId: string;
@@ -34,6 +33,9 @@ export interface Event {
   name?: string;
   start: number;
   end: number;
+  borderColor: string;
+  backgroundColor: string;
+  fontColor: string;
   color: string;
   title?: string;
   people?: string;
@@ -248,9 +250,9 @@ export class DayViewComponent implements OnInit, AfterViewInit {
 
     // Customized CSS to position each event
     node.style.zIndex = `${(event.zIndex ?? 0) + 1}`;
-    node.style.color = this.darkenHexColor(event.color ?? 'white', 0.5);
-    node.style.backgroundColor = event.color ?? 'white';
-    node.style.borderLeftColor = this.darkenHexColor(event.color ?? 'white');
+    node.style.color = event.fontColor;
+    node.style.backgroundColor = event.backgroundColor;
+    node.style.borderLeftColor = event.borderColor;
     node.classList.add('zoom');
     block.nativeElement.appendChild(node);
     this.eventElements.push(node);

@@ -1,5 +1,6 @@
 <h2 mat-dialog-title>
-  @if(editMode) { Edit booking type } @else { Create new booking type }
+  @if(editMode) { Edit {{ bookingType.name }} } @else { Create new booking type
+  }
 </h2>
 <mat-dialog-content>
   @if(form) {
@@ -12,28 +13,30 @@
         </mat-form-field>
       </div>
 
-      <div class="form-group col-12">
-        <mat-checkbox formControlName="flexibleTime">
-          Flexible time
-        </mat-checkbox>
-        <mat-hint class="tip"
-          >As a store owner/manager, you can create an appointment and set your
-          own time range.</mat-hint
-        >
-      </div>
-      <div class="form-group col-12">
-        <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
-        <mat-hint class="tip"
-          >Customer can't book services with this booking type</mat-hint
-        >
-      </div>
-      <div class="form-group col-12">
-        <mat-checkbox formControlName="multi_days">Multi days</mat-checkbox>
-        <mat-hint class="tip">
-          As a team member, you can create an appointment that span multiple
-          days
-        </mat-hint>
-      </div>
+      <ng-container *ngIf="!bookingType?.default">
+        <div class="form-group col-12">
+          <mat-checkbox formControlName="flexibleTime">
+            Flexible time
+          </mat-checkbox>
+          <mat-hint class="tip">
+            As a store owner/manager, you can create an appointment and set your
+            own time range, and can't select services.
+          </mat-hint>
+        </div>
+        <div class="form-group col-12">
+          <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
+          <mat-hint class="tip">
+            Customer can't book services with this booking type
+          </mat-hint>
+        </div>
+        <div class="form-group col-12">
+          <mat-checkbox formControlName="multi_days">Multi days</mat-checkbox>
+          <mat-hint class="tip">
+            As a team member, you can create an appointment that span multiple
+            days. This only works when "Flexible time" is active.
+          </mat-hint>
+        </div>
+      </ng-container>
       <div class="form-group col-4">
         <mat-form-field class="max-width" appearance="outline">
           <mat-label>Border color</mat-label>
@@ -53,6 +56,10 @@
         </mat-form-field>
       </div>
     </form>
+    <mat-hint *ngIf="bookingType?.default ?? false">
+      This is the default type when customers book your services, hence some
+      properties can't be modified or deleted.</mat-hint
+    >
   </div>
   }
 </mat-dialog-content>

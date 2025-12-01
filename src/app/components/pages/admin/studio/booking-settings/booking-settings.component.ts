@@ -84,8 +84,9 @@ export class BookingSettingsComponent implements OnInit {
     try {
       const d = this.matDialog.open(ConfirmationDialogComponent, {
         data: {
-          title: 'Delete booking type',
-          description: 'Do you want to delete this booking type?',
+          title: `Delete ${bookingType.name}`,
+          description:
+            'Do you want to delete this booking type? </br><strong>Warning: This will also delete all associated existing bookings</strong>',
         },
       });
 

@@ -1,5 +1,7 @@
 <h2 mat-dialog-title>{{ dialogData?.title }}</h2>
-<mat-dialog-content> {{ dialogData?.description }} </mat-dialog-content>
+<mat-dialog-content>
+  <p [innerHTML]="dialogData?.description"></p>
+</mat-dialog-content>
 <mat-dialog-actions>
   <button mat-flat-button mat-dialog-close (click)="onClose(false)">
     {{ dialogData?.cancel ?? "No" }}

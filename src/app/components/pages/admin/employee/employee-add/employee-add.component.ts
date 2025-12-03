@@ -6,6 +6,8 @@ import { TableColumn } from '../../../../../models/tableColumn.model';
 import { StudioEmployeeService } from '../../../../../services/studio-employee.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-employee-add',
@@ -14,10 +16,13 @@ import { StudioStore } from '../../../../../services/studio.store';
   styleUrl: './employee-add.component.scss',
 })
 export class EmployeeAddComponent implements OnInit {
+  private readonly dialogRef = inject(DialogRef);
   private readonly userService = inject(UserService);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly notification = inject(NotificationService);
   private readonly studioStore = inject(StudioStore);
+
+  placeholderForm!: FormGroup;
 
   users: User[] = [];
   displayedColumns: TableColumn[] = [
@@ -29,7 +34,25 @@ export class EmployeeAddComponent implements OnInit {
   pageSize = 10;
   pageIndex = 1;
   public ngOnInit(): void {
+    this.createPlaceholderForm();
     this.loadUsers();
+  }
+
+  private createPlaceholderForm() {
+    const studio = this.studioStore.getActive();
+    if (!studio) {
+      this.notification.showError('Error extracting studio');
+      return;
+    }
+    this.placeholderForm = new FormGroup({
+      studioId: new FormControl(studio.id, [Validators.required]),
+      name: new FormControl(null, [Validators.required]),
+      email: new FormControl(null),
+      alias: new FormControl(''),
+      description: new FormControl(''),
+      assignAllWorkingTimes: new FormControl(true, [Validators.required]),
+      assignAllServices: new FormControl(true, [Validators.required]),
+    });
   }
 
   private async loadUsers() {
@@ -49,6 +72,18 @@ export class EmployeeAddComponent implements OnInit {
       }
       await this.studioEmployeeService.addEmployee(studio.id, userId, '', '');
       this.notification.showSaved();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  public async onAddPlaceholder() {
+    try {
+      await this.studioEmployeeService.addPlaceholderEmployee(
+        this.placeholderForm.value
+      );
+      this.notification.showSaved();
+      this.dialogRef.close();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

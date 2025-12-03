@@ -56,6 +56,17 @@ export class StudioEmployeeService {
     );
   }
 
+  addPlaceholderEmployee(input: {
+    studioId: string;
+    name: string;
+    alias: string;
+    description: string;
+  }) {
+    return lastValueFrom(
+      this.http.post<StudioEmployee>('studio-employee/placeholder', input)
+    );
+  }
+
   update(
     studioId: string,
     employeeId: string,

@@ -1,6 +1,72 @@
-<h1 mat-dialog-title>Search and add employee</h1>
+<h1 mat-dialog-title>Add a new team member</h1>
 <mat-dialog-content>
-  <mat-form-field class="max-width" appearance="outline">
+  <div class="container">
+    <form [formGroup]="placeholderForm" class="form-grid form">
+      <div class="form-group col-12">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+          <mat-error *ngIf="placeholderForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Email (optional)</mat-label>
+          <input matInput formControlName="email" />
+          <mat-hint>
+            Your team member will receive an invitation by email which needs to
+            be accepted before they can login and view bookings. But your
+            clients can still book with this team member.
+          </mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Nickname</mat-label>
+          <mat-hint>
+            Nickname will be displayed instead of account's name if provided
+          </mat-hint>
+          <input matInput formControlName="alias" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label> Description </mat-label>
+          <mat-hint>
+            Write descriptive text to show customer your team member's best
+            values
+          </mat-hint>
+          <textarea matInput formControlName="alias" [rows]="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-checkbox formControlName="assignAllWorkingTimes">
+          Create shifts
+        </mat-checkbox>
+        <mat-hint>
+          Automatically create working times according to the studio's opening
+          times.
+        </mat-hint>
+      </div>
+
+      <div class="form-group col-12">
+        <mat-checkbox formControlName="assignAllServices">
+          Assign all services
+        </mat-checkbox>
+        <mat-hint>
+          Automatically assign all services (including extras) with the pricing
+          list.
+        </mat-hint>
+      </div>
+    </form>
+  </div>
+  <!-- <mat-form-field class="max-width" appearance="outline">
     <mat-label>Search user</mat-label>
     <mat-icon matPrefix>search</mat-icon>
     <input matInput [(ngModel)]="searchString" />
@@ -38,8 +104,15 @@
       }
     </div>
     }
-  </div>
+  </div> -->
 </mat-dialog-content>
 <mat-dialog-actions>
   <button mat-button mat-dialog-close><mat-icon>close</mat-icon>Close</button>
+  <button
+    [disabled]="!placeholderForm.dirty || placeholderForm.invalid"
+    mat-flat-button
+    (click)="onAddPlaceholder()"
+  >
+    <mat-icon>person_add</mat-icon>Add
+  </button>
 </mat-dialog-actions>

@@ -2,3 +2,38 @@
   display: flex;
   justify-content: flex-end;
 }
+
+.container {
+  padding: 5px 0px;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin: 10px 0px;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #ccc;
+}
+
+.separator::before {
+  margin-right: 0.75em;
+}
+
+.separator::after {
+  margin-left: 0.75em;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  .tip {
+    padding-left: 10px;
+  }
+}

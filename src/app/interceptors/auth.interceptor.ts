@@ -6,19 +6,18 @@ import {
   HttpRequest,
 } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { TokenService } from '../services/token.service';
+import { Router } from '@angular/router';
 import {
   BehaviorSubject,
   catchError,
   filter,
   map,
   Observable,
-  switchMap,
   take,
   throwError,
 } from 'rxjs';
 import { AuthService, LoginResponse } from '../services/auth.service';
-import { Router } from '@angular/router';
+import { TokenService } from '../services/token.service';
 
 let isRefreshing = false;
 const refreshTokenSubject = new BehaviorSubject<LoginResponse | null>(null);
@@ -43,15 +42,17 @@ export const authInterceptor: HttpInterceptorFn = (
 
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 403) {
-        return handle403Error(authReq, next, authService, tokenService, router);
+      if (error.status === 401) {
+        return handle401Error(authReq, next, authService, tokenService, router);
+      } else if (error.status === 403) {
+        router.navigate(['/']);
       }
       return throwError(() => error);
     })
   );
 };
 
-function handle403Error(
+function handle401Error(
   req: any,
   next: any,
   authService: AuthService,

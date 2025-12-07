@@ -122,4 +122,41 @@ export class StudioEmployeeService {
       },
     };
   }
+
+  async emailExisted(email: string): Promise<boolean> {
+    return lastValueFrom(
+      this.http.post<boolean>(`studio-employee/email/existed`, { email })
+    );
+  }
+
+  async getInvitation(
+    token: string,
+    userId: string,
+    email: string
+  ): Promise<any> {
+    return lastValueFrom(
+      this.http.post(`studio-employee/invitation/get`, { token, userId, email })
+    );
+  }
+
+  async acceptInvitation(payload: {
+    token: string;
+    email: string;
+    password: string;
+    userId: string;
+  }): Promise<any> {
+    return lastValueFrom(
+      this.http.post(`studio-employee/invitation/accept`, payload)
+    );
+  }
+
+  async declineInvitation(payload: {
+    token: string;
+    email: string;
+    userId: string;
+  }) {
+    return lastValueFrom(
+      this.http.post(`studio-employee/invitation/decline`, payload)
+    );
+  }
 }

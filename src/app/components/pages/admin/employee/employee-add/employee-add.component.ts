@@ -8,6 +8,7 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { StudioStore } from '../../../../../services/studio.store';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogRef } from '@angular/cdk/dialog';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'app-employee-add',
@@ -23,7 +24,7 @@ export class EmployeeAddComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
 
   placeholderForm!: FormGroup;
-
+  emailExisted: boolean = false;
   users: User[] = [];
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 4 },
@@ -33,6 +34,15 @@ export class EmployeeAddComponent implements OnInit {
   searchString = '';
   pageSize = 10;
   pageIndex = 1;
+
+  get emptyEmail() {
+    const emailControl = this.placeholderForm.get('email');
+    if (!emailControl) {
+      return true;
+    }
+    return !emailControl.value?.length;
+  }
+
   public ngOnInit(): void {
     this.createPlaceholderForm();
     this.loadUsers();
@@ -53,6 +63,32 @@ export class EmployeeAddComponent implements OnInit {
       assignAllWorkingTimes: new FormControl(true, [Validators.required]),
       assignAllServices: new FormControl(true, [Validators.required]),
     });
+
+    this.placeholderForm
+      .get('email')
+      ?.valueChanges.pipe(debounceTime(300), distinctUntilChanged())
+      .subscribe(() => this.checkEmailExistance());
+  }
+
+  private async checkEmailExistance() {
+    const email = this.placeholderForm.get('email')?.value;
+    if (email?.length) {
+      this.emailExisted = await this.studioEmployeeService.emailExisted(email);
+    } else {
+      this.emailExisted = false;
+    }
+
+    const nameFormControl = this.placeholderForm.get('name');
+    if (!nameFormControl) return;
+    if (this.emailExisted) {
+      nameFormControl.disable();
+      nameFormControl.setValidators([]);
+    } else {
+      nameFormControl.enable();
+      nameFormControl.setValidators([Validators.required]);
+    }
+    nameFormControl.updateValueAndValidity();
+    this.placeholderForm.updateValueAndValidity();
   }
 
   private async loadUsers() {

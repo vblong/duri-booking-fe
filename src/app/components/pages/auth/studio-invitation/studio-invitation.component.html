@@ -1,0 +1,111 @@
+<app-base-page>
+  <div class="container">
+    <div class="wrapper">
+      <mat-card class="invitation-card">
+        <ng-container *ngIf="invitationAccepted">
+          <h3>Invitation accepted</h3>
+          <p>You are now a member of {{ studio }}</p>
+          <div class="action-buttons">
+            <button mat-stroked-button (click)="router.navigate(['/login'])">
+              Login
+              <mat-icon>login</mat-icon>
+            </button>
+            <button mat-stroked-button (click)="router.navigate(['/'])">
+              Home<mat-icon>home</mat-icon>
+            </button>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="invitationDeclined">
+          <h3>Invitation declined</h3>
+          <button mat-stroked-button (click)="router.navigate(['/'])">
+            Home
+            <mat-icon>home</mat-icon>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="invitationNotFound">
+          <h3>Error: Invitation not found</h3>
+          <p>Contact your invitor or support at duri-booking&#64;gmail.com</p>
+          <button mat-stroked-button (click)="router.navigate(['/'])">
+            <mat-icon>home</mat-icon>Home
+          </button>
+        </ng-container>
+
+        <ng-container
+          *ngIf="
+            !invitationAccepted && !invitationDeclined && !invitationNotFound
+          "
+        >
+          <h3>{{ inviter }} has invited you to join {{ studio }}</h3>
+          <form [formGroup]="invitationForm">
+            <mat-form-field class="max-width" appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" />
+            </mat-form-field>
+            <ng-container *ngIf="needPassword">
+              <mat-form-field class="max-width" appearance="outline">
+                <mat-label>Password</mat-label>
+                <input
+                  matInput
+                  formControlName="password"
+                  [type]="hide ? 'password' : 'text'"
+                />
+                <button
+                  mat-icon-button
+                  matSuffix
+                  (click)="hide = !hide"
+                  [attr.aria-label]="'Toggle password visibility'"
+                  [attr.aria-pressed]="!hide"
+                >
+                  <mat-icon>{{
+                    hide ? "visibility_off" : "visibility"
+                  }}</mat-icon>
+                </button>
+                @if(invitationForm.get('password')?.hasError('required')){
+                <mat-error>New password required</mat-error>
+                } @if(invitationForm.get('password')?.hasError('minlength')){
+                <mat-error>Minimum 6 characters</mat-error>
+                }
+              </mat-form-field>
+              <mat-form-field class="max-width" appearance="outline">
+                <mat-label>Repeat password</mat-label>
+                <input
+                  matInput
+                  formControlName="passwordRepeat"
+                  [type]="hide ? 'password' : 'text'"
+                />
+                <button
+                  mat-icon-button
+                  matSuffix
+                  (click)="hide = !hide"
+                  [attr.aria-label]="'Toggle password visibility'"
+                  [attr.aria-pressed]="!hide"
+                >
+                  <mat-icon>{{
+                    hide ? "visibility_off" : "visibility"
+                  }}</mat-icon>
+                </button>
+                @if(invitationForm.get('passwordRepeat')?.hasError('required')){
+                <mat-error>Repeat password required</mat-error>
+                }
+                @if(invitationForm.get('passwordRepeat')?.hasError('passwordMismatch')
+                === true){
+                <mat-error>Repeat password mismatched</mat-error>
+                }
+              </mat-form-field>
+            </ng-container>
+          </form>
+          <div class="action-buttons">
+            <button
+              mat-stroked-button
+              [disabled]="!invitationForm.dirty || invitationForm.invalid"
+              (click)="onAccept()"
+            >
+              Accept
+            </button>
+            <button mat-button (click)="onDecline()">Decline</button>
+          </div></ng-container
+        >
+      </mat-card>
+    </div>
+  </div>
+</app-base-page>

@@ -178,6 +178,13 @@ export const routes: Routes = [
       ).then((m) => m.VerifyEmailComponent),
   },
   {
+    path: 'invitation',
+    loadComponent: () =>
+      import(
+        './components/pages/auth/studio-invitation/studio-invitation.component'
+      ).then((m) => m.StudioInvitationComponent),
+  },
+  {
     path: 'confirm/:id',
 
     children: [{ path: '', component: ConfirmComponent }],

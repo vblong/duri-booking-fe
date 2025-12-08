@@ -59,9 +59,9 @@ export class EmployeeSelectionComponent {
     const rela = this.employees.find((e) => e.id === eId);
     if (rela) {
       const alias = rela.relationShip.alias;
-      if (alias) return `(${alias})`;
+      if (alias) return `${alias}`;
     }
-    return null;
+    return rela?.name ?? null;
   }
 
   onAssignEmployee() {

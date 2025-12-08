@@ -1,4 +1,8 @@
-import { ApplicationConfig, provideZoneChangeDetection, isDevMode } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideZoneChangeDetection,
+  isDevMode,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import {
@@ -12,6 +16,7 @@ import { apiRedirectInterceptor } from './interceptors/api-redirect.interceptor'
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { provideQuillConfig } from 'ngx-quill';
 import { provideServiceWorker } from '@angular/service-worker';
+import { loadingInterceptor } from './interceptors/loading.interceptor';
 
 const QUILL_MODULE = {
   toolbar: [
@@ -45,16 +50,22 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideHttpClient(withFetch()),
     provideHttpClient(
-      withInterceptors([apiRedirectInterceptor, authInterceptor])
+      withInterceptors([
+        apiRedirectInterceptor,
+        authInterceptor,
+        loadingInterceptor,
+      ])
     ),
     provideQuillConfig({
       modules: QUILL_MODULE,
-    }), provideServiceWorker('ngsw-worker.js', {
-            enabled: !isDevMode(),
-            registrationStrategy: 'registerWhenStable:30000'
-          }), provideServiceWorker('ngsw-worker.js', {
-            enabled: !isDevMode(),
-            registrationStrategy: 'registerWhenStable:30000'
-          }),
+    }),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
 };

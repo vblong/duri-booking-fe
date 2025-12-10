@@ -37,6 +37,13 @@ export class ConfirmComponent implements OnInit {
   canEdit = true;
   cancelTooltip = '';
   editTooltip = '';
+
+  get teamMemberName() {
+    const result = this.booking?.employee?.relationship?.alias;
+    if (result.length) return result;
+    return this.booking?.employee?.name;
+  }
+
   get isCancelled() {
     return this.booking?.status === 'cancel';
   }

@@ -49,10 +49,13 @@ export class EmployeeSelectionComponent {
   }
 
   get triggerLabel() {
-    return (
-      this.selectableEmployees.find((e) => e.id === this.assignedEmployee)
-        ?.name ?? 'Error'
+    const employee = this.selectableEmployees.find(
+      (e) => e.id === this.assignedEmployee
     );
+    if (!employee) return 'Error';
+    let label = this.getAlias(employee.id);
+    if (!label) return employee.name;
+    return label;
   }
 
   getAlias(eId: string): string | null {

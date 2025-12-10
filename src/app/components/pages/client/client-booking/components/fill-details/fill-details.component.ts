@@ -56,13 +56,19 @@ export class FillDetailsComponent {
   @Output() back: EventEmitter<void> = new EventEmitter();
 
   get employeeName() {
-    if (this.clientBookingStore.employee()?.id !== '0')
-      return this.clientBookingStore.employee()?.name ?? '';
+    if (this.clientBookingStore.employee()?.id !== '0') {
+      const employee = this.clientBookingStore?.employee() as any;
+      return employee?.relationShip?.alias ?? employee?.name ?? '';
+    }
     const autoAssignedEmployee = this.clientBookingStore
       .selectableEmployee()
-      .find((e) => e.id === this.clientBookingStore.autoAssignedEmployeeId());
+      .find(
+        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
+      ) as any;
     if (autoAssignedEmployee) {
-      return `${autoAssignedEmployee.name} (Auto assigned)`;
+      return `${
+        autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
+      } (Auto assigned)`;
     }
     return '';
   }

@@ -1,0 +1,70 @@
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { AppModule } from '../../../../../../app.module';
+import { Studio } from '../../../../../../models/studio.model';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
+import { StudioSetting } from '../../../../../../models/studio-settings.model';
+import { StudioSettingsService } from '../../../../../../services/studio-settings.service';
+import { NotificationService } from '../../../../../../services/notification.service';
+
+@Component({
+  selector: 'app-general-booking-settings',
+  imports: [AppModule],
+  templateUrl: './general-booking-settings.component.html',
+  styleUrl: './general-booking-settings.component.scss',
+})
+export class GeneralBookingSettingsComponent implements OnInit {
+  private readonly studioSettingsStore = inject(StudioSettingsStore);
+  private readonly studioSettingsService = inject(StudioSettingsService);
+  private readonly notification = inject(NotificationService);
+
+  @Input({ required: true }) studio!: Studio;
+
+  settings: StudioSetting[] = [];
+  form!: FormGroup;
+
+  public ngOnInit(): void {
+    this.createForm();
+    this.loadSettings();
+  }
+
+  private async loadSettings() {
+    this.settings = this.studioSettingsStore.settings();
+    if (!this.settings.length) {
+      this.settings = await this.studioSettingsService.getAll(this.studio.id);
+    }
+    this.fillForm();
+  }
+
+  private createForm() {
+    // Declare hard-coded settings here
+    this.form = new FormGroup({
+      allowAnyoneBooking: new FormControl(false, [Validators.required]),
+    });
+  }
+
+  private fillForm() {
+    for (const setting of this.settings) {
+      const key = setting.key;
+      const control = this.form.get(key);
+
+      // Ignore settings that are not supported
+      if (!control) continue;
+
+      control.patchValue(setting.value);
+    }
+  }
+
+  protected async onSave() {
+    try {
+      const settings: { key: string; value: any; isPrivate: boolean }[] = [];
+      for (const s of this.settings)
+        settings.push({ ...s, value: this.form.get(s.key)?.value ?? s.value });
+      await this.studioSettingsService.create(settings, this.studio.id);
+      this.notification.showSaved();
+      this.form.markAsPristine();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+}

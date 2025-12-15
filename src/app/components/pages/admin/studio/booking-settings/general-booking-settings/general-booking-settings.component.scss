@@ -1,0 +1,11 @@
+.container {
+  padding: 5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  .tip {
+    padding-left: 10px;
+  }
+}

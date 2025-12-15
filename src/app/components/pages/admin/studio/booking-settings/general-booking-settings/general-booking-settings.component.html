@@ -1,0 +1,23 @@
+<div class="container">
+  <h4>Client settings</h4>
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <mat-checkbox formControlName="allowAnyoneBooking">
+        Allow "Anyone" selection
+      </mat-checkbox>
+      <mat-hint class="tip">
+        Display "Anyone" option for client when booking services.
+      </mat-hint>
+    </div>
+  </form>
+</div>
+
+<div class="action-buttons">
+  <button
+    mat-flat-button
+    [disabled]="!form.dirty || form.invalid"
+    (click)="onSave()"
+  >
+    <mat-icon>save</mat-icon>Save
+  </button>
+</div>

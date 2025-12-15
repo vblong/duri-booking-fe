@@ -25,6 +25,8 @@ import { ServiceSelectionComponent } from './components/service-selection/servic
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
 import { MatDialog } from '@angular/material/dialog';
 import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
+import { StudioSetting } from '../../../../models/studio-settings.model';
+import { StudioSettingsService } from '../../../../services/studio-settings.service';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -54,6 +56,7 @@ export class ClientBookingComponent implements OnInit {
   studioEmployeeService = inject(StudioEmployeeService);
   studioStore = inject(StudioStore);
   studioService = inject(StudioService);
+  studioSettingsService = inject(StudioSettingsService);
   notification = inject(NotificationService);
   clientBookingStore = inject(ClientBookingStore);
   clientBookingService = inject(ClientBookingService);
@@ -80,6 +83,7 @@ export class ClientBookingComponent implements OnInit {
   employeeId: string = '';
   employees: User[] = [];
   studio: Studio | null = null;
+  studioSettings: StudioSetting[] = [];
 
   get unOperatedStudio() {
     return (
@@ -171,7 +175,6 @@ export class ClientBookingComponent implements OnInit {
     this.loadServableServices();
     this.loadBookingTypes();
     this.loadEmployees();
-
     this.loadStudio();
   }
 
@@ -184,9 +187,16 @@ export class ClientBookingComponent implements OnInit {
   }
 
   async loadEmployees() {
+    this.studioSettings = await this.studioSettingsService.getAllPublic(
+      this.studioId
+    );
+    const allowAnyoneUser: boolean = !!(
+      this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')?.value ??
+      true
+    );
     this.employees = await this.studioEmployeeService.getByStudioId(
       this.studioId,
-      true
+      allowAnyoneUser
     );
   }
 
@@ -198,7 +208,7 @@ export class ClientBookingComponent implements OnInit {
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
   }
 
-  async loadStudio() {
+  private async loadStudio() {
     this.studio = await this.studioService.getStudioById(this.studioId);
   }
 

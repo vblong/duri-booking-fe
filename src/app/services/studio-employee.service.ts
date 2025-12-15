@@ -21,11 +21,11 @@ export class StudioEmployeeService {
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly clientBookingStore = inject(ClientBookingStore);
 
-  getByStudioId(id: string, forBooking: boolean = false) {
+  getByStudioId(id: string, createAnyoneUser: boolean = false) {
     return firstValueFrom(
       this.http.get<UserRelationship[]>(`studio-employee/${id}`).pipe(
         map((ur: UserRelationship[]) => {
-          if (forBooking) {
+          if (createAnyoneUser) {
             const toBeSaved = [this.createDefaultAnyoneUser(id)];
             toBeSaved.push(...ur);
             return toBeSaved;

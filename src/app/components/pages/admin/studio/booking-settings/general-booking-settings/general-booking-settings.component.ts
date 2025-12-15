@@ -58,8 +58,14 @@ export class GeneralBookingSettingsComponent implements OnInit {
   protected async onSave() {
     try {
       const settings: { key: string; value: any; isPrivate: boolean }[] = [];
-      for (const s of this.settings)
-        settings.push({ ...s, value: this.form.get(s.key)?.value ?? s.value });
+
+      for (const key of Object.keys(this.form.controls)) {
+        settings.push({
+          key,
+          value: this.form.get(key)?.value,
+          isPrivate: false,
+        });
+      }
       await this.studioSettingsService.create(settings, this.studio.id);
       this.notification.showSaved();
       this.form.markAsPristine();

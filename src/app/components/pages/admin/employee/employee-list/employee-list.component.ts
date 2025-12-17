@@ -17,6 +17,7 @@ import { EmployeeAddComponent } from '../employee-add/employee-add.component';
 import { EmployeeEditServicesComponent } from '../employee-edit-services/employee-edit-services.component';
 import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
 import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
+import { EmployeeLinkEmailComponent } from '../employee-link-email/employee-link-email.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -43,6 +44,14 @@ export class EmployeeListComponent implements OnInit {
     { property: 'role', columnLabel: 'Role', span: 3 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
+
+  get selectedEmployee() {
+    return this.employees.find((e) => e.id === this.selectedEmployeeId);
+  }
+
+  get isSelectedEmployeeNoEmail() {
+    return (this.selectedEmployee?.email?.length ?? 0) === 0;
+  }
 
   get selectedEmployeeOwner() {
     return (
@@ -156,6 +165,17 @@ export class EmployeeListComponent implements OnInit {
         }
       }
     });
+  }
+
+  public onLinkEmail(employeeId: string) {
+    const d = this.matDialog.open(EmployeeLinkEmailComponent, {
+      width: '80vw',
+      height: 'auto',
+      data: {
+        employee: this.employees.find((e) => e.id === employeeId),
+      },
+    });
+    d.afterClosed().subscribe(() => this.loadEmployees());
   }
 
   public async onDelete(ur: UserRelationship) {

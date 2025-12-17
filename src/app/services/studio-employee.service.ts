@@ -159,4 +159,10 @@ export class StudioEmployeeService {
       this.http.post(`studio-employee/invitation/decline`, payload)
     );
   }
+
+  async linkEmail(relationshipId: string, email: string) {
+    return lastValueFrom(
+      this.http.post('studio-employee/link-email', { relationshipId, email })
+    );
+  }
 }

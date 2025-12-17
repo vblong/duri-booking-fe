@@ -23,7 +23,17 @@
       [class.action-cell]="col.property === 'actions'"
     >
       @switch (col.property) { @case('name') {
-      {{ e.name }}
+      <div class="cell-name">
+        <button
+          matTooltip="Account has no email"
+          *ngIf="!e?.email?.length"
+          mat-icon-button
+          (click)="onLinkEmail(e.id)"
+        >
+          <mat-icon> email </mat-icon>
+        </button>
+        <p>{{ e.name }}</p>
+      </div>
       } @case('alias') {
       {{ e.relationShip.alias }}
       } @case('role') { {{ e.relationShip.role }}} @case('actions') {
@@ -52,6 +62,13 @@
   </button>
   <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
     <mat-icon>work_history</mat-icon>Services
+  </button>
+  <button
+    mat-menu-item
+    *ngIf="isSelectedEmployeeNoEmail"
+    (click)="onLinkEmail(selectedEmployeeId)"
+  >
+    <mat-icon>email</mat-icon>Link email
   </button>
   } @if(canManageEmployee(selectedEmployeeId, false)){
 

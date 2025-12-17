@@ -1,10 +1,5 @@
 import { Component, inject, LOCALE_ID, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
@@ -34,7 +29,6 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     StudioEmployeeWorkingTimeService
   );
   private readonly notification = inject(NotificationService);
-  private readonly fb = inject(FormBuilder);
 
   WEEK_DATES: DayOfWeek[] = [
     'monday',

@@ -1,0 +1,46 @@
+<h1 mat-dialog-title>Link account with email</h1>
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <p>Team member: {{ employeeName }}</p>
+    </div>
+    <div *ngIf="emailSent" class="green-hint form-group col-12 max-width">
+      Invitation email has been sent.
+    </div>
+    <div class="form-group col-12 max-width">
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error *ngIf="form.get('email')?.hasError('email')">
+          Email is invalid
+        </mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-hint
+          *ngIf="!emptyEmail"
+          [class.red-hint]="emailExisted"
+          [class.green-hint]="!emailExisted"
+        >
+          <ng-container *ngIf="emailExisted">
+            Email is already associated with an existing account.
+          </ng-container>
+          <ng-container *ngIf="!emailExisted">
+            Email is valid. Your team member will receive an invitation by email
+            which needs to be accepted before they can login and view bookings.
+          </ng-container>
+        </mat-hint>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button
+    [disabled]="!form.dirty || form.invalid || emailExisted"
+    mat-flat-button
+    (click)="onSave()"
+  >
+    <mat-icon>email</mat-icon>Link
+  </button>
+</mat-dialog-actions>

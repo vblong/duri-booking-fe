@@ -18,7 +18,7 @@
           Email is required
         </mat-error>
         <mat-hint
-          *ngIf="!emptyEmail"
+          *ngIf="!emptyEmail && form.valid"
           [class.red-hint]="emailExisted"
           [class.green-hint]="!emailExisted"
         >

@@ -1,8 +1,5 @@
 <div class="time-container">
-  <ng-container *ngIf="loading">
-    <mat-spinner></mat-spinner>
-  </ng-container>
-  <h3 *ngIf="hours.length === 0 && !loading">Ausgebucht</h3>
+  <h3 *ngIf="hours.length === 0">Ausgebucht</h3>
   @if(hours.length) { @for(option of hours; track $index) {
   <mat-checkbox
     class="item"

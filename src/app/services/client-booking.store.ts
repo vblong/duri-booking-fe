@@ -30,6 +30,7 @@ export type ClientBookingState = {
   customerDetails: any;
   backendBooking: any;
   bookingTypeId: string;
+  isLoadingTimeslots: boolean;
 };
 
 const initialState: ClientBookingState = {
@@ -45,6 +46,7 @@ const initialState: ClientBookingState = {
   backendBooking: null,
   bookingTypeId: '',
   selectableEmployee: [],
+  isLoadingTimeslots: false,
 };
 
 export const ClientBookingStore = signalStore(
@@ -389,6 +391,12 @@ export const ClientBookingStore = signalStore(
           date: new Date(),
           time: '',
           dateTime: null,
+        }));
+      },
+      setIsLoadingTimeslot(value: boolean) {
+        patchState(store, (state) => ({
+          ...state,
+          isLoadingTimeslots: value,
         }));
       },
     };

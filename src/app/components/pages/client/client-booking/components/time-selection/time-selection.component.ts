@@ -37,7 +37,6 @@ export class TimeSelectionComponent {
 
   employees: UserRelationship[] = [];
   initialWeekDate!: Date;
-  isLoading = false;
   closedDates: number[] = [];
 
   allAvailableTimeSlots: AvailableTimeslotsResponseObject[] = [];
@@ -83,11 +82,11 @@ export class TimeSelectionComponent {
   }
 
   getAvailableTimeslots() {
-    this.isLoading = true;
+    this.clientBookingStore.setIsLoadingTimeslot(true);
     if (this.invalidDate(this.clientBookingStore.date())) {
       this.allAvailableTimeSlots = [];
       this.selectableTimeslots = [];
-      this.isLoading = false;
+      this.clientBookingStore.setIsLoadingTimeslot(false);
       return;
     }
 
@@ -128,10 +127,10 @@ export class TimeSelectionComponent {
               this.bookingsOfEmployees[ats.employeeId] = ats.numOfBookings;
             }
             this.selectableTimeslots = [...selectableTimeslots];
-            this.isLoading = false;
+            this.clientBookingStore.setIsLoadingTimeslot(false);
           },
-          (err) => {
-            this.isLoading = false;
+          (_) => {
+            this.clientBookingStore.setIsLoadingTimeslot(false);
           }
         );
     } else {
@@ -141,7 +140,7 @@ export class TimeSelectionComponent {
         5000,
         'vui-notification-error'
       );
-      this.isLoading = false;
+      this.clientBookingStore.setIsLoadingTimeslot(false);
     }
   }
 

@@ -21,7 +21,6 @@ export class HourSelectionComponent {
   clientBookingStore = inject(ClientBookingStore);
 
   hours: BookingHour[] = [];
-  @Input() loading: boolean = false;
   _availableTimeSlots: SelectableTimeslot[] = [];
   @Input() set availableTimeSlots(input: SelectableTimeslot[]) {
     this._availableTimeSlots = input;

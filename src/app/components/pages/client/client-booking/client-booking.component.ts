@@ -27,6 +27,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
 import { StudioSetting } from '../../../../models/studio-settings.model';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
+import { trigger, transition, style, animate } from '@angular/animations';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -47,6 +48,28 @@ export enum BOOKING_STATE {
   ],
   templateUrl: './client-booking.component.html',
   styleUrl: './client-booking.component.scss',
+  animations: [
+    trigger('priceChange', [
+      transition('* => *', [
+        style({ transform: 'scale(1)', backgroundColor: '#fff' }),
+        animate(
+          '300ms ease',
+          style({
+            transform: 'scale(1.5)',
+            color: '#ffc400ff',
+          })
+        ),
+        animate(
+          '300ms ease',
+          style({
+            transform: 'scale(1)',
+            color: 'black',
+            backgroundColor: '#fff',
+          })
+        ),
+      ]),
+    ]),
+  ],
 })
 export class ClientBookingComponent implements OnInit {
   studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
@@ -62,6 +85,8 @@ export class ClientBookingComponent implements OnInit {
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
+
+  animatedPrice = false;
 
   route = inject(ActivatedRoute);
   router = inject(Router);
@@ -133,11 +158,26 @@ export class ClientBookingComponent implements OnInit {
     return this.clientBookingStore.totalPrice();
   }
 
-  constructor() {
-    effect(() => {
-      const correct =
-        this.clientBookingStore.correctedSelectedServiceCatalogs();
-    });
+  get employeeName() {
+    if (this.clientBookingStore.employee()?.id !== '0') {
+      const employee = this.clientBookingStore?.employee() as any;
+      return employee?.relationShip?.alias ?? employee?.name ?? '';
+    }
+    const autoAssignedEmployee = this.clientBookingStore
+      .selectableEmployee()
+      .find(
+        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
+      ) as any;
+    if (autoAssignedEmployee) {
+      return `${
+        autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
+      }`;
+    }
+    return '';
+  }
+
+  get anyoneMode() {
+    return this.clientBookingStore.employee()?.id === '0';
   }
 
   ngOnInit() {

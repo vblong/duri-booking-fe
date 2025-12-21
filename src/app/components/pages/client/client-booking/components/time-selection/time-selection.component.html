@@ -8,7 +8,6 @@
   ></app-week-calendar>
 
   <app-hour-selection
-    [loading]="isLoading"
     [availableTimeSlots]="selectableTimeslots"
     [bookingsOfEmploees]="bookingsOfEmployees"
     (selectedTime)="onTimeSelected($event)"

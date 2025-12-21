@@ -1,15 +1,16 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map, Observable, startWith } from 'rxjs';
 import { Studio } from '../../../../../models/studio.model';
 import { StudioService } from '../../../../../services/studio.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { CapitalizeFirstPipe } from '../../../../../pipes/capitalize-first.pipe';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-basic-settings',
-  imports: [AppModule, CapitalizeFirstPipe],
+  imports: [AppModule, CapitalizeFirstPipe, AsyncPipe],
   templateUrl: './basic-settings.component.html',
   styleUrl: './basic-settings.component.scss',
 })
@@ -17,6 +18,8 @@ export class BasicSettingsComponent implements OnInit {
   private readonly CLOSED_TIME = '00:00';
   private readonly DEFAULT_OPENING_TIME = '10:00';
   private readonly DEFAULT_CLOSING_TIME = '18:00';
+  protected readonly TIMEZONES = Intl.supportedValuesOf('timeZone');
+  filteredTimezones!: Observable<string[]>;
 
   public WEEKDATES = [
     { label: 'monday', enabled: true },
@@ -30,6 +33,7 @@ export class BasicSettingsComponent implements OnInit {
   private readonly studioService = inject(StudioService);
   private readonly notification = inject(NotificationService);
 
+  searchCtrl = new FormControl('');
   @Input() studio!: Studio;
 
   form!: FormGroup;
@@ -37,8 +41,6 @@ export class BasicSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.createForm();
     this.loadStudio();
-    const timezones = Intl.supportedValuesOf('timeZone');
-    console.log(timezones);
   }
 
   private createForm() {
@@ -52,6 +54,7 @@ export class BasicSettingsComponent implements OnInit {
       city: new FormControl('', [Validators.required]),
       phone: new FormControl('', [Validators.required]),
       postalCode: new FormControl('', [Validators.required]),
+      timezone: new FormControl('', [Validators.required]),
     });
 
     this.WEEKDATES.forEach((weekdate: { label: string; enabled: boolean }) => {
@@ -64,6 +67,14 @@ export class BasicSettingsComponent implements OnInit {
         new FormControl(this.DEFAULT_CLOSING_TIME, [Validators.required])
       );
     });
+
+    const tzControl = this.form.get('timezone');
+    if (tzControl) {
+      this.filteredTimezones = tzControl.valueChanges.pipe(
+        startWith(''),
+        map((value) => this._filter(value || ''))
+      );
+    }
   }
 
   public getWeekdateTimeControl(
@@ -99,7 +110,6 @@ export class BasicSettingsComponent implements OnInit {
   private async loadStudio(): Promise<void> {
     this.studio = await firstValueFrom(this.studioService.getFirstStudio());
     this.form.patchValue(this.studio);
-
     this.WEEKDATES = this.WEEKDATES.map((weekdate) => {
       // weekdays.forEach((day) => {
       const openingTimeKey = `${weekdate.label}OpeningTime` as keyof Studio;
@@ -140,72 +150,76 @@ export class BasicSettingsComponent implements OnInit {
   }
 
   async onSave(): Promise<void> {
-    const formValue = this.form.value;
+    try {
+      const formValue = this.form.value;
 
-    // Convert time format from HH:MM to HH:MM:SS for backend for all weekdays
-    const value: Studio = { ...formValue };
+      // Convert time format from HH:MM to HH:MM:SS for backend for all weekdays
+      const value: Studio = { ...formValue };
 
-    // Format all weekday time fields
-    if (formValue.mondayOpeningTime)
-      value.mondayOpeningTime = this.formatTimeForBackend(
-        formValue.mondayOpeningTime
-      );
-    if (formValue.mondayClosingTime)
-      value.mondayClosingTime = this.formatTimeForBackend(
-        formValue.mondayClosingTime
-      );
-    if (formValue.tuesdayOpeningTime)
-      value.tuesdayOpeningTime = this.formatTimeForBackend(
-        formValue.tuesdayOpeningTime
-      );
-    if (formValue.tuesdayClosingTime)
-      value.tuesdayClosingTime = this.formatTimeForBackend(
-        formValue.tuesdayClosingTime
-      );
-    if (formValue.wednesdayOpeningTime)
-      value.wednesdayOpeningTime = this.formatTimeForBackend(
-        formValue.wednesdayOpeningTime
-      );
-    if (formValue.wednesdayClosingTime)
-      value.wednesdayClosingTime = this.formatTimeForBackend(
-        formValue.wednesdayClosingTime
-      );
-    if (formValue.thursdayOpeningTime)
-      value.thursdayOpeningTime = this.formatTimeForBackend(
-        formValue.thursdayOpeningTime
-      );
-    if (formValue.thursdayClosingTime)
-      value.thursdayClosingTime = this.formatTimeForBackend(
-        formValue.thursdayClosingTime
-      );
-    if (formValue.fridayOpeningTime)
-      value.fridayOpeningTime = this.formatTimeForBackend(
-        formValue.fridayOpeningTime
-      );
-    if (formValue.fridayClosingTime)
-      value.fridayClosingTime = this.formatTimeForBackend(
-        formValue.fridayClosingTime
-      );
-    if (formValue.saturdayOpeningTime)
-      value.saturdayOpeningTime = this.formatTimeForBackend(
-        formValue.saturdayOpeningTime
-      );
-    if (formValue.saturdayClosingTime)
-      value.saturdayClosingTime = this.formatTimeForBackend(
-        formValue.saturdayClosingTime
-      );
-    if (formValue.sundayOpeningTime)
-      value.sundayOpeningTime = this.formatTimeForBackend(
-        formValue.sundayOpeningTime
-      );
-    if (formValue.sundayClosingTime)
-      value.sundayClosingTime = this.formatTimeForBackend(
-        formValue.sundayClosingTime
-      );
+      // Format all weekday time fields
+      if (formValue.mondayOpeningTime)
+        value.mondayOpeningTime = this.formatTimeForBackend(
+          formValue.mondayOpeningTime
+        );
+      if (formValue.mondayClosingTime)
+        value.mondayClosingTime = this.formatTimeForBackend(
+          formValue.mondayClosingTime
+        );
+      if (formValue.tuesdayOpeningTime)
+        value.tuesdayOpeningTime = this.formatTimeForBackend(
+          formValue.tuesdayOpeningTime
+        );
+      if (formValue.tuesdayClosingTime)
+        value.tuesdayClosingTime = this.formatTimeForBackend(
+          formValue.tuesdayClosingTime
+        );
+      if (formValue.wednesdayOpeningTime)
+        value.wednesdayOpeningTime = this.formatTimeForBackend(
+          formValue.wednesdayOpeningTime
+        );
+      if (formValue.wednesdayClosingTime)
+        value.wednesdayClosingTime = this.formatTimeForBackend(
+          formValue.wednesdayClosingTime
+        );
+      if (formValue.thursdayOpeningTime)
+        value.thursdayOpeningTime = this.formatTimeForBackend(
+          formValue.thursdayOpeningTime
+        );
+      if (formValue.thursdayClosingTime)
+        value.thursdayClosingTime = this.formatTimeForBackend(
+          formValue.thursdayClosingTime
+        );
+      if (formValue.fridayOpeningTime)
+        value.fridayOpeningTime = this.formatTimeForBackend(
+          formValue.fridayOpeningTime
+        );
+      if (formValue.fridayClosingTime)
+        value.fridayClosingTime = this.formatTimeForBackend(
+          formValue.fridayClosingTime
+        );
+      if (formValue.saturdayOpeningTime)
+        value.saturdayOpeningTime = this.formatTimeForBackend(
+          formValue.saturdayOpeningTime
+        );
+      if (formValue.saturdayClosingTime)
+        value.saturdayClosingTime = this.formatTimeForBackend(
+          formValue.saturdayClosingTime
+        );
+      if (formValue.sundayOpeningTime)
+        value.sundayOpeningTime = this.formatTimeForBackend(
+          formValue.sundayOpeningTime
+        );
+      if (formValue.sundayClosingTime)
+        value.sundayClosingTime = this.formatTimeForBackend(
+          formValue.sundayClosingTime
+        );
 
-    this.studio = await firstValueFrom(this.studioService.update(value));
-    this.form.markAsPristine();
-    this.notification.showSaved();
+      this.studio = await firstValueFrom(this.studioService.update(value));
+      this.form.markAsPristine();
+      this.notification.showSaved();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 
   private formatTimeForBackend(time: string): string {
@@ -215,5 +229,13 @@ export class BasicSettingsComponent implements OnInit {
       return `${time}:00`;
     }
     return time;
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.TIMEZONES.filter((tz) =>
+      tz.toLowerCase().includes(filterValue)
+    );
   }
 }

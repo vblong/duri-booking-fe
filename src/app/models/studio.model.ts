@@ -26,4 +26,5 @@ export interface Studio {
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
+  timezeon: string;
 }

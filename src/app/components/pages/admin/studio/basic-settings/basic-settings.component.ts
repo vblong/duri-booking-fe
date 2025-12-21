@@ -37,6 +37,8 @@ export class BasicSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.createForm();
     this.loadStudio();
+    const timezones = Intl.supportedValuesOf('timeZone');
+    console.log(timezones);
   }
 
   private createForm() {

@@ -130,19 +130,16 @@ export class ConfirmComponent implements OnInit {
         description: `You can cancel your booking up to ${this.HOURS_BEFORE_EDIT} hours before your appointment. Do you really want to cancel?`,
       },
     });
-    dialog.afterClosed().subscribe((result) => {
+    dialog.afterClosed().subscribe((result: boolean) => {
       if (result === true) {
-        this.clientBookingService.cancelBooking(this.bookingId).subscribe(
-          (result) => {
-            this.notification.show('Booking cancelled');
-            setTimeout(() => {
-              this.router.navigate(['/']);
-            }, 3000);
+        this.clientBookingService.cancelBooking(this.bookingId).subscribe({
+          next: () => {
+            globalThis.location.reload();
           },
-          (err) => {
+          error: (err) => {
             this.notification.showHttpErrorResponse(err);
-          }
-        );
+          },
+        });
       }
     });
   }

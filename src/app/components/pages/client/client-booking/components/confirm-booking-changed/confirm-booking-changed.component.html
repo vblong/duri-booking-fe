@@ -1,0 +1,47 @@
+<h1 mat-dialog-title>Confirm changes</h1>
+<mat-dialog-content>
+  <div class="container">
+    <p>
+      You will be served by a different team member, price and duration of
+      services might changed based on various factors. Please confirm if you are
+      satisfied with the following changes:
+    </p>
+    <div class="changed-item">
+      <div class="meta">Old price:</div>
+      <div class="old-value">{{ currentPrice }}{{ SYMBOL.EURO }}</div>
+    </div>
+    <div class="changed-item">
+      <div class="meta">Old duration:</div>
+      <div class="old-value">
+        {{ currentDuration | timeFormatPipe : true }}
+      </div>
+    </div>
+    <div class="changed-item">
+      <div class="meta">Old team member:</div>
+      <div class="old-value">
+        {{ currentEmployeeName }}
+      </div>
+    </div>
+    <hr />
+    <div class="changed-item">
+      <div class="meta">New price:</div>
+      <div class="value">{{ updatedPrice }}{{ SYMBOL.EURO }}</div>
+    </div>
+    <div class="changed-item">
+      <div class="meta">New duration:</div>
+      <div class="value">
+        {{ updatedDuration | timeFormatPipe : true }}
+      </div>
+    </div>
+    <div class="changed-item">
+      <div class="meta">New team member:</div>
+      <div class="value">
+        {{ updatedEmployeeName }}
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-flat-button mat-dialog-close (click)="onConfirm()">Yes</button>
+</mat-dialog-actions>

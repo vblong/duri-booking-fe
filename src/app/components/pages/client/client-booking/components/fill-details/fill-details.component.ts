@@ -68,7 +68,7 @@ export class FillDetailsComponent {
     if (autoAssignedEmployee) {
       return `${
         autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
-      } (Auto assigned)`;
+      } (👥 Auto assigned)`;
     }
     return '';
   }

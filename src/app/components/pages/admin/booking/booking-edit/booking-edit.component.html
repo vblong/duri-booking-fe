@@ -99,9 +99,13 @@
           (cancelled)="editEmployee = false"
           (employeeIdChanged)="onEmployeeChanged($event)"
         ></app-booking-edit-employee>
-        } @else { Name: {{ booking?.employee?.name }}}
-        {{ booking?.dynamic_employee ? "(Auto assigned)" : "" }}</span
-      >
+        } @else {
+        <p>Name: {{ booking?.employee?.name }}</p>
+        <mat-hint *ngIf="booking?.dynamic_employee">
+          👥 Team member is firstly auto assigned by customer's choice
+        </mat-hint>
+        }
+      </span>
     </div>
 
     <!-- Customer -->

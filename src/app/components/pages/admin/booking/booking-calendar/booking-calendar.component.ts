@@ -30,11 +30,7 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
-import {
-  CALENDAR_BOOKING_COLORS,
-  createCalendarColors,
-  EVENT_COLOR,
-} from './calendar-booking-colors';
+import { createCalendarColors, EVENT_COLOR } from './calendar-booking-colors';
 import { CalendarView } from './calendar-views';
 
 export interface ScheduleXEvent {

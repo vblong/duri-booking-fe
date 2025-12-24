@@ -1,0 +1,15 @@
+.changed-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+
+  .meta {
+  }
+  .old-value {
+    text-decoration: line-through;
+  }
+  .value {
+    font-weight: bold;
+  }
+}

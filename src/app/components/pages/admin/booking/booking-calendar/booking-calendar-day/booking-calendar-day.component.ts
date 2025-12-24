@@ -340,7 +340,9 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       name =
         this.bookingTypes.find((e) => e.id === booking?.bookingTypeId)?.name ??
         '';
+    if (booking?.dynamic_employee) name = '👥' + name;
     if (booking?.customerNotes) name = '📝' + name;
+
     return {
       id: booking?.id,
       people: booking.customerName,

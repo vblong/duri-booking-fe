@@ -28,6 +28,7 @@ import { InformationDialogComponent } from '../../../ui/dialogs/information/info
 import { StudioSetting } from '../../../../models/studio-settings.model';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
 import { trigger, transition, style, animate } from '@angular/animations';
+import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -159,9 +160,13 @@ export class ClientBookingComponent implements OnInit {
   }
 
   get employeeName() {
+    let name = null;
+
     if (this.clientBookingStore.employee()?.id !== '0') {
       const employee = this.clientBookingStore?.employee() as any;
-      return employee?.relationShip?.alias ?? employee?.name ?? '';
+      name = employee?.relationShip?.alias;
+      if (!name?.length) name = employee?.name;
+      return name ?? '';
     }
     const autoAssignedEmployee = this.clientBookingStore
       .selectableEmployee()
@@ -169,15 +174,33 @@ export class ClientBookingComponent implements OnInit {
         (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
       ) as any;
     if (autoAssignedEmployee) {
-      return `${
-        autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
-      }`;
+      name = autoAssignedEmployee?.relationShip?.alias;
+      if (!name?.length) name = autoAssignedEmployee?.name;
+      return name ?? '';
     }
     return '';
   }
 
   get anyoneMode() {
     return this.clientBookingStore.employee()?.id === '0';
+  }
+
+  constructor() {
+    effect(() => {
+      // In case of rescheduling, select "Anyone" if it was
+      const allEmployees = this.clientBookingStore.selectableEmployee();
+      const backendBooking = this.clientBookingStore.backendBooking();
+
+      const isBookingAnyone = backendBooking?.dynamic_employee;
+      const isAllowAnyone: string | boolean =
+        this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')
+          ?.value ?? true;
+      if (this.editBookingMode && isBookingAnyone && isAllowAnyone) {
+        // Select employee '0' for Anyone
+        const anyoneUser = allEmployees.find((e) => e.id === '0');
+        if (anyoneUser) this.clientBookingStore.selectEmployee(anyoneUser);
+      }
+    });
   }
 
   ngOnInit() {
@@ -279,7 +302,7 @@ export class ClientBookingComponent implements OnInit {
       return;
     }
 
-    date.setHours(parseInt(time[0]), parseInt(time[1]));
+    date.setHours(Number.parseInt(time[0]), Number.parseInt(time[1]));
     const yyyy = date.getFullYear();
     const MM = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
     const dd = String(date.getDate()).padStart(2, '0');
@@ -287,9 +310,44 @@ export class ClientBookingComponent implements OnInit {
     const mm = String(date.getMinutes()).padStart(2, '0');
 
     const bookingTime = `${yyyy}-${MM}-${dd} ${hh}:${mm}`;
-    this.clientBookingService
-      .editBookingTime(backendBooking?.id, bookingTime)
-      .subscribe(
+    let employeeId = this.clientBookingStore.autoAssignedEmployeeId();
+    if (!employeeId?.length) employeeId = backendBooking?.employeeId;
+
+    const confirmObs = this.clientBookingService.editBookingTime(
+      backendBooking?.id,
+      bookingTime,
+      employeeId
+    );
+
+    if (backendBooking?.employeeId !== employeeId) {
+      const confirmDialog = this.matDialog.open(
+        ConfirmBookingChangedComponent,
+        {
+          data: {
+            booking: backendBooking,
+            updatedPrice: this.totalPrice,
+            updatedDuration: this.totalDuration,
+            updatedEmployee: this.employeeName,
+          },
+        }
+      );
+
+      confirmDialog.afterClosed().subscribe((result: boolean) => {
+        if (result) {
+          confirmObs.subscribe(
+            (result) => {
+              this.notification.show('Booking updated');
+              this.router.navigate([`/confirm/${backendBooking?.id}`]);
+            },
+            (err) => {
+              console.error('error', err);
+              this.notification.showHttpErrorResponse(err);
+            }
+          );
+        }
+      });
+    } else {
+      confirmObs.subscribe(
         (result) => {
           this.notification.show('Booking updated');
           this.router.navigate([`/confirm/${backendBooking?.id}`]);
@@ -299,6 +357,7 @@ export class ClientBookingComponent implements OnInit {
           this.notification.showHttpErrorResponse(err);
         }
       );
+    }
   }
 
   onBook() {

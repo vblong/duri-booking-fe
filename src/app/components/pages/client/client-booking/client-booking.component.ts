@@ -319,7 +319,18 @@ export class ClientBookingComponent implements OnInit {
       employeeId
     );
 
-    if (backendBooking?.employeeId !== employeeId) {
+    if (backendBooking?.employeeId === employeeId) {
+      confirmObs.subscribe({
+        next: () => {
+          this.notification.show('Booking updated');
+          this.router.navigate([`/confirm/${backendBooking?.id}`]);
+        },
+        error: (err) => {
+          console.error('error', err);
+          this.notification.showHttpErrorResponse(err);
+        },
+      });
+    } else {
       const confirmDialog = this.matDialog.open(
         ConfirmBookingChangedComponent,
         {
@@ -332,31 +343,20 @@ export class ClientBookingComponent implements OnInit {
         }
       );
 
-      confirmDialog.afterClosed().subscribe((result: boolean) => {
-        if (result) {
-          confirmObs.subscribe(
-            (result) => {
+      confirmDialog.afterClosed().subscribe((confirmResult: boolean) => {
+        if (confirmResult) {
+          confirmObs.subscribe({
+            next: () => {
               this.notification.show('Booking updated');
               this.router.navigate([`/confirm/${backendBooking?.id}`]);
             },
-            (err) => {
+            error: (err) => {
               console.error('error', err);
               this.notification.showHttpErrorResponse(err);
-            }
-          );
+            },
+          });
         }
       });
-    } else {
-      confirmObs.subscribe(
-        (result) => {
-          this.notification.show('Booking updated');
-          this.router.navigate([`/confirm/${backendBooking?.id}`]);
-        },
-        (err) => {
-          console.error('error', err);
-          this.notification.showHttpErrorResponse(err);
-        }
-      );
     }
   }
 
@@ -409,8 +409,8 @@ export class ClientBookingComponent implements OnInit {
           employeeId,
           this.clientBookingStore.employee()?.id === '0'
         )
-        .subscribe(
-          (result: any) => {
+        .subscribe({
+          next: (result: any) => {
             if (result?.id) this.router.navigate([`/confirm/${result?.id}`]);
             else {
               this.router.navigate(['/']);
@@ -420,12 +420,12 @@ export class ClientBookingComponent implements OnInit {
               this.clientBookingStore.reset();
             }
           },
-          (error) => {
+          error: (error) => {
             this.notification.showWarnResponse(
               'The selected time is not available'
             );
-          }
-        );
+          },
+        });
     } else {
       this.notification.show('Something went wrong');
     }

@@ -72,6 +72,30 @@
       </mat-autocomplete>
     </mat-form-field>
   </div>
+  <div class="form-group col-6">
+    <mat-form-field class="max-width" appearance="outline">
+      <mat-label>Slug</mat-label>
+      <input type="text" matInput formControlName="handle" />
+      <mat-icon matSuffix *ngIf="handleExisted && bookingLink.length">
+        cancel
+      </mat-icon>
+      <mat-hint *ngIf="handleExisted && bookingLink.length">
+        Slug is already existed
+      </mat-hint>
+
+      <mat-icon matSuffix *ngIf="!handleExisted && bookingLink.length">
+        check
+      </mat-icon>
+      <mat-hint *ngIf="!handleExisted">
+        {{ bookingLink }}
+      </mat-hint>
+      @if(form.get('handle')?.hasError('minlength')) {
+      <mat-error>Minimum 3 characters</mat-error>
+      } @if(form.get('handle')?.hasError('maxlength')) {
+      <mat-error>Maximum 50 characters</mat-error>
+      }
+    </mat-form-field>
+  </div>
 </form>
 
 <h3 class="col-12">Opening Times</h3>

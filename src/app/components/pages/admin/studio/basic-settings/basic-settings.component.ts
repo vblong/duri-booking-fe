@@ -1,7 +1,14 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { firstValueFrom, map, Observable, startWith } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  firstValueFrom,
+  map,
+  Observable,
+  startWith,
+} from 'rxjs';
 import { Studio } from '../../../../../models/studio.model';
 import { StudioService } from '../../../../../services/studio.service';
 import { NotificationService } from '../../../../../services/notification.service';
@@ -33,7 +40,16 @@ export class BasicSettingsComponent implements OnInit {
   private readonly studioService = inject(StudioService);
   private readonly notification = inject(NotificationService);
 
+  get bookingLink() {
+    const suff = this.form.get('handle')?.value;
+    if (suff.length)
+      return `https://duri-booking.com/studio/${
+        this.form.get('handle')?.value
+      }`;
+    return '';
+  }
   searchCtrl = new FormControl('');
+  handleExisted = false;
   @Input() studio!: Studio;
 
   form!: FormGroup;
@@ -55,6 +71,10 @@ export class BasicSettingsComponent implements OnInit {
       phone: new FormControl('', [Validators.required]),
       postalCode: new FormControl('', [Validators.required]),
       timezone: new FormControl('', [Validators.required]),
+      handle: new FormControl('', [
+        Validators.minLength(3),
+        Validators.maxLength(50),
+      ]),
     });
 
     this.WEEKDATES.forEach((weekdate: { label: string; enabled: boolean }) => {
@@ -74,6 +94,29 @@ export class BasicSettingsComponent implements OnInit {
         startWith(''),
         map((value) => this._filter(value || ''))
       );
+    }
+
+    const handleControl = this.form.get('handle');
+    if (handleControl) {
+      handleControl.valueChanges
+        .pipe(debounceTime(1000), distinctUntilChanged())
+        .subscribe(async (value: string) => {
+          const normalized = value
+            .toLowerCase()
+            .replaceAll(/\s+/g, '-') // ✅ spaces → dash
+            .replace(/[^a-z0-9-]/g, '') // remove invalid chars
+            .replace(/--+/g, '-'); // collapse multiple dashes
+          handleControl.setValue(normalized, { emitEvent: false });
+          this.handleExisted = await this.slugExisted();
+          if (this.handleExisted) {
+            handleControl.setErrors({ handleExisted: true });
+          } else {
+            const errors = handleControl.errors;
+            if (errors) delete errors['handleExisted'];
+          }
+
+          const errors = handleControl.errors;
+        });
     }
   }
 
@@ -214,6 +257,16 @@ export class BasicSettingsComponent implements OnInit {
           formValue.sundayClosingTime
         );
 
+      // Sanitize slug
+      const handleControl = this.form.get('handle');
+      if (handleControl) {
+        const handleValue = handleControl.value;
+        const sanitized = handleValue
+          .replace(/^-+/, '') // no leading dash
+          .replace(/-+$/, ''); // no trailing dash
+        value.handle = sanitized;
+        handleControl.patchValue(sanitized);
+      }
       this.studio = await firstValueFrom(this.studioService.update(value));
       this.form.markAsPristine();
       this.notification.showSaved();
@@ -237,5 +290,17 @@ export class BasicSettingsComponent implements OnInit {
     return this.TIMEZONES.filter((tz) =>
       tz.toLowerCase().includes(filterValue)
     );
+  }
+
+  private async slugExisted(): Promise<boolean> {
+    try {
+      const handle = this.form.get('handle')?.value;
+      if (!handle) return false;
+      const studio = await this.studioService.getByHandle(handle);
+      if (!studio) return false;
+      return studio.id !== this.studio.id;
+    } catch (_) {
+      return false;
+    }
   }
 }

@@ -46,6 +46,10 @@ export class StudioService {
     );
   }
 
+  getByHandle(handle: string): Promise<Studio> {
+    return firstValueFrom(this.http.get<Studio>(`studio/${handle}`));
+  }
+
   update(studio: Studio) {
     return this.http.put<Studio>(`studio/${studio.id}`, { ...studio });
   }

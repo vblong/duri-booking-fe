@@ -289,6 +289,17 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         input.date
       )} ${pad(input.hours)}:${pad(input.minutes)}:${pad(input.seconds)}`;
     };
+    const dateDiff = (a: Date, b: Date) => {
+      const diffMs = b.getTime() - a.getTime();
+
+      return {
+        milliseconds: diffMs,
+        seconds: diffMs / 1000,
+        minutes: diffMs / (1000 * 60),
+        hours: diffMs / (1000 * 60 * 60),
+        days: Math.floor(diffMs / (1000 * 60 * 60 * 24)),
+      };
+    };
     const bookingType = this.bookingTypes.find(
       (e) => e.id === booking?.bookingTypeId
     );
@@ -332,9 +343,25 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     let timeStr = `${timeStrShorter(booking?.bookingTime)}-${timeStrShorter(
       booking?.bookingEndTime
     )}`;
-    if (startParts.date !== endParts.date)
-      timeStr = `+${endParts.date - startParts.date} days`;
-
+    if (startParts.date !== endParts.date) {
+      const dayOne = new Date(
+        startParts.year,
+        startParts.month - 1,
+        startParts.date,
+        startParts.hours,
+        startParts.minutes,
+        startParts.seconds
+      );
+      const dayTwo = new Date(
+        endParts.year,
+        endParts.month - 1,
+        endParts.date,
+        endParts.hours,
+        endParts.minutes,
+        endParts.seconds
+      );
+      timeStr = `${dateDiff(dayOne, dayTwo).days} days`;
+    }
     let name = serviceNames.join(', ');
     if (!serviceNames.length)
       name =

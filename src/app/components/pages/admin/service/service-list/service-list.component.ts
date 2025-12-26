@@ -57,13 +57,13 @@ export class ServiceListComponent {
   serviceEmployees: ServiceEmployee[] = [];
 
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 3 },
-    { property: 'image', columnLabel: 'Image', span: 2 },
-    { property: 'price', columnLabel: 'Price', span: 1 },
-    { property: 'durationInMinutes', columnLabel: 'Duration', span: 1 },
-    { property: 'active', columnLabel: 'Enable', span: 1 },
-    { property: 'internal', columnLabel: 'Internal', span: 1 },
-    { property: 'employees', columnLabel: 'Employees', span: 2 },
+    { property: 'name', columnLabel: 'Name', span: 4 },
+    { property: 'image', columnLabel: 'Image', span: 3 },
+    { property: 'price', columnLabel: 'Price', span: 2 },
+    { property: 'durationInMinutes', columnLabel: 'Duration', span: 2 },
+    // { property: 'active', columnLabel: 'Enable', span: 1 },
+    // { property: 'internal', columnLabel: 'Internal', span: 1 },
+    // { property: 'employees', columnLabel: 'Employees', span: 2 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 

@@ -6,7 +6,7 @@
         [class.col-6]="!(deviceService.isMobile$ | async)"
         [class.col-12]="deviceService.isMobile$ | async"
       >
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="max-width">
           <mat-label>Choose a date</mat-label>
           <input matInput [matDatepicker]="datePicker" formControlName="date" />
           <mat-hint>MM/DD/YYYY</mat-hint>
@@ -23,7 +23,7 @@
         [class.col-6]="!(deviceService.isMobile$ | async)"
         [class.col-12]="deviceService.isMobile$ | async"
       >
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="max-width">
           <mat-label>Pick a time</mat-label>
           <input
             matInput

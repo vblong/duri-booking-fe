@@ -3,27 +3,27 @@
   @if(form) {
   <form [formGroup]="form" class="form-grid form">
     <div class="form-group col-12">
-      <mat-form-field class="max-width">
+      <mat-form-field class="max-width" appearance="outline">
         <mat-label>Name</mat-label>
         <input formControlName="name" matInput />
       </mat-form-field>
     </div>
 
     <div class="form-group col-12">
-      <mat-form-field class="max-width">
+      <mat-form-field class="max-width" appearance="outline">
         <mat-label>Description</mat-label>
         <textarea [rows]="5" formControlName="description" matInput></textarea>
       </mat-form-field>
     </div>
 
     <div class="form-group col-6">
-      <mat-form-field class="max-width">
+      <mat-form-field class="max-width" appearance="outline">
         <mat-label>Price ({{ SYMBOL.EURO }})</mat-label>
         <input matInput formControlName="price" type="number" min="0" />
       </mat-form-field>
     </div>
     <div class="form-group col-6">
-      <mat-form-field class="max-width">
+      <mat-form-field class="max-width" appearance="outline">
         <mat-label>Duration (minutes)</mat-label>
         <input
           matInput
@@ -42,6 +42,7 @@
 
     <div class="form-group col-6">
       <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
+      <p><mat-hint>Customer can't book internal services</mat-hint></p>
     </div>
   </form>
   }

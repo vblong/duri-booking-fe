@@ -33,6 +33,7 @@ export const StudioEmployeeStore = signalStore(
       patchState(store, () => initialState);
     },
     setEmployees(employees: UserRelationship[]) {
+      console.log('setEmployees +++++++++++++++++');
       patchState(store, (state) => ({
         ...state,
         employees: employees,

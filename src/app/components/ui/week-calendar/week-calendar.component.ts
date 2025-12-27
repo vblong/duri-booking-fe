@@ -140,6 +140,7 @@ export class WeekCalendarComponent implements OnInit {
         this.onDateSelected(date);
       }
     });
+    console.log('i got this...............');
     this.weekChanged.emit(this.currentWeek);
   }
 

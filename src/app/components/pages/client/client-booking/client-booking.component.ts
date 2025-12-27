@@ -29,6 +29,8 @@ import { StudioSetting } from '../../../../models/studio-settings.model';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
+import { LoadingService } from '../../../../services/loading.service';
+import { AsyncPipe } from '@angular/common';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -46,6 +48,7 @@ export enum BOOKING_STATE {
     TimeSelectionComponent,
     FillDetailsComponent,
     TimeFormatPipePipe,
+    AsyncPipe,
   ],
   templateUrl: './client-booking.component.html',
   styleUrl: './client-booking.component.scss',
@@ -73,7 +76,9 @@ export enum BOOKING_STATE {
   ],
 })
 export class ClientBookingComponent implements OnInit {
-  studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
+  // studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
+  studioId!: string;
+  studioSlug!: string;
   BOOKING_STATE = BOOKING_STATE;
 
   matDialog = inject(MatDialog);
@@ -86,6 +91,7 @@ export class ClientBookingComponent implements OnInit {
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
+  loadingService = inject(LoadingService);
 
   animatedPrice = false;
 
@@ -113,7 +119,9 @@ export class ClientBookingComponent implements OnInit {
 
   get unOperatedStudio() {
     return (
-      this.bookingTypeId === '' || this.clientBookingStore.employee()?.id === ''
+      !this.studio ||
+      this.bookingTypeId === '' ||
+      this.clientBookingStore.employee()?.id === ''
     );
   }
 
@@ -204,12 +212,38 @@ export class ClientBookingComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.route.data.subscribe((data) => {
+      console.log('data is', data);
+      const { studio } = data;
+      if (studio) {
+        this.studio = studio;
+        this.studioId = studio.id;
+      }
+    });
+    console.log('the route', this.route.snapshot);
+    const { studioSlug } = this.route.snapshot.params;
+    if (!studioSlug && !this.studioId.length) {
+      this.notification.showError('Studio not found');
+      return;
+    }
+    this.studioSlug = studioSlug;
+
+    /**
+     * @deprecated
+     * This is for legacy routes that matches booking/:id
+     **/
     if (this.route?.snapshot?.firstChild?.params?.['id']) {
       this.router.navigateByUrl(
         `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`
       );
+      return;
     }
 
+    console.log('studioSlug');
+    this.init();
+  }
+
+  private async init() {
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
         if (
@@ -238,7 +272,7 @@ export class ClientBookingComponent implements OnInit {
     this.loadServableServices();
     this.loadBookingTypes();
     this.loadEmployees();
-    this.loadStudio();
+    // this.loadStudio();
   }
 
   async loadServableServices() {
@@ -272,8 +306,15 @@ export class ClientBookingComponent implements OnInit {
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
   }
 
-  private async loadStudio() {
-    this.studio = await this.studioService.getStudioById(this.studioId);
+  private async loadStudio(): Promise<Studio> {
+    try {
+      this.studio = await this.studioService.getStudioById(this.studioId);
+      this.studioId = this.studio.id;
+      return this.studio;
+    } catch (err: any) {
+      this.notification.showHttpErrorResponse(err);
+      throw new Error(err);
+    }
   }
 
   someServiceSelected() {

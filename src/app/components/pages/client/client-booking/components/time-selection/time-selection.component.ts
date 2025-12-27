@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, untracked } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
@@ -46,20 +46,62 @@ export class TimeSelectionComponent {
   selectedTime: string = '';
   today = new Date();
   studio!: Studio;
+  run: number = 0;
+
+  readonly availabilityTrigger = computed(() => ({
+    date: this.clientBookingStore.date(),
+    studioId: this.studioStore.activeId(),
+    serviceKey: this.selectedServicesId.join(','),
+  }));
 
   constructor() {
     effect(() => {
-      if (
-        this.selectedServicesId.length &&
-        this.clientBookingStore.date() &&
-        this.studioStore.activeId() &&
-        this.studioEmployeeStore.employees().length
-      ) {
-        this.studio = this.studioStore.getActive() as Studio;
-        this.employees = this.studioEmployeeStore.employees();
-        this.markDates();
-        this.getAvailableTimeslots();
-      }
+      const trigger = this.availabilityTrigger();
+      if (!trigger.date || !trigger.studioId || !trigger.serviceKey) return;
+      this.studio = this.studioStore.getActive() as Studio;
+      this.employees = this.studioEmployeeStore.employees();
+      console.log('here 1', this.studioStore.activeId());
+      console.log('here 2', this.employees);
+      console.log('here 2.2', this.studioStore.activeId());
+      console.log('here 3', this.clientBookingStore.date());
+      this.markDates();
+      this.getAvailableTimeslots();
+      this.run += 1;
+      console.log('this.run', this.run);
+    });
+    effect(() => {
+      // if (
+      //   this.selectedServicesId.length &&
+      //   this.clientBookingStore.date() &&
+      //   this.studioStore.activeId() &&
+      //   this.studioEmployeeStore.employees().length &&
+      //   JSON.stringify(this.employees) !==
+      //     JSON.stringify(this.studioEmployeeStore.employees()) &&
+      //   JSON.stringify(this.studio) !==
+      //     JSON.stringify(this.studioStore.getActive()) &&
+      //   this.run !== 0
+      // ) {
+      //   console.log('here 0', this.selectedServicesId);
+      //   this.studio = this.studioStore.getActive() as Studio;
+      //   this.employees = this.studioEmployeeStore.employees();
+      //   console.log('here 1', this.studioStore.activeId());
+      //   console.log('here 2', this.employees);
+      //   console.log('here 2.2', this.studioStore.activeId());
+      //   console.log('here 3', this.clientBookingStore.date());
+      //   this.markDates();
+      //   this.getAvailableTimeslots();
+      //   this.run += 1;
+      //   console.log('this.run', this.run);
+      // }
+    });
+
+    effect(() => {
+      const ee = this.clientBookingStore.currentServiceCatalogs();
+      console.log('how about uuuuuuuuuuuuuuuuyyyyyyyyyyyyyyyyyyyyyy');
+    });
+
+    effect(() => {
+      console.log('how about uuuuuuuuuuuuuuuu');
       const storedDateTime = this.clientBookingStore.dateTime();
       if (storedDateTime) this.initialWeekDate = storedDateTime;
     });
@@ -82,24 +124,32 @@ export class TimeSelectionComponent {
   }
 
   getAvailableTimeslots() {
-    this.clientBookingStore.setIsLoadingTimeslot(true);
+    // this.clientBookingStore.setIsLoadingTimeslot(true);
+    console.log(1);
     if (this.invalidDate(this.clientBookingStore.date())) {
       this.allAvailableTimeSlots = [];
       this.selectableTimeslots = [];
-      this.clientBookingStore.setIsLoadingTimeslot(false);
+      // this.clientBookingStore.setIsLoadingTimeslot(false);
       return;
     }
-
+    console.log(2);
     const selectedDate = this.clientBookingStore.date();
-    const excludeBookingIds = [];
+    const excludeBookingIds: string[] = [];
     const employee = this.clientBookingStore.employee();
+    console.log(3);
     if (!employee) {
       this.notification.showError('Error loading team member');
       return;
     }
-    const backendBooking = this.clientBookingStore.backendBooking();
-    if (backendBooking) excludeBookingIds.push(backendBooking?.id);
+    console.log(4);
+    // const backendBooking = this.clientBookingStore.backendBooking();
+    // console.log(5, backendBooking);
+    // if (backendBooking) {
+    //   console.log(51);
+    //   excludeBookingIds.push(backendBooking?.id);
+    // }
     if (this.selectedServicesId?.length) {
+      console.log(6);
       let eIds: string[] =
         employee.id === '0'
           ? this.employees.filter((e) => e.id !== '0').map((e) => e.id)
@@ -113,34 +163,36 @@ export class TimeSelectionComponent {
           employee.id,
           eIds
         )
-        .subscribe(
-          (result: AvailableTimeslotsResponseObject[]) => {
-            this.allAvailableTimeSlots = result ?? [];
-            const selectableTimeslots = [];
-            for (const ats of this.allAvailableTimeSlots) {
-              for (const slot of ats.availableSlots) {
-                selectableTimeslots.push({
-                  employeeId: ats.employeeId,
-                  time: slot,
-                });
-              }
-              this.bookingsOfEmployees[ats.employeeId] = ats.numOfBookings;
-            }
-            this.selectableTimeslots = [...selectableTimeslots];
-            this.clientBookingStore.setIsLoadingTimeslot(false);
+        .subscribe({
+          next: (result: AvailableTimeslotsResponseObject[]) => {
+            // console.log('999', result);
+            // this.allAvailableTimeSlots = result ?? [];
+            // const selectableTimeslots = [];
+            // for (const ats of this.allAvailableTimeSlots) {
+            //   for (const slot of ats.availableSlots) {
+            //     selectableTimeslots.push({
+            //       employeeId: ats.employeeId,
+            //       time: slot,
+            //     });
+            //   }
+            //   this.bookingsOfEmployees[ats.employeeId] = ats.numOfBookings;
+            // }
+            // this.selectableTimeslots = [...selectableTimeslots];
+            // this.clientBookingStore.setIsLoadingTimeslot(false);
           },
-          (_) => {
-            this.clientBookingStore.setIsLoadingTimeslot(false);
-          }
-        );
+          error: (_) => {
+            // this.clientBookingStore.setIsLoadingTimeslot(false);
+          },
+        });
     } else {
+      console.log(7);
       this.notification.show(
         'No services selected',
         '',
         5000,
         'vui-notification-error'
       );
-      this.clientBookingStore.setIsLoadingTimeslot(false);
+      // this.clientBookingStore.setIsLoadingTimeslot(false);
     }
   }
 
@@ -179,6 +231,7 @@ export class TimeSelectionComponent {
   }
 
   markDates() {
+    console.log('markDates callled');
     const marks = new Set<number>();
     const CLOSED_TIME = '00:00:00';
     if (

@@ -35,12 +35,13 @@ export class StudioService {
     return this.getMyStudios().pipe(map((value: Studio[]) => value[0]));
   }
 
-  getStudioById(id: string) {
+  getStudioById(idOrHandle: string) {
     return firstValueFrom(
-      this.http.get<Studio>(`studio/${id}`).pipe(
+      this.http.get<Studio>(`studio/${idOrHandle}`).pipe(
         tap((studio: Studio) => {
           this.studioStore.addStudio(studio);
-          this.studioStore.setActive(id);
+          console.log('set active to', studio.id);
+          this.studioStore.setActive(studio.id);
         })
       )
     );

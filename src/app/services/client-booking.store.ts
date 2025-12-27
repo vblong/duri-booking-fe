@@ -196,6 +196,7 @@ export const ClientBookingStore = signalStore(
         serviceExtraIds: string[],
         selected: boolean
       ) {
+        console.log('-aw-dawd-a-wd-aw-d-a toggleService');
         patchState(store, (state) => {
           const currentServiceCatalogs = store
             .currentServiceCatalogs()
@@ -241,6 +242,7 @@ export const ClientBookingStore = signalStore(
         this.copySelectionStateToServicesV2();
       },
       updateSelectedServiceExtra(serviceId: string, serviceExtraIds: string[]) {
+        console.log('************ updateSelectedServiceExtra');
         patchState(store, (state) => {
           const updatedServiceCatalogs = store
             .currentServiceCatalogs()
@@ -295,6 +297,7 @@ export const ClientBookingStore = signalStore(
         this.resetTime();
       },
       updateCurrentServiceCatalogs(services: ClientServiceCatalog[]) {
+        console.log('+++++++++ updateCurrentServiceCatalogs');
         patchState(store, (state) => ({
           ...state,
           currentServiceCatalogs: services,
@@ -313,6 +316,7 @@ export const ClientBookingStore = signalStore(
         }));
       },
       updateDate(date: Date) {
+        console.log('++++++++++++++++ updateDate');
         patchState(store, (state) => ({
           ...state,
           date: date,
@@ -325,6 +329,7 @@ export const ClientBookingStore = signalStore(
         }));
       },
       updateDateTime(date: Date | null) {
+        console.log('++++++++++++++++ updateDateTime');
         patchState(store, (state) => ({
           ...state,
           dateTime: date,
@@ -386,6 +391,7 @@ export const ClientBookingStore = signalStore(
         }));
       },
       resetTime() {
+        console.log('++++++++++++++++ resetTime');
         patchState(store, (state) => ({
           ...state,
           date: new Date(),

@@ -42,7 +42,7 @@ export class BasicSettingsComponent implements OnInit {
 
   get bookingLink() {
     const suff = this.form.get('handle')?.value;
-    if (suff.length)
+    if (suff?.length)
       return `https://duri-booking.com/studio/${
         this.form.get('handle')?.value
       }`;

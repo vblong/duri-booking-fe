@@ -8,7 +8,6 @@ import {
   Output,
 } from '@angular/core';
 import { AppModule } from '../../../app.module';
-import { ClientBookingStore } from '../../../services/client-booking.store';
 
 export interface BookingWeek {
   id: number;
@@ -140,7 +139,6 @@ export class WeekCalendarComponent implements OnInit {
         this.onDateSelected(date);
       }
     });
-    console.log('i got this...............');
     this.weekChanged.emit(this.currentWeek);
   }
 

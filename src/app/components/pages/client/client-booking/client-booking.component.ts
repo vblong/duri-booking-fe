@@ -76,7 +76,6 @@ export enum BOOKING_STATE {
   ],
 })
 export class ClientBookingComponent implements OnInit {
-  // studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
   studioId!: string;
   studioSlug!: string;
   BOOKING_STATE = BOOKING_STATE;
@@ -212,15 +211,14 @@ export class ClientBookingComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.route.data.subscribe((data) => {
-      console.log('data is', data);
-      const { studio } = data;
+    this.route.data.subscribe((dataFromResolver) => {
+      const { studio } = dataFromResolver;
       if (studio) {
         this.studio = studio;
         this.studioId = studio.id;
       }
     });
-    console.log('the route', this.route.snapshot);
+
     const { studioSlug } = this.route.snapshot.params;
     if (!studioSlug && !this.studioId.length) {
       this.notification.showError('Studio not found');
@@ -239,7 +237,6 @@ export class ClientBookingComponent implements OnInit {
       return;
     }
 
-    console.log('studioSlug');
     this.init();
   }
 
@@ -304,17 +301,6 @@ export class ClientBookingComponent implements OnInit {
     );
     this.bookingTypeId =
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
-  }
-
-  private async loadStudio(): Promise<Studio> {
-    try {
-      this.studio = await this.studioService.getStudioById(this.studioId);
-      this.studioId = this.studio.id;
-      return this.studio;
-    } catch (err: any) {
-      this.notification.showHttpErrorResponse(err);
-      throw new Error(err);
-    }
   }
 
   someServiceSelected() {

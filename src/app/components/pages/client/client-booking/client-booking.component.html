@@ -1,5 +1,5 @@
 <app-base-page>
-  @if(unOperatedStudio || (loadingService.isLoading$ | async)) {
+  @if(unOperatedStudio) {
   <div class="container">
     <h4>Unoperated studio or studio is not found</h4>
   </div>

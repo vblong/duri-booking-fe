@@ -24,7 +24,7 @@ export class HourSelectionComponent {
   _availableTimeSlots: SelectableTimeslot[] = [];
   @Input() set availableTimeSlots(input: SelectableTimeslot[]) {
     this._availableTimeSlots = input;
-    // this.generateHours();
+    this.generateHours();
   }
   get availableTimeSlots() {
     return this._availableTimeSlots;
@@ -33,7 +33,6 @@ export class HourSelectionComponent {
 
   @Output() selectedTime: EventEmitter<BookingHour> = new EventEmitter();
   generateHours() {
-    console.log('hours generated------------------');
     const selectableTimePerEmployee: { [key: string]: string } = {};
     for (const st of this.availableTimeSlots) {
       if (st.time in selectableTimePerEmployee) {
@@ -68,7 +67,6 @@ export class HourSelectionComponent {
   }
 
   checkSelectedTime() {
-    console.log('-------- TIME CHECK ---------');
     this.hours = this.hours.map((hour: BookingHour) => {
       return {
         ...hour,
@@ -79,7 +77,6 @@ export class HourSelectionComponent {
   }
 
   onTimeSelected(timeOption: BookingHour) {
-    console.log('ON TIME SELECTED');
     let isSelected = true;
     this.hours.forEach((selectableTime: BookingHour) => {
       if (selectableTime.unixTime === timeOption.unixTime) {

@@ -1,8 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
-  MaybeAsync,
-  RedirectCommand,
   Resolve,
   RouterStateSnapshot,
 } from '@angular/router';
@@ -12,12 +10,16 @@ import { StudioService } from '../../../../services/studio.service';
 @Injectable({ providedIn: 'root' })
 export class ClientBookingResolver implements Resolve<any> {
   studioService = inject(StudioService);
-  resolve(
+  async resolve(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
-  ): MaybeAsync<Studio | RedirectCommand> {
-    console.log('route here is', route);
-    const { studioSlug } = route.params;
-    return this.studioService.getStudioById(studioSlug);
+  ): Promise<Studio | null> {
+    try {
+      const { studioSlug } = route.params;
+      return await this.studioService.getStudioById(studioSlug);
+    } catch (e: any) {
+      console.error(e);
+      return null;
+    }
   }
 }

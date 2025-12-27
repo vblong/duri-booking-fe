@@ -147,20 +147,20 @@ export const routes: Routes = [
     component: ClientBookingComponent,
     resolve: { studio: ClientBookingResolver },
   },
-  {
-    path: 'booking',
-    component: ClientBookingComponent,
-    children: [
-      {
-        path: ':id',
-        component: ClientBookingDetailsComponent,
-        // children: [
-        //   { path: '', pathMatch: 'full', redirectTo: 'details' },
-        //   { path: 'details', component: ClientBookingDetailsComponent },
-        // ],
-      },
-    ],
-  },
+  // {
+  //   path: 'booking',
+  //   component: ClientBookingComponent,
+  //   children: [
+  //     {
+  //       path: ':id',
+  //       component: ClientBookingDetailsComponent,
+  //       // children: [
+  //       //   { path: '', pathMatch: 'full', redirectTo: 'details' },
+  //       //   { path: 'details', component: ClientBookingDetailsComponent },
+  //       // ],
+  //     },
+  //   ],
+  // },
   {
     path: 'login',
     component: LoginComponent,

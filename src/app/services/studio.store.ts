@@ -33,16 +33,13 @@ export const StudioStore = signalStore(
     },
     addStudio(studio: Studio) {
       patchState(store, (state) => {
-        console.log('add this studio', studio);
         if (state.studios.some((e) => e.id === studio.id)) return { ...state };
-        console.log('add....');
         return {
           studios: [...state.studios, studio],
         };
       });
     },
     setActive(id: string) {
-      console.log('set this studio id', id);
       patchState(store, (state) => ({
         ...state,
         activeId: id,

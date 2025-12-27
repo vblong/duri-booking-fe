@@ -40,7 +40,6 @@ export class StudioService {
       this.http.get<Studio>(`studio/${idOrHandle}`).pipe(
         tap((studio: Studio) => {
           this.studioStore.addStudio(studio);
-          console.log('set active to', studio.id);
           this.studioStore.setActive(studio.id);
         })
       )

@@ -101,6 +101,8 @@ export class BasicSettingsComponent implements OnInit {
       handleControl.valueChanges
         .pipe(debounceTime(1000), distinctUntilChanged())
         .subscribe(async (value: string) => {
+          if (!value?.length) return;
+
           const normalized = value
             .toLowerCase()
             .replaceAll(/\s+/g, '-') // ✅ spaces → dash
@@ -114,8 +116,6 @@ export class BasicSettingsComponent implements OnInit {
             const errors = handleControl.errors;
             if (errors) delete errors['handleExisted'];
           }
-
-          const errors = handleControl.errors;
         });
     }
   }

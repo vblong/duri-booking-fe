@@ -99,6 +99,8 @@ export class BasicSettingsComponent implements OnInit {
       handleControl.valueChanges
         .pipe(debounceTime(1000), distinctUntilChanged())
         .subscribe(async (value: string) => {
+          if (!value?.length) return;
+
           const normalized = value
             .toLowerCase()
             .replaceAll(/\s+/g, '-') // ✅ spaces → dash

@@ -76,14 +76,14 @@
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>Slug</mat-label>
       <input type="text" matInput formControlName="handle" />
-      <mat-icon matSuffix *ngIf="handleExisted && bookingLink.length">
+      <mat-icon matSuffix *ngIf="handleExisted && bookingLink?.length">
         cancel
       </mat-icon>
-      <mat-hint *ngIf="handleExisted && bookingLink.length">
+      <mat-hint *ngIf="handleExisted && bookingLink?.length">
         Slug is already existed
       </mat-hint>
 
-      <mat-icon matSuffix *ngIf="!handleExisted && bookingLink.length">
+      <mat-icon matSuffix *ngIf="!handleExisted && bookingLink?.length">
         check
       </mat-icon>
       <mat-hint *ngIf="!handleExisted">

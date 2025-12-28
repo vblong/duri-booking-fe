@@ -11,6 +11,7 @@ import { ClientBookingStore } from '../../../../../../services/client-booking.st
 import { NotificationService } from '../../../../../../services/notification.service';
 import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { StudioStore } from '../../../../../../services/studio.store';
 
 @Component({
   selector: 'app-confirm',
@@ -27,6 +28,7 @@ export class ConfirmComponent implements OnInit {
   notification = inject(NotificationService);
   clientBookingService = inject(ClientBookingService);
   clientBookingStore = inject(ClientBookingStore);
+  studioStore = inject(StudioStore);
   dialog = inject(MatDialog);
 
   bookingId: string = '';
@@ -69,6 +71,11 @@ export class ConfirmComponent implements OnInit {
       );
       if (!result.length) return;
       this.booking = result[0];
+      const studio = this.booking.studio;
+      if (studio) {
+        this.studioStore.addStudio(studio);
+        this.studioStore.setActive(studio.id);
+      }
       this.clientBookingStore.updateCurrentServiceCatalogs(
         this.booking.serviceCatalogs
       );
@@ -145,7 +152,15 @@ export class ConfirmComponent implements OnInit {
   }
 
   onGoHome() {
+    const studio = this.studioStore.getActive();
+    const studioHandle = studio?.handle;
+    const studioLink = `/place/${studio?.handle}`;
+    if (!studio || !studioHandle?.length) {
+      this.notification.showError('An unexpected error has occured');
+      return;
+    }
+
     this.clientBookingStore.reset();
-    this.router.navigate(['/']);
+    this.router.navigate([studioLink]);
   }
 }

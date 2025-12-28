@@ -212,32 +212,41 @@ export class ClientBookingComponent implements OnInit {
 
   ngOnInit() {
     this.route.data.subscribe((dataFromResolver) => {
-      const { studio } = dataFromResolver;
+      let { studio } = dataFromResolver;
       if (studio) {
         this.studio = studio;
         this.studioId = studio.id;
       }
-    });
 
-    const { studioSlug } = this.route.snapshot.params;
-    if (!studioSlug && !this.studioId.length) {
-      this.notification.showError('Studio not found');
-      return;
-    }
-    this.studioSlug = studioSlug;
+      if (!studio) {
+        const studioFromStore = this.studioStore.getActive();
+        if (studioFromStore) {
+          this.studio = studioFromStore;
+          this.studioId = studioFromStore.id;
+        }
+      }
+
+      if (this.studio) {
+        this.init();
+      } else {
+        /**
+         * @deprecated Implement a landing page and remove this navigation
+         * Navigate to the landing page instead
+         */
+        this.router.navigate(['/place/henna-nagelstudio']);
+      }
+    });
 
     /**
      * @deprecated
      * This is for legacy routes that matches booking/:id
+     * Used by rescheduling
      **/
     if (this.route?.snapshot?.firstChild?.params?.['id']) {
       this.router.navigateByUrl(
         `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`
       );
-      return;
     }
-
-    this.init();
   }
 
   private async init() {

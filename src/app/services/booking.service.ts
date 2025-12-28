@@ -35,7 +35,7 @@ export class BookingService {
   }
 
   getBookingById(id: string) {
-    return this.http.post('getBookingById', {
+    return this.http.post<any[]>('getBookingById', {
       bookingId: id,
     });
   }

@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
@@ -8,14 +8,14 @@ import {
 } from '../../../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { UserRelationship } from '../../../../../../services/studio-employee.service';
+import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
 import {
   BookingHour,
   HourSelectionComponent,
 } from './hour-selection/hour-selection.component';
-import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
-import { UserRelationship } from '../../../../../../services/studio-employee.service';
 
 export interface SelectableTimeslot {
   time: string;
@@ -51,8 +51,8 @@ export class TimeSelectionComponent {
     effect(() => {
       if (
         this.selectedServicesId.length &&
-        this.clientBookingStore.date() &&
         this.studioStore.activeId() &&
+        this.clientBookingStore.date() &&
         this.studioEmployeeStore.employees().length
       ) {
         this.studio = this.studioStore.getActive() as Studio;
@@ -60,6 +60,9 @@ export class TimeSelectionComponent {
         this.markDates();
         this.getAvailableTimeslots();
       }
+    });
+
+    effect(() => {
       const storedDateTime = this.clientBookingStore.dateTime();
       if (storedDateTime) this.initialWeekDate = storedDateTime;
     });
@@ -89,16 +92,17 @@ export class TimeSelectionComponent {
       this.clientBookingStore.setIsLoadingTimeslot(false);
       return;
     }
-
     const selectedDate = this.clientBookingStore.date();
-    const excludeBookingIds = [];
+    const excludeBookingIds: string[] = [];
     const employee = this.clientBookingStore.employee();
     if (!employee) {
       this.notification.showError('Error loading team member');
       return;
     }
     const backendBooking = this.clientBookingStore.backendBooking();
-    if (backendBooking) excludeBookingIds.push(backendBooking?.id);
+    if (backendBooking) {
+      excludeBookingIds.push(backendBooking?.id);
+    }
     if (this.selectedServicesId?.length) {
       let eIds: string[] =
         employee.id === '0'
@@ -113,8 +117,8 @@ export class TimeSelectionComponent {
           employee.id,
           eIds
         )
-        .subscribe(
-          (result: AvailableTimeslotsResponseObject[]) => {
+        .subscribe({
+          next: (result: AvailableTimeslotsResponseObject[]) => {
             this.allAvailableTimeSlots = result ?? [];
             const selectableTimeslots = [];
             for (const ats of this.allAvailableTimeSlots) {
@@ -129,10 +133,10 @@ export class TimeSelectionComponent {
             this.selectableTimeslots = [...selectableTimeslots];
             this.clientBookingStore.setIsLoadingTimeslot(false);
           },
-          (_) => {
+          error: (_) => {
             this.clientBookingStore.setIsLoadingTimeslot(false);
-          }
-        );
+          },
+        });
     } else {
       this.notification.show(
         'No services selected',

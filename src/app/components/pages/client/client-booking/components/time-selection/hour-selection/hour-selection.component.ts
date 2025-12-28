@@ -29,18 +29,18 @@ export class HourSelectionComponent {
   get availableTimeSlots() {
     return this._availableTimeSlots;
   }
-  @Input() bookingsOfEmploees: { [key: string]: number } = {};
+  @Input() bookingsOfEmployees: { [key: string]: number } = {};
 
   @Output() selectedTime: EventEmitter<BookingHour> = new EventEmitter();
   generateHours() {
     const selectableTimePerEmployee: { [key: string]: string } = {};
     for (const st of this.availableTimeSlots) {
       if (st.time in selectableTimePerEmployee) {
-        if (this.bookingsOfEmploees[st.employeeId]) {
+        if (this.bookingsOfEmployees[st.employeeId]) {
           const otherEmployeeId = selectableTimePerEmployee[st.time];
           if (
-            this.bookingsOfEmploees[st.employeeId] <
-            this.bookingsOfEmploees[otherEmployeeId]
+            this.bookingsOfEmployees[st.employeeId] <
+            this.bookingsOfEmployees[otherEmployeeId]
           )
             selectableTimePerEmployee[st.time] = st.employeeId;
         }

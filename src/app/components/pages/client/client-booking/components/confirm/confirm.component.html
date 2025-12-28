@@ -77,7 +77,7 @@
       }
       <div class="booking-details">
         <button mat-raised-button (click)="onGoHome()">
-          <mat-icon>home</mat-icon>Home
+          <mat-icon>storefront</mat-icon>Back to store
         </button>
         @if(!isCancelled){
         <button
@@ -100,7 +100,9 @@
       <div class="booking-not-found">
         <h3>Booking not found</h3>
         <div class="booking-details">
-          <button mat-raised-button (click)="onGoHome()">Home</button>
+          <button mat-raised-button (click)="onGoHome()">
+            <mat-icon>storefront</mat-icon>Back to store
+          </button>
         </div>
       </div>
     </ng-container>

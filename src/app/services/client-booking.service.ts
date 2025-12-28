@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { lastValueFrom, of } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 
 export interface AvailableTimeslotsResponseObject {
   employeeId: string;
@@ -19,7 +19,7 @@ export class ClientBookingService {
     excludeBookingIds: string[],
     employeeId: string,
     employeeIds: string[]
-  ) {
+  ): Observable<AvailableTimeslotsResponseObject[]> {
     return this.http.post<AvailableTimeslotsResponseObject[]>(
       'available-timeslots',
       {

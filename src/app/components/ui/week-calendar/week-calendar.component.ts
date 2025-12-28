@@ -8,7 +8,6 @@ import {
   Output,
 } from '@angular/core';
 import { AppModule } from '../../../app.module';
-import { ClientBookingStore } from '../../../services/client-booking.store';
 
 export interface BookingWeek {
   id: number;

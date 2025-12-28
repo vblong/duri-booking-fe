@@ -29,6 +29,8 @@ import { StudioSetting } from '../../../../models/studio-settings.model';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
+import { LoadingService } from '../../../../services/loading.service';
+import { AsyncPipe } from '@angular/common';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -46,6 +48,7 @@ export enum BOOKING_STATE {
     TimeSelectionComponent,
     FillDetailsComponent,
     TimeFormatPipePipe,
+    AsyncPipe,
   ],
   templateUrl: './client-booking.component.html',
   styleUrl: './client-booking.component.scss',
@@ -73,7 +76,8 @@ export enum BOOKING_STATE {
   ],
 })
 export class ClientBookingComponent implements OnInit {
-  studioId: string = '000000000000000000000000000000000000'; // Henna nagelstudio
+  studioId!: string;
+  studioSlug!: string;
   BOOKING_STATE = BOOKING_STATE;
 
   matDialog = inject(MatDialog);
@@ -86,6 +90,7 @@ export class ClientBookingComponent implements OnInit {
   clientBookingService = inject(ClientBookingService);
   bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
+  loadingService = inject(LoadingService);
 
   animatedPrice = false;
 
@@ -113,7 +118,9 @@ export class ClientBookingComponent implements OnInit {
 
   get unOperatedStudio() {
     return (
-      this.bookingTypeId === '' || this.clientBookingStore.employee()?.id === ''
+      !this.studio ||
+      this.bookingTypeId === '' ||
+      this.clientBookingStore.employee()?.id === ''
     );
   }
 
@@ -204,12 +211,45 @@ export class ClientBookingComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.route.data.subscribe((dataFromResolver) => {
+      let { studio } = dataFromResolver;
+      if (studio) {
+        this.studio = studio;
+        this.studioId = studio.id;
+      }
+
+      if (!studio) {
+        const studioFromStore = this.studioStore.getActive();
+        if (studioFromStore) {
+          this.studio = studioFromStore;
+          this.studioId = studioFromStore.id;
+        }
+      }
+
+      if (this.studio) {
+        this.init();
+      } else {
+        /**
+         * @deprecated Implement a landing page and remove this navigation
+         * Navigate to the landing page instead
+         */
+        this.router.navigate(['/place/henna-nagelstudio']);
+      }
+    });
+
+    /**
+     * @deprecated
+     * This is for legacy routes that matches booking/:id
+     * Used by rescheduling
+     **/
     if (this.route?.snapshot?.firstChild?.params?.['id']) {
       this.router.navigateByUrl(
         `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`
       );
     }
+  }
 
+  private async init() {
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
         if (
@@ -238,7 +278,7 @@ export class ClientBookingComponent implements OnInit {
     this.loadServableServices();
     this.loadBookingTypes();
     this.loadEmployees();
-    this.loadStudio();
+    // this.loadStudio();
   }
 
   async loadServableServices() {
@@ -270,10 +310,6 @@ export class ClientBookingComponent implements OnInit {
     );
     this.bookingTypeId =
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
-  }
-
-  private async loadStudio() {
-    this.studio = await this.studioService.getStudioById(this.studioId);
   }
 
   someServiceSelected() {

@@ -27,6 +27,7 @@ import { UserProfileComponent } from './components/pages/user-profile/user-profi
 import { UserInfoComponent } from './components/pages/user-profile/user-info/user-info.component';
 import { UserChangePasswordComponent } from './components/pages/user-profile/user-change-password/user-change-password.component';
 import { UsersManagementComponent } from './components/pages/settings/users-management/users-management.component';
+import { ClientBookingResolver } from './components/pages/client/client-booking/client-booking.resolver';
 
 export const routes: Routes = [
   {
@@ -142,16 +143,22 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'place/:studioSlug',
+    component: ClientBookingComponent,
+    resolve: { studio: ClientBookingResolver },
+  },
+  {
     path: 'booking',
     component: ClientBookingComponent,
     children: [
       {
         path: ':id',
         component: ClientBookingDetailsComponent,
-        // children: [
-        //   { path: '', pathMatch: 'full', redirectTo: 'details' },
-        //   { path: 'details', component: ClientBookingDetailsComponent },
-        // ],
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: 'details' },
+          { path: 'details', component: ClientBookingDetailsComponent },
+        ],
+        resolve: { studio: ClientBookingResolver },
       },
     ],
   },

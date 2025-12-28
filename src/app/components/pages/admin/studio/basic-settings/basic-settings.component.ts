@@ -42,10 +42,8 @@ export class BasicSettingsComponent implements OnInit {
 
   get bookingLink() {
     const suff = this.form.get('handle')?.value;
-    if (suff?.length)
-      return `https://duri-booking.com/studio/${
-        this.form.get('handle')?.value
-      }`;
+    if (suff.length)
+      return `https://duri-booking.com/place/${this.form.get('handle')?.value}`;
     return '';
   }
   searchCtrl = new FormControl('');
@@ -299,7 +297,8 @@ export class BasicSettingsComponent implements OnInit {
       const studio = await this.studioService.getByHandle(handle);
       if (!studio) return false;
       return studio.id !== this.studio.id;
-    } catch (_) {
+    } catch (err) {
+      console.error(err);
       return false;
     }
   }

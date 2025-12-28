@@ -35,4 +35,10 @@ export class VerticalNavigationComponent {
       return true;
     });
   }
+
+  public rightButtonClicked(event: any, item: NavigationItem) {
+    event.preventDefault();
+    event.stopPropagation();
+    item?.rightButton?.click();
+  }
 }

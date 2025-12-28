@@ -18,6 +18,10 @@ import { StudioStore } from '../../../services/studio.store';
 import { SystemStore } from '../../../services/system.store';
 import { BasePageComponent } from '../../ui/base-page/base-page.component';
 import { NavigationItem } from '../../../models/navigation-item.model';
+import { Studio } from '../../../models/studio.model';
+import { environment } from '../../../../environments/environment';
+import { Clipboard } from '@angular/cdk/clipboard';
+import { NotificationService } from '../../../services/notification.service';
 
 @Component({
   selector: 'app-admin',
@@ -33,68 +37,19 @@ export class AdminComponent implements OnInit, AfterViewInit {
   private readonly router = inject(Router);
   private readonly deviceService = inject(DeviceService);
   private readonly authService = inject(AuthService);
+  private readonly clipboard = inject(Clipboard);
+  private readonly notification = inject(NotificationService);
 
   studioEmployees$ = toObservable(this.studioEmployeeStore.employees);
-  navItems: NavigationItem[] = [
-    {
-      icon: 'storefront',
-      iconType: 'material',
-      label: 'Studio setting',
-      link: '/admin/studio',
-      active: false,
-      scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-    },
-    {
-      icon: 'event',
-      iconType: 'material',
-      label: 'Bookings',
-      link: '/admin/booking',
-      active: false,
-      scope: [
-        StudioEmployeeRole.manager,
-        StudioEmployeeRole.owner,
-        StudioEmployeeRole.employee,
-      ],
-    },
-    {
-      icon: 'nail',
-      iconType: 'custom',
-      label: 'Services',
-      link: '/admin/service-catalog',
-      active: false,
-      scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-    },
-    {
-      icon: 'groups',
-      iconType: 'material',
-      label: 'Team',
-      link: '/admin/employees',
-      active: false,
-      scope: [
-        StudioEmployeeRole.manager,
-        StudioEmployeeRole.owner,
-        StudioEmployeeRole.employee,
-      ],
-    },
-    {
-      icon: 'home',
-      iconType: 'material',
-      label: 'Client booking',
-      link: '/booking',
-      active: false,
-      scope: [
-        StudioEmployeeRole.manager,
-        StudioEmployeeRole.owner,
-        StudioEmployeeRole.employee,
-        StudioEmployeeRole.observer,
-      ],
-    },
-  ];
+  navItems: NavigationItem[] = [];
+  studio!: Studio;
 
   constructor() {
     effect(() => {
       const activeStudio = this.studioStore.getActive();
       if (!activeStudio) this.router.navigateByUrl('/admin/no-studio');
+      this.studio = activeStudio as Studio;
+      this.buildNavItems();
       this.loadEmployees();
     });
   }
@@ -126,5 +81,80 @@ export class AdminComponent implements OnInit, AfterViewInit {
     if (activeStudio) {
       await this.studioEmployeeService.getByStudioId(activeStudio.id);
     }
+  }
+
+  private buildNavItems() {
+    this.navItems = [
+      {
+        icon: 'storefront',
+        iconType: 'material',
+        label: 'Studio setting',
+        link: '/admin/studio',
+        active: false,
+        scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+      },
+      {
+        icon: 'event',
+        iconType: 'material',
+        label: 'Bookings',
+        link: '/admin/booking',
+        active: false,
+        scope: [
+          StudioEmployeeRole.manager,
+          StudioEmployeeRole.owner,
+          StudioEmployeeRole.employee,
+        ],
+      },
+      {
+        icon: 'nail',
+        iconType: 'custom',
+        label: 'Services',
+        link: '/admin/service-catalog',
+        active: false,
+        scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+      },
+      {
+        icon: 'groups',
+        iconType: 'material',
+        label: 'Team',
+        link: '/admin/employees',
+        active: false,
+        scope: [
+          StudioEmployeeRole.manager,
+          StudioEmployeeRole.owner,
+          StudioEmployeeRole.employee,
+        ],
+      },
+      {
+        icon: 'link',
+        iconType: 'material',
+        label: 'Booking link',
+        link: `/place/${this.studio.handle}`,
+        active: false,
+        scope: [
+          StudioEmployeeRole.manager,
+          StudioEmployeeRole.owner,
+          StudioEmployeeRole.employee,
+          StudioEmployeeRole.observer,
+        ],
+        rightButton: {
+          click: this.handleCopyLink.bind(this),
+          icon: 'content_copy',
+          tooltip: 'copy',
+        },
+      },
+    ];
+  }
+
+  private handleCopyLink() {
+    if (this.studio.handle?.length) {
+      const link = `${environment.url}place/${this.studio.handle}`;
+      this.clipboard.copy(link);
+      this.notification.show('Copied');
+    }
+  }
+
+  public onNavigate(item: NavigationItem) {
+    console.log("let's navigate to", item);
   }
 }

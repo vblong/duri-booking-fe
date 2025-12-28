@@ -7,4 +7,11 @@ export interface NavigationItem {
   link: string;
   active: boolean;
   scope?: StudioEmployeeRole[];
+  rightButton?: NavItemButton;
+}
+
+export interface NavItemButton {
+  icon: string;
+  tooltip: string;
+  click: () => void;
 }

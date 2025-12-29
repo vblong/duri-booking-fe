@@ -50,6 +50,9 @@
       >
         Back
       </button>
+      <button *ngIf="editBookingMode" mat-flat-button (click)="onBackToStore()">
+        <mat-icon>storefront</mat-icon>Store
+      </button>
     </div>
     <div id="right">
       @if(clientBookingStore.employee()?.id === '0') {

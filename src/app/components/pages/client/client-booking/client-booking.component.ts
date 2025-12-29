@@ -31,6 +31,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
 import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
 import { LoadingService } from '../../../../services/loading.service';
 import { AsyncPipe } from '@angular/common';
+import { environment } from '../../../../../environments/environment';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -501,5 +502,14 @@ export class ClientBookingComponent implements OnInit {
           `,
       },
     });
+  }
+
+  public onBackToStore() {
+    if (this.studio?.handle) {
+      const link = `/place/${this.studio?.handle}`;
+      this.router.navigateByUrl(link);
+    } else {
+      this.router.navigateByUrl(environment.url);
+    }
   }
 }

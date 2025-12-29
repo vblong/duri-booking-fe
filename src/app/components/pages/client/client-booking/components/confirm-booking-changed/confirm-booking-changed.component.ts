@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
+import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AppModule } from '../../../../../../app.module';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
 
@@ -10,7 +10,7 @@ import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pip
   templateUrl: './confirm-booking-changed.component.html',
   styleUrl: './confirm-booking-changed.component.scss',
 })
-export class ConfirmBookingChangedComponent implements OnInit {
+export class ConfirmBookingChangedComponent {
   SYMBOL = SYMBOL;
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef);
@@ -39,10 +39,6 @@ export class ConfirmBookingChangedComponent implements OnInit {
 
   get updatedEmployeeName() {
     return this.dialogData?.updatedEmployee ?? '';
-  }
-
-  public ngOnInit(): void {
-    console.log('the data', this.dialogData);
   }
 
   public onConfirm() {

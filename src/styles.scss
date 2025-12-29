@@ -93,6 +93,15 @@ h3 {
   width: 100%;
 }
 
+// mobile default
+.col {
+  grid-column: span 12;
+}
+@media (min-width: 768px) {
+  .col-md-6 {
+    grid-column: span 6;
+  }
+}
 .col-1 {
   grid-column: span 1;
 }

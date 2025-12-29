@@ -26,7 +26,7 @@
       <div class="cell-name">
         <button
           matTooltip="Account has no email"
-          *ngIf="!e?.email?.length"
+          *ngIf="!e?.email?.length && studioEmployeeStore.canManageBooking()"
           mat-icon-button
           (click)="onLinkEmail(e.id)"
         >

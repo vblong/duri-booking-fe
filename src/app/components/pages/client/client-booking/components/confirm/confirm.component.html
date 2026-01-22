@@ -3,8 +3,11 @@
     <ng-container *ngIf="booking">
       <div class="booking-details">
         <h2>
-          @if(isCancelled) { Booking has been cancelled } @else { Thank you!
-          Your booking is confirmed}
+          @if (isCancelled) {
+            Booking has been cancelled
+          } @else {
+            Thank you! Your booking is confirmed
+          }
         </h2>
       </div>
       <div class="booking-details">
@@ -14,12 +17,14 @@
         <h4>Email: {{ booking?.customerEmail }}</h4>
       </div>
       <div class="booking-details">
-        <h4>Time: {{ booking?.bookingTime | date : "dd.MM.yyyy HH:mm" }}</h4>
+        <h4>
+          Time: {{ booking?.bookingTime | date: "EEEE, dd.MM.yyyy HH:mm" }}
+        </h4>
       </div>
       <div class="booking-details">
         <h4>
           Duration:
-          {{ booking?.bookingDurationInMinutes | timeFormatPipe : true }}
+          {{ booking?.bookingDurationInMinutes | timeFormatPipe: true }}
         </h4>
       </div>
       <div class="booking-details">
@@ -35,65 +40,77 @@
         </h4>
       </div>
 
-      @if(selectedServiceCatalogs.length){
-      <div class="details-container">
-        <div class="booking-service-details">
-          <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
-            <div
-              class="service-catalog"
-              *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+      @if (selectedServiceCatalogs.length) {
+        <div class="details-container">
+          <div class="booking-service-details">
+            <ng-container
+              *ngFor="let serviceCatalog of selectedServiceCatalogs"
             >
-              <div class="service-catalog-icon">
-                <mat-icon [svgIcon]="'nail'"></mat-icon>
-              </div>
-              <div class="service-catalog-details">
-                <div class="service-detail-info">
-                  <h4>{{ serviceGroup.name }}</h4>
+              <div
+                class="service-catalog"
+                *ngFor="let serviceGroup of serviceCatalog.serviceGroups"
+              >
+                <div class="service-catalog-icon">
+                  <mat-icon [svgIcon]="'nail'"></mat-icon>
                 </div>
+                <div class="service-catalog-details">
+                  <div class="service-detail-info">
+                    <h4>{{ serviceGroup.name }}</h4>
+                  </div>
 
-                @for(service of serviceGroup.services; track $index) {
-                <div class="service-detail-info">
-                  <h5>
-                    {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}
-                    {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-                    {{ service.durationInMinutes | timeFormatPipe }}
-                  </h5>
+                  @for (service of serviceGroup.services; track $index) {
+                    <div class="service-detail-info">
+                      <h5>
+                        {{ service.name }} {{ SYMBOL.DOT }} {{ service.price }}
+                        {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
+                        {{ service.durationInMinutes | timeFormatPipe }}
+                      </h5>
+                    </div>
+                    @if (service.serviceExtras?.length) {
+                      @for (
+                        serviceExtra of service.serviceExtras;
+                        track $index
+                      ) {
+                        <div class="service-extra">
+                          <h5>
+                            {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+                            {{ serviceExtra.price }}{{ SYMBOL.EURO }}
+                            {{ SYMBOL.DOT }}
+                            {{
+                              serviceExtra.durationInMinutes
+                                | timeFormatPipe: true
+                            }}
+                          </h5>
+                        </div>
+                      }
+                    }
+                  }
                 </div>
-                @if(service.serviceExtras?.length) { @for(serviceExtra of
-                service.serviceExtras; track $index) {
-                <div class="service-extra">
-                  <h5>
-                    {{ serviceExtra.name }} {{ SYMBOL.DOT }}
-                    {{ serviceExtra.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-                    {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
-                  </h5>
-                </div>
-                } } }
               </div>
-            </div>
-          </ng-container>
+            </ng-container>
+          </div>
         </div>
-      </div>
       }
       <div class="booking-details">
         <button mat-raised-button (click)="onGoHome()">
           <mat-icon>storefront</mat-icon>Store
         </button>
-        @if(!isCancelled){
-        <button
-          [matTooltip]="editTooltip"
-          mat-flat-button
-          (click)="onEditBooking()"
-        >
-          <mat-icon>access_time</mat-icon>Reschedule
-        </button>
-        <button
-          [matTooltip]="cancelTooltip"
-          mat-stroked-button
-          (click)="onCancelBooking()"
-        >
-          <mat-icon>close</mat-icon>Cancel</button
-        >}
+        @if (!isCancelled) {
+          <button
+            [matTooltip]="editTooltip"
+            mat-flat-button
+            (click)="onEditBooking()"
+          >
+            <mat-icon>access_time</mat-icon>Reschedule
+          </button>
+          <button
+            [matTooltip]="cancelTooltip"
+            mat-stroked-button
+            (click)="onCancelBooking()"
+          >
+            <mat-icon>close</mat-icon>Cancel
+          </button>
+        }
       </div>
     </ng-container>
     <ng-container *ngIf="!booking">

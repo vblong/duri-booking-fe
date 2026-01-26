@@ -75,7 +75,7 @@ export class EmployeeListComponent implements OnInit {
 
   public canManageEmployee(
     employeeId: string,
-    allowManageSelf: boolean
+    allowManageSelf: boolean,
   ): boolean {
     const theEmployee = this.employees.find((e) => e.id === employeeId);
     if (!theEmployee) return false;
@@ -88,7 +88,7 @@ export class EmployeeListComponent implements OnInit {
     // Employee && observer can't manage other employee
     if (
       [StudioEmployeeRole.employee, StudioEmployeeRole.observer].includes(
-        currentRole
+        currentRole,
       )
     )
       return false;
@@ -147,7 +147,8 @@ export class EmployeeListComponent implements OnInit {
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
         title: 'Do you really want to remove this team member?',
-        description: 'All settings related to this member will be removed',
+        description:
+          "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
       },
     });
     const employeeInEdit = this.employees.find((e) => e.id === employeeId);
@@ -156,7 +157,7 @@ export class EmployeeListComponent implements OnInit {
         try {
           await this.studioEmployeeService.removeEmployee(
             employeeInEdit?.relationShip.studioId,
-            employeeInEdit?.relationShip.employeeId
+            employeeInEdit?.relationShip.employeeId,
           );
           this.notification.showDeleted();
           this.loadEmployees();

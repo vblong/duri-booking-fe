@@ -1,4 +1,10 @@
-<h1 mat-dialog-title>Edit role {{ role?.name }}</h1>
+<h1 mat-dialog-title>
+  @if (createMode) {
+    New role
+  } @else {
+    Edit role {{ role?.name }}
+  }
+</h1>
 <mat-dialog-content>
   <div class="container">
     <form [formGroup]="form" class="form-grid form" (ngSubmit)="onSave()">

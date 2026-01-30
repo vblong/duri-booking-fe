@@ -136,9 +136,16 @@ export const routes: Routes = [
       {
         path: 'role',
         loadComponent: () =>
-          import(
-            './components/pages/settings/role-management/role-management.component'
-          ).then((m) => m.RoleManagementComponent),
+          import('./components/pages/settings/role-management/role-management.component').then(
+            (m) => m.RoleManagementComponent,
+          ),
+      },
+      {
+        path: 'subscription',
+        loadComponent: () =>
+          import('./components/pages/settings/subscription-management/subscription-management.component').then(
+            (m) => m.SubscriptionManagementComponent,
+          ),
       },
     ],
   },
@@ -173,23 +180,23 @@ export const routes: Routes = [
   {
     path: 'reset-password',
     loadComponent: () =>
-      import(
-        './components/pages/auth/forget-password/forget-password.component'
-      ).then((m) => m.ForgetPasswordComponent),
+      import('./components/pages/auth/forget-password/forget-password.component').then(
+        (m) => m.ForgetPasswordComponent,
+      ),
   },
   {
     path: 'verify-email',
     loadComponent: () =>
-      import(
-        './components/pages/auth/verify-email/verify-email.component'
-      ).then((m) => m.VerifyEmailComponent),
+      import('./components/pages/auth/verify-email/verify-email.component').then(
+        (m) => m.VerifyEmailComponent,
+      ),
   },
   {
     path: 'invitation',
     loadComponent: () =>
-      import(
-        './components/pages/auth/studio-invitation/studio-invitation.component'
-      ).then((m) => m.StudioInvitationComponent),
+      import('./components/pages/auth/studio-invitation/studio-invitation.component').then(
+        (m) => m.StudioInvitationComponent,
+      ),
   },
   {
     path: 'confirm/:id',

@@ -26,8 +26,8 @@ export class AppComponent implements OnInit {
         .pipe(
           takeUntilDestroyed(),
           filter(
-            (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'
-          )
+            (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY',
+          ),
         )
         .subscribe(() => {
           document.location.reload();
@@ -41,7 +41,7 @@ export class AppComponent implements OnInit {
       if (!document.hidden) {
         const now = Date.now();
         this.lastReload = Number.parseInt(
-          localStorage.getItem('lastReload') ?? Date.now().toString()
+          localStorage.getItem('lastReload') ?? Date.now().toString(),
         );
         if (now - this.lastReload > Constants.RELOAD_INTERVAL_MINUTES) {
           localStorage.setItem('lastReload', now.toString());
@@ -55,8 +55,14 @@ export class AppComponent implements OnInit {
     this.iconRegistry.addSvgIcon(
       'nail',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '/assets/images/fingernail-svgrepo-com-rose.svg'
-      )
+        '/assets/images/fingernail-svgrepo-com-rose.svg',
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'subscription_plan',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '/assets/images/subscription_plan_icon.svg',
+      ),
     );
   }
 }

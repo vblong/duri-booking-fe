@@ -7,39 +7,42 @@
 </mat-form-field>
 
 <div class="form-grid form row-header">
-  @for(col of displayedColumns; track $index) {
-  <div class="form-group label" [class]="'col-' + col.span">
-    {{ col.columnLabel }}
-  </div>
+  @for (col of displayedColumns; track $index) {
+    <div class="form-group label" [class]="'col-' + col.span">
+      {{ col.columnLabel }}
+    </div>
   }
 </div>
 
 <div>
-  @for(e of users; track e.id) {
-  <div class="form-grid form row">
-    @for(col of displayedColumns; track $index) {
-
-    <div
-      class="form-group"
-      [class]="'col-' + col.span"
-      [class.action-cell]="col.property === 'actions'"
-    >
-      @switch (col.property) { @case('name') {
-      {{ e.name }}
-      } @case('email') {
-      {{ e.email }}
-      } @case('actions') {
-      <button
-        mat-icon-button
-        (click)="selectedUserId = e.id"
-        [matMenuTriggerFor]="menu"
-      >
-        <mat-icon>more_horiz</mat-icon>
-      </button>
-      } }
+  @for (e of users; track e.id) {
+    <div class="form-grid form row">
+      @for (col of displayedColumns; track $index) {
+        <div
+          class="form-group"
+          [class]="'col-' + col.span"
+          [class.action-cell]="col.property === 'actions'"
+        >
+          @switch (col.property) {
+            @case ("name") {
+              {{ e.name }}
+            }
+            @case ("email") {
+              {{ e.email }}
+            }
+            @case ("actions") {
+              <button
+                mat-icon-button
+                (click)="selectedUserId = e.id"
+                [matMenuTriggerFor]="menu"
+              >
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            }
+          }
+        </div>
+      }
     </div>
-    }
-  </div>
   }
 </div>
 
@@ -50,5 +53,9 @@
   </button>
   <button mat-menu-item (click)="onChangeRoles()">
     <mat-icon>admin_panel_settings</mat-icon>Set role
+  </button>
+  <button mat-menu-item (click)="onManagePlan()">
+    <mat-icon [svgIcon]="'subscription_plan'"></mat-icon>
+    Manage plan
   </button>
 </mat-menu>

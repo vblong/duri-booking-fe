@@ -57,7 +57,6 @@ export class EmployeeLinkEmailComponent implements OnInit {
   private async checkEmailExistance() {
     const emailControl = this.form.get('email');
     const email = this.form.get('email')?.value;
-    console.log(emailControl?.errors);
     if (email?.length) {
       this.emailExisted = await this.studioEmployeeService.emailExisted(email);
     } else {
@@ -69,7 +68,7 @@ export class EmployeeLinkEmailComponent implements OnInit {
     try {
       await this.studioEmployeeService.linkEmail(
         this.employee.relationShip.id,
-        this.form.get('email')?.value
+        this.form.get('email')?.value,
       );
       this.notification.showSaved();
       this.form.markAsPristine();

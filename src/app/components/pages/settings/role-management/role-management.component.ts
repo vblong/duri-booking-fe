@@ -1,13 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
-import { NotificationService } from '../../../../services/notification.service';
-import { RoleService } from '../../../../services/role.service';
 import { Role } from '../../../../models/role.model';
 import { TableColumn } from '../../../../models/tableColumn.model';
-import { MatDialog } from '@angular/material/dialog';
+import { NotificationService } from '../../../../services/notification.service';
+import { RoleService } from '../../../../services/role.service';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { RoleEditComponent } from './role-edit/role-edit.component';
-import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-role-management',

@@ -6,6 +6,7 @@ import { TableColumn } from '../../../../models/tableColumn.model';
 import { MatDialog } from '@angular/material/dialog';
 import { SetPasswordComponent } from './set-password/set-password.component';
 import { ChangeRolesComponent } from './change-roles/change-roles.component';
+import { ManagePlanComponent } from '../../users-management/manage-plan/manage-plan.component';
 
 @Component({
   selector: 'app-users-management',
@@ -39,7 +40,7 @@ export class UsersManagementComponent {
     this.users = await this.userService.getUsers(
       { name: this.name },
       this.pageSize,
-      this.pageIndex
+      this.pageIndex,
     );
     this.loading = false;
   }
@@ -53,6 +54,13 @@ export class UsersManagementComponent {
   public onChangeRoles() {
     this.dialog.open(ChangeRolesComponent, {
       data: this.selectedUser,
+    });
+  }
+
+  public onManagePlan() {
+    this.dialog.open(ManagePlanComponent, {
+      data: this.selectedUser,
+      width: '90%',
     });
   }
 }

@@ -44,5 +44,12 @@ export class SettingsComponent {
       link: '/settings/role',
       active: false,
     },
+    {
+      icon: 'subscription_plan',
+      iconType: 'custom',
+      label: 'Subscription',
+      link: '/settings/subscription',
+      active: false,
+    },
   ];
 }

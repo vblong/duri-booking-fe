@@ -22,6 +22,7 @@ export class HourSelectionComponent {
 
   hours: BookingHour[] = [];
   _availableTimeSlots: SelectableTimeslot[] = [];
+  @Input() hint: string | null = null;
   @Input() set availableTimeSlots(input: SelectableTimeslot[]) {
     this._availableTimeSlots = input;
     this.generateHours();
@@ -83,7 +84,7 @@ export class HourSelectionComponent {
         isSelected = !selectableTime.selected;
         selectableTime.selected = isSelected;
         this.clientBookingStore.updateDateTime(
-          isSelected ? timeOption.asDate : null
+          isSelected ? timeOption.asDate : null,
         );
       } else {
         selectableTime.selected = false;

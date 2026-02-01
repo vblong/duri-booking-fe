@@ -8,6 +8,7 @@
   ></app-week-calendar>
 
   <app-hour-selection
+    [hint]="maxBookableDateExceeded ? 'Bookings are not yet open' : null"
     [availableTimeSlots]="selectableTimeslots"
     [bookingsOfEmployees]="bookingsOfEmployees"
     (selectedTime)="onTimeSelected($event)"

@@ -37,5 +37,8 @@ export const StudioSettingsStore = signalStore(
         settings: state.settings.filter((e) => e.key !== key),
       }));
     },
-  }))
+    getSetting(key: string) {
+      return store.settings().find((e) => e.key === key);
+    },
+  })),
 );

@@ -23,6 +23,15 @@ export class GeneralBookingSettingsComponent implements OnInit {
   settings: StudioSetting[] = [];
   form!: FormGroup;
 
+  get maxBookableDate(): Date {
+    const date = new Date();
+    date.setDate(
+      date.getDate() +
+        Number.parseInt(this.form?.get('maxBookableDate')?.value ?? 90),
+    );
+    return date;
+  }
+
   public ngOnInit(): void {
     this.createForm();
     this.loadSettings();
@@ -40,6 +49,11 @@ export class GeneralBookingSettingsComponent implements OnInit {
     // Declare hard-coded settings here
     this.form = new FormGroup({
       allowAnyoneBooking: new FormControl(false, [Validators.required]),
+      maxBookableDate: new FormControl(90, [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(180),
+      ]),
     });
   }
 

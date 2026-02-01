@@ -1,13 +1,36 @@
 <div class="container">
   <h4>Client settings</h4>
   <form [formGroup]="form" class="form-grid form">
-    <div class="form-group col-12">
-      <mat-checkbox formControlName="allowAnyoneBooking">
-        Allow "Anyone" selection
-      </mat-checkbox>
-      <mat-hint class="tip">
-        Display "Anyone" option for client when booking services.
-      </mat-hint>
+    <!-- Anyone option -->
+    <div class="form-group col-12 setting">
+      <h5 class="title">Allow "Anyone" selection</h5>
+      <div class="setting-field">
+        <mat-checkbox formControlName="allowAnyoneBooking">Enable</mat-checkbox>
+        <mat-hint class="tip">
+          Display "Anyone" option for client when booking services.
+        </mat-hint>
+      </div>
+    </div>
+    <!-- Max bookable dates -->
+    <div class="form-group col-12 setting">
+      <h5 class="title">Maximum bookable date</h5>
+      <div class="setting-field">
+        <mat-form-field class="max-width" appearance="outline">
+          <mat-label>Value</mat-label>
+          <input
+            matInput
+            formControlName="maxBookableDate"
+            type="number"
+            [min]="1"
+            [max]="180"
+          />
+          <mat-hint>
+            Maximum days in the future that customers can book your services
+            (1-180 days). In this case:
+            {{ maxBookableDate | date: "dd.MM.yyyy" }}
+          </mat-hint>
+        </mat-form-field>
+      </div>
     </div>
   </form>
 </div>

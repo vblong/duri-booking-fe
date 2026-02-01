@@ -1,12 +1,17 @@
 <div class="time-container">
-  <h3 *ngIf="hours.length === 0">Ausgebucht</h3>
-  @if(hours.length) { @for(option of hours; track $index) {
-  <mat-checkbox
-    class="item"
-    [checked]="option.selected"
-    (click)="onTimeSelected(option)"
-    (keypress)="onTimeSelected(option)"
-    >{{ option.time }}</mat-checkbox
-  >
-  } }
+  <h3 *ngIf="hours.length === 0">No available slots</h3>
+  @if (hint?.length) {
+    <h4>{{ hint }}</h4>
+  }
+  @if (hours.length) {
+    @for (option of hours; track $index) {
+      <mat-checkbox
+        class="item"
+        [checked]="option.selected"
+        (click)="onTimeSelected(option)"
+        (keypress)="onTimeSelected(option)"
+        >{{ option.time }}</mat-checkbox
+      >
+    }
+  }
 </div>

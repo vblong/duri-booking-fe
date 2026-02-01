@@ -16,6 +16,7 @@ import {
   BookingHour,
   HourSelectionComponent,
 } from './hour-selection/hour-selection.component';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
 
 export interface SelectableTimeslot {
   time: string;
@@ -33,6 +34,7 @@ export class TimeSelectionComponent {
   clientBookingService = inject(ClientBookingService);
   studioEmployeeStore = inject(StudioEmployeeStore);
   studioStore = inject(StudioStore);
+  studioSettingStore = inject(StudioSettingsStore);
   notification = inject(NotificationService);
 
   employees: UserRelationship[] = [];
@@ -68,6 +70,18 @@ export class TimeSelectionComponent {
     });
   }
 
+  get maxBookableDateExceeded(): boolean {
+    // Check studio settings for maxBookableDate
+    const selectedDate = this.clientBookingStore.date();
+    const maxBookableDates: number = Number.parseInt(
+      this.studioSettingStore.getSetting('maxBookableDate')?.value ?? '90',
+    );
+    const farthestDate = new Date();
+    farthestDate.setDate(farthestDate.getDate() + maxBookableDates);
+    farthestDate.setHours(0, 0, 0, 0);
+    return selectedDate > farthestDate;
+  }
+
   get selectedServicesId(): string[] {
     const selectedServices = this.clientBookingStore.currentServiceCatalogs();
     const selectedServicesIds: Set<string> = new Set();
@@ -85,6 +99,13 @@ export class TimeSelectionComponent {
   }
 
   getAvailableTimeslots() {
+    if (this.maxBookableDateExceeded) {
+      this.allAvailableTimeSlots = [];
+      this.selectableTimeslots = [];
+      this.clientBookingStore.setIsLoadingTimeslot(false);
+      return;
+    }
+
     this.clientBookingStore.setIsLoadingTimeslot(true);
     if (this.invalidDate(this.clientBookingStore.date())) {
       this.allAvailableTimeSlots = [];
@@ -115,7 +136,7 @@ export class TimeSelectionComponent {
           selectedDate,
           excludeBookingIds,
           employee.id,
-          eIds
+          eIds,
         )
         .subscribe({
           next: (result: AvailableTimeslotsResponseObject[]) => {
@@ -142,7 +163,7 @@ export class TimeSelectionComponent {
         'No services selected',
         '',
         5000,
-        'vui-notification-error'
+        'vui-notification-error',
       );
       this.clientBookingStore.setIsLoadingTimeslot(false);
     }

@@ -59,7 +59,7 @@ export class SubscriptionPlanEditComponent implements OnInit {
   }
 
   private createFeatureForm() {
-    const savedFeatures = JSON.parse(this.plan?.features);
+    const savedFeatures = JSON.parse(this.plan?.features ?? '{}');
     this.featureForm = new FormGroup({
       maxLocation: new FormControl(savedFeatures?.maxLocation ?? 1),
       maxStudio: new FormControl(savedFeatures?.maxStudio ?? 1),

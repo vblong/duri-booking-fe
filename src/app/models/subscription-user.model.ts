@@ -1,3 +1,5 @@
+import { SubscriptionPlan } from './subscription-plan.model';
+
 export enum SubscriptionUserStatus {
   TRIALING = 'trialing',
   ACTIVE = 'active',
@@ -26,4 +28,5 @@ export interface SubscriptionUser {
   pendingPlanId: number;
   updatedAt: Date;
   createdAt: Date;
+  plan?: SubscriptionPlan;
 }

@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
+import { SubscriptionUser } from '../../../../../models/subscription-user.model';
 import { TableColumn } from '../../../../../models/tableColumn.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { NotificationService } from '../../../../../services/notification.service';
@@ -12,6 +13,7 @@ import {
 } from '../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioStore } from '../../../../../services/studio.store';
+import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { EmployeeAddComponent } from '../employee-add/employee-add.component';
 import { EmployeeEditServicesComponent } from '../employee-edit-services/employee-edit-services.component';
@@ -31,12 +33,14 @@ export class EmployeeListComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
   protected readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly subscriptionUserService = inject(SubscriptionUserService);
   private readonly authService = inject(AuthService);
 
   loggedInId: string = '';
   studio!: Studio;
   selectedEmployeeId = '';
   employees: UserRelationship[] = [];
+  currentPlan!: SubscriptionUser;
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Name', span: 4 },
@@ -60,17 +64,33 @@ export class EmployeeListComponent implements OnInit {
     );
   }
 
+  get maxEmployees() {
+    const features = JSON.parse(this.currentPlan?.plan?.features ?? '{}');
+    return features?.maxEmployees ?? 0;
+  }
+
+  get maxEmployeeExceeded() {
+    return this.employees.length >= this.maxEmployees;
+  }
+
   public ngOnInit(): void {
     this.authService.user$.subscribe((u) => {
       if (u) this.loggedInId = u.id;
     });
     this.loadEmployees();
+    this.loadPlan();
   }
 
   private async loadEmployees() {
     const studio = this.studioStore.getActive();
     if (!studio) return;
+    this.studio = studio;
     this.employees = await this.studioEmployeeService.getByStudioId(studio.id);
+  }
+
+  private async loadPlan() {
+    const allPlans = await this.subscriptionUserService.getMyPlans();
+    if (allPlans.length) this.currentPlan = allPlans[0];
   }
 
   public canManageEmployee(

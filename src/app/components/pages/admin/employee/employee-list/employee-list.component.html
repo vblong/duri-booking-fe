@@ -1,54 +1,70 @@
 <div *ngIf="studioEmployeeStore.canManageBooking()" class="heading">
-  <button mat-stroked-button (click)="onAdd()">
+  <button mat-stroked-button (click)="onAdd()" [disabled]="maxEmployeeExceeded">
     <mat-icon>people</mat-icon>New member
   </button>
+  @if (maxEmployeeExceeded) {
+    <p class="max-employees-tip">
+      Maxmimum members exceeded ({{ employees.length }}/{{
+        this.maxEmployees
+      }}). Upgrade your plan to have more.
+    </p>
+  }
 </div>
 
 <div class="form-grid form row-header">
-  @for(col of displayedColumns; track $index) {
-  <div class="form-group label" [class]="'col-' + col.span">
-    {{ col.columnLabel }}
-  </div>
+  @for (col of displayedColumns; track $index) {
+    <div class="form-group label" [class]="'col-' + col.span">
+      {{ col.columnLabel }}
+    </div>
   }
 </div>
 
 <div>
-  @for(e of employees; track e.id) {
-  <div class="form-grid form row">
-    @for(col of displayedColumns; track $index) {
-
-    <div
-      class="form-group"
-      [class]="'col-' + col.span"
-      [class.action-cell]="col.property === 'actions'"
-    >
-      @switch (col.property) { @case('name') {
-      <div class="cell-name">
-        <button
-          matTooltip="Account has no email"
-          *ngIf="!e?.email?.length && studioEmployeeStore.canManageBooking()"
-          mat-icon-button
-          (click)="onLinkEmail(e.id)"
+  @for (e of employees; track e.id) {
+    <div class="form-grid form row">
+      @for (col of displayedColumns; track $index) {
+        <div
+          class="form-group"
+          [class]="'col-' + col.span"
+          [class.action-cell]="col.property === 'actions'"
         >
-          <mat-icon> email </mat-icon>
-        </button>
-        <p>{{ e.name }}</p>
-      </div>
-      } @case('alias') {
-      {{ e.relationShip.alias }}
-      } @case('role') { {{ e.relationShip.role }}} @case('actions') {
-      <ng-container *ngIf="canManageEmployee(e.id, true)">
-        <button
-          mat-icon-button
-          (click)="selectedEmployeeId = e.id"
-          [matMenuTriggerFor]="menu"
-        >
-          <mat-icon>more_horiz</mat-icon>
-        </button> </ng-container
-      >} }
+          @switch (col.property) {
+            @case ("name") {
+              <div class="cell-name">
+                <button
+                  matTooltip="Account has no email"
+                  *ngIf="
+                    !e?.email?.length && studioEmployeeStore.canManageBooking()
+                  "
+                  mat-icon-button
+                  (click)="onLinkEmail(e.id)"
+                >
+                  <mat-icon> email </mat-icon>
+                </button>
+                <p>{{ e.name }}</p>
+              </div>
+            }
+            @case ("alias") {
+              {{ e.relationShip.alias }}
+            }
+            @case ("role") {
+              {{ e.relationShip.role }}
+            }
+            @case ("actions") {
+              <ng-container *ngIf="canManageEmployee(e.id, true)">
+                <button
+                  mat-icon-button
+                  (click)="selectedEmployeeId = e.id"
+                  [matMenuTriggerFor]="menu"
+                >
+                  <mat-icon>more_horiz</mat-icon>
+                </button>
+              </ng-container>
+            }
+          }
+        </div>
+      }
     </div>
-    }
-  </div>
   }
 </div>
 
@@ -56,24 +72,24 @@
   <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>manage_accounts</mat-icon>Details
   </button>
-  @if(canManageEmployee(selectedEmployeeId, true)){
-  <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
-    <mat-icon>access_time</mat-icon>Working times
-  </button>
-  <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
-    <mat-icon>work_history</mat-icon>Services
-  </button>
-  <button
-    mat-menu-item
-    *ngIf="isSelectedEmployeeNoEmail"
-    (click)="onLinkEmail(selectedEmployeeId)"
-  >
-    <mat-icon>email</mat-icon>Link email
-  </button>
-  } @if(canManageEmployee(selectedEmployeeId, false)){
-
-  <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
-    <mat-icon>delete</mat-icon>Remove
-  </button>
+  @if (canManageEmployee(selectedEmployeeId, true)) {
+    <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
+      <mat-icon>access_time</mat-icon>Working times
+    </button>
+    <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
+      <mat-icon>work_history</mat-icon>Services
+    </button>
+    <button
+      mat-menu-item
+      *ngIf="isSelectedEmployeeNoEmail"
+      (click)="onLinkEmail(selectedEmployeeId)"
+    >
+      <mat-icon>email</mat-icon>Link email
+    </button>
+  }
+  @if (canManageEmployee(selectedEmployeeId, false)) {
+    <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
+      <mat-icon>delete</mat-icon>Remove
+    </button>
   }
 </mat-menu>

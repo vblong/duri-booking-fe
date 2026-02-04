@@ -15,8 +15,8 @@ export class StudioService {
       this.http.get<Studio[]>('studio-all').pipe(
         tap((studios: Studio[]) => {
           this.studioStore.setStudios(studios);
-        })
-      )
+        }),
+      ),
     );
   }
 
@@ -27,7 +27,7 @@ export class StudioService {
           this.studioStore.setStudios(studios);
           this.studioStore.updateActive(studios[0].id);
         }
-      })
+      }),
     );
   }
 
@@ -41,8 +41,8 @@ export class StudioService {
         tap((studio: Studio) => {
           this.studioStore.addStudio(studio);
           this.studioStore.setActive(studio.id);
-        })
-      )
+        }),
+      ),
     );
   }
 
@@ -56,7 +56,7 @@ export class StudioService {
 
   getEmployees(studio: Studio) {
     return firstValueFrom(
-      this.http.get<User[]>(`studio-employee/${studio.id}`)
+      this.http.get<User[]>(`studio-employee/${studio.id}`),
     );
   }
 }

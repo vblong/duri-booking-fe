@@ -15,7 +15,9 @@ export class NoStudioComponent {
 
   constructor() {
     effect(() => {
-      if (this.studioStore.getActive()) this.router.navigateByUrl('/admin');
+      if (this.studioStore.getActive()) {
+        this.router.navigateByUrl('/admin');
+      }
     });
   }
 }

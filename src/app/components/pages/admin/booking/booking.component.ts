@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, effect, inject, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
 import { BOOKING_STATUS } from '../../../../enum/booking-status.enum';
@@ -9,6 +9,8 @@ import { StudioEmployeeStore } from '../../../../services/studio-employee.store'
 import { BookingAddComponent } from './booking-add/booking-add.component';
 import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 import { BookingEditComponent } from './booking-edit/booking-edit.component';
+import { Router } from '@angular/router';
+import { StudioStore } from '../../../../services/studio.store';
 
 @Component({
   selector: 'app-booking',

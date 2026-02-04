@@ -22,10 +22,11 @@ import { Studio } from '../../../models/studio.model';
 import { environment } from '../../../../environments/environment';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { NotificationService } from '../../../services/notification.service';
+import { NoStudioComponent } from './no-studio/no-studio.component';
 
 @Component({
   selector: 'app-admin',
-  imports: [AppModule, BasePageComponent],
+  imports: [AppModule, BasePageComponent, NoStudioComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss',
 })
@@ -47,10 +48,13 @@ export class AdminComponent implements OnInit, AfterViewInit {
   constructor() {
     effect(() => {
       const activeStudio = this.studioStore.getActive();
-      if (!activeStudio) this.router.navigateByUrl('/admin/no-studio');
-      this.studio = activeStudio as Studio;
+      if (activeStudio) {
+        this.studio = activeStudio;
+        this.loadEmployees();
+      } else {
+        this.router.navigateByUrl('/admin/no-studio');
+      }
       this.buildNavItems();
-      this.loadEmployees();
     });
   }
 
@@ -59,14 +63,14 @@ export class AdminComponent implements OnInit, AfterViewInit {
       ([studioEmployees, user]) => {
         if (studioEmployees.length && user) {
           const currentRelationship = studioEmployees.find(
-            (e) => e.id === user.id
+            (e) => e.id === user.id,
           );
           const role = currentRelationship?.relationShip.role;
           this.studioEmployeeStore.setCurrentRole(
-            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole]
+            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
           );
         }
-      }
+      },
     );
   }
 
@@ -84,66 +88,81 @@ export class AdminComponent implements OnInit, AfterViewInit {
   }
 
   private buildNavItems() {
-    this.navItems = [
-      {
-        icon: 'storefront',
-        iconType: 'material',
-        label: 'Studio setting',
-        link: '/admin/studio',
-        active: false,
-        scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-      },
-      {
-        icon: 'event',
-        iconType: 'material',
-        label: 'Bookings',
-        link: '/admin/booking',
-        active: false,
-        scope: [
-          StudioEmployeeRole.manager,
-          StudioEmployeeRole.owner,
-          StudioEmployeeRole.employee,
-        ],
-      },
-      {
-        icon: 'nail',
-        iconType: 'custom',
-        label: 'Services',
-        link: '/admin/service-catalog',
-        active: false,
-        scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-      },
-      {
-        icon: 'groups',
-        iconType: 'material',
-        label: 'Team',
-        link: '/admin/employees',
-        active: false,
-        scope: [
-          StudioEmployeeRole.manager,
-          StudioEmployeeRole.owner,
-          StudioEmployeeRole.employee,
-        ],
-      },
-      {
-        icon: 'link',
-        iconType: 'material',
-        label: 'Booking link',
-        link: `/place/${this.studio.handle}`,
-        active: false,
-        scope: [
-          StudioEmployeeRole.manager,
-          StudioEmployeeRole.owner,
-          StudioEmployeeRole.employee,
-          StudioEmployeeRole.observer,
-        ],
-        rightButton: {
-          click: this.handleCopyLink.bind(this),
-          icon: 'content_copy',
-          tooltip: 'copy',
+    if (this.studio)
+      this.navItems = [
+        {
+          icon: 'storefront',
+          iconType: 'material',
+          label: 'Studio setting',
+          link: '/admin/studio',
+          active: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
         },
-      },
-    ];
+        {
+          icon: 'event',
+          iconType: 'material',
+          label: 'Bookings',
+          link: '/admin/booking',
+          active: false,
+          scope: [
+            StudioEmployeeRole.manager,
+            StudioEmployeeRole.owner,
+            StudioEmployeeRole.employee,
+          ],
+        },
+        {
+          icon: 'nail',
+          iconType: 'custom',
+          label: 'Services',
+          link: '/admin/service-catalog',
+          active: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+        },
+        {
+          icon: 'groups',
+          iconType: 'material',
+          label: 'Team',
+          link: '/admin/employees',
+          active: false,
+          scope: [
+            StudioEmployeeRole.manager,
+            StudioEmployeeRole.owner,
+            StudioEmployeeRole.employee,
+          ],
+        },
+        {
+          icon: 'link',
+          iconType: 'material',
+          label: 'Booking link',
+          link: `/place/${this.studio.handle}`,
+          active: false,
+          scope: [
+            StudioEmployeeRole.manager,
+            StudioEmployeeRole.owner,
+            StudioEmployeeRole.employee,
+            StudioEmployeeRole.observer,
+          ],
+          rightButton: {
+            click: this.handleCopyLink.bind(this),
+            icon: 'content_copy',
+            tooltip: 'copy',
+          },
+        },
+      ];
+    else {
+      // @ TODO this is just to trigger the left nav bar to display when there is no studio is assigned to the user
+      // in this case, the no-studio should show and a dropdown on the left should show the dropdown without any studio and a button "New studio"
+      this.navItems = [
+        {
+          icon: 'storefront',
+          iconType: 'material',
+          label: 'Studio setting',
+          link: '/admin/studio',
+          active: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+        },
+      ];
+    }
   }
 
   private handleCopyLink() {
@@ -152,9 +171,5 @@ export class AdminComponent implements OnInit, AfterViewInit {
       this.clipboard.copy(link);
       this.notification.show('Copied');
     }
-  }
-
-  public onNavigate(item: NavigationItem) {
-    console.log("let's navigate to", item);
   }
 }

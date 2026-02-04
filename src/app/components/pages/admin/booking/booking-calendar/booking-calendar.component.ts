@@ -176,8 +176,9 @@ export class BookingCalendarComponent
   }
 
   private async loadBookingTypes() {
+    if (!this.activeStudio) return false;
     this.allBookingTypes = await this.bookingTypeService.getByStudioId(
-      this.activeStudio.id
+      this.activeStudio.id,
     );
     return true;
   }
@@ -194,7 +195,7 @@ export class BookingCalendarComponent
     this.bookings = await this.bookingService.getBookingByDateStr(
       this.currentWeek.start.split(' ')[0],
       this.currentWeek.end.split(' ')[0],
-      this.employeeId
+      this.employeeId,
     );
     const events = this.calendarBookingEvents();
     this.addEvents(events);
@@ -272,7 +273,7 @@ export class BookingCalendarComponent
         end = formatDate(endDate, 'yyyy-MM-dd HH:mm');
       }
       const bookingType = this.allBookingTypes.find(
-        (e) => e.id === booking?.bookingTypeId
+        (e) => e.id === booking?.bookingTypeId,
       );
       const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
       const serviceNames: any[] = [];

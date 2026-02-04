@@ -8,6 +8,7 @@ import { BasicSettingsComponent } from './basic-settings/basic-settings.componen
 import { BookingSettingsComponent } from './booking-settings/booking-settings.component';
 import { ThemeSettingsComponent } from './theme-settings/theme-settings.component';
 import { ManagerPaymentSettingsComponent } from './manager-payment-settings/manager-payment-settings.component';
+import { StudioStore } from '../../../../services/studio.store';
 
 @Component({
   selector: 'app-studio',
@@ -24,6 +25,7 @@ import { ManagerPaymentSettingsComponent } from './manager-payment-settings/mana
 })
 export class StudioComponent implements OnInit {
   studioService = inject(StudioService);
+  studioStore = inject(StudioStore);
   notification = inject(NotificationService);
 
   studio!: Studio;
@@ -33,6 +35,11 @@ export class StudioComponent implements OnInit {
   }
 
   private async loadStudio(): Promise<void> {
-    this.studio = await firstValueFrom(this.studioService.getFirstStudio());
+    const studio = this.studioStore.getActive();
+    if (!studio) {
+      this.notification.showError('Error when extracting studio');
+      return;
+    }
+    this.studio = studio;
   }
 }

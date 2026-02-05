@@ -28,6 +28,7 @@ import { UserInfoComponent } from './components/pages/user-profile/user-info/use
 import { UserChangePasswordComponent } from './components/pages/user-profile/user-change-password/user-change-password.component';
 import { UsersManagementComponent } from './components/pages/settings/users-management/users-management.component';
 import { ClientBookingResolver } from './components/pages/client/client-booking/client-booking.resolver';
+import { NewStoreComponent } from './components/pages/admin/new-store/new-store.component';
 
 export const routes: Routes = [
   {
@@ -74,6 +75,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
+    path: 'new-store',
+    loadComponent: () =>
+      import('./components/pages/admin/new-store/new-store.component').then(
+        (m) => m.NewStoreComponent,
+      ),
+  },
+  {
     path: 'user-profile',
     component: UserProfileComponent,
     canActivate: [AuthGuard],
@@ -90,6 +98,13 @@ export const routes: Routes = [
       {
         path: 'change-password',
         component: UserChangePasswordComponent,
+      },
+      {
+        path: 'subscription',
+        loadComponent: () =>
+          import('./components/pages/user-profile/user-subscription/user-subscription.component').then(
+            (m) => m.UserSubscriptionComponent,
+          ),
       },
     ],
   },

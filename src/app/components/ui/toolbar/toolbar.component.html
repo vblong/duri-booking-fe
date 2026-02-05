@@ -8,11 +8,13 @@
         }
       </mat-select>
     </mat-form-field>
-    <button mat-flat-button><mat-icon>storefront</mat-icon>New studio</button>
+    <button mat-flat-button (click)="onNewStudio()">
+      <mat-icon>storefront</mat-icon>New store
+    </button>
   </div>
   @if (!studio) {
     <div class="no-studio-wrapper">
-      <h5>Choose a studio or create a new one</h5>
+      <h5>Choose a store or create a new one</h5>
     </div>
   }
 }

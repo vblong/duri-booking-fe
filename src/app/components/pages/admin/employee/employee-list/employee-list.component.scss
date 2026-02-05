@@ -5,6 +5,11 @@
   gap: 5px;
 }
 
-.max-employees-tip {
-  font-size: small;
+.heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  .max-employees-tip {
+    font-size: small;
+  }
 }

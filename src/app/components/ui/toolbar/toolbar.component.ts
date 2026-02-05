@@ -56,5 +56,7 @@ export class ToolbarComponent implements OnInit {
     return c1 && c2 ? c1.id === c2.id : c1 === c2;
   }
 
-  onNewStudio() {}
+  onNewStudio() {
+    this.router.navigate(['/new-store']);
+  }
 }

@@ -1,3 +1,5 @@
+import { StudioEmployee } from './studio-employee.model';
+
 export interface Studio {
   id: string;
   name: string;
@@ -28,4 +30,5 @@ export interface Studio {
   createdBy: string;
   timezone: string;
   handle: string;
+  relationship?: StudioEmployee;
 }

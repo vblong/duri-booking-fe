@@ -6,7 +6,14 @@
     <p class="max-employees-tip">
       Maxmimum members exceeded ({{ employees.length }}/{{
         this.maxEmployees
-      }}). Upgrade your plan to have more.
+      }}). <a routerLink="/user-profile/subscription">Upgrade your plan</a> to
+      have more.
+    </p>
+  } @else {
+    <p class="max-employees-tip">
+      Current number of members / maximum members: ({{ employees.length }}/{{
+        this.maxEmployees
+      }}).
     </p>
   }
 </div>

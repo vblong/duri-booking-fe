@@ -50,6 +50,10 @@ export class StudioService {
     return firstValueFrom(this.http.get<Studio>(`studio/${handle}`));
   }
 
+  create(input: Partial<Studio>): Promise<Studio> {
+    return lastValueFrom(this.http.post<Studio>(`studio`, input));
+  }
+
   update(studio: Studio) {
     return this.http.put<Studio>(`studio/${studio.id}`, { ...studio });
   }

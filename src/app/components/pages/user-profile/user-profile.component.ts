@@ -29,6 +29,13 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       link: '/user-profile/change-password',
     },
+    {
+      icon: 'subscription_plan',
+      iconType: 'custom',
+      label: 'Subscription',
+      active: false,
+      link: '/user-profile/subscription',
+    },
   ];
 
   public ngAfterViewInit(): void {

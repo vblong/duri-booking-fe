@@ -151,7 +151,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
       ];
     else {
       // @ TODO this is just to trigger the left nav bar to display when there is no studio is assigned to the user
-      // in this case, the no-studio should show and a dropdown on the left should show the dropdown without any studio and a button "New studio"
+      // in this case, the no-studio should show and a dropdown on the left should show the dropdown without any studio and a button "New store"
       this.navItems = [
         {
           icon: 'storefront',

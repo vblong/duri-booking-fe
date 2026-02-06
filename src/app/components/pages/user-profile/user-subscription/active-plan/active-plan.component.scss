@@ -1,0 +1,30 @@
+.price-renew {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+h4 {
+  margin: 10px 0px;
+  &#title {
+  }
+
+  &#period-end {
+    color: #83ff73;
+    background-color: #01641f;
+    padding: 5px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  button {
+    &#cancel {
+      color: #ff0000;
+    }
+  }
+}

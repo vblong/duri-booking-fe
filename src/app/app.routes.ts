@@ -105,6 +105,23 @@ export const routes: Routes = [
           import('./components/pages/user-profile/user-subscription/user-subscription.component').then(
             (m) => m.UserSubscriptionComponent,
           ),
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: 'active-plan' },
+          {
+            path: 'active-plan',
+            loadComponent: () =>
+              import('./components/pages/user-profile/user-subscription/active-plan/active-plan.component').then(
+                (m) => m.ActivePlanComponent,
+              ),
+          },
+          {
+            path: 'choose-a-plan',
+            loadComponent: () =>
+              import('./components/pages/user-profile/user-subscription/change-plan/change-plan.component').then(
+                (m) => m.ChangePlanComponent,
+              ),
+          },
+        ],
       },
     ],
   },

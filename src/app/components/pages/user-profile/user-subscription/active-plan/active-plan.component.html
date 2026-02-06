@@ -1,0 +1,27 @@
+@if (noPlan) {
+  <p>You don't have an active plan</p>
+}
+@if (plan) {
+  <mat-card>
+    <h3>Your active plan: {{ currentPlan?.name }}</h3>
+    <div class="price-renew">
+      <p>
+        {{ currentPlan?.price ?? 0 }}{{ SYMBOL.EURO }} /
+        {{ currentPlan?.interval }}
+      </p>
+      <h4 id="period-end">
+        Renew at {{ plan.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm" }}
+      </h4>
+    </div>
+    <div class="actions">
+      <button mat-button id="cancel">Cancel plan</button>
+      <button
+        mat-stroked-button
+        id="change"
+        (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])"
+      >
+        <mat-icon>sync</mat-icon>Choose a plan
+      </button>
+    </div>
+  </mat-card>
+}

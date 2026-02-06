@@ -32,7 +32,7 @@ export class UserProfileComponent implements AfterViewInit {
     {
       icon: 'subscription_plan',
       iconType: 'custom',
-      label: 'Subscription',
+      label: 'Billing',
       active: false,
       link: '/user-profile/subscription',
     },

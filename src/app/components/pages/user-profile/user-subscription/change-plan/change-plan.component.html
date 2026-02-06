@@ -1,0 +1,44 @@
+<button mat-stroked-button (click)="location.back()">
+  <mat-icon>arrow_back</mat-icon>Back
+</button>
+<div class="container">
+  <h1>Choose a plan</h1>
+  Scale your store — leave the management to to us.
+  <div class="plan-container">
+    @for (plan of availablePlans; track plan.id) {
+      <div class="plan">
+        <div class="heading">
+          <p class="name">{{ plan.name }}</p>
+          <p class="interval">
+            {{ plan.price }}{{ SYMBOL.EURO }} / {{ plan.interval }}
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature">
+            <p class="feature-name">Maximum location per store</p>
+            <p class="feature-value">
+              {{ getFeature(plan.id, "maxLocation") }}
+            </p>
+          </div>
+
+          <div class="feature">
+            <p class="feature-name">Maximum stores</p>
+            <p class="feature-value">{{ getFeature(plan.id, "maxStudio") }}</p>
+          </div>
+
+          <div class="feature">
+            <p class="feature-name">Maximum employees per store</p>
+            <p class="feature-value">
+              {{ getFeature(plan.id, "maxEmployees") }}
+            </p>
+          </div>
+        </div>
+
+        <button mat-flat-button>
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>Select
+        </button>
+      </div>
+    }
+  </div>
+</div>

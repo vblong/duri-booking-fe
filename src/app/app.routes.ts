@@ -121,6 +121,13 @@ export const routes: Routes = [
                 (m) => m.ChangePlanComponent,
               ),
           },
+          {
+            path: 'checkout-plan',
+            loadComponent: () =>
+              import('./components/pages/user-profile/user-subscription/subscribe-plan/subscribe-plan.component').then(
+                (m) => m.SubscribePlanComponent,
+              ),
+          },
         ],
       },
     ],

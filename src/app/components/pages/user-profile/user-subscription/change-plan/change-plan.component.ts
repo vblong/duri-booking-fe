@@ -5,6 +5,8 @@ import { SubscriptionPlanService } from '../../../../../services/subscription-pl
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
+import { BillingService } from '../../../../../services/billing.service';
+import { NotificationService } from '../../../../../services/notification.service';
 
 @Component({
   selector: 'app-change-plan',
@@ -15,8 +17,10 @@ import { SYMBOL } from '../../../../../enum/symbol.enum';
 export class ChangePlanComponent implements OnInit {
   SYMBOL = SYMBOL;
   private readonly subscriptionPlanService = inject(SubscriptionPlanService);
+  private readonly billingService = inject(BillingService);
   protected readonly router = inject(Router);
   protected readonly location = inject(Location);
+  private readonly notification = inject(NotificationService);
 
   availablePlans: SubscriptionPlan[] = [];
 
@@ -33,5 +37,19 @@ export class ChangePlanComponent implements OnInit {
     const plan = this.availablePlans.find((e) => e.id === planId);
     const features = JSON.parse(plan?.features ?? '{}');
     return features[key];
+  }
+
+  public async onCheckout(planid: number) {
+    try {
+      const plan = this.availablePlans.find((e) => e.id === planid);
+      if (!plan) {
+        this.notification.showError('Error extracting plan');
+        return;
+      }
+      const response = await this.billingService.checkout(`${plan.code}`);
+      window.location.href = response.url;
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 }

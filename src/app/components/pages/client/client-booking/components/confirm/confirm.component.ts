@@ -41,7 +41,7 @@ export class ConfirmComponent implements OnInit {
   editTooltip = '';
 
   get teamMemberName() {
-    const result = this.booking?.employee?.relationship?.alias;
+    const result = this.booking?.employee?.relationship?.alias ?? '';
     if (result.length) return result;
     return this.booking?.employee?.name;
   }
@@ -67,7 +67,7 @@ export class ConfirmComponent implements OnInit {
   async loadBooking() {
     try {
       const result: any[] = await this.clientBookingService.getBookingById(
-        this.bookingId
+        this.bookingId,
       );
       if (!result.length) return;
       this.booking = result[0];
@@ -77,7 +77,7 @@ export class ConfirmComponent implements OnInit {
         this.studioStore.setActive(studio.id);
       }
       this.clientBookingStore.updateCurrentServiceCatalogs(
-        this.booking.serviceCatalogs
+        this.booking.serviceCatalogs,
       );
       this.clientBookingStore.selectEmployee(this.booking.employee);
       this.clientBookingStore.updateBackendBooking(this.booking);

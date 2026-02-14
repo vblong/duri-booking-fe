@@ -14,23 +14,34 @@ export class BookingService {
     });
   }
 
-  getBookingByDates(from: Date, to: Date, employeeId: string) {
+  getBookingByDates(
+    from: Date,
+    to: Date,
+    employeeId: string,
+    studioId: string,
+  ) {
     return lastValueFrom(
       this.http
         .post<any>('getBookingByDates', {
           from: this.formatDate(from),
           to: this.formatDate(to),
-          employeeId: employeeId,
+          employeeId,
+          studioId,
         })
-        .pipe(map((result) => result.bookings))
+        .pipe(map((result) => result.bookings)),
     );
   }
 
-  getBookingByDateStr(from: string, to: string, employeeId: string) {
+  getBookingByDateStr(
+    from: string,
+    to: string,
+    employeeId: string,
+    studioId: string,
+  ) {
     return lastValueFrom(
       this.http
-        .post<any>('getBookingByDates', { from, to, employeeId })
-        .pipe(map((result) => result.bookings))
+        .post<any>('getBookingByDates', { from, to, employeeId, studioId })
+        .pipe(map((result) => result.bookings)),
     );
   }
 

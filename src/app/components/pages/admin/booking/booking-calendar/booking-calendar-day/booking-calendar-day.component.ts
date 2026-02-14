@@ -137,7 +137,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
           }
         }
         this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
-          (e) => !markRemove.has(e)
+          (e) => !markRemove.has(e),
         );
         if (markRemove.size) this.loadBookings();
       }
@@ -185,15 +185,22 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     let nextdate = new Date(this.selectedDate);
     nextdate.setDate(nextdate.getDate() + 1);
 
+    const studio = this.studio;
+    if (!studio) {
+      this.notification.showError("Can't extract studio");
+      return;
+    }
+
     await Promise.all(
       this.selectedEmployeeIds.map(async (eId: string) => {
         this.bookings[eId] = await this.bookingService.getBookingByDateStr(
           this.dateToString(this.selectedDate),
           this.dateToString(this.selectedDate),
-          eId
+          eId,
+          studio.id,
         );
         return true;
-      })
+      }),
     );
     this.createGroupEvents();
     await this.updateTeamMemberToRoute();
@@ -286,7 +293,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       const pad = (value: number, pos: number = 2) =>
         value.toString().padStart(pos, '0');
       return `${pad(input.year, 4)}-${pad(input.month)}-${pad(
-        input.date
+        input.date,
       )} ${pad(input.hours)}:${pad(input.minutes)}:${pad(input.seconds)}`;
     };
     const dateDiff = (a: Date, b: Date) => {
@@ -301,7 +308,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       };
     };
     const bookingType = this.bookingTypes.find(
-      (e) => e.id === booking?.bookingTypeId
+      (e) => e.id === booking?.bookingTypeId,
     );
     const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
     const color = CALENDAR_BOOKING_COLORS[calendarId]?.lightColors.container;
@@ -341,7 +348,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
 
     // Adjust timeStr
     let timeStr = `${timeStrShorter(booking?.bookingTime)}-${timeStrShorter(
-      booking?.bookingEndTime
+      booking?.bookingEndTime,
     )}`;
     if (startParts.date !== endParts.date) {
       const dayOne = new Date(
@@ -350,7 +357,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         startParts.date,
         startParts.hours,
         startParts.minutes,
-        startParts.seconds
+        startParts.seconds,
       );
       const dayTwo = new Date(
         endParts.year,
@@ -358,7 +365,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
         endParts.date,
         endParts.hours,
         endParts.minutes,
-        endParts.seconds
+        endParts.seconds,
       );
       timeStr = `${dateDiff(dayOne, dayTwo).days} days`;
     }

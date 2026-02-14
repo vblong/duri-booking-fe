@@ -57,4 +57,19 @@
       justify-content: center;
     }
   }
+
+  .studio-info {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5px;
+    .info-icon {
+    }
+    .info-text {
+      letter-spacing: 1px;
+      .text-p {
+        margin: 0px !important;
+      }
+    }
+  }
 }

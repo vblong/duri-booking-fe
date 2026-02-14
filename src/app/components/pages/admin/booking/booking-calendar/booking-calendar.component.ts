@@ -196,6 +196,7 @@ export class BookingCalendarComponent
       this.currentWeek.start.split(' ')[0],
       this.currentWeek.end.split(' ')[0],
       this.employeeId,
+      this.activeStudio.id,
     );
     const events = this.calendarBookingEvents();
     this.addEvents(events);

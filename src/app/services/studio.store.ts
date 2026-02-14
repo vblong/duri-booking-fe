@@ -25,11 +25,13 @@ export const StudioStore = signalStore(
     },
     updateActive(id: string) {
       const studio = store.studios().find((s) => s.id === id);
-      if (studio)
+      if (studio) {
+        localStorage.setItem('activeStudioId', id);
         patchState(store, (state) => ({
           ...state,
           activeId: id,
         }));
+      }
     },
     addStudio(studio: Studio) {
       patchState(store, (state) => {
@@ -49,5 +51,5 @@ export const StudioStore = signalStore(
       if (!store.activeId()) return null;
       return store.studios().find((s) => s.id === store.activeId());
     },
-  }))
+  })),
 );

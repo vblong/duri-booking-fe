@@ -1,14 +1,13 @@
 import { Component, inject, OnInit, ViewEncapsulation } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
 import { AppModule } from '../../../../app.module';
 import { Studio } from '../../../../models/studio.model';
 import { NotificationService } from '../../../../services/notification.service';
 import { StudioService } from '../../../../services/studio.service';
+import { StudioStore } from '../../../../services/studio.store';
 import { BasicSettingsComponent } from './basic-settings/basic-settings.component';
 import { BookingSettingsComponent } from './booking-settings/booking-settings.component';
-import { ThemeSettingsComponent } from './theme-settings/theme-settings.component';
 import { ManagerPaymentSettingsComponent } from './manager-payment-settings/manager-payment-settings.component';
-import { StudioStore } from '../../../../services/studio.store';
+import { ThemeSettingsComponent } from './theme-settings/theme-settings.component';
 
 @Component({
   selector: 'app-studio',

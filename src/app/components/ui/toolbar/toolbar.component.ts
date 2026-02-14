@@ -29,6 +29,12 @@ export class ToolbarComponent implements OnInit {
     effect(() => {
       this.studios = this.studioStore.studios() ?? [];
     });
+    effect(() => {
+      const activeStudio = this.studioStore.getActive();
+      if (activeStudio) {
+        this.studioControl.patchValue(activeStudio.id, { emitEvent: false });
+      }
+    });
   }
 
   get isStudioManagementRoute() {
@@ -41,6 +47,7 @@ export class ToolbarComponent implements OnInit {
     this.studioControl.valueChanges.subscribe((id: any) => {
       this.studioStore.updateActive(id);
       this.loadActiveStudio();
+      location.reload();
     });
   }
 

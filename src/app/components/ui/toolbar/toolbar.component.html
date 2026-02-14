@@ -1,8 +1,8 @@
 @if (isStudioManagementRoute) {
   <div class="studio-selector">
     <mat-form-field class="max-width" appearance="outline">
-      <mat-label>Studio</mat-label>
-      <mat-select [formControl]="studioControl" [compareWith]="compareFn">
+      <mat-label>Store</mat-label>
+      <mat-select [formControl]="studioControl">
         @for (studio of studios; track studio.id) {
           <mat-option [value]="studio.id">{{ studio.name }}</mat-option>
         }

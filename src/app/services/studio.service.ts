@@ -25,14 +25,36 @@ export class StudioService {
       tap((studios: Studio[]) => {
         if (studios.length) {
           this.studioStore.setStudios(studios);
-          this.studioStore.updateActive(studios[0].id);
+          const localStoredActiveStudioId =
+            localStorage.getItem('activeStudioId');
+          if (localStoredActiveStudioId) {
+            if (studios.find((e) => e.id === localStoredActiveStudioId)) {
+              this.studioStore.updateActive(localStoredActiveStudioId);
+            } else {
+              this.studioStore.updateActive(studios[0].id);
+            }
+          } else {
+            localStorage.setItem('activeStudioId', studios[0].id);
+            this.studioStore.updateActive(studios[0].id);
+          }
         }
       }),
     );
   }
 
   getFirstStudio() {
-    return this.getMyStudios().pipe(map((value: Studio[]) => value[0]));
+    const localStoredActiveStudioId = localStorage.getItem('activeStudioId');
+    return this.getMyStudios().pipe(
+      map((value: Studio[]) => {
+        if (localStoredActiveStudioId) {
+          const theStudio = value.find(
+            (e) => e.id === localStoredActiveStudioId,
+          );
+          if (theStudio) return theStudio;
+        }
+        return value[0];
+      }),
+    );
   }
 
   getStudioById(idOrHandle: string) {

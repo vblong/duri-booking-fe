@@ -7,6 +7,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { SetPasswordComponent } from './set-password/set-password.component';
 import { ChangeRolesComponent } from './change-roles/change-roles.component';
 import { ManagePlanComponent } from '../../users-management/manage-plan/manage-plan.component';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { AuthService } from '../../../../services/auth.service';
+import { NotificationService } from '../../../../services/notification.service';
 
 @Component({
   selector: 'app-users-management',
@@ -15,8 +18,10 @@ import { ManagePlanComponent } from '../../users-management/manage-plan/manage-p
   styleUrl: './users-management.component.scss',
 })
 export class UsersManagementComponent {
+  private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
   private readonly dialog = inject(MatDialog);
+  private readonly notification = inject(NotificationService);
 
   pageSize: number = 10;
   pageIndex: number = 1;
@@ -61,6 +66,25 @@ export class UsersManagementComponent {
     this.dialog.open(ManagePlanComponent, {
       data: this.selectedUser,
       width: '90%',
+    });
+  }
+
+  public onResetrandomPassword() {
+    const d = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        title: 'Reset password',
+        description:
+          'A random password will be generated and sent to the user email',
+      },
+    });
+    d.afterClosed().subscribe((result: boolean) => {
+      if (result && this.selectedUser) {
+        try {
+          this.authService.resetRandomPassword(this.selectedUser?.id);
+        } catch (err: any) {
+          this.notification.showHttpErrorResponse(err);
+        }
+      }
     });
   }
 }

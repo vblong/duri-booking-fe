@@ -39,7 +39,7 @@ export class AuthService {
           this.tokenService.setUser(JSON.stringify(me));
           this.user$.next(me);
         }
-      })
+      }),
     );
   }
 
@@ -51,7 +51,7 @@ export class AuthService {
       catchError(() => {
         this.notification.showWarnResponse('Wrong email or password');
         return of(false);
-      })
+      }),
     );
   }
 
@@ -60,8 +60,8 @@ export class AuthService {
       this.http.post<LoginResponse>('login', loginPayload).pipe(
         tap((result: LoginResponse) => {
           this.tokenService.setTokens(result.token, result.refreshToken);
-        })
-      )
+        }),
+      ),
     );
   }
 
@@ -80,8 +80,8 @@ export class AuthService {
               this.notification.showHttpErrorResponse(err);
             }
             return of(false);
-          })
-        )
+          }),
+        ),
     );
   }
 
@@ -105,11 +105,15 @@ export class AuthService {
       token: string;
       newPassword: string;
     },
-    step = 1
+    step = 1,
   ) {
     if (step === 1)
       return lastValueFrom(this.http.post('user/forget-pwd', payload));
     return lastValueFrom(this.http.post('user/forget-pwd/verify', payload));
+  }
+
+  resetRandomPassword(userId: string) {
+    return lastValueFrom(this.http.post('user/pwd/set-random', { userId }));
   }
 
   verifyEmail(payload: { email: string; token: string }): Promise<User> {

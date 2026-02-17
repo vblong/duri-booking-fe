@@ -1,18 +1,18 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AppModule } from '../../../../../app.module';
-import { SubscriptionPlanService } from '../../../../../services/subscription-plan.service';
-import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { SubscriptionPlan } from '../../../../../models/subscription-plan.model';
 import {
   SubscriptionUser,
   SubscriptionUserStatus,
 } from '../../../../../models/subscription-user.model';
-import { SYMBOL } from '../../../../../enum/symbol.enum';
-import { Router } from '@angular/router';
+import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
+import { ChangePlanComponent } from '../change-plan/change-plan.component';
 
 @Component({
   selector: 'app-active-plan',
-  imports: [AppModule],
+  imports: [AppModule, ChangePlanComponent],
   templateUrl: './active-plan.component.html',
   styleUrl: './active-plan.component.scss',
 })

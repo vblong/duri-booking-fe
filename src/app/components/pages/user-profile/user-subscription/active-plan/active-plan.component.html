@@ -1,5 +1,11 @@
 @if (noPlan) {
   <p>You don't have an active plan</p>
+  <button
+    mat-stroked-button
+    (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])"
+  >
+    <mat-icon>sync</mat-icon>Choose a plan
+  </button>
 }
 @if (plan) {
   <mat-card>

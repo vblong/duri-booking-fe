@@ -154,22 +154,24 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   }
 
   public ngAfterViewInit(): void {
-    this.authService.user$.subscribe((u) => {
-      if (!u) return;
-      if (!this.selectedEmployeeIds.includes(u.id)) {
-        this.selectedEmployeeIds.push(u.id);
-        const eId = this.route.snapshot.queryParams?.['eId'];
-        if (eId) {
-          const ids = eId.split(',');
-          for (const id of ids) {
-            if (!this.selectedEmployeeIds.includes(id)) {
-              this.selectedEmployeeIds.push(id);
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((u) => {
+        if (!u) return;
+        if (!this.selectedEmployeeIds.includes(u.id)) {
+          this.selectedEmployeeIds.push(u.id);
+          const eId = this.route.snapshot.queryParams?.['eId'];
+          if (eId) {
+            const ids = eId.split(',');
+            for (const id of ids) {
+              if (!this.selectedEmployeeIds.includes(id)) {
+                this.selectedEmployeeIds.push(id);
+              }
             }
           }
+          this.loadBookings();
         }
-        this.loadBookings();
-      }
-    });
+      });
   }
 
   private async loadBookings() {

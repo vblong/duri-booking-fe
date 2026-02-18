@@ -5,6 +5,7 @@ import { User } from '../../../../models/user.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NotificationService } from '../../../../services/notification.service';
 import { UserService } from '../../../../services/user.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-user-info',
@@ -25,7 +26,7 @@ export class UserInfoComponent implements OnInit {
   });
 
   public ngOnInit(): void {
-    this.authService.user$.subscribe((u) => {
+    this.authService.user$.pipe(takeUntilDestroyed()).subscribe((u) => {
       if (u) {
         this.user = u;
         this.form.patchValue(this.user);

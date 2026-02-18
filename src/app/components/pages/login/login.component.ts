@@ -63,6 +63,7 @@ export class LoginComponent implements OnInit {
     }
   }
 
+  // @deprecated
   onSubmit() {
     if (this.loginForm.valid) {
       this.authService

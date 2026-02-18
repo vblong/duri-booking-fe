@@ -1,11 +1,12 @@
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
   effect,
   inject,
   OnInit,
 } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { AppModule } from '../../../app.module';
@@ -40,6 +41,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
   private readonly authService = inject(AuthService);
   private readonly clipboard = inject(Clipboard);
   private readonly notification = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
 
   studioEmployees$ = toObservable(this.studioEmployeeStore.employees);
   navItems: NavigationItem[] = [];
@@ -59,8 +61,9 @@ export class AdminComponent implements OnInit, AfterViewInit {
   }
 
   public ngOnInit(): void {
-    combineLatest([this.studioEmployees$, this.authService.user$]).subscribe(
-      ([studioEmployees, user]) => {
+    combineLatest([this.studioEmployees$, this.authService.user$])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([studioEmployees, user]) => {
         if (studioEmployees.length && user) {
           const currentRelationship = studioEmployees.find(
             (e) => e.id === user.id,
@@ -70,8 +73,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
           );
         }
-      },
-    );
+      });
   }
 
   public ngAfterViewInit(): void {

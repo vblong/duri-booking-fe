@@ -1,9 +1,10 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../app.module';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
 import { SystemStore } from '../../../services/system.store';
 import { User } from '../../../models/user.model';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-header',
@@ -15,32 +16,37 @@ export class HeaderComponent implements OnInit {
   authService = inject(AuthService);
   router = inject(Router);
   systemStore = inject(SystemStore);
+  private readonly destroyRef = inject(DestroyRef);
 
   loggedInUser: User | null = null;
   @Input() haveSidebarToggle: boolean = true;
 
   welcomeText = '';
   ngOnInit(): void {
-    this.authService.user$.subscribe((user) => {
-      if (user) {
-        this.welcomeText = user?.name ?? '';
-        this.loggedInUser = user;
-      } else {
-        const localSavedUser = JSON.parse(localStorage.getItem('user') ?? '{}');
-        const userName = localSavedUser?.name ?? null;
-        if (userName) {
-          this.welcomeText = userName;
-          this.loggedInUser = localSavedUser;
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((user) => {
+        if (user) {
+          this.welcomeText = user?.name ?? '';
+          this.loggedInUser = user;
+        } else {
+          const localSavedUser = JSON.parse(
+            localStorage.getItem('user') ?? '{}',
+          );
+          const userName = localSavedUser?.name ?? null;
+          if (userName) {
+            this.welcomeText = userName;
+            this.loggedInUser = localSavedUser;
+          }
         }
-      }
-    });
+      });
   }
 
   get roles(): Set<string> {
     if (!this.loggedInUser) return new Set();
     const roles: string[] = [
       ...(this.loggedInUser?.roles ?? []).map((e: any) =>
-        e.detail.name.toLowerCase()
+        e.detail.name.toLowerCase(),
       ),
       this.loggedInUser.role,
     ];

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import {
@@ -10,6 +10,7 @@ import { StudioEmployeeStore } from '../../../../../services/studio-employee.sto
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NotificationService } from '../../../../../services/notification.service';
 import { AuthService } from '../../../../../services/auth.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-employee-edit',
@@ -24,6 +25,7 @@ export class EmployeeEditComponent implements OnInit {
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly notification = inject(NotificationService);
   private readonly authService = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
   loggedInId: string = '';
   employee!: UserRelationship;
@@ -33,9 +35,11 @@ export class EmployeeEditComponent implements OnInit {
 
   public ngOnInit(): void {
     this.employee = this.dialogData?.employee;
-    this.authService.user$.subscribe((u) => {
-      if (u) this.loggedInId = u.id;
-    });
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((u) => {
+        if (u) this.loggedInId = u.id;
+      });
     this.createForm();
     this.fillForm();
   }
@@ -59,7 +63,7 @@ export class EmployeeEditComponent implements OnInit {
         this.employee.relationShip.employeeId,
         this.form.value.role,
         this.form.value.alias,
-        this.form.value.description
+        this.form.value.description,
       );
       this.notification.showSaved();
       this.form.markAsPristine();
@@ -80,7 +84,7 @@ export class EmployeeEditComponent implements OnInit {
     // Employee && observer can't manage other employee
     if (
       [StudioEmployeeRole.employee, StudioEmployeeRole.observer].includes(
-        currentRole
+        currentRole,
       )
     )
       return false;

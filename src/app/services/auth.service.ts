@@ -93,6 +93,7 @@ export class AuthService {
     this.tokenService.clear();
     this.user$.next(null);
     this.systemService.resetAllStore();
+    localStorage.removeItem('activeStudioId');
   }
 
   onTokenExpired() {

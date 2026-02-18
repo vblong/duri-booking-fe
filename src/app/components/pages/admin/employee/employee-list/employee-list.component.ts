@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
@@ -20,6 +20,7 @@ import { EmployeeEditServicesComponent } from '../employee-edit-services/employe
 import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
 import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
 import { EmployeeLinkEmailComponent } from '../employee-link-email/employee-link-email.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-employee-list',
@@ -35,6 +36,7 @@ export class EmployeeListComponent implements OnInit {
   protected readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly subscriptionUserService = inject(SubscriptionUserService);
   private readonly authService = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
   loggedInId: string = '';
   studio!: Studio;
@@ -74,9 +76,11 @@ export class EmployeeListComponent implements OnInit {
   }
 
   public ngOnInit(): void {
-    this.authService.user$.subscribe((u) => {
-      if (u) this.loggedInId = u.id;
-    });
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((u) => {
+        if (u) this.loggedInId = u.id;
+      });
     this.loadEmployees();
     this.loadPlan();
   }

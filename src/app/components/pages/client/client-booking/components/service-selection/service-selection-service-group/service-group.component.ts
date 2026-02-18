@@ -61,7 +61,7 @@ export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
   get minPrice() {
     return this.serviceGroup?.services.reduce(
       (val, curr) => (curr.price < val ? curr.price : val),
-      99999999
+      99999999,
     );
   }
 
@@ -95,6 +95,7 @@ export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
         description: this.serviceGroup?.description,
         image: this.serviceGroup?.image,
       },
+      width: '80vw',
     });
   }
 }

@@ -93,7 +93,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'storefront',
           iconType: 'material',
-          label: 'Studio setting',
+          label: 'Store setting',
           link: '/admin/studio',
           active: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
@@ -156,7 +156,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'storefront',
           iconType: 'material',
-          label: 'Studio setting',
+          label: 'Store setting',
           link: '/admin/studio',
           active: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],

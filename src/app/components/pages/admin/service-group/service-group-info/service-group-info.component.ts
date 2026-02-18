@@ -1,15 +1,12 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { ServiceGroup } from '../../../../../models/service-group.model';
-import { environment } from '../../../../../../environments/environment';
-import { ServiceGroupService } from '../../../../../services/service-group.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { QuillModule } from 'ngx-quill';
-import { defer, firstValueFrom } from 'rxjs';
+import { environment } from '../../../../../../environments/environment';
+import { AppModule } from '../../../../../app.module';
+import { ServiceGroup } from '../../../../../models/service-group.model';
+import { ImageService } from '../../../../../services/image.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceGroupService } from '../../../../../services/service-group.service';
 
 @Component({
   selector: 'app-service-group-info',
@@ -20,8 +17,7 @@ import { defer, firstValueFrom } from 'rxjs';
 export class ServiceGroupInfoComponent implements OnInit {
   private readonly serviceGroupService = inject(ServiceGroupService);
   private readonly notification = inject(NotificationService);
-  private readonly router = inject(Router);
-  private readonly matDialog = inject(MatDialog);
+  private readonly imageService = inject(ImageService);
 
   private _serviceGroupId!: string;
   @Input({ required: true }) set serviceGroupId(input: string) {
@@ -52,7 +48,7 @@ export class ServiceGroupInfoComponent implements OnInit {
 
   private async mapServiceGroup() {
     const serviceGroup: ServiceGroup = await this.serviceGroupService.getById(
-      this.serviceGroupId
+      this.serviceGroupId,
     );
     this.serviceGroup = serviceGroup;
     this.form.patchValue(serviceGroup);
@@ -68,7 +64,8 @@ export class ServiceGroupInfoComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
-      await this.saveImage(serviceGroupId, file);
+      const compressedFile = await this.imageService.resizeImage(file);
+      await this.saveImage(serviceGroupId, compressedFile);
     }
   }
 
@@ -100,7 +97,7 @@ export class ServiceGroupInfoComponent implements OnInit {
       const payload = this.form.value;
       result = await this.serviceGroupService.update(
         this.serviceGroupId,
-        payload
+        payload,
       );
       if (result) {
         this.notification.showSaved();

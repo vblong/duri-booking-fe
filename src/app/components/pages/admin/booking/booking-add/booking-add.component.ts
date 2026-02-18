@@ -39,6 +39,13 @@ import { StudioEmployeeStore } from '../../../../../services/studio-employee.sto
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { ClientServiceV2 } from '../../../../../models/client-service.model';
 import { Studio } from '../../../../../models/studio.model';
+import { sortArray } from '../../../../../helper/array.helper';
+
+type SortableServiceTypes =
+  | ServiceCatalog[]
+  | ServiceGroup[]
+  | Service[]
+  | ServiceExtra[];
 
 @Component({
   selector: 'app-booking-add',
@@ -113,7 +120,7 @@ export class BookingAddComponent implements OnInit {
 
   get servableServicesOfEmployee() {
     const servicesV2 = this.servableServices.find(
-      (e) => e.employee.id === this.selectedEmployeeId
+      (e) => e.employee.id === this.selectedEmployeeId,
     );
     return servicesV2?.serviceCatalogs ?? [];
   }
@@ -140,7 +147,7 @@ export class BookingAddComponent implements OnInit {
 
   public getServiceGroups(serviceCatalogId: string) {
     return this.serviceGroups.filter(
-      (e) => e.serviceCatalogId === serviceCatalogId
+      (e) => e.serviceCatalogId === serviceCatalogId,
     );
   }
 
@@ -166,11 +173,11 @@ export class BookingAddComponent implements OnInit {
       return;
     }
     this.servableServices = await this.serviceService.getServicesByStudioV2(
-      activeStudio.id
+      activeStudio.id,
     );
 
     const servicesEmployee = this.servableServices.find(
-      (e) => e.employee.id === this.selectedEmployeeId
+      (e) => e.employee.id === this.selectedEmployeeId,
     );
     if (!servicesEmployee) return;
 
@@ -186,13 +193,18 @@ export class BookingAddComponent implements OnInit {
         }
       }
     }
+
+    this.serviceCatalogs = sortArray(this.serviceCatalogs);
+    this.serviceGroups = sortArray(this.serviceGroups);
+    this.services = sortArray(this.services);
+    this.serviceExtras = sortArray(this.serviceExtras);
   }
 
   private async loadBookingTypes() {
     const activeStudio = this.studioStore.getActive();
     if (activeStudio) {
       this.bookingTypes = await this.bookingTypeService.getByStudioId(
-        activeStudio.id
+        activeStudio.id,
       );
       const currentRole = this.studioEmployeeStore.currentRole();
       const managementRole = [
@@ -206,7 +218,7 @@ export class BookingAddComponent implements OnInit {
         let defaultType;
         if (managementRole) {
           defaultType = this.bookingTypes.find(
-            (e) => !e.flexibleTime && !e.internal
+            (e) => !e.flexibleTime && !e.internal,
           );
         } else {
           defaultType = this.bookingTypes.find((e) => e.internal);
@@ -281,10 +293,10 @@ export class BookingAddComponent implements OnInit {
     const selectedService = this.services.find((s) => s.id === id);
     if (selectedService) {
       const childrenServiceExtras = this.serviceExtras.filter(
-        (se) => se.serviceId === id
+        (se) => se.serviceId === id,
       );
       childrenServiceExtras.forEach((se) =>
-        this.serviceIds?.value.delete(se.id)
+        this.serviceIds?.value.delete(se.id),
       );
     }
   }
@@ -315,7 +327,7 @@ export class BookingAddComponent implements OnInit {
     if (this.selectedBookingType?.flexibleTime) {
       bookingEndTime = this.combineDateAndTime(
         this.form.get('endDate')?.value,
-        this.form.get('endTime')?.value
+        this.form.get('endTime')?.value,
       );
       this.form.get('serviceIds')?.patchValue(new Set());
     }
@@ -328,7 +340,7 @@ export class BookingAddComponent implements OnInit {
       serviceIds: Array.from(this.form.get('serviceIds')?.value),
       bookingTime: this.combineDateAndTime(
         this.form.get('date')?.value,
-        this.form.get('time')?.value
+        this.form.get('time')?.value,
       ),
       bookingEndTime: bookingEndTime,
     };

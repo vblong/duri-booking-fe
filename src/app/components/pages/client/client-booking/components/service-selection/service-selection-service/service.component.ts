@@ -55,8 +55,8 @@ export class ServiceSelectionServiceComponent {
         sc.serviceGroups.filter(
           (sg) =>
             sg.services.filter((s) => s.id === this?.selectedService?.id)
-              ?.length
-        )?.length
+              ?.length,
+        )?.length,
     )?.length;
     if (serviceCatalog) return 0;
     return this.selectedService?.price ?? 0;
@@ -71,8 +71,8 @@ export class ServiceSelectionServiceComponent {
         sc.serviceGroups.filter(
           (sg) =>
             sg.services.filter((s) => s.id === this?.selectedService?.id)
-              ?.length
-        )?.length
+              ?.length,
+        )?.length,
     )?.length;
     if (serviceCatalog) return 0;
     return this.selectedService?.durationInMinutes ?? 0;
@@ -87,7 +87,7 @@ export class ServiceSelectionServiceComponent {
         this.serviceGroup.id,
         this.service.id,
         [],
-        true
+        true,
       );
     }
   }
@@ -109,7 +109,7 @@ export class ServiceSelectionServiceComponent {
       this.serviceGroup.id,
       this.service.id,
       [],
-      false
+      false,
     );
   }
 
@@ -122,6 +122,7 @@ export class ServiceSelectionServiceComponent {
         price: this.service?.price ?? 0,
         durationInMinutes: this.service?.durationInMinutes ?? 0,
       },
+      width: '80vw',
     });
   }
 }

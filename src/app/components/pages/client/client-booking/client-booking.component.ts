@@ -62,7 +62,7 @@ export enum BOOKING_STATE {
           style({
             transform: 'scale(1.5)',
             color: '#ffc400ff',
-          })
+          }),
         ),
         animate(
           '300ms ease',
@@ -70,7 +70,7 @@ export enum BOOKING_STATE {
             transform: 'scale(1)',
             color: 'black',
             backgroundColor: '#fff',
-          })
+          }),
         ),
       ]),
     ]),
@@ -179,7 +179,7 @@ export class ClientBookingComponent implements OnInit {
     const autoAssignedEmployee = this.clientBookingStore
       .selectableEmployee()
       .find(
-        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
+        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId(),
       ) as any;
     if (autoAssignedEmployee) {
       name = autoAssignedEmployee?.relationShip?.alias;
@@ -245,7 +245,7 @@ export class ClientBookingComponent implements OnInit {
      **/
     if (this.route?.snapshot?.firstChild?.params?.['id']) {
       this.router.navigateByUrl(
-        `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`
+        `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`,
       );
     }
   }
@@ -292,7 +292,7 @@ export class ClientBookingComponent implements OnInit {
 
   async loadEmployees() {
     this.studioSettings = await this.studioSettingsService.getAllPublic(
-      this.studioId
+      this.studioId,
     );
     const allowAnyoneRawSetting: string | boolean =
       this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')?.value ??
@@ -301,13 +301,13 @@ export class ClientBookingComponent implements OnInit {
       allowAnyoneRawSetting === true || allowAnyoneRawSetting === 'true';
     this.employees = await this.studioEmployeeService.getByStudioId(
       this.studioId,
-      allowAnyoneUser
+      allowAnyoneUser,
     );
   }
 
   async loadBookingTypes() {
     this.bookingTypes = await this.bookingTypeService.getByStudioId(
-      this.studioId
+      this.studioId,
     );
     this.bookingTypeId =
       this.bookingTypes.find((e) => !e.internal && !e.flexibleTime)?.id ?? '';
@@ -321,7 +321,7 @@ export class ClientBookingComponent implements OnInit {
         serviceCatalog.serviceGroups.forEach(
           (serviceGroup: ClientServiceGroup) => {
             if (serviceGroup.services.some((e) => e.selected)) result = true;
-          }
+          },
         );
       });
     return result;
@@ -353,7 +353,7 @@ export class ClientBookingComponent implements OnInit {
     const confirmObs = this.clientBookingService.editBookingTime(
       backendBooking?.id,
       bookingTime,
-      employeeId
+      employeeId,
     );
 
     if (backendBooking?.employeeId === employeeId) {
@@ -377,7 +377,7 @@ export class ClientBookingComponent implements OnInit {
             updatedDuration: this.totalDuration,
             updatedEmployee: this.employeeName,
           },
-        }
+        },
       );
 
       confirmDialog.afterClosed().subscribe((confirmResult: boolean) => {
@@ -411,14 +411,14 @@ export class ClientBookingComponent implements OnInit {
         .forEach((serviceCatalog) => {
           serviceCatalog.serviceGroups.forEach((serviceGroup) => {
             selectedServices.push(
-              ...serviceGroup.services.filter((s) => s.selected)
+              ...serviceGroup.services.filter((s) => s.selected),
             );
           });
         });
       selectedServices.forEach((s) =>
         selectedServiceExtras.push(
-          ...(s?.serviceExtras?.filter((se) => se.selected) ?? [])
-        )
+          ...(s?.serviceExtras?.filter((se) => se.selected) ?? []),
+        ),
       );
       const employee = this.clientBookingStore.employee();
       if (!employee) {
@@ -444,7 +444,7 @@ export class ClientBookingComponent implements OnInit {
           ],
           this.bookingTypeId,
           employeeId,
-          this.clientBookingStore.employee()?.id === '0'
+          this.clientBookingStore.employee()?.id === '0',
         )
         .subscribe({
           next: (result: any) => {
@@ -452,14 +452,14 @@ export class ClientBookingComponent implements OnInit {
             else {
               this.router.navigate(['/']);
               this.notification.show(
-                'Your booking has been confirmed! Please check your email'
+                'Your booking has been confirmed! Please check your email',
               );
               this.clientBookingStore.reset();
             }
           },
           error: (error) => {
             this.notification.showWarnResponse(
-              'The selected time is not available'
+              'The selected time is not available',
             );
           },
         });
@@ -482,10 +482,10 @@ export class ClientBookingComponent implements OnInit {
               serviceGroup.id,
               service.id,
               serviceExtraIds,
-              true
+              true,
             );
           });
-        }
+        },
       );
     });
     this.backendServicesMapped = true;

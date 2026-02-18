@@ -3,45 +3,54 @@
 </button>
 
 <div class="container">
-  @if(service) {
+  @if (service) {
+    <div class="service-details">
+      <div class="service-info">
+        <h4 class="label">Service name</h4>
+        <p>{{ service.name }}</p>
+      </div>
 
-  <div class="service-details">
-    <div class="service-info">
-      <h4 class="label">Service name</h4>
-      <p>{{ service.name }}</p>
+      <div class="service-info">
+        <h4 class="label">Description</h4>
+        <p [innerHTML]="service.description"></p>
+      </div>
+
+      <div class="service-info">
+        <h4 class="label">Price</h4>
+        <p>{{ SYMBOL.EURO + service.price }}</p>
+      </div>
+
+      <div class="service-info">
+        <h4 class="label">Duration</h4>
+        <p>{{ service.durationInMinutes | timeFormatPipe: true }}</p>
+      </div>
+
+      <div id="action-buttons" class="service-info">
+        <button mat-flat-button (click)="onEdit()">Edit</button>
+        <button mat-flat-button (click)="onDelete()">Delete</button>
+      </div>
     </div>
 
-    <div class="service-info">
-      <h4 class="label">Description</h4>
-      <p [innerHTML]="service.description"></p>
+    <div class="service-details">
+      <div id="image" class="service-info">
+        <h4 class="label">Image</h4>
+        @if (service.image) {
+          <img [src]="getImageUrl(service.image)" alt="service img" />
+        } @else {
+          <img src="/assets/images/placeholder.jpg" alt="service-img" />
+        }
+        <input
+          hidden
+          #fileInput
+          type="file"
+          (change)="onFileSelected($event)"
+          accept="image/*"
+        />
+        <button mat-flat-button (click)="fileInput.click()">
+          Change image
+        </button>
+      </div>
     </div>
-
-    <div class="service-info">
-      <h4 class="label">Price</h4>
-      <p>{{ SYMBOL.EURO + service.price }}</p>
-    </div>
-
-    <div class="service-info">
-      <h4 class="label">Duration</h4>
-      <p>{{ service.durationInMinutes | timeFormatPipe : true }}</p>
-    </div>
-
-    <div id="action-buttons" class="service-info">
-      <button mat-flat-button (click)="onEdit()">Edit</button>
-      <button mat-flat-button (click)="onDelete()">Delete</button>
-    </div>
-  </div>
-
-  <div class="service-details">
-    <div id="image" class="service-info">
-      <h4 class="label">Image</h4>
-      @if(service.image) {
-      <img [src]="getImageUrl(service.image)" alt="service img" />
-      } @else {<img src="/assets/images/placeholder.jpg" alt="service-img" />}
-      <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
-      <button mat-flat-button (click)="fileInput.click()">Change image</button>
-    </div>
-  </div>
   }
 </div>
 

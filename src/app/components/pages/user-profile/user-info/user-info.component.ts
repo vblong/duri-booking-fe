@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../app.module';
 import { AuthService } from '../../../../services/auth.service';
 import { User } from '../../../../models/user.model';
@@ -17,6 +17,8 @@ export class UserInfoComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
   private readonly notification = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
+
   user!: User;
 
   form: FormGroup = new FormGroup({
@@ -26,12 +28,14 @@ export class UserInfoComponent implements OnInit {
   });
 
   public ngOnInit(): void {
-    this.authService.user$.pipe(takeUntilDestroyed()).subscribe((u) => {
-      if (u) {
-        this.user = u;
-        this.form.patchValue(this.user);
-      }
-    });
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((u) => {
+        if (u) {
+          this.user = u;
+          this.form.patchValue(this.user);
+        }
+      });
   }
 
   public async onSave() {

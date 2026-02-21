@@ -32,8 +32,10 @@ import { AuthGuard } from './guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
-    redirectTo: 'booking',
+    loadComponent: () =>
+      import('./components/pages/landing-page/landing-page.component').then(
+        (m) => m.LandingPageComponent,
+      ),
   },
   {
     path: 'admin',

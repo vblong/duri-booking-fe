@@ -17,6 +17,9 @@ import { authInterceptor } from './interceptors/auth.interceptor';
 import { provideQuillConfig } from 'ngx-quill';
 import { provideServiceWorker } from '@angular/service-worker';
 import { loadingInterceptor } from './interceptors/loading.interceptor';
+import { TranslocoHttpLoader } from './transloco-loader';
+import { provideTransloco } from '@jsverse/transloco';
+import { ALL_LANGUAGES } from '../../transloco.config';
 
 const QUILL_MODULE = {
   toolbar: [
@@ -54,7 +57,7 @@ export const appConfig: ApplicationConfig = {
         apiRedirectInterceptor,
         authInterceptor,
         loadingInterceptor,
-      ])
+      ]),
     ),
     provideQuillConfig({
       modules: QUILL_MODULE,
@@ -66,6 +69,17 @@ export const appConfig: ApplicationConfig = {
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
+    }),
+    provideHttpClient(),
+    provideTransloco({
+      config: {
+        availableLangs: ALL_LANGUAGES.map((e) => e.key),
+        defaultLang: 'de',
+        // Remove this option if your application doesn't support changing language in runtime.
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+      },
+      loader: TranslocoHttpLoader,
     }),
   ],
 };

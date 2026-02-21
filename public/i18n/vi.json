@@ -1,0 +1,16 @@
+{
+  "LandingPage": {
+    "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
+    "Description": "Nền tảng của chúng tôi giúp các salon quản lý cuộc hẹn, dịch vụ và khách hàng trong một hệ thống đơn giản. Giảm phí hoa hồng, tối ưu hóa việc đặt lịch và giữ quyền kiểm soát toàn bộ hoạt động kinh doanh của bạn. Được thiết kế cho các salon hiện đại, giúp việc lập lịch trở nên dễ dàng cho cả nhân viên và khách hàng. Bắt đầu trong vài phút và tập trung vào điều quan trọng nhất — mang đến dịch vụ tuyệt vời.",
+    "BookingScheduling": "Quản lý lịch hẹn",
+    "Team": "Quản lý nhân sự",
+    "Payment": "Thanh toán dễ dàng",
+    "GrowthMarketing": "Marketing",
+    "ContactUs": "Liên hệ",
+    "Name": "Tên",
+    "EmailPhone": "Email hoặc số điện thoại",
+    "Message": "Nội dung",
+    "Send": "Gửi",
+    "MessageSent": "Cám ơn bạn đã gửi. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất."
+  }
+}

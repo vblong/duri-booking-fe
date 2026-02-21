@@ -24,6 +24,7 @@
     "@angular/router": "^19.1.0",
     "@angular/service-worker": "^19.1.0",
     "@angular/ssr": "^19.1.4",
+    "@jsverse/transloco": "^8.2.1",
     "@ngrx/signals": "^19.0.0",
     "@paypal/paypal-js": "^8.2.0",
     "@schedule-x/angular": "^2.33.0",

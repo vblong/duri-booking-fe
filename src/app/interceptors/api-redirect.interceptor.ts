@@ -6,9 +6,9 @@ import {
 import { environment } from '../../environments/environment';
 export const apiRedirectInterceptor: HttpInterceptorFn = (
   req: HttpRequest<any>,
-  next: HttpHandlerFn
+  next: HttpHandlerFn,
 ) => {
-  if (req.url.includes('assets/i18n/') && req.url.endsWith('.json')) {
+  if (req.url.includes('i18n') && req.url.endsWith('.json')) {
     return next(req);
   }
 

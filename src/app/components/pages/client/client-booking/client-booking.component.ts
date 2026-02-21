@@ -227,15 +227,8 @@ export class ClientBookingComponent implements OnInit {
         }
       }
 
-      if (this.studio) {
-        this.init();
-      } else {
-        /**
-         * @deprecated Implement a landing page and remove this navigation
-         * Navigate to the landing page instead
-         */
-        this.router.navigate(['/place/henna-nagelstudio']);
-      }
+      if (this.studio) this.init();
+      else this.router.navigate(['/']);
     });
 
     /**
@@ -279,7 +272,6 @@ export class ClientBookingComponent implements OnInit {
     this.loadServableServices();
     this.loadBookingTypes();
     this.loadEmployees();
-    // this.loadStudio();
   }
 
   async loadServableServices() {

@@ -62,15 +62,4 @@ export class LoginComponent implements OnInit {
       this.notification.showHttpErrorResponse(err);
     }
   }
-
-  // @deprecated
-  onSubmit() {
-    if (this.loginForm.valid) {
-      this.authService
-        .login(this.loginForm.getRawValue())
-        .subscribe((result: any) => {
-          this.router.navigate(['/admin']);
-        });
-    }
-  }
 }

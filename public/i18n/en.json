@@ -1,0 +1,16 @@
+{
+  "LandingPage": {
+    "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
+    "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
+    "BookingScheduling": "Booking & Scheduling",
+    "Team": "Team",
+    "Payment": "Payment",
+    "GrowthMarketing": "Growth & Marketing",
+    "ContactUs": "Contact Us",
+    "Name": "Name",
+    "EmailPhone": "Email or phone",
+    "Message": "Message",
+    "Send": "Send",
+    "MessageSent": "Your message has been sent. We will contact you soon."
+  }
+}

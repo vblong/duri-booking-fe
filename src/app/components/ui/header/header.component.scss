@@ -38,3 +38,25 @@
 .icon {
   color: var(--duri-secondary);
 }
+
+mat-form-field {
+  width: 150px;
+}
+.language {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  &.selected {
+    background-color: red;
+  }
+  .text {
+    &.selected {
+      color: red;
+    }
+  }
+
+  .language-flag {
+    width: 30px;
+  }
+}

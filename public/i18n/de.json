@@ -1,0 +1,16 @@
+{
+  "LandingPage": {
+    "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
+    "Description": "Unsere Plattform hilft Salons, Termine, Dienstleistungen und Kunden in einem einfachen System zu verwalten. Reduzieren Sie Vermittlungsgebühren, vereinfachen Sie Buchungen und behalten Sie die volle Kontrolle über Ihr Geschäft. Entwickelt für moderne Salons, macht sie die Terminplanung für Mitarbeiter und Kunden mühelos. Starten Sie in wenigen Minuten und konzentrieren Sie sich auf das, was wirklich zählt — hervorragenden Service zu bieten.",
+    "BookingScheduling": "Buchungen & Terminplanung",
+    "Team": "Team",
+    "Payment": "Zahlung",
+    "GrowthMarketing": "Wachstum & Marketing",
+    "ContactUs": "Kontaktieren Sie uns",
+    "Name": "Name",
+    "EmailPhone": "E-Mail oder Telefon",
+    "Message": "Nachricht",
+    "Send": "Schicken",
+    "MessageSent": "Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen."
+  }
+}

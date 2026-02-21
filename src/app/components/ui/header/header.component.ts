@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { SystemStore } from '../../../services/system.store';
 import { User } from '../../../models/user.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslocoService } from '@jsverse/transloco';
+import { ALL_LANGUAGES } from '../../../../../transloco.config';
 
 @Component({
   selector: 'app-header',
@@ -17,11 +19,19 @@ export class HeaderComponent implements OnInit {
   router = inject(Router);
   systemStore = inject(SystemStore);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly transloco = inject(TranslocoService);
 
   loggedInUser: User | null = null;
   @Input() haveSidebarToggle: boolean = true;
 
   welcomeText = '';
+
+  availableLangs = ALL_LANGUAGES;
+
+  get currentLang() {
+    return this.transloco.getActiveLang();
+  }
+
   ngOnInit(): void {
     this.authService.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -80,5 +90,10 @@ export class HeaderComponent implements OnInit {
 
   onGotoSettings() {
     this.router.navigate(['/settings']);
+  }
+
+  changeLang(lang: string) {
+    this.transloco.setActiveLang(lang);
+    localStorage.setItem('lang', lang);
   }
 }

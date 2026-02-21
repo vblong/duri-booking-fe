@@ -10,6 +10,10 @@
     gap: 50px;
     max-width: 1024px;
 
+    @media (max-width: 500px) {
+      flex-direction: column;
+    }
+
     .info {
       flex: 2;
       display: flex;
@@ -25,6 +29,10 @@
           flex: 1;
           font-weight: bold;
           font-size: x-large;
+          @media (max-width: 500px) {
+            font-size: large;
+            flex: 2;
+          }
         }
         .description {
           flex: 1;
@@ -42,12 +50,19 @@
           flex-direction: column;
           justify-content: center;
           gap: 50px;
+          flex: 1;
           .feature-icon {
             transform: scale(3);
+            @media (max-width: 500px) {
+              transform: scale(2);
+            }
           }
           .feature-text {
             font-size: medium;
             font-weight: bold;
+            @media (max-width: 500px) {
+              font-size: small;
+            }
           }
         }
       }
@@ -55,6 +70,14 @@
 
     .contact-form {
       flex: 1;
+    }
+  }
+}
+
+::ng-deep {
+  .mat-drawer-content {
+    @media (max-width: 500px) {
+      overflow: hidden !important;
     }
   }
 }

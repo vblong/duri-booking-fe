@@ -1,0 +1,21 @@
+<ng-container *transloco="let t">
+  <h1 mat-dialog-title>
+    {{ editMode ? t("Administration.Resource.Edit", {name: resource.name}) : t("Administration.Resource.New") }}
+  </h1>
+  <mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form padding-5" (ngSubmit)="onSave()">
+      <div class="form-group col-12">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>{{t('Common.Name')}}</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{t('Common.Close')}}</button>
+    <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+      <mat-icon>save</mat-icon>{{t('Common.Save')}}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

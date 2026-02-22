@@ -33,6 +33,7 @@ import { RouterModule } from '@angular/router';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoModule, TranslocoPipe } from '@jsverse/transloco';
 
 const components = [
   // ButtonComponent,
@@ -46,6 +47,7 @@ const modules = [
   FormsModule,
   ReactiveFormsModule,
   RouterModule,
+  TranslocoModule,
 
   // Material
   MatInputModule,
@@ -80,10 +82,10 @@ const modules = [
   MatAutocompleteModule,
   MatMenuModule,
 ];
-const directives: never[] = [];
+const directives = [TranslocoPipe];
 @NgModule({
   declarations: [],
-  imports: [...modules],
+  imports: [...modules, ...directives],
   exports: [...directives, ...modules],
   providers: [],
 })

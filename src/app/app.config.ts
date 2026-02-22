@@ -1,7 +1,7 @@
 import {
   ApplicationConfig,
-  provideZoneChangeDetection,
   isDevMode,
+  provideZoneChangeDetection
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
@@ -11,15 +11,15 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideServiceWorker } from '@angular/service-worker';
+import { provideTransloco } from '@jsverse/transloco';
+import { provideQuillConfig } from 'ngx-quill';
+import { ALL_LANGUAGES } from '../../transloco.config';
 import { routes } from './app.routes';
 import { apiRedirectInterceptor } from './interceptors/api-redirect.interceptor';
 import { authInterceptor } from './interceptors/auth.interceptor';
-import { provideQuillConfig } from 'ngx-quill';
-import { provideServiceWorker } from '@angular/service-worker';
 import { loadingInterceptor } from './interceptors/loading.interceptor';
 import { TranslocoHttpLoader } from './transloco-loader';
-import { provideTransloco } from '@jsverse/transloco';
-import { ALL_LANGUAGES } from '../../transloco.config';
 
 const QUILL_MODULE = {
   toolbar: [

@@ -72,6 +72,13 @@ export const routes: Routes = [
         path: 'employees',
         component: EmployeeComponent,
       },
+      {
+        path: 'resource',
+        loadComponent: () =>
+          import('./components/pages/admin/resource/resource.component').then(
+            (m) => m.ResourceComponent,
+          ),
+      },
     ],
     canActivate: [AuthGuard],
   },

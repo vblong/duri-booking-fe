@@ -1,4 +1,12 @@
 {
+  "Common": {
+    "Name": "Tên",
+    "Edit": "Sửa",
+    "Delete": "Xóa",
+    "Save": "Lưu",
+    "Close": "Đóng",
+    "Store": "Cửa hàng"
+  },
   "LandingPage": {
     "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
     "Description": "Nền tảng của chúng tôi giúp các salon quản lý cuộc hẹn, dịch vụ và khách hàng trong một hệ thống đơn giản. Giảm phí hoa hồng, tối ưu hóa việc đặt lịch và giữ quyền kiểm soát toàn bộ hoạt động kinh doanh của bạn. Được thiết kế cho các salon hiện đại, giúp việc lập lịch trở nên dễ dàng cho cả nhân viên và khách hàng. Bắt đầu trong vài phút và tập trung vào điều quan trọng nhất — mang đến dịch vụ tuyệt vời.",
@@ -12,5 +20,30 @@
     "Message": "Nội dung",
     "Send": "Gửi",
     "MessageSent": "Cám ơn bạn đã gửi. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất."
+  },
+  "Administration": {
+    "Store": {
+      "NavLabel": "Cài đặt cửa hàng",
+      "NewStore": "Thêm cửa hàng",
+      "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới"
+    },
+    "Booking": {
+      "NavLabel": "Lịch hẹn"
+    },
+    "Service": {
+      "NavLabel": "Dịch vụ"
+    },
+    "Team": {
+      "NavLabel": "Thành viên"
+    },
+    "Resource": {
+      "NavLabel": "Tài sản",
+      "Name": "Tài sản",
+      "New": "+ Tài sản mới",
+      "Edit": "Sửa {{name}}",
+      "Delete": "Xóa {{name}}",
+      "DeleteDescription": "Tài sản bị xóa sẽ không thể phục hồi"
+    },
+    "BookingLink": "Liên kết đặt chỗ"
   }
 }

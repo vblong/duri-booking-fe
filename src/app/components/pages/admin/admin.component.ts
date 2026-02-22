@@ -95,7 +95,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'storefront',
           iconType: 'material',
-          label: 'Store setting',
+          label: 'Administration.Store.NavLabel',
           link: '/admin/studio',
           active: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
@@ -103,7 +103,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'event',
           iconType: 'material',
-          label: 'Bookings',
+          label: 'Administration.Booking.NavLabel',
           link: '/admin/booking',
           active: false,
           scope: [
@@ -115,7 +115,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'nail',
           iconType: 'custom',
-          label: 'Services',
+          label: 'Administration.Service.NavLabel',
           link: '/admin/service-catalog',
           active: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
@@ -123,7 +123,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         {
           icon: 'groups',
           iconType: 'material',
-          label: 'Team',
+          label: 'Administration.Team.NavLabel',
           link: '/admin/employees',
           active: false,
           scope: [
@@ -133,9 +133,20 @@ export class AdminComponent implements OnInit, AfterViewInit {
           ],
         },
         {
+          icon: 'inventory_2',
+          iconType: 'material',
+          label: 'Administration.Resource.NavLabel',
+          link: '/admin/resource',
+          active: false,
+          scope: [
+            StudioEmployeeRole.manager,
+            StudioEmployeeRole.owner,
+          ],
+        },
+        {
           icon: 'link',
           iconType: 'material',
-          label: 'Booking link',
+          label: 'Administration.BookingLink',
           link: `/place/${this.studio.handle}`,
           active: false,
           scope: [

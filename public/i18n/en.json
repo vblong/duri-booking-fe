@@ -1,4 +1,12 @@
 {
+  "Common": {
+    "Name": "Name",
+    "Edit": "Edit",
+    "Delete": "Delete",
+    "Save": "Save",
+    "Close": "Close",
+    "Store": "Store"
+  },
   "LandingPage": {
     "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
     "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
@@ -12,5 +20,30 @@
     "Message": "Message",
     "Send": "Send",
     "MessageSent": "Your message has been sent. We will contact you soon."
+  },
+  "Administration": {
+    "Store": {
+      "NavLabel": "Store setting",
+      "NewStore": "New store",
+      "SelectStoreHint": "Choose a store or create a new one"
+    },
+    "Booking": {
+      "NavLabel": "Bookings"
+    },
+    "Service": {
+      "NavLabel": "Services"
+    },
+    "Team": {
+      "NavLabel": "Team"
+    },
+    "Resource": {
+      "NavLabel": "Resource",
+      "Name": "Resource",
+      "New": "+ New resource",
+      "Edit": "Edit {{name}}",
+      "Delete": "Delete {{name}}?",
+      "DeleteDescription": "This cannot be undone"
+    },
+    "BookingLink": "Booking link"
   }
 }

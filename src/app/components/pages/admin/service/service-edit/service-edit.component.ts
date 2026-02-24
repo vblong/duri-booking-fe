@@ -1,21 +1,19 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { NotificationService } from '../../../../../services/notification.service';
-import { ServiceService } from '../../../../../services/service.service';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SYMBOL } from '../../../../../enum/symbol.enum';
-import { Service } from '../../../../../models/service.model';
 import { Location } from '@angular/common';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AppModule } from '../../../../../app.module';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
-import { UserRelationship } from '../../../../../services/studio-employee.service';
-import { ServiceEditEmployeeComponent } from './service-edit-employee/service-edit-employee.component';
-import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
+import { Service } from '../../../../../models/service.model';
 import { Studio } from '../../../../../models/studio.model';
-
+import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
+import { ServiceService } from '../../../../../services/service.service';
+import { UserRelationship } from '../../../../../services/studio-employee.service';
 @Component({
   selector: 'app-service-edit',
-  imports: [AppModule, ServiceEditEmployeeComponent],
+  imports: [AppModule],
   templateUrl: './service-edit.component.html',
   styleUrl: './service-edit.component.scss',
 })

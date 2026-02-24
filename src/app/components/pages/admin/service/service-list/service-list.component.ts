@@ -22,6 +22,7 @@ import {
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
+import { ServiceEditResourceComponent } from '../service-edit/service-edit-resource/service-edit-resource.component';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -47,6 +48,10 @@ export class ServiceListComponent {
   }
   get serviceGroupId(): string {
     return this._serviceGroupId;
+  }
+
+  get selectedService() {
+    return this.services.find((e) => e.id === this.selectedServiceId);
   }
 
   services: Service[] = [];
@@ -145,6 +150,30 @@ export class ServiceListComponent {
         this.notification.showSaved();
         this.loadServices();
         this.loadServiceEmployees();
+      }
+    });
+  }
+
+  public onEditResource() {
+    if (!this.selectedService) {
+      this.notification.show(
+        'An error has occured',
+        '',
+        2000,
+        'vui-notification-error'
+      );
+      return;
+    }
+    const d = this.matDialog.open(ServiceEditResourceComponent, {
+      data: {
+        service: this.selectedService
+      },
+      width: '60vw'
+    });
+    d.afterClosed().subscribe((result) => {
+      if (result) {
+        this.notification.showSaved();
+        this.loadServices();
       }
     });
   }

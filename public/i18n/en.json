@@ -31,7 +31,21 @@
       "NavLabel": "Bookings"
     },
     "Service": {
-      "NavLabel": "Services"
+      "NavLabel": "Services",
+      "Edit": {
+        "Resource": {
+          "Header": "Resource management",
+          "New": "New resource",
+          "Edit": "Edit resource"
+        }
+      },
+      "Delete": {
+        "Resource": {
+          "Title": "Delete {{name}}?"
+        }
+      },
+      "ViewExtras": "View extras",
+      "HideExtras": "Hide extras"
     },
     "Team": {
       "NavLabel": "Team"
@@ -42,7 +56,8 @@
       "New": "+ New resource",
       "Edit": "Edit {{name}}",
       "Delete": "Delete {{name}}?",
-      "DeleteDescription": "This cannot be undone"
+      "DeleteDescription": "This cannot be undone",
+      "Quantity": "Quantity"
     },
     "BookingLink": "Booking link"
   }

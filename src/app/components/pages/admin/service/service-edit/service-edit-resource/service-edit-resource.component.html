@@ -1,0 +1,78 @@
+<h1 mat-dialog-title>{{'Administration.Service.Edit.Resource.Header' | transloco : {name: 'hihi'} }}</h1>
+<mat-dialog-content>
+    <div class="container">
+        @if(newMode) {
+        <div class="form-grid form">
+            <mat-form-field class="form-group col-5 max-width" appearance="outline">
+                <mat-label>{{'Administration.Resource.NavLabel' | transloco}}</mat-label>
+                <mat-select [(ngModel)]="newResourceId">
+                    @for(res of addableResources; track res.id) {
+                    <mat-option [value]="res.id">{{res.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="form-group col-5 max-width" appearance="outline">
+                <mat-label>{{'Administration.Resource.Quantity' | transloco}}</mat-label>
+                <input matInput [(ngModel)]="newResourceQuantity" type="number" min="1" />
+            </mat-form-field>
+            <div class="form-group col-2 max-width" appearance="outline">
+                <button mat-icon-button [disabled]="newResourceId === -1 || newResourceQuantity <= 0"
+                    (click)="onCreate()"><mat-icon>save</mat-icon></button>
+                <button mat-icon-button (click)="newMode = false"><mat-icon>close</mat-icon></button>
+            </div>
+        </div>
+        }
+        @else {
+        @if(addableResources.length){
+        <button mat-stroked-button (click)=" newMode=true">
+            {{'Administration.Service.Edit.Resource.New' | transloco}}
+        </button>}
+        }
+        <div class="form-grid form row-header">
+            @for(col of displayedColumns; track $index) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ col.columnLabel | transloco}}
+            </div>
+            }
+        </div>
+
+        @for(sr of serviceResource; track sr.id) {
+        <div class="form-grid form row">
+            @for(col of displayedColumns; track $index) {
+            <div class="form-group" [class]="'col-' + col.span">
+                @switch(col.property) {
+                @case('name') {
+                {{getResource(sr.resourceId)?.name}}
+                }
+                @case('quantity') {
+                @if(editingSrId === sr.id) {
+                <mat-form-field class="max-width" appearance="outline">
+                    <mat-label>{{'Administration.Resource.Quantity' | transloco}}</mat-label>
+                    <input matInput [(ngModel)]="editingSrQuantity" type="number" min="1" />
+                </mat-form-field>
+                } @else {{{ sr.quantity }}}
+                }
+                @case ('actions') {
+
+                @if(editingSrId === sr.id) {
+                <button mat-icon-button (click)="onSave()"><mat-icon>save</mat-icon></button>
+                <button mat-icon-button
+                    (click)="editingSrId = -1; editingSrQuantity = 1"><mat-icon>close</mat-icon></button>
+                }@else {
+                <button mat-icon-button
+                    (click)="editingSrId = sr.id; editingSrQuantity = sr.quantity"><mat-icon>edit</mat-icon></button>
+                <button mat-icon-button (click)="onDelete(sr.id)"><mat-icon>delete</mat-icon></button>
+                }
+
+                }
+                }
+            </div>
+            }
+        </div>
+        }
+
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button>{{'Common.Close' | transloco}}</button>
+</mat-dialog-actions>

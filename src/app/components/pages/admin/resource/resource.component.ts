@@ -28,7 +28,12 @@ export class ResourceComponent {
     {
       columnLabel: "Common.Name",
       property: 'name',
-      span: 11,
+      span: 6,
+    },
+    {
+      columnLabel: "Administration.Resource.Quantity",
+      property: 'quantity',
+      span: 5,
     },
     { columnLabel: '', property: 'actions', span: 1 },
   ]

@@ -5,7 +5,9 @@
     "Delete": "Xóa",
     "Save": "Lưu",
     "Close": "Đóng",
-    "Store": "Cửa hàng"
+    "Store": "Cửa hàng",
+    "InStock": "Trong Kho",
+    "Available": "Có Sẵn"
   },
   "LandingPage": {
     "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
@@ -36,7 +38,9 @@
         "Resource": {
           "Header": "Quản lý tài sản",
           "New": "Thêm tài sản",
-          "Edit": "Sửa tài sản"
+          "Edit": "Sửa tài sản",
+          "EditHint": "Số lượng tài sản sẽ được sử dụng khi dịch vụ này được đặt. Ví dụ, nếu bạn có 3 ghế và dịch vụ yêu cầu 2 ghế, thì chỉ có thể đặt 1 lịch cho dịch vụ này cùng lúc.",
+          "MaxResourceExceeded": "Khi số lượng tài sản yêu cầu lớn hơn số lượng tài sản hiện có của bạn: {{ newResourceAvailable }}. Khách hàng sẽ không thể đặt dịch vụ này. Hãy đặt một số nhỏ hơn hoặc tăng số lượng tài sản của bạn để đảm bảo dịch vụ có thể đặt được."
         }
       },
       "Delete": {

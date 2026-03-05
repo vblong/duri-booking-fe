@@ -5,7 +5,9 @@
     "Delete": "Löschen",
     "Save": "Speichern",
     "Close": "Schließen",
-    "Store": "Geschäft"
+    "Store": "Geschäft",
+    "InStock": "Auf Lager",
+    "Available": "Verfügbar"
   },
   "LandingPage": {
     "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
@@ -36,7 +38,9 @@
         "Resource": {
           "Header": "Ressourcenmanagement",
           "New": "Neue Ressource",
-          "Edit": "Ressourcen bearbeiten"
+          "Edit": "Ressourcen bearbeiten",
+          "EditHint": "Zahl der Ressourcen, die verwendet werden, wenn dieser Service gebucht wird. Zum Beispiel, wenn Sie 3 Stühle haben und der Service 2 Stühle benötigt, dann kann nur 1 Termin für diesen Service gleichzeitig gebucht werden.",
+          "MaxResourceExceeded": "Wenn der Ressourcenbedarf Ihre aktuell verfügbaren Ressourcen übersteigt: {{ newResourceAvailable }}. Sie können diese Zahl weiterhin festlegen, Kunden können diesen Service dann jedoch nicht buchen. Um die Verfügbarkeit des Services zu gewährleisten, legen Sie eine kleinere Zahl fest oder erhöhen Sie die Ressourcenmenge."
         }
       },
       "Delete": {

@@ -5,7 +5,9 @@
     "Delete": "Delete",
     "Save": "Save",
     "Close": "Close",
-    "Store": "Store"
+    "Store": "Store",
+    "InStock": "In Stock",
+    "Available": "Available"
   },
   "LandingPage": {
     "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
@@ -36,7 +38,9 @@
         "Resource": {
           "Header": "Resource management",
           "New": "New resource",
-          "Edit": "Edit resource"
+          "Edit": "Edit resource",
+          "EditHint": "Number of resources that will be used when this service is booked. For example, if you have 3 chairs and the service requires 2 chairs, then only 1 appointment for this service can be booked at the same time.",
+          "MaxResourceExceeded": "When required resource is larger than your current available resources: {{ newResourceAvailable }}. You can still set this number but customers can't book this service. Set a smaller number or increase your resource quantity to ensure availability of the service."
         }
       },
       "Delete": {

@@ -48,6 +48,7 @@ export class ResourceCreateEditComponent implements OnInit {
       id: new FormControl(0, [Validators.required]),
       name: new FormControl(null, [Validators.required]),
       studioId: new FormControl(null, [Validators.required]),
+      quantity: new FormControl(1, [Validators.required, Validators.min(1)]),
     });
   }
 
@@ -56,6 +57,7 @@ export class ResourceCreateEditComponent implements OnInit {
       id: this.resource.id,
       studioId: this.resource.studioId,
       name: this.resource.name,
+      quantity: this.resource.quantity,
     });
   }
 

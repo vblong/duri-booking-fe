@@ -168,7 +168,7 @@ export class ServiceListComponent {
       data: {
         service: this.selectedService
       },
-      width: '60vw'
+      width: '80vw'
     });
     d.afterClosed().subscribe((result) => {
       if (result) {

@@ -19,6 +19,7 @@ export class ResourceService {
     return lastValueFrom(
       this.http.put<Resource>(`resource/${studioId}/${resource.id}`, {
         name: resource.name,
+        quantity: resource.quantity
       }),
     );
   }

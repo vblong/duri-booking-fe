@@ -19,6 +19,9 @@
       @case ("name") {
       {{ res.name }}
       }
+      @case ("quantity") {
+      {{ res.quantity }}
+      }
       @case ("actions") {
       <button mat-icon-button (click)="selectedResourceId = res.id" [matMenuTriggerFor]="menu">
         <mat-icon>more_horiz</mat-icon>

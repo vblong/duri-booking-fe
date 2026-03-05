@@ -1,6 +1,8 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { inject, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,9 +14,10 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
@@ -28,13 +31,8 @@ import { MatTimepickerModule } from '@angular/material/timepicker';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
-import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoModule, TranslocoPipe } from '@jsverse/transloco';
-
 const components = [
   // ButtonComponent,
   // FooterComponent,
@@ -89,22 +87,4 @@ const directives = [TranslocoPipe];
   exports: [...directives, ...modules],
   providers: [],
 })
-export class AppModule {
-  matIconRegistry = inject(MatIconRegistry);
-  sanitizer = inject(DomSanitizer);
-
-  //   constructor() {
-  //     this.matIconRegistry.addSvgIcon(
-  //       'discord',
-  //       this.sanitizer.bypassSecurityTrustResourceUrl(
-  //         'assets/images/discord_icon.svg'
-  //       )
-  //     );
-  //     this.matIconRegistry.addSvgIcon(
-  //       'eraser',
-  //       this.sanitizer.bypassSecurityTrustResourceUrl(
-  //         'assets/images/eraser-svgrepo-com.svg'
-  //       )
-  //     );
-  //   }
-}
+export class AppModule { }

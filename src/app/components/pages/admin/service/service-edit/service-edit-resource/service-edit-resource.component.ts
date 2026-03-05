@@ -1,18 +1,18 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { ResourceService } from '../../../../../../services/resource.service';
-import { Resource } from '../../../../../../models/resource.model';
-import { StudioStore } from '../../../../../../services/studio.store';
-import { Studio } from '../../../../../../models/studio.model';
-import { ServiceResource } from '../../../../../../models/service-resource.model';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ServiceResourceService } from '../../../../../../services/service-resource.service';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { TranslocoService } from '@jsverse/transloco';
+import { AppModule } from '../../../../../../app.module';
+import { Resource } from '../../../../../../models/resource.model';
+import { ServiceResource } from '../../../../../../models/service-resource.model';
 import { Service } from '../../../../../../models/service.model';
+import { Studio } from '../../../../../../models/studio.model';
 import { TableColumn } from '../../../../../../models/tableColumn.model';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { ResourceService } from '../../../../../../services/resource.service';
+import { ServiceResourceService } from '../../../../../../services/service-resource.service';
+import { StudioStore } from '../../../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-service-edit-resource',
@@ -37,6 +37,7 @@ export class ServiceEditResourceComponent implements OnInit {
 
   newResourceId: number = -1;
   newResourceQuantity: number = 1;
+  newResourceHint: boolean = false;
 
   formGroupDict: { [key: number]: FormGroup } = {};
 
@@ -50,6 +51,11 @@ export class ServiceEditResourceComponent implements OnInit {
   editingSrQuantity: number = 1;
 
   changes: { [key: number]: number } = {}
+
+  get newResourceAvailable() {
+    const selectedResource = this.resources.find(e => e.id === this.newResourceId);
+    return selectedResource?.quantity || -1
+  }
 
   get addableResources() {
     const existingIds = new Set(this.serviceResource.map(e => e.resourceId));
@@ -145,5 +151,10 @@ export class ServiceEditResourceComponent implements OnInit {
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  public getMaxAvailableQuantity(resourceId: number) {
+    const resource = this.resources.find(e => e.id === resourceId);
+    return (resource?.quantity || 0);
   }
 }

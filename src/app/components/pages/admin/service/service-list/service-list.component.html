@@ -70,6 +70,10 @@
       <mat-icon>inventory_2</mat-icon>
       <span>{{t('Administration.Service.Edit.Resource.Edit')}}</span>
     </button>
+    <button mat-menu-item (click)="onEditTeammember()">
+      <mat-icon>groups</mat-icon>
+      <span>{{t('Administration.Service.Edit.Employee.ButtonLabel')}}</span>
+    </button>
     <button mat-menu-item (click)="onDelete(selectedServiceId)">
       <mat-icon>delete</mat-icon>
       <span>{{t('Common.Delete')}}</span>

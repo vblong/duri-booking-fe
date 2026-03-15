@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -7,10 +7,11 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { ServiceExtraService } from '../../../../../services/service-extra.service';
 import { ServiceExtra } from '../../../../../models/service-extra.model';
 import { Studio } from '../../../../../models/studio.model';
-import { ServiceEmployee } from '../../../../../models/service-employee.model';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { ServiceExtraEmployee } from '../../../../../models/service-extra-employee.model';
 import { ServiceExtraEmployeeService } from '../../../../../services/service-extra-employee.service';
+import { combineLatest, Observable } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-service-extra-edit',
@@ -27,12 +28,13 @@ export class ServiceExtraEditComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   SYMBOL = SYMBOL;
 
   studio!: Studio;
   form!: FormGroup;
-  employeeForm!: FormGroup;
+  employeeForm!: FormGroup; // TODO Deprecated (the feature is moved to another dialog)
   serviceId!: string;
   serviceExtra!: ServiceExtra;
   serviceExtraEmployees: ServiceExtraEmployee[] = [];
@@ -47,12 +49,7 @@ export class ServiceExtraEditComponent implements OnInit {
       this.createForm();
       this.fillForm();
     } else {
-      this.notification.show(
-        'Service extra must be provided',
-        '',
-        2000,
-        'vui-notification-warning'
-      );
+      this.notification.showError('Service extra must be provided');
       this.dialogRef.close();
     }
   }
@@ -69,9 +66,19 @@ export class ServiceExtraEditComponent implements OnInit {
       image: new FormControl(null),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      applyToEmployees: new FormControl(false)
     });
     this.employeeForm = new FormGroup({
       employees: new FormControl([...this.serviceExtraEmployees]),
+    });
+    this.form.get('applyToEmployees')?.disable();
+    const obs = {
+      priceChanges: this.form.get('price')?.valueChanges as Observable<number>,
+      durationChanges: this.form.get('durationInMinutes')?.valueChanges as Observable<number>
+    }
+    combineLatest(obs).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty)
+        this.form.get('applyToEmployees')?.enable();
     });
   }
 
@@ -118,13 +125,16 @@ export class ServiceExtraEditComponent implements OnInit {
 
   public async onSave() {
     try {
+      const priceOrDurationChanged = this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty;
+      const applyToEmployees = this.form.get('applyToEmployees')?.enabled && this.form.get('applyToEmployees')?.value;
+
       if (this.form.dirty && !this.form.invalid) {
         await this.serviceExtraService.update(this.form.value);
       }
       if (this.employeeForm.dirty && !this.employeeForm.invalid) {
-        const originalEmployeeIds = this.serviceExtraEmployees.map(
+        const originalEmployeeIds = new Set(this.serviceExtraEmployees.map(
           (se) => se.employeeId
-        );
+        ));
         const updatedEmployees: ServiceExtraEmployee[] =
           this.employeeForm.get('employees')?.value;
         const updatedEmployeesId = updatedEmployees.map((ue) => ue.employeeId);
@@ -132,7 +142,7 @@ export class ServiceExtraEditComponent implements OnInit {
           (se) => !updatedEmployeesId.includes(se.employeeId)
         );
         const employeeToAdd = updatedEmployeesId.filter(
-          (id) => !originalEmployeeIds.includes(id)
+          (id) => !originalEmployeeIds.has(id)
         );
         await Promise.all(
           employeeToRemove.map((e) =>
@@ -153,8 +163,30 @@ export class ServiceExtraEditComponent implements OnInit {
           )
         );
       }
-      this.dialogRef.close(true);
+
+      this.form.markAsPristine();
+      if (priceOrDurationChanged && applyToEmployees) {
+        this.applyNewChangesToEmployees();
+      } else {
+        this.notification.showSaved();
+      }
     } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  private async applyNewChangesToEmployees() {
+    try {
+      const price = this.form.get('price')?.value;
+      const durationInMinutes = this.form.get('durationInMinutes')?.value;
+      const changedServices: ServiceExtraEmployee[] = this.serviceExtraEmployees.map((v: ServiceExtraEmployee) => ({
+        ...v,
+        price: price,
+        durationInMinutes: durationInMinutes
+      }))
+      await this.serviceExtraEmployeeService.multiUpdate(this.studio.id, changedServices);
+      this.notification.showSaved();
+    } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
   }

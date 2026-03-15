@@ -1,26 +1,26 @@
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, effect, inject, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../app.module';
+import { SYMBOL } from '../../../../enum/symbol.enum';
+import { ServiceExtraEmployee } from '../../../../models/service-extra-employee.model';
 import { ServiceExtra } from '../../../../models/service-extra.model';
 import { Service } from '../../../../models/service.model';
-import { ServiceExtraService } from '../../../../services/service-extra.service';
-import { MatDialog } from '@angular/material/dialog';
-import { ServiceExtraCreateComponent } from './service-extra-create/service-extra-create.component';
-import { NotificationService } from '../../../../services/notification.service';
-import { SYMBOL } from '../../../../enum/symbol.enum';
-import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
-import { TableColumn } from '../../../../models/tableColumn.model';
-import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { StudioStore } from '../../../../services/studio.store';
 import { Studio } from '../../../../models/studio.model';
+import { TableColumn } from '../../../../models/tableColumn.model';
+import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { NotificationService } from '../../../../services/notification.service';
+import { ServiceExtraEmployeeService } from '../../../../services/service-extra-employee.service';
+import { ServiceExtraService } from '../../../../services/service-extra.service';
 import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../services/studio-employee.service';
-import { ServiceExtraEmployee } from '../../../../models/service-extra-employee.model';
-import { ServiceExtraEmployeeService } from '../../../../services/service-extra-employee.service';
+import { StudioStore } from '../../../../services/studio.store';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ServiceExtraCreateComponent } from './service-extra-create/service-extra-create.component';
+import { ServiceExtraEditEmployeeComponent } from './service-extra-edit/service-extra-edit-employee/service-extra-edit-employee.component';
+import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
 
 @Component({
   selector: 'app-admin-service-extra-list',
@@ -59,6 +59,8 @@ export class ServiceExtraListComponent {
     // { property: 'employees', columnLabel: 'Employees', span: 3 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
+
+  get selectedServiceExtra() { return this.serviceExtras.find(e => e.id === this.selectedServiceExtraId) }
 
   studio!: Studio;
   serviceExtras: ServiceExtra[] = [];
@@ -110,12 +112,7 @@ export class ServiceExtraListComponent {
   public onEdit(id: string) {
     const serviceExtra = this.serviceExtras.find((e) => e.id === id);
     if (!serviceExtra) {
-      this.notification.show(
-        'An error occured',
-        '',
-        2000,
-        'vui-notification-warning'
-      );
+      this.notification.showGeneralError();
       return;
     }
     const editingServiceExtraEmployees = this.serviceExtraEployees.filter(
@@ -131,12 +128,9 @@ export class ServiceExtraListComponent {
       width: '800px',
       height: '600px',
     });
-    dialog.afterClosed().subscribe((result) => {
-      if (result) {
-        this.notification.showSaved();
-        this.loadServiceExtras();
-        this.loadServiceExtraEmployees();
-      }
+    dialog.afterClosed().subscribe(() => {
+      this.loadServiceExtras();
+      this.loadServiceExtraEmployees();
     });
   }
 
@@ -184,9 +178,29 @@ export class ServiceExtraListComponent {
   public getServiceResponsibleEmployees(
     serviceExtraId: string
   ): UserRelationship[] {
-    const employeeIds = this.serviceExtraEployees
+    const employeeIds = new Set(this.serviceExtraEployees
       .filter((e) => e.serviceExtraId === serviceExtraId)
-      .map((e) => e.employeeId);
-    return this.studioEmployees.filter((se) => employeeIds.includes(se.id));
+      .map((e) => e.employeeId));
+    return this.studioEmployees.filter((se) => employeeIds.has(se.id));
+  }
+
+  protected onEditTeammember() {
+    if (!this.selectedServiceExtra) {
+      this.notification.showGeneralError();
+      return;
+    }
+    const d = this.matDialog.open(ServiceExtraEditEmployeeComponent, {
+      data: {
+        serviceExtra: this.selectedServiceExtra,
+        employees: this.studioEmployees
+      },
+      width: '80vw'
+    });
+    d.afterClosed().subscribe((result) => {
+      if (result) {
+        this.notification.showSaved();
+        this.loadServiceExtras();
+      }
+    })
   }
 }

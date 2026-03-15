@@ -7,7 +7,13 @@
     "Close": "Schließen",
     "Store": "Geschäft",
     "InStock": "Auf Lager",
-    "Available": "Verfügbar"
+    "Available": "Verfügbar",
+    "Description": "Beschreibung",
+    "Price": "Preis",
+    "Enabled": "Aktiviert",
+    "Disabled": "Deaktiviert",
+    "Cancel": "Abbrechen",
+    "Reset": "Zurücksetzen"
   },
   "LandingPage": {
     "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
@@ -35,6 +41,24 @@
     "Service": {
       "NavLabel": "Dienstleistungen",
       "Edit": {
+        "Title": "{{name}} bearbeiten",
+        "Duration": "Dauer (Minuten)",
+        "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
+        "InternalOnly": "Nur intern",
+        "InternalHint": "Dieser Service kann nur intern vom Filialleiter oder Inhaber gebucht werden.",
+        "Employee": {
+          "ButtonLabel": "Teamsmitglied",
+          "Title": "Diensleitung - Teamsmitglied bearbeiten",
+          "New": "Mitglied zuweisen",
+          "Delete": "{{name}} entfernen?",
+          "DeleteDescription": "Sind Sie sicher, dass Sie dieses Mitglied entfernen möchten?",
+          "EditProperty": {
+            "Title": "Eigenschaft bearbeiten",
+            "Price": "Preis",
+            "Duration": "Dauer (Minuten)",
+            "ResetHint": "Auf Originalpreis und -dauer zurücksetzen"
+          }
+        },
         "Resource": {
           "Header": "Ressourcenmanagement",
           "New": "Neue Ressource",
@@ -49,20 +73,28 @@
         }
       },
       "ViewExtras": "Extra anzeigen",
-      "HideExtras": "Extra ausblenden"
-    },
-    "Team": {
-      "NavLabel": "Team"
-    },
-    "Resource": {
-      "NavLabel": "Resource",
-      "Name": "Ressource",
-      "New": "+ Neue Ressource",
-      "Edit": "{{name}} bearbeiten",
-      "Delete": "{{name}} löschen?",
-      "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
-      "Quantity": "Menge"
-    },
-    "BookingLink": "Buchungslink"
-  }
+      "HideExtras": "Extra ausblenden",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Extra-Diensleitung - Teamsmitglied bearbeiten"
+          }
+        }
+      }
+    }
+  },
+  "Team": {
+    "TeamMemberName": "Name des Teammitglieds",
+    "NavLabel": "Team"
+  },
+  "Resource": {
+    "NavLabel": "Resource",
+    "Name": "Ressource",
+    "New": "+ Neue Ressource",
+    "Edit": "{{name}} bearbeiten",
+    "Delete": "{{name}} löschen?",
+    "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
+    "Quantity": "Menge"
+  },
+  "BookingLink": "Buchungslink"
 }

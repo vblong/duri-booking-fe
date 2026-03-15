@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
@@ -11,6 +11,8 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
 import { ServiceService } from '../../../../../services/service.service';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
+import { combineLatest, Observable } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-service-edit',
   imports: [AppModule],
@@ -25,12 +27,13 @@ export class ServiceEditComponent implements OnInit {
   public readonly location = inject(Location);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
+  private readonly destroyRef = inject(DestroyRef);
 
   SYMBOL = SYMBOL;
 
   studio!: Studio;
   form!: FormGroup;
-  employeeForm!: FormGroup;
+  employeeForm!: FormGroup; // TODO deprecated (the feature is moved to another dialog)
   serviceGroupId: string = '';
   imagePreviewUrl!: string | ArrayBuffer | null;
   service!: Service;
@@ -66,9 +69,19 @@ export class ServiceEditComponent implements OnInit {
       sortOrder: new FormControl(0),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      applyToEmployees: new FormControl(false)
     });
     this.employeeForm = new FormGroup({
       employees: new FormControl([...this.serviceEmployees]),
+    });
+    this.form.get('applyToEmployees')?.disable();
+    const obs = {
+      priceChanges: this.form.get('price')?.valueChanges as Observable<number>,
+      durationChanges: this.form.get('durationInMinutes')?.valueChanges as Observable<number>
+    }
+    combineLatest(obs).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty)
+        this.form.get('applyToEmployees')?.enable();
     });
   }
 
@@ -113,13 +126,16 @@ export class ServiceEditComponent implements OnInit {
 
   async onSave() {
     try {
+      const priceOrDurationChanged = this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty;
+      const applyToEmployees = this.form.get('applyToEmployees')?.enabled && this.form.get('applyToEmployees')?.value;
+
       if (this.form.dirty && !this.form.invalid) {
         await this.serviceService.update(this.form.value);
       }
       if (this.employeeForm.dirty && !this.employeeForm.invalid) {
-        const originalEmployeeIds = this.serviceEmployees.map(
+        const originalEmployeeIds = new Set(this.serviceEmployees.map(
           (se) => se.employeeId
-        );
+        ));
         const updatedEmployes: ServiceEmployee[] =
           this.employeeForm.get('employees')?.value;
         const updatedEmployeesId = updatedEmployes.map((ue) => ue.employeeId);
@@ -127,7 +143,7 @@ export class ServiceEditComponent implements OnInit {
           (se) => !updatedEmployeesId.includes(se.employeeId)
         );
         const employeeToAdd = updatedEmployeesId.filter(
-          (id) => !originalEmployeeIds.includes(id)
+          (id) => !originalEmployeeIds.has(id)
         );
         await Promise.all(
           employeeToRemove.map((e) =>
@@ -145,8 +161,31 @@ export class ServiceEditComponent implements OnInit {
           )
         );
       }
-      this.dialogRef.close(true);
+
+      this.form.markAsPristine()
+
+      if (priceOrDurationChanged && applyToEmployees) {
+        this.applyNewChangesToEmployees();
+      } else {
+        this.notification.showSaved();
+      }
     } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  async applyNewChangesToEmployees() {
+    try {
+      const price = this.form.get('price')?.value;
+      const durationInMinutes = this.form.get('durationInMinutes')?.value;
+      const changedServices: ServiceEmployee[] = this.serviceEmployees.map((v: ServiceEmployee) => ({
+        ...v,
+        price: price,
+        durationInMinutes: durationInMinutes
+      }))
+      await this.serviceEmployeeService.multiUpdate(this.studio.id, changedServices);
+      this.notification.showSaved();
+    } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
   }

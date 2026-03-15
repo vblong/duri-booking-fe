@@ -30,6 +30,10 @@ export class ServiceEmployeeService {
     );
   }
 
+  update(input: Partial<ServiceEmployee>) {
+    return lastValueFrom(this.http.put<ServiceEmployee>(`service-employee`, input))
+  }
+
   multiUpdate(studioId: string, changedServices: ServiceEmployee[]) {
     return lastValueFrom(
       this.http.post<boolean>(`service-employee/multi-update`, {

@@ -7,7 +7,13 @@
     "Close": "Close",
     "Store": "Store",
     "InStock": "In Stock",
-    "Available": "Available"
+    "Available": "Available",
+    "Description": "Description",
+    "Price": "Price",
+    "Enabled": "Enabled",
+    "Disabled": "Disabled",
+    "Cancel": "Cancel",
+    "Reset": "Reset"
   },
   "LandingPage": {
     "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
@@ -35,6 +41,24 @@
     "Service": {
       "NavLabel": "Services",
       "Edit": {
+        "Title": "Edit {{name}}",
+        "Duration": "Duration (minutes)",
+        "ApplyToEmployee": "Apply prices and duration to all current assigned employees",
+        "InternalOnly": "Internal only",
+        "InternalHint": "This service is only bookable interally by store manager or owner",
+        "Employee": {
+          "ButtonLabel": "Team member",
+          "Title": "Service - Employee management",
+          "New": "Assign member",
+          "Delete": "Delete {{name}}?",
+          "DeleteDescription": "Are you sure you want to remove this member?",
+          "EditProperty": {
+            "Title": "Edit property",
+            "Price": "Price",
+            "Duration": "Duration (minutes)",
+            "ResetHint": "Reset to base price & duration"
+          }
+        },
         "Resource": {
           "Header": "Resource management",
           "New": "New resource",
@@ -49,9 +73,17 @@
         }
       },
       "ViewExtras": "View extras",
-      "HideExtras": "Hide extras"
+      "HideExtras": "Hide extras",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Service extra - Employee management"
+          }
+        }
+      }
     },
     "Team": {
+      "TeamMemberName": "Member name",
       "NavLabel": "Team"
     },
     "Resource": {

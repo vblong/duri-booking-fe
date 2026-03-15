@@ -93,6 +93,10 @@ export class NotificationService {
     );
   }
 
+  showGeneralError() {
+    this.showError("An error has occured");
+  }
+
   showSaved() {
     this.snackBar.open(
       'Saved',

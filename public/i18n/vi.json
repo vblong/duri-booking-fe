@@ -1,13 +1,19 @@
 {
   "Common": {
     "Name": "Tên",
-    "Edit": "Sửa",
+    "Edit": "Chỉnh sửa",
     "Delete": "Xóa",
     "Save": "Lưu",
     "Close": "Đóng",
     "Store": "Cửa hàng",
     "InStock": "Trong Kho",
-    "Available": "Có Sẵn"
+    "Available": "Có Sẵn",
+    "Description": "Mô tả",
+    "Price": "Giá",
+    "Enabled": "Bật",
+    "Disabled": "Tắt",
+    "Cancel": "Hủy",
+    "Reset": "Đặt lại"
   },
   "LandingPage": {
     "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
@@ -35,10 +41,28 @@
     "Service": {
       "NavLabel": "Dịch vụ",
       "Edit": {
+        "Title": "Sửa {{name}}",
+        "Duration": "Thời gian làm (phút)",
+        "ApplyToEmployee": "Áp dụng thay đổi giá và thời gian làm cho toàn bộ nhân viên đang được chỉ định",
+        "InternalOnly": "Dịch vụ nội bộ",
+        "InternalHint": "Dịch vụ này chỉ có thể đặt nội bộ bởi quản lý hoặc chủ cửa hàng",
+        "Employee": {
+          "ButtonLabel": "Thành viên",
+          "Title": "Quản lý dịch vụ - nhân viên",
+          "New": "Thêm thành viên",
+          "Delete": "Xóa {{name}}?",
+          "DeleteDescription": "Bạn có chắc muốn xóa không?",
+          "EditProperty": {
+            "Title": "Sửa thuộc tính",
+            "Price": "Giá",
+            "Duration": "Thời gian làm (minutes)",
+            "ResetHint": "Trở về giá và thời gian gốc"
+          }
+        },
         "Resource": {
           "Header": "Quản lý tài sản",
           "New": "Thêm tài sản",
-          "Edit": "Sửa tài sản",
+          "Edit": "Quản lý tài sản",
           "EditHint": "Số lượng tài sản sẽ được sử dụng khi dịch vụ này được đặt. Ví dụ, nếu bạn có 3 ghế và dịch vụ yêu cầu 2 ghế, thì chỉ có thể đặt 1 lịch cho dịch vụ này cùng lúc.",
           "MaxResourceExceeded": "Khi số lượng tài sản yêu cầu lớn hơn số lượng tài sản hiện có của bạn: {{ newResourceAvailable }}. Khách hàng sẽ không thể đặt dịch vụ này. Hãy đặt một số nhỏ hơn hoặc tăng số lượng tài sản của bạn để đảm bảo dịch vụ có thể đặt được."
         }
@@ -49,9 +73,17 @@
         }
       },
       "ViewExtras": "Xem dịch vụ extra",
-      "HideExtras": "Ẩn dịch vụ extra"
+      "HideExtras": "Ẩn dịch vụ extra",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Quản lý dịch vụ extra - nhân viên"
+          }
+        }
+      }
     },
     "Team": {
+      "TeamMemberName": "Tên thành viên",
       "NavLabel": "Thành viên"
     },
     "Resource": {

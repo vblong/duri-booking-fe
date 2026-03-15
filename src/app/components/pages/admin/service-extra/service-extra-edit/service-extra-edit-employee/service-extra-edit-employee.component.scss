@@ -1,0 +1,13 @@
+.info-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    .info-value {
+        font-size: medium;
+    }
+
+    .icon {
+        font-size: x-large;
+    }
+}

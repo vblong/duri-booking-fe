@@ -23,6 +23,7 @@ import {
 } from '../../../../../services/studio-employee.service';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
 import { ServiceEditResourceComponent } from '../service-edit/service-edit-resource/service-edit-resource.component';
+import { ServiceEditEmployeeComponent } from '../service-edit/service-edit-employee/service-edit-employee.component';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -124,12 +125,7 @@ export class ServiceListComponent {
   public onEdit(id: string) {
     const editingService = this.services.find((e) => e.id === id);
     if (!editingService) {
-      this.notification.show(
-        'An error has occured',
-        '',
-        2000,
-        'vui-notification-error'
-      );
+      this.notification.showGeneralError();
       return;
     }
     const editingServiceEmployees = this.serviceEmployees.filter(
@@ -145,12 +141,9 @@ export class ServiceListComponent {
       width: '800px',
       height: '600px',
     });
-    dialog.afterClosed().subscribe((result) => {
-      if (result) {
-        this.notification.showSaved();
-        this.loadServices();
-        this.loadServiceEmployees();
-      }
+    dialog.afterClosed().subscribe(() => {
+      this.loadServices();
+      this.loadServiceEmployees();
     });
   }
 
@@ -167,6 +160,26 @@ export class ServiceListComponent {
     const d = this.matDialog.open(ServiceEditResourceComponent, {
       data: {
         service: this.selectedService
+      },
+      width: '80vw'
+    });
+    d.afterClosed().subscribe((result) => {
+      if (result) {
+        this.notification.showSaved();
+        this.loadServices();
+      }
+    });
+  }
+
+  public onEditTeammember() {
+    if (!this.selectedService) {
+      this.notification.showGeneralError();
+      return;
+    }
+    const d = this.matDialog.open(ServiceEditEmployeeComponent, {
+      data: {
+        service: this.selectedService,
+        employees: this.studioEmployees
       },
       width: '80vw'
     });
@@ -218,13 +231,7 @@ export class ServiceListComponent {
         this.notification.showSaved();
         this.loadServices();
       } catch (err) {
-        this.notification.show(
-          "Can't load image",
-          '',
-          10000,
-          'vui-notification-error'
-        );
-        return Promise.reject(new Error(err as any));
+        this.notification.showHttpErrorResponse(err);
       }
     }
   }
@@ -234,10 +241,8 @@ export class ServiceListComponent {
       const formData = new FormData();
       formData.append('image', image);
       await this.serviceService.changeImage(serviceId, formData);
-      return Promise.resolve(true);
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
-      return Promise.reject(new Error('Unsupported image format'));
     }
   }
 
@@ -259,10 +264,10 @@ export class ServiceListComponent {
   }
 
   public getServiceResponsibleEmployees(serviceId: string): UserRelationship[] {
-    const employeeIds = this.serviceEmployees
+    const employeeIds = new Set(this.serviceEmployees
       .filter((e) => e.serviceId === serviceId)
-      .map((e) => e.employeeId);
-    return this.studioEmployees.filter((se) => employeeIds.includes(se.id));
+      .map((e) => e.employeeId));
+    return this.studioEmployees.filter((se) => employeeIds.has(se.id));
   }
 
   public onSelectService(id: string) {

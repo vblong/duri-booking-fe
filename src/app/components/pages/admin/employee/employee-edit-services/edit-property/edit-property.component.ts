@@ -36,5 +36,6 @@ export class EditPropertyComponent implements OnInit {
 
   public onResetBaseValue() {
     this.form.patchValue(this.dialogData?.base);
+    this.form.markAsDirty();
   }
 }

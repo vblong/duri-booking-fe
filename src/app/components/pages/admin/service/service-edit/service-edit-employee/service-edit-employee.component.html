@@ -1,1 +1,79 @@
-<p>service-edit-employee works!</p>
+<ng-container *transloco="let t">
+
+    <h1 mat-dialog-title>{{t('Administration.Service.Edit.Employee.Title')}}</h1>
+    <mat-dialog-content>
+        <div class="info-container">
+            <p class="info-value">{{service.name}}</p>
+            {{SYMBOL.DOT}}
+            <p class="info-value">{{service.price}} {{SYMBOL.EURO}}</p>
+            {{SYMBOL.DOT}}
+            <mat-icon class="icon">access_time</mat-icon>
+            <p class="info-value">{{service.durationInMinutes | timeFormatPipe : true}}</p>
+        </div>
+
+        <div class="form-grid form row-header">
+            @for (col of displayedColumns; track $index) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ t(col.columnLabel) }}
+            </div>
+            }
+        </div>
+
+        <div>
+            @for (e of employees; track e.id) {
+            <div class="form-grid form row">
+                @for (col of displayedColumns; track $index) {
+                <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+                    @switch (col.property) {
+                    @case ("name") {
+                    <div class="cell-name">
+                        <p>{{ e?.relationsShip?.alias || e?.name }}</p>
+                    </div>
+                    }
+                    @case ("price") {
+                    <div>
+                        @if(isEmployeeAssigned(e.id)) {
+                        <p>{{ getEmployeeServiceInfo(e.id).price }} {{SYMBOL.EURO}}</p>
+                        }
+                    </div>
+                    }
+                    @case ("duration") {
+                    <div>
+                        @if(isEmployeeAssigned(e.id)) {
+                        <p>{{ getEmployeeServiceInfo(e.id).durationInMinutes }}</p>
+                        }
+                    </div>
+                    }
+                    @case ("actions") {
+                    <div>
+                        @if(isEmployeeAssigned(e.id)) {
+                        <button mat-icon-button [matMenuTriggerFor]="menu" (click)="selectedEmployeeId = e.id">
+                            <mat-icon>more_horiz</mat-icon>
+                        </button>
+                        } @else {
+                        <button mat-icon-button (click)="onAssignEmployee(e.id)">
+                            <mat-icon>person_add</mat-icon>
+                        </button>
+                        }
+                    </div>
+                    }
+                    }
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close>{{t('Common.Close')}}</button>
+    </mat-dialog-actions>
+
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onEditServiceEmployee()">
+            <mat-icon>edit</mat-icon>{{t('Common.Edit')}}
+        </button>
+        <button mat-menu-item (click)="onDeleteServiceEmployee()">
+            <mat-icon>delete</mat-icon>{{t('Common.Delete')}}
+        </button>
+    </mat-menu>
+</ng-container>

@@ -3,7 +3,9 @@
     "Name": "Name",
     "Edit": "Edit",
     "Delete": "Delete",
+    "Deleted": "Deleted",
     "Save": "Save",
+    "Saved": "Saved",
     "Close": "Close",
     "Store": "Store",
     "InStock": "In Stock",
@@ -96,5 +98,31 @@
       "Quantity": "Quantity"
     },
     "BookingLink": "Booking link"
+  },
+  "Profile": {
+    "NavLabel": "Profile",
+    "Billing": {
+      "NavLabel": "Billing"
+    },
+    "ChangePassword": {
+      "NavLabel": "Change passwort"
+    },
+    "Notification": {
+      "NavLabel": "Notifications",
+      "Description": "You can turn on/off specific notifications by checking the boxes below.",
+      "Event": {
+        "Name": "Event",
+        "booking.new": "New booking",
+        "booking.rescheduled": "Booking rescheduled",
+        "booking.cancelled": "Booking cancelled",
+        "booking.changed": "Booking changed"
+      },
+      "Channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "Whatsapp",
+        "push_notification": "Push notification"
+      }
+    }
   }
 }

@@ -3,7 +3,9 @@
     "Name": "Name",
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
+    "Deleted": "Glöscht",
     "Save": "Speichern",
+    "Saved": "Gespeichert",
     "Close": "Schließen",
     "Store": "Geschäft",
     "InStock": "Auf Lager",
@@ -81,20 +83,46 @@
           }
         }
       }
+    },
+    "Team": {
+      "TeamMemberName": "Name des Teammitglieds",
+      "NavLabel": "Team"
+    },
+    "Resource": {
+      "NavLabel": "Resource",
+      "Name": "Ressource",
+      "New": "+ Neue Ressource",
+      "Edit": "{{name}} bearbeiten",
+      "Delete": "{{name}} löschen?",
+      "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
+      "Quantity": "Menge"
+    },
+    "BookingLink": "Buchungslink"
+  },
+  "Profile": {
+    "NavLabel": "Profil",
+    "Billing": {
+      "NavLabel": "Abrechnung"
+    },
+    "ChangePassword": {
+      "NavLabel": "Passwort ändern"
+    },
+    "Notification": {
+      "NavLabel": "Benachrichtigungen",
+      "Description": "Sie können bestimmte Benachrichtigungen aktivieren/deaktivieren, indem Sie die untenstehenden Kästchen ankreuzen.",
+      "Event": {
+        "Name": "Event",
+        "booking.new": "Neue Buchung",
+        "booking.rescheduled": "Buchung verschoben",
+        "booking.cancelled": "Buchung stoniert",
+        "booking.changed": "Buchung verändert"
+      },
+      "Channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "Whatsapp",
+        "push_notification": "Push-Benachrichtigung"
+      }
     }
-  },
-  "Team": {
-    "TeamMemberName": "Name des Teammitglieds",
-    "NavLabel": "Team"
-  },
-  "Resource": {
-    "NavLabel": "Resource",
-    "Name": "Ressource",
-    "New": "+ Neue Ressource",
-    "Edit": "{{name}} bearbeiten",
-    "Delete": "{{name}} löschen?",
-    "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
-    "Quantity": "Menge"
-  },
-  "BookingLink": "Buchungslink"
+  }
 }

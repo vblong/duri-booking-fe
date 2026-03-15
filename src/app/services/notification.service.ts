@@ -5,12 +5,14 @@ import {
   MatSnackBarHorizontalPosition,
   MatSnackBarVerticalPosition,
 } from '@angular/material/snack-bar';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NotificationService {
-  snackBar = inject(MatSnackBar);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly transloco = inject(TranslocoService);
 
   defaultDuration = 2000;
   defaultPanelClass = 'vui-notification-default';
@@ -99,7 +101,7 @@ export class NotificationService {
 
   showSaved() {
     this.snackBar.open(
-      'Saved',
+      this.transloco.translate('Common.Saved'),
       undefined,
       this.getConfig('vui-notification-success')
     );
@@ -107,7 +109,7 @@ export class NotificationService {
 
   showDeleted() {
     this.snackBar.open(
-      'Deleted',
+      this.transloco.translate('Common.Deleted'),
       undefined,
       this.getConfig('vui-notification-success')
     );

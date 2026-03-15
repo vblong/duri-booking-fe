@@ -3,7 +3,9 @@
     "Name": "Tên",
     "Edit": "Chỉnh sửa",
     "Delete": "Xóa",
+    "Deleted": "Đã xóa",
     "Save": "Lưu",
+    "Saved": "Đã lưu",
     "Close": "Đóng",
     "Store": "Cửa hàng",
     "InStock": "Trong Kho",
@@ -96,5 +98,31 @@
       "Quantity": "Số lượng"
     },
     "BookingLink": "Liên kết đặt chỗ"
+  },
+  "Profile": {
+    "NavLabel": "Thông tin",
+    "Billing": {
+      "NavLabel": "Thanh toán"
+    },
+    "ChangePassword": {
+      "NavLabel": "Đổi mật khẩu"
+    },
+    "Notification": {
+      "NavLabel": "Thông báo",
+      "Description": "Bạn có thể bật hoặc tắt thông báo về các sự kiện thông qua các kênh cụ thể bằng cách nhấp vào ô bên dưới.",
+      "Event": {
+        "Name": "Sự kiện",
+        "booking.new": "Có lịch hẹn mới",
+        "booking.rescheduled": "Lịch hẹn đổi giờ",
+        "booking.cancelled": "Lịch hẹn bị hủy",
+        "booking.changed": "Lịch hẹn thay đổi"
+      },
+      "Channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "Whatsapp",
+        "push_notification": "App điện thoại"
+      }
+    }
   }
 }

@@ -138,6 +138,10 @@ export const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./components/pages/user-profile/user-notifications/user-notifications.component').then(m => m.UserNotificationsComponent)
+      }
     ],
   },
   {

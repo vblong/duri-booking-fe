@@ -18,24 +18,31 @@ export class UserProfileComponent implements AfterViewInit {
     {
       icon: 'info',
       iconType: 'material',
-      label: 'Profile',
+      label: 'Profile.NavLabel',
       active: false,
       link: '/user-profile/info',
     },
     {
       icon: 'key',
       iconType: 'material',
-      label: 'Change password',
+      label: 'Profile.ChangePassword.NavLabel',
       active: false,
       link: '/user-profile/change-password',
     },
     {
       icon: 'subscription_plan',
       iconType: 'custom',
-      label: 'Billing',
+      label: 'Profile.Billing.NavLabel',
       active: false,
       link: '/user-profile/subscription',
     },
+    {
+      icon: 'notifications',
+      iconType: 'material',
+      label: 'Profile.Notification.NavLabel',
+      active: false,
+      link: '/user-profile/notifications'
+    }
   ];
 
   public ngAfterViewInit(): void {

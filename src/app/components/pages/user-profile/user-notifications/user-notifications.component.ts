@@ -58,6 +58,7 @@ export class UserNotificationsComponent implements OnInit {
     this.notis = await this.notificationPreferencesService.getMy();
     this.initTable();
   }
+
   public async onChanges(data: boolean, event: string, channel: string) {
     try {
       await this.notificationPreferencesService.toggleMy(event as any, channel as any, data);

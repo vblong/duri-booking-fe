@@ -1,0 +1,42 @@
+<ng-container *transloco="let t">
+    <h1 mat-dialog-title>{{t('Administration.Team.Notifications.DialogTitle')}} -
+        {{employee.relationShip.alias || employee.name}}</h1>
+    <mat-dialog-content>
+        <p>{{t('Administration.Team.Notifications.DialogDescription')}}</p>
+        <p>{{t('Profile.Notification.Description')}}</p>
+        <div class="form-grid form row-header">
+            @for (col of displayedColumns; track $index) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ t(col.columnLabel) }}
+            </div>
+            }
+        </div>
+
+        <div>
+            @for(r of rows; track $index) {
+            <div class="form-grid form row">
+                @for (col of displayedColumns; track $index) {
+                <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+                    @switch (col.property) {
+                    @case('eventName') {
+                    <div class="cell-name">
+                        <p>{{t(`Profile.Notification.Event.${r['eventName']}`)}}</p>
+                    </div>
+                    }
+                    @default {
+                    <div class="cell-name">
+                        <mat-checkbox [(ngModel)]="r[col.property]"
+                            (ngModelChange)="onChanges($event, r['eventName'], col.property)"></mat-checkbox>
+                    </div>
+                    }
+                    }
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close>{{t('Common.Close')}}</button>
+    </mat-dialog-actions>
+</ng-container>

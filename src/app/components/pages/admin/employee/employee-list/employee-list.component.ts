@@ -21,6 +21,7 @@ import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/
 import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
 import { EmployeeLinkEmailComponent } from '../employee-link-email/employee-link-email.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { EmployeeEditNotificationsComponent } from './employee-edit-notifications/employee-edit-notifications.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -212,5 +213,14 @@ export class EmployeeListComponent implements OnInit {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  protected onManageNotifications() {
+    this.matDialog.open(EmployeeEditNotificationsComponent, {
+      data: {
+        employee: this.selectedEmployee
+      },
+      width: '80vw'
+    })
   }
 }

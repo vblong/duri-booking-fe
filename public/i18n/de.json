@@ -4,6 +4,7 @@
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
     "Deleted": "Glöscht",
+    "Remove": "Entfernen",
     "Save": "Speichern",
     "Saved": "Gespeichert",
     "Close": "Schließen",
@@ -86,7 +87,24 @@
     },
     "Team": {
       "TeamMemberName": "Name des Teammitglieds",
-      "NavLabel": "Team"
+      "NavLabel": "Team",
+      "Details": {
+        "Title": "Details"
+      },
+      "WorkingTimes": {
+        "Title": "Working times"
+      },
+      "Services": {
+        "Title": "Arbeitszeiten"
+      },
+      "LinkEmail": {
+        "Title": "Email verknüpfen"
+      },
+      "Notifications": {
+        "Title": "Benachrichtigungen",
+        "DialogTitle": "Benachrichtigungsverwaltung",
+        "DialogDescription": "Sie können Benachrichtigungen für Ihre Teammitglieder ein- und ausschalten."
+      }
     },
     "Resource": {
       "NavLabel": "Resource",

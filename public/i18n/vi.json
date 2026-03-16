@@ -4,6 +4,7 @@
     "Edit": "Chỉnh sửa",
     "Delete": "Xóa",
     "Deleted": "Đã xóa",
+    "Remove": "Xóa",
     "Save": "Lưu",
     "Saved": "Đã lưu",
     "Close": "Đóng",
@@ -86,7 +87,24 @@
     },
     "Team": {
       "TeamMemberName": "Tên thành viên",
-      "NavLabel": "Thành viên"
+      "NavLabel": "Thành viên",
+      "Details": {
+        "Title": "Thông tin"
+      },
+      "WorkingTimes": {
+        "Title": "Giờ làm việc"
+      },
+      "Services": {
+        "Title": "Dịch vụ"
+      },
+      "LinkEmail": {
+        "Title": "Liên kết email"
+      },
+      "Notifications": {
+        "Title": "Thông báo",
+        "DialogTitle": "Quản lý thông báo",
+        "DialogDescription": "Bạn có thể bật/tắt thông báo cho từng thành viên"
+      }
     },
     "Resource": {
       "NavLabel": "Tài sản",

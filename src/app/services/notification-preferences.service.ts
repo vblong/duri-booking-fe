@@ -22,6 +22,6 @@ export class NotificationPreferencesService {
     }
 
     toggleMyStudio(studioId: string, userId: string, event: NotificationEvent, channel: NotificationChannel, enabled: boolean) {
-        return lastValueFrom(this.http.post<NotificationPreferences>(`notification-preferences`, { studioId, userId, event, channel, enabled }))
+        return lastValueFrom(this.http.post<NotificationPreferences>(`notification-preferences/studio`, { studioId, userId, event, channel, enabled }))
     }
 }

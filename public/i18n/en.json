@@ -4,6 +4,7 @@
     "Edit": "Edit",
     "Delete": "Delete",
     "Deleted": "Deleted",
+    "Remove": "Remove",
     "Save": "Save",
     "Saved": "Saved",
     "Close": "Close",
@@ -86,7 +87,24 @@
     },
     "Team": {
       "TeamMemberName": "Member name",
-      "NavLabel": "Team"
+      "NavLabel": "Team",
+      "Details": {
+        "Title": "Details"
+      },
+      "WorkingTimes": {
+        "Title": "Working times"
+      },
+      "Services": {
+        "Title": "Dientsleitungen"
+      },
+      "LinkEmail": {
+        "Title": "Link email"
+      },
+      "Notifications": {
+        "Title": "Benachrichtigungen",
+        "DialogTitle": "Notification management",
+        "DialogDescription": "You can turn on/off notifications for your teammates"
+      }
     },
     "Resource": {
       "NavLabel": "Resource",

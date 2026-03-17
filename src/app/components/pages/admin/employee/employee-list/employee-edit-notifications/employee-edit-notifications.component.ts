@@ -45,6 +45,7 @@ export class EmployeeEditNotificationsComponent {
 
   private async loadData() {
     this.notis = await this.notificationPreferencesService.getMyStudio(this.studio.id);
+    this.notis = this.notis.filter(e => e.userId === this.employee.id);
     this.initTable();
   }
 

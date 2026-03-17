@@ -30,7 +30,6 @@ export class UserNotificationsComponent implements OnInit {
   private initTable() {
     const eventTypes = Object.values(NotificationEvent);
     const channels = Object.values(NotificationChannel);
-    console.log(eventTypes, channels);
     const nameSpan = this.GRID_SPAN - channels.length * this.CHANNEL_COLUMN_SPAN;
     this.displayedColumns.push({ columnLabel: 'Profile.Notification.Event.Name', property: 'eventName', span: nameSpan > 0 ? nameSpan : 1 })
     for (let c of channels) {
@@ -50,8 +49,6 @@ export class UserNotificationsComponent implements OnInit {
       }
       this.rows.push(r)
     }
-
-    console.log(this.displayedColumns, this.rows)
   }
 
   private async loadData() {

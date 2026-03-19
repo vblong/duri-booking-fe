@@ -4,6 +4,6 @@ export enum CalendarView {
 }
 
 export const AvailableViews = [
-  { label: 'Day', value: CalendarView.DAY },
-  { label: 'Week', value: CalendarView.WEEK },
+  { label: 'Common.Day', value: CalendarView.DAY },
+  { label: 'Common.Week', value: CalendarView.WEEK },
 ];

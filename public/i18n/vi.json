@@ -21,7 +21,20 @@
     "Next": "Tiếp",
     "Previous": "Trước",
     "Today": "Hôm nay",
-    "Back": "Quay lại"
+    "Back": "Quay lại",
+    "Calendar": "Lịch",
+    "Day": "Ngày",
+    "Week": "Tuần",
+    "Weekdate": {
+      "Title": "Thứ",
+      "Monday": "Thứ hai",
+      "Tuesday": "Thứ ba",
+      "Wednesday": "Thứ tư",
+      "Thursday": "Thứ năm",
+      "Friday": "Thứ sáu",
+      "Saturday": "Thứ bảy",
+      "Sunday": "Chủ nhật"
+    }
   },
   "LandingPage": {
     "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
@@ -44,7 +57,9 @@
       "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới"
     },
     "Booking": {
-      "NavLabel": "Lịch hẹn"
+      "NavLabel": "Lịch hẹn",
+      "SelectTeamMember": "Chọn thành viên",
+      "SelectView": "Chọn chế độ"
     },
     "Service": {
       "NavLabel": "Dịch vụ",

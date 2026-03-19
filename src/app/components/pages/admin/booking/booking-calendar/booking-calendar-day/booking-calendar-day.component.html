@@ -1,14 +1,14 @@
 <div class="toolbar">
   <mat-form-field appearance="outline">
-    <mat-label>Select view</mat-label>
+    <mat-label>{{'Administration.Booking.SelectView' | transloco}}</mat-label>
     <mat-select [(ngModel)]="selectedView" (ngModelChange)="onViewChange()">
       @for(v of views; track v.value) {
-      <mat-option [value]="v.value">{{ v.label }}</mat-option>
+      <mat-option [value]="v.value">{{ v.label | transloco }}</mat-option>
       }
     </mat-select>
   </mat-form-field>
   <mat-form-field appearance="outline">
-    <mat-label>Calendar</mat-label>
+    <mat-label>{{'Common.Calendar' | transloco}}</mat-label>
     <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()" />
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
@@ -17,7 +17,7 @@
   @if([StudioEmployeeRole.owner,
   StudioEmployeeRole.manager].includes(currentRole)){
   <mat-form-field appearance="outline">
-    <mat-label>Select team member</mat-label>
+    <mat-label>{{'Administration.Booking.SelectTeamMember' | transloco}}</mat-label>
     <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeSelected()">
       @for(e of employees; track e.id) {
       <mat-option [value]="e.id">{{ e.name }}</mat-option>

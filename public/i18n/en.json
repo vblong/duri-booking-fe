@@ -21,7 +21,20 @@
     "Next": "Next",
     "Previous": "Previous",
     "Today": "Today",
-    "Back": "Back"
+    "Back": "Back",
+    "Calendar": "Calendar",
+    "Day": "Day",
+    "Week": "Week",
+    "Weekdate": {
+      "Title": "Weekdate",
+      "Monday": "Monday",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday",
+      "Thursday": "Thursday",
+      "Friday": "Friday",
+      "Saturday": "Saturday",
+      "Sunday": "Sunday"
+    }
   },
   "LandingPage": {
     "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
@@ -44,7 +57,9 @@
       "SelectStoreHint": "Choose a store or create a new one"
     },
     "Booking": {
-      "NavLabel": "Bookings"
+      "NavLabel": "Bookings",
+      "SelectTeamMember": "Select team member",
+      "SelectView": "Select view"
     },
     "Service": {
       "NavLabel": "Services",

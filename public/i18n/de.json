@@ -21,7 +21,20 @@
     "Next": "Näschte",
     "Previous": "Vorheriger",
     "Today": "Heute",
-    "Back": "Zurück"
+    "Back": "Zurück",
+    "Calendar": "Kalendar",
+    "Day": "Tag",
+    "Week": "Woche",
+    "Weekdate": {
+      "Title": "Wochentag",
+      "Monday": "Montag",
+      "Tuesday": "Dienstag",
+      "Wednesday": "Mittwoch",
+      "Thursday": "Donnerstag",
+      "Friday": "Freitag",
+      "Saturday": "Samstag",
+      "Sunday": "Sonntag"
+    }
   },
   "LandingPage": {
     "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
@@ -44,7 +57,9 @@
       "SelectStoreHint": "Wählen Sie einen Shop aus oder erstellen Sie einen neuen."
     },
     "Booking": {
-      "NavLabel": "Buchungen"
+      "NavLabel": "Buchungen",
+      "SelectTeamMember": "Teamsmitglied auswählen",
+      "SelectView": "Ansicht auswählen"
     },
     "Service": {
       "NavLabel": "Dienstleistungen",

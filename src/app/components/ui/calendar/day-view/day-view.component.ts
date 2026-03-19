@@ -15,6 +15,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { AppModule } from '../../../../app.module';
+import { TranslocoService } from '@jsverse/transloco';
+import { ALL_LANGUAGES } from '../../../../../../transloco.config';
 
 export interface GroupEvents {
   groupId: string;
@@ -56,6 +58,7 @@ export interface Event {
 export class DayViewComponent implements OnInit, AfterViewInit {
   private readonly renderer = inject(Renderer2);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly transloco = inject(TranslocoService);
 
   @ViewChild('events', { static: true }) eventsElement!: ElementRef;
   @ViewChild('containerRef', { static: true }) containerElement!: ElementRef;
@@ -103,7 +106,9 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     const y = this.currentDate.getFullYear();
     const m = this.currentDate.getMonth() + 1;
     const d = this.currentDate.getDate();
-    const weekdate = this.currentDate.toLocaleDateString('de-DE', {
+    const lang = this.transloco.getActiveLang();
+    const locale = ALL_LANGUAGES.find(e => e.key === lang)
+    const weekdate = this.currentDate.toLocaleDateString(locale?.locale ?? 'de-DE', {
       weekday: 'short',
     });
     return `${weekdate} ${d.toString().padStart(2, '0')}.${m

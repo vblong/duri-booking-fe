@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
@@ -36,7 +37,6 @@ export interface Event {
   borderColor: string;
   backgroundColor: string;
   fontColor: string;
-  color: string;
   title?: string;
   people?: string;
   timeStr?: string;
@@ -44,6 +44,7 @@ export interface Event {
   height?: number;
   left?: number;
   zIndex: number;
+  clickable?: boolean;
 }
 @Component({
   selector: 'app-day-view',
@@ -54,11 +55,13 @@ export interface Event {
 })
 export class DayViewComponent implements OnInit, AfterViewInit {
   private readonly renderer = inject(Renderer2);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   @ViewChild('events', { static: true }) eventsElement!: ElementRef;
   @ViewChild('containerRef', { static: true }) containerElement!: ElementRef;
   @ViewChildren('block') blockElements!: QueryList<ElementRef>;
 
+  @Input() showCurrentTimeLine: boolean = true;
   @Input() groupEvents: GroupEvents[] = [];
   @Input() START_HOUR = 9;
   @Input() END_HOUR = 21;
@@ -93,6 +96,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   endMinutes = (this.END_HOUR - this.START_HOUR) * 60;
   dividerElements: HTMLElement[] = [];
   eventElements: HTMLElement[] = [];
+  currentTimeElements: HTMLElement[] = [];
 
   get dateStr(): string {
     if (!this.currentDate) return '';
@@ -106,11 +110,12 @@ export class DayViewComponent implements OnInit, AfterViewInit {
       .toString()
       .padStart(2, '0')}.${y.toString().padStart(2, '0')}`;
   }
+
   ngOnInit(): void {
     this.preprocess();
   }
 
-  public setGroupEvent(ge: GroupEvents[]) {
+  public setGroupEvent(ge: GroupEvents[], callby: string = '') {
     this.groupEvents = ge;
     this.preprocess();
     this.processEvents();
@@ -123,6 +128,12 @@ export class DayViewComponent implements OnInit, AfterViewInit {
       events: this.preprocessEvents(e.events),
       ticks: this.preprocessTicks(),
     }));
+    if (this.showCurrentTimeLine) {
+      this.cdr.detectChanges();
+      for (const e of this.currentTimeElements) e.remove();
+      this.currentTimeElements = [];
+      this.preprocessCurrentTimeLine();
+    }
   }
 
   preprocessDivider(index: number) {
@@ -162,11 +173,16 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     const sorted = [...eventList].sort((a, b) => a.start - b.start);
     const active: Event[] = [];
     for (const event of sorted) {
+      if (!event.clickable) {
+        event.zIndex = -1;
+        continue;
+      }
+
       for (let i = active.length - 1; i >= 0; i--) {
         if (active[i].end <= event.start) active.splice(i, 1);
       }
 
-      const usedColumns = new Set(active.map((e) => e.zIndex));
+      const usedColumns = new Set(active.filter(e => e.clickable).map((e) => e.zIndex));
       let col = 0;
       while (usedColumns.has(col)) col++;
       event.zIndex = col;
@@ -175,9 +191,46 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     return sorted;
   }
 
+  private preprocessCurrentTimeLine() {
+    const now = new Date();
+    if (this.currentDate.getDate() !== now.getDate()) return;
+    const hours = now.getHours() + 1;
+    const min = now.getMinutes();
+    const startMinutes = hours * 60 + min;
+    const calendarMaxMinutes = (this.END_HOUR + 1) * 60
+    if (startMinutes >= calendarMaxMinutes) return; // out of bound
+
+    // get the block
+    const foundBlock = this.getEventBlockElement(startMinutes);
+    if (!foundBlock) return;
+    const blockElement = foundBlock.blockElement;
+    const tick = foundBlock.tick;
+
+    let node = document.createElement('div');
+    node.className = 'current-time-line';
+    const groupWidth = 1 / this.groupEvents.length;
+
+    // Calculate top
+    const relativeTop = (startMinutes - tick.from) / (tick.to - tick.from);
+    node.style.top = `${relativeTop * 100}%`;
+
+    // Calculate left
+    const groupPosition = 0 / this.groupEvents.length;
+    const colWidth = groupWidth * this.groupEvents.length;
+    const relativeLeft = (groupPosition + 0 * colWidth) * 100;
+    node.style.left = `${relativeLeft}%`;
+
+    // Calculate width
+    let relativeWidth = groupWidth * this.groupEvents.length;
+    relativeWidth *= 100;
+    node.style.width = `${relativeWidth}%`;
+    blockElement.nativeElement.appendChild(node);
+    this.currentTimeElements.push(node);
+  }
+
   createEventElements(eventList: Event[], employeeIndex: number) {
     let maxColumn = 0;
-    for (const e of eventList) maxColumn = Math.max(maxColumn, e.zIndex ?? 0);
+    for (const e of eventList) maxColumn = Math.max(maxColumn, Math.max(e.zIndex, 0));
     for (const e of eventList) {
       const result = this.getEventBlockElement(e.start);
       if (result) {
@@ -206,7 +259,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     return null;
   }
 
-  createEventElement(
+  private createEventElement(
     block: ElementRef<any>,
     event: Event,
     tick: any,
@@ -232,13 +285,13 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     // Calculate left
     const groupPosition = employeeIndex / this.groupEvents.length;
     const colWidth = groupWidth / (maxColumn + 1);
-    const relativeLeft = (groupPosition + event.zIndex * colWidth) * 100;
+    const relativeLeft = (groupPosition + Math.max(0, event.zIndex) * colWidth) * 100;
     node.style.left = `${relativeLeft}%`;
 
     // Calculate width
     const ownColumn = 1 / (maxColumn + 1);
     let relativeWidth = groupWidth;
-    if (maxColumn + 1 > 1 && event.zIndex)
+    if (maxColumn + 1 > 1 && Math.max(event.zIndex, 0))
       relativeWidth = relativeWidth * ownColumn;
     relativeWidth *= 100;
     node.style.width = `calc(${relativeWidth}% - 10px)`;
@@ -252,36 +305,18 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     node.style.zIndex = `${(event.zIndex ?? 0) + 1}`;
     node.style.color = event.fontColor;
     node.style.backgroundColor = event.backgroundColor;
-    node.style.borderLeftColor = event.borderColor;
+    if (event.zIndex > -1) node.style.borderLeftColor = event.borderColor;
     node.classList.add('zoom');
     block.nativeElement.appendChild(node);
     this.eventElements.push(node);
     requestAnimationFrame(() => {
       node.classList.add('show-zoom');
     });
-    this.renderer.listen(node, 'click', (clickEvent) => {
-      clickEvent.stopPropagation();
-      this.eventClicked.emit(event.id);
-    });
-  }
-
-  private darkenHexColor(hex: string, factor = 0.8): string {
-    // Remove the leading # if present
-    hex = hex.replace('#', '');
-
-    // Parse R, G, B
-    const r = Number.parseInt(hex.substring(0, 2), 16);
-    const g = Number.parseInt(hex.substring(2, 4), 16);
-    const b = Number.parseInt(hex.substring(4, 6), 16);
-
-    // Apply darkening factor
-    const newR = Math.max(Math.floor(r * factor), 0);
-    const newG = Math.max(Math.floor(g * factor), 0);
-    const newB = Math.max(Math.floor(b * factor), 0);
-
-    // Convert back to hex, ensuring 2-digit values
-    const toHex = (v: number) => v.toString(16).padStart(2, '0');
-    return `#${toHex(newR)}${toHex(newG)}${toHex(newB)}`;
+    if (event.clickable)
+      this.renderer.listen(node, 'click', (clickEvent) => {
+        clickEvent.stopPropagation();
+        this.eventClicked.emit(event.id);
+      });
   }
 
   ngAfterViewInit(): void {

@@ -1,10 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { lastValueFrom, map, tap } from 'rxjs';
+import { lastValueFrom, map } from 'rxjs';
 import {
-  DayOfWeek,
   dayOrder,
-  StudioEmployeeWorkingTime,
+  StudioEmployeeWorkingTime
 } from '../models/studio-employee-working-time.model';
 
 @Injectable({

@@ -1,3 +1,5 @@
+import { StudioEmployee } from "./studio-employee.model";
+
 export interface User {
   id: string;
   name: string;
@@ -10,4 +12,5 @@ export interface User {
   roles?: any[];
   createdAt: Date;
   updatedAt: Date;
+  relationShip?: StudioEmployee;
 }

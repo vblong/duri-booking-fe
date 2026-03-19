@@ -107,5 +107,11 @@
       font-size: medium;
       font-weight: bold;
     }
+    .current-time-line {
+      position: relative;
+      height: 3px;
+      background-color: #FF0000;
+      z-index: 1000;
+    }
   }
 }

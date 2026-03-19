@@ -1,5 +1,6 @@
 {
   "Common": {
+    "HelloName": "Hallo, {{name}}",
     "Name": "Name",
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
@@ -16,7 +17,11 @@
     "Enabled": "Aktiviert",
     "Disabled": "Deaktiviert",
     "Cancel": "Abbrechen",
-    "Reset": "Zurücksetzen"
+    "Reset": "Zurücksetzen",
+    "Next": "Näschte",
+    "Previous": "Vorheriger",
+    "Today": "Heute",
+    "Back": "Zurück"
   },
   "LandingPage": {
     "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",

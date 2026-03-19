@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   effect,
@@ -16,7 +17,7 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
-import { Constants } from '../../../../../../constants';
+import { Constants, WEEKDATES_LOWERCASE } from '../../../../../../constants';
 import { BookingType } from '../../../../../../models/booking-type.model';
 import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../../models/studio.model';
@@ -35,11 +36,12 @@ import {
 import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
 import {
-  CALENDAR_BOOKING_COLORS,
   createCalendarColors,
   EVENT_COLOR,
 } from '../calendar-booking-colors';
 import { AvailableViews, CalendarView } from '../calendar-views';
+import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
+import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -59,17 +61,20 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private readonly bookingService = inject(BookingService);
   private readonly authService = inject(AuthService);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly studioEmployeeWorkingTimeService = inject(StudioEmployeeWorkingTimeService);
   private readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly bookingTypeStore = inject(BookingTypeStore);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
 
   @Output() viewChanged: EventEmitter<CalendarView> = new EventEmitter();
-
+  calendarStartHours: number = Constants.DEFAULT_OPENING_HOUR;
+  calendarEndHours: number = Constants.DEFAULT_CLOSING_HOUR;
   bookings: { [key: string]: any[] } = {};
   calendarColors: { [key: string]: EVENT_COLOR } = {};
   calendarGroupEvents: GroupEvents[] = [];
@@ -79,6 +84,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
   bookingTypes: BookingType[] = [];
+  employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {}
+  initialized: boolean = false;
 
   get studio(): Studio | null | undefined {
     return this.studioStore.getActive();
@@ -92,7 +99,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     let openingTimeStr = this.getBusinessHourString(weekdate, true);
     const parts = openingTimeStr.split(':');
     if (parts.length !== 3) return Constants.DEFAULT_OPENING_HOUR;
-    return Number.parseInt(parts[0]);
+    let earliestEventHour = this.getEarliestEventStartHour();
+    return Math.min(Math.max(earliestEventHour, 0), Number.parseInt(parts[0]));
   }
 
   get END_HOUR() {
@@ -103,18 +111,8 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     let closingTimeStr = this.getBusinessHourString(weekdate, false);
     const parts = closingTimeStr.split(':');
     if (parts.length !== 3) return Constants.DEFAULT_CLOSING_HOUR;
-    return Number.parseInt(parts[0]);
-  }
-
-  get BUSINESS_HOURS() {
-    const open = this.START_HOUR;
-    const close = this.END_HOUR;
-    if (Math.abs(close - open) < Constants.MIN_WORKING_DAY_HOURS)
-      return {
-        START: Constants.DEFAULT_OPENING_HOUR,
-        END: Constants.DEFAULT_CLOSING_HOUR,
-      };
-    return { START: open, END: close };
+    const latestEventHour = this.getLatestEventEndHour();
+    return Math.max(Math.min(latestEventHour, 23), Number.parseInt(parts[0]));
   }
 
   constructor() {
@@ -174,6 +172,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       });
   }
 
+  // call load bookings to rerender
   private async loadBookings() {
     if (!Object.keys(this.calendarColors).length) return;
 
@@ -227,7 +226,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
     return `${y}-${m}-${d}`;
   }
 
-  private createGroupEvents() {
+  private async createGroupEvents() {
     const groupEvents = [];
     for (const eId of this.selectedEmployeeIds) {
       const employee = this.employees.find((e) => e.id === eId);
@@ -250,8 +249,95 @@ export class BookingCalendarDayComponent implements AfterViewInit {
 
       groupEvents.push(groupEvent);
     }
-    this.dayView?.setGroupEvent(groupEvents);
     this.calendarGroupEvents = [...groupEvents];
+    this.createCalendarStartEndHours();
+
+    for (const eId of this.selectedEmployeeIds) {
+      const employee = this.employees.find((e) => e.id === eId);
+      if (!employee) continue;
+      const outOfShiftEvents = await this.createOutOfShiftEvents(employee);
+      this.calendarGroupEvents = this.calendarGroupEvents.map((ge: GroupEvents) => ({
+        ...ge,
+        events: ge.groupId === employee.id ? [...ge.events, ...outOfShiftEvents] : ge.events
+      }));
+    }
+    this.cdr.detectChanges();
+    this.dayView?.setGroupEvent(this.calendarGroupEvents, 'createGroupEvents');
+  }
+
+  private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
+    if (!employee.relationShip) return [];
+    let shifts = [];
+    if (this.employeeShiftsCache[employee.id]) {
+      shifts = this.employeeShiftsCache[employee.id];
+    } else {
+      shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(employee.relationShip.id);
+      this.employeeShiftsCache[employee.id] = [...shifts]
+    }
+    const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()]
+    const todayShifts = shifts.filter(e => e.dayOfWeek === weekdate)
+    const timeStrToMinutes = (input: string) => {
+      const [h, m, _] = input.split(':');
+      return (Number.parseInt(h) + 1) * 60 + Number.parseInt(m);
+    };
+    const color = 'rgba(0,0,0,0.1)';
+    let events: Event[] = [];
+    for (let shift of todayShifts) {
+      events.push({
+        name: '',
+        id: shift.id,
+        start: (this.calendarStartHours) * 60,
+        end: timeStrToMinutes(shift.startTime),
+        borderColor: color,
+        backgroundColor: color,
+        fontColor: color,
+        zIndex: 0,
+        clickable: false
+      }, {
+        name: '',
+        id: shift.id,
+        start: timeStrToMinutes(shift.endTime),
+        end: (this.calendarEndHours + 2) * 60,
+        borderColor: color,
+        backgroundColor: color,
+        fontColor: color,
+        zIndex: 0,
+        clickable: false
+      });
+    }
+    if (events.length === 0) {
+      events.push({
+        name: '',
+        id: employee.id,
+        start: (this.calendarStartHours) * 60,
+        end: (this.calendarEndHours + 2) * 60,
+        borderColor: color,
+        backgroundColor: color,
+        fontColor: color,
+        zIndex: 0,
+        clickable: false
+      })
+    }
+    return events;
+  }
+
+  private createCalendarStartEndHours() {
+    const open = this.START_HOUR;
+    const close = this.END_HOUR;
+    let sStart = open;
+    let sEnd = close;
+    if (Math.abs(sEnd - sStart) < Constants.MIN_WORKING_DAY_HOURS) {
+      sStart = Constants.DEFAULT_OPENING_HOUR;
+      sEnd = Constants.DEFAULT_CLOSING_HOUR
+    }
+
+    if (this.calendarStartHours === 0 && this.calendarEndHours === 0) {
+      sStart = Constants.DEFAULT_OPENING_HOUR;
+      sEnd = Constants.DEFAULT_CLOSING_HOUR;
+    }
+    this.calendarStartHours = sStart;
+    this.calendarEndHours = sEnd;
+    this.initialized = true;
   }
 
   private convertBookingToEvent(booking: any): Event | null {
@@ -313,7 +399,6 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       (e) => e.id === booking?.bookingTypeId,
     );
     const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
-    const color = CALENDAR_BOOKING_COLORS[calendarId]?.lightColors.container;
     const borderColor = this.calendarColors[calendarId].lightColors.main;
     const backgroundColor =
       this.calendarColors[calendarId].lightColors.container;
@@ -337,13 +422,13 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       if (startParts.date !== this.selectedDate.getUTCDate()) {
         inputStartStr = stringifyParts({
           ...startParts,
-          hours: this.BUSINESS_HOURS.START,
+          hours: this.calendarStartHours
         });
       }
       if (endParts.date !== this.selectedDate.getUTCDate()) {
         inputEndStr = stringifyParts({
           ...endParts,
-          hours: this.BUSINESS_HOURS.END,
+          hours: this.calendarEndHours,
         });
       }
     }
@@ -385,12 +470,12 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       start: timeStrToMinutes(inputStartStr),
       end: timeStrToMinutes(inputEndStr),
       timeStr: timeStr,
-      color: color,
       borderColor: borderColor,
       backgroundColor: backgroundColor,
       fontColor: fontColor,
       zIndex: 0,
       name: name,
+      clickable: true
     };
   }
 
@@ -451,9 +536,26 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private getBusinessHourString(weekdate: string, opening: boolean) {
     if (!this.studio) return '';
     const day = weekdate.toLowerCase();
-    const property = `${day}${
-      opening ? 'OpeningTime' : 'ClosingTime'
-    }` as keyof typeof this.studio;
+    const property = `${day}${opening ? 'OpeningTime' : 'ClosingTime'
+      }` as keyof typeof this.studio;
     return (this.studio as any)[property] ?? '';
+  }
+
+  private getEarliestEventStartHour() {
+    let value = 10e9;
+    for (let e of this.calendarGroupEvents) {
+      const minPerEmployee = e.events.map(f => f.start).reduce((a, c) => Math.min(c, a), 10e9);
+      value = Math.min(value, minPerEmployee);
+    }
+    return Math.round(value / 60) - 1;
+  }
+
+  private getLatestEventEndHour() {
+    let value = 0;
+    for (let e of this.calendarGroupEvents) {
+      const maxPerEmployee = e.events.map(f => f.end).reduce((a, c) => Math.max(c, a), 0);
+      value = Math.max(value, maxPerEmployee);
+    }
+    return Math.round(value / 60) - 1;
   }
 }

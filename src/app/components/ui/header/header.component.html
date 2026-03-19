@@ -1,9 +1,9 @@
 <div class="header-bar">
   <div class="left-buttons">
     @if (isManagementRole && haveSidebarToggle) {
-      <button mat-icon-button (click)="onToggleSidebar()">
-        <mat-icon class="icon">menu</mat-icon>
-      </button>
+    <button mat-icon-button (click)="onToggleSidebar()">
+      <mat-icon class="icon">menu</mat-icon>
+    </button>
     }
     <a href="/">
       <h4>Duri Booking</h4>
@@ -11,17 +11,13 @@
   </div>
 
   <div *ngIf="loggedInUser" class="right-buttons">
-    <h5 class="welcome-text">Hi, {{ welcomeText }}</h5>
+    <h5 class="welcome-text">{{ 'Common.HelloName' | transloco: {name: welcomeText} }}</h5>
 
     <button mat-icon-button class="button-icon" [matMenuTriggerFor]="menu">
       <mat-icon class="icon">account_circle</mat-icon>
     </button>
 
-    <button
-      mat-icon-button
-      [matMenuTriggerFor]="langMenu"
-      [matBadge]="currentLang"
-    >
+    <button mat-icon-button [matMenuTriggerFor]="langMenu" [matBadge]="currentLang">
       <mat-icon class="icon">language</mat-icon>
     </button>
     <!-- <mat-form-field appearance="fill">
@@ -42,14 +38,14 @@
     <mat-icon>account_circle</mat-icon>Profile
   </button>
   @if (isManagementRole) {
-    <button mat-menu-item (click)="onGotoDashboard()">
-      <mat-icon>storefront</mat-icon>My studios
-    </button>
+  <button mat-menu-item (click)="onGotoDashboard()">
+    <mat-icon>storefront</mat-icon>My studios
+  </button>
   }
   @if (isSysAdminRole) {
-    <button mat-menu-item (click)="onGotoSettings()">
-      <mat-icon>settings</mat-icon>Settings
-    </button>
+  <button mat-menu-item (click)="onGotoSettings()">
+    <mat-icon>settings</mat-icon>Settings
+  </button>
   }
   <button mat-menu-item class="button-icon" (click)="onLogout()">
     <mat-icon>logout</mat-icon>Logout
@@ -58,13 +54,13 @@
 
 <mat-menu #langMenu="matMenu">
   @for (lang of availableLangs; track lang.key) {
-    <button mat-menu-item (click)="changeLang(lang.key)">
-      <div class="language">
-        <div class="text" [class.selected]="lang.key === currentLang">
-          {{ lang.key.toUpperCase() }}
-        </div>
-        <img class="language-flag" [src]="lang.icon" [alt]="lang.key" />
+  <button mat-menu-item (click)="changeLang(lang.key)">
+    <div class="language">
+      <div class="text" [class.selected]="lang.key === currentLang">
+        {{ lang.key.toUpperCase() }}
       </div>
-    </button>
+      <img class="language-flag" [src]="lang.icon" [alt]="lang.key" />
+    </div>
+  </button>
   }
 </mat-menu>

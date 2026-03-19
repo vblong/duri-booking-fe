@@ -1,5 +1,6 @@
 {
   "Common": {
+    "HelloName": "Chào {{name}}",
     "Name": "Tên",
     "Edit": "Chỉnh sửa",
     "Delete": "Xóa",
@@ -16,7 +17,11 @@
     "Enabled": "Bật",
     "Disabled": "Tắt",
     "Cancel": "Hủy",
-    "Reset": "Đặt lại"
+    "Reset": "Đặt lại",
+    "Next": "Tiếp",
+    "Previous": "Trước",
+    "Today": "Hôm nay",
+    "Back": "Quay lại"
   },
   "LandingPage": {
     "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",

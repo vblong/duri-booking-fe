@@ -9,12 +9,7 @@
   </mat-form-field>
   <mat-form-field appearance="outline">
     <mat-label>Calendar</mat-label>
-    <input
-      matInput
-      [matDatepicker]="picker"
-      [(ngModel)]="selectedDate"
-      (ngModelChange)="onDateChange()"
-    />
+    <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()" />
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
@@ -23,25 +18,14 @@
   StudioEmployeeRole.manager].includes(currentRole)){
   <mat-form-field appearance="outline">
     <mat-label>Select team member</mat-label>
-    <mat-select
-      multiple
-      [(ngModel)]="selectedEmployeeIds"
-      (ngModelChange)="onEmployeeSelected()"
-    >
+    <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeSelected()">
       @for(e of employees; track e.id) {
       <mat-option [value]="e.id">{{ e.name }}</mat-option>
       }
-    </mat-select> </mat-form-field
-  >}
+    </mat-select> </mat-form-field>}
 </div>
-<app-day-view
-  [currentDate]="selectedDate"
-  [groupEvents]="calendarGroupEvents"
-  [START_HOUR]="BUSINESS_HOURS.START"
-  [END_HOUR]="BUSINESS_HOURS.END"
-  (dayResetted)="onDayResetted()"
-  (dayShifted)="onDayShifted($event)"
-  (eventClicked)="onEventClicked($event)"
-  (timeClicked)="onTimeClicked($event)"
-  #dayView
-></app-day-view>
+@if(initialized) {
+<app-day-view [currentDate]="selectedDate" [groupEvents]="calendarGroupEvents" [START_HOUR]="calendarStartHours"
+  [END_HOUR]="calendarEndHours" (dayResetted)="onDayResetted()" (dayShifted)="onDayShifted($event)"
+  (eventClicked)="onEventClicked($event)" (timeClicked)="onTimeClicked($event)" #dayView></app-day-view>
+}

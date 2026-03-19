@@ -1,5 +1,6 @@
 {
   "Common": {
+    "HelloName": "Hi, {{name}}",
     "Name": "Name",
     "Edit": "Edit",
     "Delete": "Delete",
@@ -16,7 +17,11 @@
     "Enabled": "Enabled",
     "Disabled": "Disabled",
     "Cancel": "Cancel",
-    "Reset": "Reset"
+    "Reset": "Reset",
+    "Next": "Next",
+    "Previous": "Previous",
+    "Today": "Today",
+    "Back": "Back"
   },
   "LandingPage": {
     "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
@@ -95,13 +100,13 @@
         "Title": "Working times"
       },
       "Services": {
-        "Title": "Dientsleitungen"
+        "Title": "Services"
       },
       "LinkEmail": {
         "Title": "Link email"
       },
       "Notifications": {
-        "Title": "Benachrichtigungen",
+        "Title": "Notifications",
         "DialogTitle": "Notification management",
         "DialogDescription": "You can turn on/off notifications for your teammates"
       }

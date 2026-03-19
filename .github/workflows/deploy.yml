@@ -26,6 +26,9 @@ jobs:
             echo "🧹 Cleaning old build artifacts..."
             rm -rf /root/duri-booking-fe/dist/duri-booking-fe/browser/*
 
+            echo "Set node max space size to 4096"
+            export NODE_OPTIONS=--max-old-space-size=4096
+            
             echo "⚙️ Running ng build..."
             ng build --configuration=production
 

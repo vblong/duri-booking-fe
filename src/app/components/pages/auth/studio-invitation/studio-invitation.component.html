@@ -1,111 +1,97 @@
 <app-base-page>
   <div class="container">
     <div class="wrapper">
+      @if(loggedInUser && differentUser) { <p>{{ 'User.Invitation.NotBelongToYou' | transloco }}</p>}
+      @if(!loggedInUser && !needPassword) {
+      <p>{{ 'User.Invitation.LoginRequired' | transloco }}</p>
+      <button mat-stroked-button (click)="router.navigate(['/login'])">
+        <mat-icon>login</mat-icon>{{'Common.Login'| transloco}}
+      </button>
+      }
+      @if(canViewInvitation) {
       <mat-card class="invitation-card">
         <ng-container *ngIf="invitationAccepted">
-          <h3>Invitation accepted</h3>
-          <p>You are now a member of {{ studio }}</p>
+          <h3>{{ 'User.Invitation.InvitationAccepted' | transloco }}</h3>
+          <p>{{ 'User.Invitation.InvitationAcceptedSubtitle' | transloco: { studioName: studio } }}</p>
           <div class="action-buttons">
             <button mat-stroked-button (click)="router.navigate(['/login'])">
-              Login
+              {{ 'Common.Login' | transloco }}
               <mat-icon>login</mat-icon>
             </button>
             <button mat-stroked-button (click)="router.navigate(['/'])">
-              Home<mat-icon>home</mat-icon>
+              {{ 'Common.Home' | transloco }}<mat-icon>home</mat-icon>
             </button>
           </div>
         </ng-container>
         <ng-container *ngIf="invitationDeclined">
-          <h3>Invitation declined</h3>
+          <h3>{{ 'User.Invitation.InvitationDeclined' | transloco}}</h3>
           <button mat-stroked-button (click)="router.navigate(['/'])">
-            Home
+            {{ 'Common.Home' | transloco }}
             <mat-icon>home</mat-icon>
           </button>
         </ng-container>
         <ng-container *ngIf="invitationNotFound">
-          <h3>Error: Invitation not found</h3>
-          <p>Contact your invitor or support at duri-booking&#64;gmail.com</p>
+          <h3>{{ 'User.Invitation.InvitationError' | transloco }}</h3>
+          <p>{{ 'User.Invitation.InvitationErrorSubtitle' | transloco}}</p>
           <button mat-stroked-button (click)="router.navigate(['/'])">
-            <mat-icon>home</mat-icon>Home
+            <mat-icon>home</mat-icon>{{ 'Common.Home' | transloco }}
           </button>
         </ng-container>
 
-        <ng-container
-          *ngIf="
+        <ng-container *ngIf="
             !invitationAccepted && !invitationDeclined && !invitationNotFound
-          "
-        >
-          <h3>{{ inviter }} has invited you to join {{ studio }}</h3>
+          ">
+          <h3>{{'User.Invitation.UserHasBeenInvited' | transloco: { inviter: inviter, studioName: studio} }}</h3>
           <form [formGroup]="invitationForm">
             <mat-form-field class="max-width" appearance="outline">
-              <mat-label>Email</mat-label>
+              <mat-label>{{ 'User.Email' | transloco }}</mat-label>
               <input matInput formControlName="email" />
             </mat-form-field>
             <ng-container *ngIf="needPassword">
               <mat-form-field class="max-width" appearance="outline">
-                <mat-label>Password</mat-label>
-                <input
-                  matInput
-                  formControlName="password"
-                  [type]="hide ? 'password' : 'text'"
-                />
-                <button
-                  mat-icon-button
-                  matSuffix
-                  (click)="hide = !hide"
-                  [attr.aria-label]="'Toggle password visibility'"
-                  [attr.aria-pressed]="!hide"
-                >
+                <mat-label>{{ 'User.Password' | transloco }}</mat-label>
+                <input matInput formControlName="password" [type]="hide ? 'password' : 'text'" />
+                <button mat-icon-button matSuffix (click)="hide = !hide"
+                  [attr.aria-label]="'Toggle password visibility'" [attr.aria-pressed]="!hide">
                   <mat-icon>{{
                     hide ? "visibility_off" : "visibility"
                   }}</mat-icon>
                 </button>
                 @if(invitationForm.get('password')?.hasError('required')){
-                <mat-error>New password required</mat-error>
+                <mat-error>{{ 'User.Auth.NewPasswordRequired' | transloco }}</mat-error>
                 } @if(invitationForm.get('password')?.hasError('minlength')){
-                <mat-error>Minimum 6 characters</mat-error>
+                <mat-error>{{ 'User.Auth.PasswordMinimumLength' | transloco: { num: 6} }}</mat-error>
                 }
               </mat-form-field>
               <mat-form-field class="max-width" appearance="outline">
-                <mat-label>Repeat password</mat-label>
-                <input
-                  matInput
-                  formControlName="passwordRepeat"
-                  [type]="hide ? 'password' : 'text'"
-                />
-                <button
-                  mat-icon-button
-                  matSuffix
-                  (click)="hide = !hide"
-                  [attr.aria-label]="'Toggle password visibility'"
-                  [attr.aria-pressed]="!hide"
-                >
+                <mat-label>{{ 'User.Auth.RepeatPassword' | transloco }}</mat-label>
+                <input matInput formControlName="passwordRepeat" [type]="hide ? 'password' : 'text'" />
+                <button mat-icon-button matSuffix (click)="hide = !hide"
+                  [attr.aria-label]="'Toggle password visibility'" [attr.aria-pressed]="!hide">
                   <mat-icon>{{
                     hide ? "visibility_off" : "visibility"
                   }}</mat-icon>
                 </button>
                 @if(invitationForm.get('passwordRepeat')?.hasError('required')){
-                <mat-error>Repeat password required</mat-error>
+                <mat-error>{{ 'User.Auth.RepeatPasswordRequired' | transloco }}</mat-error>
                 }
                 @if(invitationForm.get('passwordRepeat')?.hasError('passwordMismatch')
                 === true){
-                <mat-error>Repeat password mismatched</mat-error>
+                <mat-error>{{ 'User.Auth.PasswordMismatched' | transloco }}</mat-error>
                 }
               </mat-form-field>
             </ng-container>
           </form>
           <div class="action-buttons">
-            <button
-              mat-stroked-button
-              [disabled]="!invitationForm.dirty || invitationForm.invalid"
-              (click)="onAccept()"
-            >
-              Accept
+            <button mat-stroked-button [disabled]="!invitationForm.dirty || invitationForm.invalid"
+              (click)="onAccept()">
+              {{ 'Common.Accept' | transloco }}
             </button>
-            <button mat-button (click)="onDecline()">Decline</button>
-          </div></ng-container
-        >
+            <button mat-button (click)="onDecline()">{{ 'Common.Decline' | transloco }}</button>
+          </div>
+        </ng-container>
       </mat-card>
+      }
     </div>
   </div>
 </app-base-page>

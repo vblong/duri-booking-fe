@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../app.module';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,6 +10,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { NotificationService } from '../../../../services/notification.service';
+import { AuthService } from '../../../../services/auth.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { User } from '../../../../models/user.model';
 
 @Component({
   selector: 'app-studio-invitation',
@@ -22,6 +25,8 @@ export class StudioInvitationComponent implements OnInit {
   protected readonly router = inject(Router);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly notification = inject(NotificationService);
+  private readonly authService = inject(AuthService);
+  private readonly destroyedRef = inject(DestroyRef)
 
   needPassword!: boolean;
   inviter!: string;
@@ -31,8 +36,32 @@ export class StudioInvitationComponent implements OnInit {
   invitationAccepted = false;
   invitationDeclined = false;
   invitationNotFound = false;
+  loggedInUser!: User;
+
+  get canViewInvitation() {
+    let result = true;
+    if (this.loggedInUser && this.differentUser) {
+      // Current session is there and invitation is for someone else
+      result = false;
+    } else if (!this.loggedInUser && !this.needPassword) {
+      // Current session is not there, invitation is for existing user, hence login to the correct account required
+      result = false
+    }
+    return result;
+  }
+
+  get differentUser() {
+    return this.invitationForm.get('email')?.value !== this.loggedInUser?.email
+  }
 
   public ngOnInit(): void {
+    const authenticated = this.authService.isAuthenticated();
+    if (authenticated) {
+      this.authService.me().pipe(takeUntilDestroyed(this.destroyedRef)).subscribe((u) => {
+        this.loggedInUser = u;
+      })
+    }
+
     this.createForm();
     this.extractParams();
   }

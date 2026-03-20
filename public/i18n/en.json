@@ -34,6 +34,34 @@
       "Friday": "Friday",
       "Saturday": "Saturday",
       "Sunday": "Sunday"
+    },
+    "Login": "Login",
+    "Logout": "Logout",
+    "Home": "Home",
+    "Accept": "Accept",
+    "Decline": "Decline"
+  },
+  "User": {
+    "User": "User",
+    "Email": "Email",
+    "Password": "Password",
+    "Invitation": {
+      "UserHasBeenInvited": "{{inviter}} has invited you to become a member of {{studioName}}",
+      "InvitationAccepted": "Invitation accepted",
+      "InvitationAcceptedSubtitle": "You are now a member of {{studioName}}",
+      "InvitationDeclined": "Invitation declined",
+      "InvitationError": "Invitation not found",
+      "InvitationErrorSubtitle": "Contact your invitor or support at duri-booking@gmail.com",
+      "LoginRequired": "You need to login first to view this invitation",
+      "NotBelongToYou": "Only the invitee can view this invitation."
+    },
+    "Auth": {
+      "PasswordMinimumLength": "Minimum {{num}} characters.",
+      "NewPassword": "New password",
+      "NewPasswordRequired": "New password required",
+      "RepeatPassword": "Repeat password",
+      "RepeatPasswordRequired": "Repeat password required",
+      "PasswordMismatched": "Repeat password mismatched"
     }
   },
   "LandingPage": {

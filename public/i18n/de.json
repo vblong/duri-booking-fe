@@ -54,7 +54,8 @@
       "InvitationErrorSubtitle": "Wenden Sie sich an Ihren Einladenden oder an den Support unter duri-booking@gmail.com",
       "LogoutRequired": "Sie müssen sich abmelden, um diese Einladung zu sehen.",
       "LoginRequired": "Sie müssen sich anmelden, um diese Einladung anzuzeigen.",
-      "NotBelongToYou": "Nur die Eingeladenen werden diese Einladung sehen."
+      "NotBelongToYou": "Nur die Eingeladenen werden diese Einladung sehen.",
+      "GoToStores": "Zu den Geschäften"
     },
     "Auth": {
       "PasswordMinimumLength": "Mindestens {{num}} Zeichen.",

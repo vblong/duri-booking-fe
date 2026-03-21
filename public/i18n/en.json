@@ -53,7 +53,8 @@
       "InvitationError": "Invitation not found",
       "InvitationErrorSubtitle": "Contact your invitor or support at duri-booking@gmail.com",
       "LoginRequired": "You need to login first to view this invitation",
-      "NotBelongToYou": "Only the invitee can view this invitation."
+      "NotBelongToYou": "Only the invitee can view this invitation.",
+      "GoToStores": "To storess"
     },
     "Auth": {
       "PasswordMinimumLength": "Minimum {{num}} characters.",

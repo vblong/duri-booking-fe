@@ -53,7 +53,8 @@
       "InvitationError": "Không tìm thấy lời mời",
       "InvitationErrorSubtitle": "Liên lạc với người mời hoặc hỗ trợ tại duri-booking@gmail.com",
       "LoginRequired": "Bạn cần phải đăng nhập để xem được lời mời này",
-      "NotBelongToYou": "Chỉ có người được mời mới xem được lời mời này"
+      "NotBelongToYou": "Chỉ có người được mời mới xem được lời mời này",
+      "GoToStores": "Đến cửa hàng"
     },
     "Auth": {
       "PasswordMinimumLength": "Mật khẩu phải ít nhất {{num}} kí tự",

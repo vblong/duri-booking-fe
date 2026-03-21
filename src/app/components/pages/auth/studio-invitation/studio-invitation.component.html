@@ -14,12 +14,14 @@
           <h3>{{ 'User.Invitation.InvitationAccepted' | transloco }}</h3>
           <p>{{ 'User.Invitation.InvitationAcceptedSubtitle' | transloco: { studioName: studio } }}</p>
           <div class="action-buttons">
+            @if(!loggedInUser) {
             <button mat-stroked-button (click)="router.navigate(['/login'])">
               {{ 'Common.Login' | transloco }}
               <mat-icon>login</mat-icon>
             </button>
-            <button mat-stroked-button (click)="router.navigate(['/'])">
-              {{ 'Common.Home' | transloco }}<mat-icon>home</mat-icon>
+            }
+            <button mat-stroked-button (click)="router.navigate(['/admin'])">
+              <mat-icon>storefront</mat-icon>{{'User.Invitation.GoToStores' | transloco }}
             </button>
           </div>
         </ng-container>

@@ -6,6 +6,7 @@ import {
   effect,
   EventEmitter,
   inject,
+  OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
@@ -42,6 +43,7 @@ import {
 import { AvailableViews, CalendarView } from '../calendar-views';
 import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
 import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -53,7 +55,7 @@ import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-emplo
   templateUrl: './booking-calendar-day.component.html',
   styleUrl: './booking-calendar-day.component.scss',
 })
-export class BookingCalendarDayComponent implements AfterViewInit {
+export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
   views = AvailableViews;
   private readonly studioStore = inject(StudioStore);
@@ -68,6 +70,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   private readonly route = inject(ActivatedRoute);
   private readonly bookingTypeStore = inject(BookingTypeStore);
   private readonly cdr = inject(ChangeDetectorRef);
+  protected readonly transloco = inject(TranslocoService);
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
@@ -86,6 +89,7 @@ export class BookingCalendarDayComponent implements AfterViewInit {
   bookingTypes: BookingType[] = [];
   employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {}
   initialized: boolean = false;
+  translationsLoaded: boolean = false;
 
   get studio(): Studio | null | undefined {
     return this.studioStore.getActive();
@@ -148,6 +152,12 @@ export class BookingCalendarDayComponent implements AfterViewInit {
       this.bookingTypes = allBookingTypes;
       this.calendarColors = createCalendarColors(this.bookingTypes);
       this.loadBookings();
+    });
+  }
+
+  public ngOnInit(): void {
+    this.transloco.selectTranslation().subscribe(() => {
+      this.translationsLoaded = true;
     });
   }
 

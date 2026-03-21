@@ -31,7 +31,7 @@ import { StudioEmployeeStore } from '../../../../../services/studio-employee.sto
 import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
 import { createCalendarColors, EVENT_COLOR } from './calendar-booking-colors';
-import { CalendarView } from './calendar-views';
+import { AvailableViews, CalendarView } from './calendar-views';
 
 export interface ScheduleXEvent {
   id: any;
@@ -51,14 +51,10 @@ export interface ScheduleXEvent {
   styleUrl: './booking-calendar.component.scss',
 })
 export class BookingCalendarComponent
-  implements OnInit, AfterViewInit, OnDestroy
-{
+  implements OnInit, AfterViewInit, OnDestroy {
   StudioEmployeeRole = StudioEmployeeRole;
   CalendarView = CalendarView;
-  views = [
-    { label: 'Day', value: CalendarView.DAY },
-    { label: 'Week', value: CalendarView.WEEK },
-  ];
+  views = AvailableViews;
 
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
@@ -98,7 +94,7 @@ export class BookingCalendarComponent
         this.employees = employees;
         if (
           this.employeeId &&
-          !this.employees.find((e) => e.id === this.employeeId)
+          !this.employees.some((e) => e.id === this.employeeId)
         ) {
           this.employeeId = '';
         }
@@ -288,7 +284,7 @@ export class BookingCalendarComponent
       let title = serviceNames.length
         ? serviceNames.join(',')
         : this.allBookingTypes?.find((bt) => bt.id === booking.bookingTypeId)
-            ?.name;
+          ?.name;
       if (booking?.customerNotes) title = '📝' + title;
       return {
         id: booking.id,

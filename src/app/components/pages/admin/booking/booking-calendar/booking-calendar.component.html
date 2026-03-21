@@ -2,12 +2,9 @@
   <ng-container *ngIf="selectedView === CalendarView.WEEK">
     <mat-form-field appearance="outline">
       <mat-label>Select view</mat-label>
-      <mat-select
-        [(ngModel)]="selectedView"
-        (ngModelChange)="onViewChange(CalendarView.DAY)"
-      >
+      <mat-select [(ngModel)]="selectedView" (ngModelChange)="onViewChange(CalendarView.DAY)">
         @for(v of views; track v.value) {
-        <mat-option [value]="v.value">{{ v.label }}</mat-option>
+        <mat-option [value]="v.value">{{ v.label | transloco}}</mat-option>
         }
       </mat-select>
     </mat-form-field>
@@ -15,22 +12,16 @@
     StudioEmployeeRole.manager].includes(currentRole)){
     <mat-form-field appearance="outline" class="max-with">
       <mat-label>Select team member</mat-label>
-      <mat-select
-        [(ngModel)]="employeeId"
-        (ngModelChange)="onTeamMemberChange()"
-      >
+      <mat-select [(ngModel)]="employeeId" (ngModelChange)="onTeamMemberChange()">
         @for(e of employees; track e.id) {
         <mat-option [value]="e.id">{{ e.name }}</mat-option>
         }
-      </mat-select> </mat-form-field
-    >}
+      </mat-select> </mat-form-field>}
   </ng-container>
 </div>
 
 <ng-container *ngIf="selectedView === CalendarView.DAY">
-  <app-booking-calendar-day
-    (viewChanged)="onViewChange($event)"
-  ></app-booking-calendar-day>
+  <app-booking-calendar-day (viewChanged)="onViewChange($event)"></app-booking-calendar-day>
 </ng-container>
 
 <ng-container *ngIf="selectedView === CalendarView.WEEK">

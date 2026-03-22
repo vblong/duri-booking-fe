@@ -1,14 +1,7 @@
 @if(editMode) {
-<mat-form-field appearance="outline">
+<mat-form-field class="max-width" appearance="outline">
   <mat-label>Notes</mat-label>
-  <textarea
-    matInput
-    [cols]="100"
-    [rows]="5"
-    [(ngModel)]="content"
-    (ngModelChange)="change()"
-    >{{ booking?.customerNotes }}</textarea
-  >
+  <textarea matInput [rows]="5" [(ngModel)]="content" (ngModelChange)="change()">{{ booking?.customerNotes }}</textarea>
 </mat-form-field>
 <div class="action-buttons">
   <button mat-button (click)="editMode = false">

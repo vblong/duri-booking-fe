@@ -22,21 +22,8 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './basic-settings.component.scss',
 })
 export class BasicSettingsComponent implements OnInit {
-  private readonly CLOSED_TIME = '00:00';
-  private readonly DEFAULT_OPENING_TIME = '10:00';
-  private readonly DEFAULT_CLOSING_TIME = '18:00';
   protected readonly TIMEZONES = Intl.supportedValuesOf('timeZone');
   filteredTimezones!: Observable<string[]>;
-
-  public WEEKDATES = [
-    { label: 'monday', enabled: true },
-    { label: 'tuesday', enabled: true },
-    { label: 'wednesday', enabled: true },
-    { label: 'thursday', enabled: true },
-    { label: 'friday', enabled: true },
-    { label: 'saturday', enabled: true },
-    { label: 'sunday', enabled: true },
-  ];
   private readonly studioService = inject(StudioService);
   private readonly notification = inject(NotificationService);
 
@@ -75,17 +62,6 @@ export class BasicSettingsComponent implements OnInit {
       ]),
     });
 
-    this.WEEKDATES.forEach((weekdate: { label: string; enabled: boolean }) => {
-      this.form.addControl(
-        `${weekdate.label}OpeningTime`,
-        new FormControl(this.DEFAULT_OPENING_TIME, [Validators.required])
-      );
-      this.form.addControl(
-        `${weekdate.label}ClosingTime`,
-        new FormControl(this.DEFAULT_CLOSING_TIME, [Validators.required])
-      );
-    });
-
     const tzControl = this.form.get('timezone');
     if (tzControl) {
       this.filteredTimezones = tzControl.valueChanges.pipe(
@@ -118,76 +94,9 @@ export class BasicSettingsComponent implements OnInit {
     }
   }
 
-  public getWeekdateTimeControl(
-    weekdate: string,
-    type: 'OpeningTime' | 'ClosingTime'
-  ) {
-    return this.form.get(`${weekdate}${type}`) as FormControl;
-  }
-
-  public onWeekdateToggled(weekdate: string) {
-    const weekdateObj = this.WEEKDATES.find((e) => e.label === weekdate);
-    if (!weekdateObj) {
-      this.notification.showWarnResponse('Weekdate object not found');
-      return;
-    }
-
-    const openingTimeControl = this.form.get(`${weekdate}OpeningTime`);
-    const closingTimeControl = this.form.get(`${weekdate}ClosingTime`);
-    if (!openingTimeControl || !closingTimeControl) {
-      this.notification.showWarnResponse('time controls not found');
-      return;
-    }
-    if (weekdateObj.enabled) {
-      openingTimeControl.patchValue(this.DEFAULT_OPENING_TIME);
-      closingTimeControl.patchValue(this.DEFAULT_CLOSING_TIME);
-    } else {
-      openingTimeControl.patchValue(this.CLOSED_TIME);
-      closingTimeControl.patchValue(this.CLOSED_TIME);
-    }
-    this.form.markAsDirty();
-  }
-
   private async loadStudio(): Promise<void> {
     this.studio = await firstValueFrom(this.studioService.getFirstStudio());
     this.form.patchValue(this.studio);
-    this.WEEKDATES = this.WEEKDATES.map((weekdate) => {
-      // weekdays.forEach((day) => {
-      const openingTimeKey = `${weekdate.label}OpeningTime` as keyof Studio;
-      const closingTimeKey = `${weekdate.label}ClosingTime` as keyof Studio;
-
-      if (this.studio[openingTimeKey]) {
-        this.form
-          .get(openingTimeKey)
-          ?.setValue(
-            this.formatTimeForDisplay(this.studio[openingTimeKey] as string)
-          );
-      }
-      if (this.studio[closingTimeKey]) {
-        this.form
-          .get(closingTimeKey)
-          ?.setValue(
-            this.formatTimeForDisplay(this.studio[closingTimeKey] as string)
-          );
-      }
-
-      return {
-        ...weekdate,
-        enabled:
-          this.studio[openingTimeKey] !== '00:00:00' ||
-          this.studio[closingTimeKey] !== '00:00:00',
-      };
-    });
-  }
-
-  private formatTimeForDisplay(time: string): string {
-    if (!time) return '';
-    // If time is in HH:MM:SS format, convert to HH:MM
-    if (time.includes(':')) {
-      const parts = time.split(':');
-      return `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
-    }
-    return time;
   }
 
   async onSave(): Promise<void> {
@@ -196,64 +105,6 @@ export class BasicSettingsComponent implements OnInit {
 
       // Convert time format from HH:MM to HH:MM:SS for backend for all weekdays
       const value: Studio = { ...formValue };
-
-      // Format all weekday time fields
-      if (formValue.mondayOpeningTime)
-        value.mondayOpeningTime = this.formatTimeForBackend(
-          formValue.mondayOpeningTime
-        );
-      if (formValue.mondayClosingTime)
-        value.mondayClosingTime = this.formatTimeForBackend(
-          formValue.mondayClosingTime
-        );
-      if (formValue.tuesdayOpeningTime)
-        value.tuesdayOpeningTime = this.formatTimeForBackend(
-          formValue.tuesdayOpeningTime
-        );
-      if (formValue.tuesdayClosingTime)
-        value.tuesdayClosingTime = this.formatTimeForBackend(
-          formValue.tuesdayClosingTime
-        );
-      if (formValue.wednesdayOpeningTime)
-        value.wednesdayOpeningTime = this.formatTimeForBackend(
-          formValue.wednesdayOpeningTime
-        );
-      if (formValue.wednesdayClosingTime)
-        value.wednesdayClosingTime = this.formatTimeForBackend(
-          formValue.wednesdayClosingTime
-        );
-      if (formValue.thursdayOpeningTime)
-        value.thursdayOpeningTime = this.formatTimeForBackend(
-          formValue.thursdayOpeningTime
-        );
-      if (formValue.thursdayClosingTime)
-        value.thursdayClosingTime = this.formatTimeForBackend(
-          formValue.thursdayClosingTime
-        );
-      if (formValue.fridayOpeningTime)
-        value.fridayOpeningTime = this.formatTimeForBackend(
-          formValue.fridayOpeningTime
-        );
-      if (formValue.fridayClosingTime)
-        value.fridayClosingTime = this.formatTimeForBackend(
-          formValue.fridayClosingTime
-        );
-      if (formValue.saturdayOpeningTime)
-        value.saturdayOpeningTime = this.formatTimeForBackend(
-          formValue.saturdayOpeningTime
-        );
-      if (formValue.saturdayClosingTime)
-        value.saturdayClosingTime = this.formatTimeForBackend(
-          formValue.saturdayClosingTime
-        );
-      if (formValue.sundayOpeningTime)
-        value.sundayOpeningTime = this.formatTimeForBackend(
-          formValue.sundayOpeningTime
-        );
-      if (formValue.sundayClosingTime)
-        value.sundayClosingTime = this.formatTimeForBackend(
-          formValue.sundayClosingTime
-        );
 
       // Sanitize slug
       const handleControl = this.form.get('handle');
@@ -271,15 +122,6 @@ export class BasicSettingsComponent implements OnInit {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
-  }
-
-  private formatTimeForBackend(time: string): string {
-    if (!time) return '';
-    // Convert HH:MM to HH:MM:SS format
-    if (time.includes(':') && time.split(':').length === 2) {
-      return `${time}:00`;
-    }
-    return time;
   }
 
   private _filter(value: string): string[] {

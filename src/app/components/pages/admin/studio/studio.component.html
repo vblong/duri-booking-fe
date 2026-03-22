@@ -1,16 +1,22 @@
 @if (studio) {
-  <mat-tab-group [mat-stretch-tabs]="true" mat-align-tabs="center">
-    <mat-tab label="Basic settings">
-      <div class="tab-content">
-        <app-basic-settings [studio]="studio"></app-basic-settings>
-      </div>
-    </mat-tab>
-    <mat-tab label="Booking settings">
-      <div class="tab-content">
-        <app-booking-settings [studio]="studio"></app-booking-settings>
-      </div>
-    </mat-tab>
-    <!-- <mat-tab label="Payment settings">
+<mat-tab-group [mat-stretch-tabs]="true" mat-align-tabs="center">
+  <mat-tab [label]="'Administration.Store.Settings.BasicSettings.NavLabel' | transloco">
+    <div class="tab-content">
+      <app-basic-settings [studio]="studio"></app-basic-settings>
+    </div>
+  </mat-tab>
+  <mat-tab [label]="'Administration.Store.Settings.OpeningHours.NavLabel' | transloco">
+    <div class="tab-content">
+      <app-opening-hours></app-opening-hours>
+    </div>
+  </mat-tab>
+  <mat-tab [label]="'Administration.Store.Settings.BookingSettings.NavLabel' | transloco">
+    <div class="tab-content">
+      <app-booking-settings [studio]="studio"></app-booking-settings>
+    </div>
+  </mat-tab>
+
+  <!-- <mat-tab label="Payment settings">
     <div class="tab-content">
       <app-manager-payment-settings
         [studio]="studio"
@@ -22,5 +28,5 @@
       <app-theme-settings></app-theme-settings>
     </div>
   </mat-tab> -->
-  </mat-tab-group>
+</mat-tab-group>
 }

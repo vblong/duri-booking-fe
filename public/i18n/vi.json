@@ -91,7 +91,21 @@
     "Store": {
       "NavLabel": "Cài đặt cửa hàng",
       "NewStore": "Thêm cửa hàng",
-      "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới"
+      "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới",
+      "Settings": {
+        "BasicSettings": {
+          "NavLabel": "Thông tin cơ bản"
+        },
+        "OpeningHours": {
+          "NavLabel": "Giờ mở cửa",
+          "Opened": "Mở",
+          "From": "từ",
+          "To": "đến"
+        },
+        "BookingSettings": {
+          "NavLabel": "Thiết lập đặt lịch"
+        }
+      }
     },
     "Booking": {
       "NavLabel": "Lịch hẹn",

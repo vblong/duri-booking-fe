@@ -8,6 +8,7 @@ import { BasicSettingsComponent } from './basic-settings/basic-settings.componen
 import { BookingSettingsComponent } from './booking-settings/booking-settings.component';
 import { ManagerPaymentSettingsComponent } from './manager-payment-settings/manager-payment-settings.component';
 import { ThemeSettingsComponent } from './theme-settings/theme-settings.component';
+import { OpeningHoursComponent } from './opening-hours/opening-hours.component';
 
 @Component({
   selector: 'app-studio',
@@ -17,6 +18,7 @@ import { ThemeSettingsComponent } from './theme-settings/theme-settings.componen
     ThemeSettingsComponent,
     BookingSettingsComponent,
     ManagerPaymentSettingsComponent,
+    OpeningHoursComponent
   ],
   templateUrl: './studio.component.html',
   styleUrl: './studio.component.scss',

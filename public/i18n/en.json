@@ -91,7 +91,21 @@
     "Store": {
       "NavLabel": "Store setting",
       "NewStore": "New store",
-      "SelectStoreHint": "Choose a store or create a new one"
+      "SelectStoreHint": "Choose a store or create a new one",
+      "Settings": {
+        "BasicSettings": {
+          "NavLabel": "Basic settings"
+        },
+        "OpeningHours": {
+          "NavLabel": "Opening hours",
+          "Opened": "Opened",
+          "From": "From",
+          "To": "To"
+        },
+        "BookingSettings": {
+          "NavLabel": "Booking settings"
+        }
+      }
     },
     "Booking": {
       "NavLabel": "Bookings",

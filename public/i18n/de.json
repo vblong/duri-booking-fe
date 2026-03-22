@@ -92,7 +92,21 @@
     "Store": {
       "NavLabel": "Geschäft",
       "NewStore": "Neue Geschäft",
-      "SelectStoreHint": "Wählen Sie einen Shop aus oder erstellen Sie einen neuen."
+      "SelectStoreHint": "Wählen Sie einen Shop aus oder erstellen Sie einen neuen.",
+      "Settings": {
+        "BasicSettings": {
+          "NavLabel": "Grundeinstellungen"
+        },
+        "OpeningHours": {
+          "NavLabel": "Öffnungszeiten",
+          "Opened": "Geöffnet",
+          "From": "von",
+          "To": "bis"
+        },
+        "BookingSettings": {
+          "NavLabel": "Buchungseintellungen"
+        }
+      }
     },
     "Booking": {
       "NavLabel": "Buchungen",

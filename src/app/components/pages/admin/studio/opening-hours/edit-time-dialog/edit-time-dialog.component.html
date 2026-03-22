@@ -1,0 +1,26 @@
+<h1 mat-dialog-title>{{ dialogTitle | transloco}}</h1>
+<mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form">
+        <mat-checkbox class="form-group col-12"
+            formControlName="opened">{{'Administration.Store.Settings.OpeningHours.Opened' | transloco}}</mat-checkbox>
+        @if(form.get('opened')?.value) {
+        <div class="form-group col-6">
+            <mat-form-field class="max-width" appearance="outline">
+                <mat-label>{{'Administration.Store.Settings.OpeningHours.From' | transloco}}</mat-label>
+                <input matInput formControlName="from" type="time" step="900" pattern="[0-9]{2}:[0-9]{2}" />
+            </mat-form-field>
+        </div>
+        <div class="form-group col-6">
+            <mat-form-field class="max-width" appearance="outline">
+                <mat-label>{{'Administration.Store.Settings.OpeningHours.To' | transloco}}</mat-label>
+                <input matInput formControlName="to" type="time" step="900" pattern="[0-9]{2}:[0-9]{2}" />
+            </mat-form-field>
+        </div>
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{ 'Common.Close' | transloco }} </button>
+    <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">{{ 'Common.Save' | transloco }}
+    </button>
+</mat-dialog-actions>

@@ -51,5 +51,14 @@ export const StudioStore = signalStore(
       if (!store.activeId()) return null;
       return store.studios().find((s) => s.id === store.activeId());
     },
+    updateStudio(id: string, studio: Studio) {
+      patchState(store, (state) => ({
+        ...state,
+        studios: state.studios.map(e => {
+          if (e.id === id) return studio;
+          return e;
+        })
+      }))
+    }
   })),
 );

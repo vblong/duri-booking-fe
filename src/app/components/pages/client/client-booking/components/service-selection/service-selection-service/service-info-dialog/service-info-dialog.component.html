@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>{{ service.name }}</h2>
+<mat-dialog-content>
+    <div class="wrapper" [class.mobile]="mobile">
+        <div class="left">
+            @if(service.image) {
+            <img class="image" [src]="serviceImage" alt="service-group" />
+            }
+
+        </div>
+        <div class="right">
+            <div class="description" [innerHTML]="service.description"></div>
+        </div>
+
+    </div>
+
+    <div class="price-wrapper">
+        <h3>{{ 'Client.Booking.Service.PricePerEmployee' | transloco}}</h3>
+
+        <mat-chip-listbox class="horizontal-chip-list" [(ngModel)]="selectedEmployeeId">
+            @for (e of allEmployees; track e.id) {
+            <mat-chip-option [selected]="selectedEmployeeId === e.id" (selectionChange)="employeeChanged($event, e.id)"
+                [value]="e.id">{{e.name}}</mat-chip-option>
+            }
+        </mat-chip-listbox>
+
+        <div class="form-grid form row-header">
+            @for (col of displayedColumns; track $index) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ col.columnLabel | transloco }}
+            </div>
+            }
+        </div>
+        <div>
+            @for(r of rows; track $index) {
+            <div class="form-grid form row">
+                @for(col of displayedColumns; track $index) {
+                <div class="form-group" [class]="'col-' + col.span">
+                    @switch (col.property) {
+                    @case('name') {
+                    <div class="cell-name">
+                        <p>{{ r.name}}</p>
+                    </div>
+                    }
+                    @case('price') {
+                    <div class="cell-name">
+                        <p>{{ r.price}}</p>
+                    </div>
+                    }
+                    @case('duration') {
+                    <div class="cell-name">
+                        <p>{{ r.duration | timeFormatPipe: true}}</p>
+                    </div>
+                    }
+                    }
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-flat-button mat-dialog-close>
+        <mat-icon>close</mat-icon>{{ 'Common.Close' | transloco}}
+    </button>
+</mat-dialog-actions>

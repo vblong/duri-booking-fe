@@ -14,6 +14,7 @@
     "Available": "Verfügbar",
     "Description": "Beschreibung",
     "Price": "Preis",
+    "Duration": "Dauer",
     "Enabled": "Aktiviert",
     "Disabled": "Deaktiviert",
     "Cancel": "Abbrechen",
@@ -79,6 +80,13 @@
     "Message": "Nachricht",
     "Send": "Schicken",
     "MessageSent": "Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen."
+  },
+  "Client": {
+    "Booking": {
+      "Service": {
+        "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
+      }
+    }
   },
   "Administration": {
     "Store": {

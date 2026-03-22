@@ -14,6 +14,7 @@
     "Available": "Available",
     "Description": "Description",
     "Price": "Price",
+    "Duration": "Duration",
     "Enabled": "Enabled",
     "Disabled": "Disabled",
     "Cancel": "Cancel",
@@ -78,6 +79,13 @@
     "Message": "Message",
     "Send": "Send",
     "MessageSent": "Your message has been sent. We will contact you soon."
+  },
+  "Client": {
+    "Booking": {
+      "Service": {
+        "PricePerEmployee": "Price and service duration per team member"
+      }
+    }
   },
   "Administration": {
     "Store": {

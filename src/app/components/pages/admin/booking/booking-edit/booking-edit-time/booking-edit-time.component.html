@@ -1,37 +1,22 @@
 <div class="booking-info">
   <div class="booking-time-edit-wrapper">
     <form [formGroup]="form" class="form-grid form">
-      <div
-        class="form-group"
-        [class.col-6]="!(deviceService.isMobile$ | async)"
-        [class.col-12]="deviceService.isMobile$ | async"
-      >
+      <div class="form-group" [class.col-6]="!(deviceService.isMobile$ | async)"
+        [class.col-12]="deviceService.isMobile$ | async">
         <mat-form-field appearance="outline" class="max-width">
           <mat-label>Choose a date</mat-label>
           <input matInput [matDatepicker]="datePicker" formControlName="date" />
-          <mat-hint>MM/DD/YYYY</mat-hint>
-          <mat-datepicker-toggle
-            matIconSuffix
-            [for]="datePicker"
-          ></mat-datepicker-toggle>
+          <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
           <mat-datepicker #datePicker></mat-datepicker>
         </mat-form-field>
       </div>
 
-      <div
-        class="form-group"
-        [class.col-6]="!(deviceService.isMobile$ | async)"
-        [class.col-12]="deviceService.isMobile$ | async"
-      >
+      <div class="form-group" [class.col-6]="!(deviceService.isMobile$ | async)"
+        [class.col-12]="deviceService.isMobile$ | async">
         <mat-form-field appearance="outline" class="max-width">
           <mat-label>Pick a time</mat-label>
-          <input
-            matInput
-            matTimepickerMin="09:00"
-            matTimepickerMax="19:00"
-            [matTimepicker]="timePicker"
-            formControlName="time"
-          />
+          <input matInput matTimepickerMin="09:00" matTimepickerMax="19:00" [matTimepicker]="timePicker"
+            formControlName="time" />
           <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
           <mat-timepicker [interval]="'5m'" #timePicker />
         </mat-form-field>
@@ -49,9 +34,6 @@
 </div>
 
 <div class="action-buttons">
-  <button mat-button (click)="cancelled.emit()">
-    <mat-icon>close</mat-icon>Cancel
-  </button>
   <button [disabled]="!form.dirty" mat-flat-button (click)="onSave()">
     <mat-icon>save</mat-icon>Save
   </button>

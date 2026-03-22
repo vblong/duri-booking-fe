@@ -13,9 +13,6 @@
 </div>
 
 <div class="action-buttons">
-  <button mat-button (click)="cancelled.emit()">
-    <mat-icon>close</mat-icon>Cancel
-  </button>
   <button [disabled]="!employeeId.length" mat-flat-button (click)="onSave()">
     <mat-icon>save</mat-icon>Save
   </button>

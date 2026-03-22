@@ -4,8 +4,7 @@
   </ng-container>
   @if(studioEmployeeStore.canManageBooking()) {
   <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
-    Copy Id<mat-icon>content_copy</mat-icon></button
-  >}
+    Copy Id<mat-icon>content_copy</mat-icon></button>}
 </div>
 
 <mat-dialog-content>
@@ -25,12 +24,8 @@
       </div>
       <span class="info-data">
         @if(editTime) {
-        <app-booking-edit-time
-          [booking]="booking"
-          [bookingType]="bookingType"
-          (cancelled)="editTime = false"
-          (changed)="onTimeChanged()"
-        ></app-booking-edit-time>
+        <app-booking-edit-time [booking]="booking" [bookingType]="bookingType" (cancelled)="editTime = false"
+          (changed)="onTimeChanged()"></app-booking-edit-time>
         } @else { Duration: <strong>{{ bookingDurationText }}</strong>
         }
       </span>
@@ -72,10 +67,7 @@
     <div class="booking-info">
       <div class="info-title"><span>Notes</span></div>
       <span class="info-data" id="customer-note">
-        <app-edit-note
-          [booking]="booking"
-          (changed)="onNotesChanged()"
-        ></app-edit-note>
+        <app-edit-note [booking]="booking" (changed)="onNotesChanged()"></app-edit-note>
       </span>
     </div>
 
@@ -93,12 +85,8 @@
       </div>
       <span class="info-data">
         @if(editEmployee) {
-        <app-booking-edit-employee
-          [booking]="booking"
-          [bookingType]="bookingType"
-          (cancelled)="editEmployee = false"
-          (employeeIdChanged)="onEmployeeChanged($event)"
-        ></app-booking-edit-employee>
+        <app-booking-edit-employee [booking]="booking" [bookingType]="bookingType" (cancelled)="editEmployee = false"
+          (employeeIdChanged)="onEmployeeChanged($event)"></app-booking-edit-employee>
         } @else {
         <p>Name: {{ booking?.employee?.name }}</p>
         <mat-hint *ngIf="booking?.dynamic_employee">
@@ -141,8 +129,7 @@
     <button class="action-button" mat-button mat-dialog-close>Close</button>
     @if(!isCancelled && studioEmployeeStore.canManageBooking()) {
     <button mat-button class="action-button" (click)="onCancelBooking()">
-      Cancel<mat-icon>delete</mat-icon></button
-    >}
+      Cancel<mat-icon>delete</mat-icon></button>}
   </div>
   }
 </mat-dialog-actions>

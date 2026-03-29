@@ -1,0 +1,107 @@
+@if(savedWaitList) {
+<p mat-dialog-title>{{ 'Client.Booking.TimeSelection.WaitList.WaitListSentTitle' | transloco }}</p>
+} @else {
+<p mat-dialog-title>{{ 'Client.Booking.TimeSelection.WaitList.Title' | transloco }}</p>
+}
+<mat-dialog-content>
+    <div class="container">
+        @if(savedWaitList) {
+        <p>{{ 'Client.Booking.TimeSelection.WaitList.WaitListSentDescription' | transloco }}</p>
+        } @else {
+
+        <div class="services">
+            <mat-accordion>
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>{{'Client.Booking.TimeSelection.WaitList.Services' | transloco: { num: numSelectedServices } }}</mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <ul>
+                        @for(s of selectedServices; track s.id) {
+                        <li>
+                            {{s.name}}
+                            @if(s.serviceExtras?.length){
+                            <ul>
+                                @for(se of s.serviceExtras; track se.id) {
+                                <li>{{se.name}}</li>
+                                }
+                            </ul>
+                            }
+                        </li>
+                        }
+                    </ul>
+                    @if(adminCreation) {
+                    <button mat-stroked-button
+                        (click)="onOpenServiceSelection()"><mat-icon>edit</mat-icon>{{'Common.Edit' | transloco}}</button>
+                    }
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+
+        <div class="datetime">
+            <div class="title">{{'Common.Date' | transloco}}: </div>
+            <div class="content">{{selectedDateStr}}</div>
+        </div>
+
+        <div class="horizontal-divider"></div>
+
+        <h3>{{'Client.Booking.TimeSelection.WaitList.ContactHeadline' | transloco}}</h3>
+        <form [formGroup]="form" class="form-grid form">
+            <mat-form-field appearance="outline" class="form-group col-12">
+                <mat-label>{{ 'Common.Name' | transloco }}</mat-label>
+                <input matInput formControlName="customerName" />
+                @if(form.get('customerName')?.hasError('required')){<mat-error>{{'Client.Booking.TimeSelection.WaitList.NameRequiredError' | transloco}}</mat-error>}
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-group col-12">
+                <mat-label>{{ 'Common.PhoneNumber' | transloco }}</mat-label>
+                <input matInput formControlName="customerPhone" />
+                @if(form.get('customerPhone')?.hasError('required')){<mat-error>{{'Client.Booking.TimeSelection.WaitList.PhoneRequiredError' | transloco}}</mat-error>}
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-group col-12">
+                <textarea [rows]="3" matInput type="text" formControlName="notes"
+                    [placeholder]="`Client.Booking.TimeSelection.WaitList.${adminCreation ? 'NotesHintAdmin' : 'NotesHint'}` | transloco"></textarea>
+            </mat-form-field>
+        </form>
+
+        <div class="horizontal-divider"></div>
+
+        <h3>{{'Client.Booking.TimeSelection.WaitList.PreferredTime' | transloco}}</h3>
+        <mat-checkbox [disabled]="preferredCustom" [(ngModel)]="preferredMorning"
+            (change)="onPreferredTimeChanged()">{{'Client.Booking.TimeSelection.WaitList.Morning' | transloco}}
+            ({{startHourStr}} -
+            {{noonHourStr}})</mat-checkbox>
+        <mat-checkbox [disabled]="preferredCustom" [(ngModel)]="preferredAfternoon"
+            (change)="onPreferredTimeChanged()">{{'Client.Booking.TimeSelection.WaitList.Afternoon' | transloco}}
+            ({{noonHourStr}} -
+            {{endHourStr}})</mat-checkbox>
+        <mat-checkbox [(ngModel)]="preferredCustom" (change)="onPreferredCustomChanged()">
+            {{'Common.Custom' | transloco}}
+        </mat-checkbox>
+        @if(preferredCustom) {
+        <mat-form-field appearance="outline" class="max-width">
+            <mat-label>{{'Common.From' | transloco}}</mat-label>
+            <input matInput type="time" [(ngModel)]="customPreferredFrom" (ngModelChange)="onCustomFromChanged()" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="max-width">
+            <mat-label>{{'Common.To' | transloco}}</mat-label>
+            <input matInput type="time" [(ngModel)]="customPreferredTo" (ngModelChange)="onCustomToChanged()" />
+        </mat-form-field>
+        }
+        }
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    @if(savedWaitList) {
+    <button mat-button mat-dialog-close (click)="onFinish()">
+        {{ 'Client.Booking.TimeSelection.WaitList.WaitListSentBackToStore' | transloco }}
+    </button>
+    <button mat-flat-button
+        mat-dialog-close>{{ 'Client.Booking.TimeSelection.WaitList.WaitListSentKeepSurfing' | transloco }}</button>
+    } @else {
+    <button mat-button mat-dialog-close>{{ 'Common.Close' | transloco }}</button>
+    <button mat-flat-button [disabled]="!form.dirty || form.invalid"
+        (click)="onSave()">{{ 'Common.Confirm' | transloco }}</button>
+    }
+</mat-dialog-actions>

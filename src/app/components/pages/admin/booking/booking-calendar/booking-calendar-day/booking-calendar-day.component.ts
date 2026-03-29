@@ -44,6 +44,10 @@ import { AvailableViews, CalendarView } from '../calendar-views';
 import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
 import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
 import { TranslocoService } from '@jsverse/transloco';
+import { WaitListService } from '../../../../../../services/wait-list.service';
+import { WaitList, WaitListStatus } from '../../../../../../models/wait-list.model';
+import { WaitListViewComponent } from '../wait-list-view/wait-list-view.component';
+import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -70,6 +74,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private readonly route = inject(ActivatedRoute);
   private readonly bookingTypeStore = inject(BookingTypeStore);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly waitListService = inject(WaitListService);
   protected readonly transloco = inject(TranslocoService);
 
   @ViewChild(DayViewComponent)
@@ -90,6 +95,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {}
   initialized: boolean = false;
   translationsLoaded: boolean = false;
+  waitList: WaitList[] = [];
 
   get studio(): Studio | null | undefined {
     return this.studioStore.getActive();
@@ -159,6 +165,8 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     this.transloco.selectTranslation().subscribe(() => {
       this.translationsLoaded = true;
     });
+    if ([StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(this.currentRole))
+      this.loadWaitList();
   }
 
   public ngAfterViewInit(): void {
@@ -218,6 +226,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   }
 
   public onDateChange() {
+    this.loadWaitList();
     this.loadBookings();
   }
 
@@ -567,5 +576,39 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       value = Math.max(value, maxPerEmployee);
     }
     return Math.round(value / 60) - 1;
+  }
+
+  private async loadWaitList() {
+    if (!this.studio) return;
+    const dateFrom = new Date(this.selectedDate);
+    dateFrom.setHours(12, 0, 0, 0);
+    const dateTo = new Date(this.selectedDate);
+    dateTo.setHours(12, 0, 0, 0);
+    this.waitList = await this.waitListService.getByStudio({
+      studioId: this.studio?.id,
+      dateFrom,
+      dateTo, includeFlexible: true,
+      statuses: [WaitListStatus.BOOKED, WaitListStatus.CONTACTED, WaitListStatus.WAITING]
+    });
+  }
+
+  public onViewWaitList() {
+    const d = this.matDialog.open(WaitListViewComponent, {
+      width: '80vw',
+      data: {
+        waitList: this.waitList,
+        date: this.selectedDate
+      }
+    });
+    d.afterClosed().subscribe(() => this.loadWaitList());
+  }
+
+  public onAddToWaitList() {
+    this.matDialog.open(JoinWaitListComponent, {
+      width: '80vw',
+      data: {
+        admin: true
+      }
+    })
   }
 }

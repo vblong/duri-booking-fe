@@ -2,6 +2,7 @@
   "Common": {
     "HelloName": "Chào {{name}}",
     "Name": "Tên",
+    "PhoneNumber": "Số điện thoại",
     "Edit": "Chỉnh sửa",
     "Delete": "Xóa",
     "Deleted": "Đã xóa",
@@ -24,6 +25,7 @@
     "Today": "Hôm nay",
     "Back": "Quay lại",
     "Calendar": "Lịch",
+    "Date": "Ngày",
     "Day": "Ngày",
     "Week": "Tuần",
     "Weekdate": {
@@ -40,7 +42,16 @@
     "Logout": "Đăng xuất",
     "Home": "Trang chủ",
     "Accept": "Chấp nhận",
-    "Decline": "Từ chối"
+    "Decline": "Từ chối",
+    "Confirm": "Xác nhận",
+    "Actions": "Hoạt động",
+    "View": "Xem",
+    "Create": "Tạo",
+    "Add": "Thêm",
+    "Custom": "Tùy chỉnh",
+    "From": "Từ",
+    "To": "Đến",
+    "OClock": "{{hour}} giờ"
   },
   "User": {
     "User": "Người dùng",
@@ -82,6 +93,32 @@
   },
   "Client": {
     "Booking": {
+      "SelectTeamMember": "Chọn thành viên",
+      "Anyone": "Bất kì ai",
+      "DynamicPricing": "Giá linh hoạt",
+      "DynamicPricingDescription": "Giá cả và thời gian dịch vụ có thể thay đổi tùy thuộc vào thành viên nhóm được chọn. Giá cuối cùng và thời gian sẽ được hiển thị rõ ràng ở bước cuối cùng trước khi bạn xác nhận đặt chỗ.",
+      "TimeSelection": {
+        "Headline": "Chọn ngày và giờ",
+        "NoAvailableSlots": "Không còn giờ nào trống",
+        "WaitList": {
+          "Ask": "Đăng kí danh sách chờ?",
+          "Hint": "✅ Khi đã đăng ký vào danh sách chờchờ, cửa hàng sẽ liên hệ với bạn nếu có lịch trống.",
+          "Title": "Tham gia danh sách chờ",
+          "Services": "Dịch vụ ({{num}})",
+          "ContactHeadline": "Thông tin liên hệ",
+          "PreferredTime": "Giờ thích hợp",
+          "Morning": "Buổi sáng",
+          "Afternoon": "Buổi chiều",
+          "NotesHint": "Lời nhắn của bạn tới cửa hàng",
+          "NotesHintAdmin": "Ghi chú",
+          "NameRequiredError": "Bắt buộc điền tên",
+          "PhoneRequiredError": "Bắt buộc điền số điện thoại",
+          "WaitListSentTitle": "🎉 Bạn đã vào danh sách chờ!",
+          "WaitListSentDescription": "Cửa hàng sẽ liên hệ với bạn khi có chỗ trống.",
+          "WaitListSentKeepSurfing": "Tiếp tục đặt lịch",
+          "WaitListSentBackToStore": "Trở về trang chính"
+        }
+      },
       "Service": {
         "PricePerEmployee": "Giá cả và thời gian dịch vụ cho mỗi thành viên."
       }
@@ -110,7 +147,26 @@
     "Booking": {
       "NavLabel": "Lịch hẹn",
       "SelectTeamMember": "Chọn thành viên",
-      "SelectView": "Chọn chế độ"
+      "SelectView": "Chọn chế độ",
+      "WaitList": {
+        "Title": "Danh sách chờ",
+        "Info": "{{num}} trong danh sách chờ",
+        "InfoEmpty": "Danh sách chờ trống",
+        "PreferredTime": "Giờ mong muốn",
+        "CustomerInfo": "Thông tin khách hàng",
+        "CustomerName": "Tên khách hàng:",
+        "CustomerPhone": "Số điện thoại khách hàng:",
+        "CustomerNotes": "Ghi chú của khách hàng:",
+        "Status": {
+          "Title": "Trạng thái:",
+          "waiting": "Đang chờ",
+          "contacted": "Đã liên hệ",
+          "booked": "Đã đặt chỗ",
+          "cancelled": "Đã hủy"
+        },
+        "MarkAsContacted": "Đánh dấu đã liên hệ",
+        "MarkAsConverted": "Đánh dấu đã đặt chỗ"
+      }
     },
     "Service": {
       "NavLabel": "Dịch vụ",

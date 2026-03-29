@@ -2,6 +2,7 @@
   "Common": {
     "HelloName": "Hallo, {{name}}",
     "Name": "Name",
+    "PhoneNumber": "Telefonnummer",
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
     "Deleted": "Glöscht",
@@ -24,6 +25,7 @@
     "Today": "Heute",
     "Back": "Zurück",
     "Calendar": "Kalendar",
+    "Date": "Datum",
     "Day": "Tag",
     "Week": "Woche",
     "Weekdate": {
@@ -40,7 +42,16 @@
     "Logout": "Abmelden",
     "Home": "Home",
     "Accept": "Akzeptieren",
-    "Decline": "Ablehnen"
+    "Decline": "Ablehnen",
+    "Confirm": "Bestätigen",
+    "Actions": "Aktionen",
+    "View": "Anzeigen",
+    "Create": "Erstellen",
+    "Add": "Hinzüfugen",
+    "Custom": "Benutzerdefiniert",
+    "From": "von",
+    "To": "bis",
+    "OClock": "{{hour}} Uhr"
   },
   "User": {
     "User": "Nutzer",
@@ -83,6 +94,32 @@
   },
   "Client": {
     "Booking": {
+      "SelectTeamMember": "Teamsmitglied auswählen",
+      "Anyone": "Beliebiger Mitarbeiter",
+      "DynamicPricing": "Dynamische Preise",
+      "DynamicPricingDescription": "Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.",
+      "TimeSelection": {
+        "Headline": "Datum und Uhrzeit für den Termin auswählen",
+        "NoAvailableSlots": "Keine verfügbaren Plätze",
+        "WaitList": {
+          "Ask": "Treten Sie der Warteliste bei?",
+          "Hint": "✅ Tragen Sie sich in die Warteliste ein und wir kontaktieren Sie, sobald ein Platz frei wird.",
+          "Title": "Warteliste beitreten",
+          "Services": "Dientsleitungen ({{num}})",
+          "ContactHeadline": "Kontaktinformationen",
+          "PreferredTime": "Bevorzugte Zeit",
+          "Morning": "Morgen",
+          "Afternoon": "Nachmittag",
+          "NotesHint": "Ihre Nachricht an den Laden",
+          "NotesHintAdmin": "Notizen",
+          "NameRequiredError": "Name erforderlich",
+          "PhoneRequiredError": "Telefonnummer erforderlich",
+          "WaitListSentTitle": "🎉 Du stehst auf der Warteliste!",
+          "WaitListSentDescription": "Das Geschäft meldet sich bei dir, sobald ein Platz frei wird.",
+          "WaitListSentKeepSurfing": "Weiter buchen",
+          "WaitListSentBackToStore": "Zurück zum Geschäft"
+        }
+      },
       "Service": {
         "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
       }
@@ -111,7 +148,26 @@
     "Booking": {
       "NavLabel": "Buchungen",
       "SelectTeamMember": "Teamsmitglied auswählen",
-      "SelectView": "Ansicht auswählen"
+      "SelectView": "Ansicht auswählen",
+      "WaitList": {
+        "Title": "Wartelist",
+        "Info": "{{num}} Personen auf der Warteliste",
+        "InfoEmpty": "Niemand auf der Warteliste",
+        "PreferredTime": "Bevorzugte Zeit",
+        "CustomerInfo": "Kundeninformationen",
+        "CustomerName": "Kundenname:",
+        "CustomerPhone": "Kundentelefonnummer:",
+        "CustomerNotes": "Kundennotizen:",
+        "Status": {
+          "Title": "Status:",
+          "waiting": "Wartet",
+          "contacted": "Kontaktiert",
+          "booked": "Gebucht",
+          "cancelled": "Storniert"
+        },
+        "MarkAsContacted": "Als kontaktiert markieren",
+        "MarkAsConverted": "Als gebucht markieren"
+      }
     },
     "Service": {
       "NavLabel": "Dienstleistungen",
@@ -164,10 +220,10 @@
         "Title": "Details"
       },
       "WorkingTimes": {
-        "Title": "Working times"
+        "Title": "Arbeitszeiten"
       },
       "Services": {
-        "Title": "Arbeitszeiten"
+        "Title": "Dientsleistungen"
       },
       "LinkEmail": {
         "Title": "Email verknüpfen"

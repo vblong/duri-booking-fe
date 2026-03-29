@@ -2,6 +2,7 @@
   "Common": {
     "HelloName": "Hi, {{name}}",
     "Name": "Name",
+    "PhoneNumber": "Phone number",
     "Edit": "Edit",
     "Delete": "Delete",
     "Deleted": "Deleted",
@@ -24,6 +25,7 @@
     "Today": "Today",
     "Back": "Back",
     "Calendar": "Calendar",
+    "Date": "Date",
     "Day": "Day",
     "Week": "Week",
     "Weekdate": {
@@ -40,7 +42,16 @@
     "Logout": "Logout",
     "Home": "Home",
     "Accept": "Accept",
-    "Decline": "Decline"
+    "Decline": "Decline",
+    "Confirm": "Confirm",
+    "Actions": "Actions",
+    "View": "View",
+    "Create": "Create",
+    "Add": "Add",
+    "Custom": "Custom",
+    "From": "From",
+    "To": "To",
+    "OClock": "{{hour}} O'clock"
   },
   "User": {
     "User": "User",
@@ -82,6 +93,32 @@
   },
   "Client": {
     "Booking": {
+      "SelectTeamMember": "Select team member",
+      "Anyone": "Any team member",
+      "DynamicPricing": "Dynamic pricing",
+      "DynamicPricingDescription": "Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.",
+      "TimeSelection": {
+        "Headline": "Choose date and time",
+        "NoAvailableSlots": "No available slots",
+        "WaitList": {
+          "Ask": "Join the wait list?",
+          "Hint": "✅ Join the waitlist and we’ll contact you if a spot opens up.",
+          "Title": "Join waitlist",
+          "Services": "Services ({{num}})",
+          "ContactHeadline": "Contact info",
+          "PreferredTime": "Preferred time",
+          "Morning": "Morning",
+          "Afternoon": "Afternoon",
+          "NotesHint": "Your message to the store",
+          "NotesHintAdmin": "Notes",
+          "NameRequiredError": "Name is required",
+          "PhoneRequiredError": "Phone number is required",
+          "WaitListSentTitle": "🎉 You’re on the waitlist!",
+          "WaitListSentDescription": "The store will contact you if a spot becomes available.",
+          "WaitListSentKeepSurfing": "Keep booking",
+          "WaitListSentBackToStore": "Back to store"
+        }
+      },
       "Service": {
         "PricePerEmployee": "Price and service duration per team member"
       }
@@ -110,7 +147,26 @@
     "Booking": {
       "NavLabel": "Bookings",
       "SelectTeamMember": "Select team member",
-      "SelectView": "Select view"
+      "SelectView": "Select view",
+      "WaitList": {
+        "Title": "Wait list",
+        "Info": "{{num}} in the wait list",
+        "InfoEmpty": "No one in the wait list",
+        "PreferredTime": "Preferred time",
+        "CustomerInfo": "Customer info",
+        "CustomerName": "Customer name:",
+        "CustomerPhone": "Customer phone:",
+        "CustomerNotes": "Customer notes:",
+        "Status": {
+          "Title": "Status:",
+          "waiting": "Waiting",
+          "contacted": "Contacted",
+          "booked": "Booked",
+          "cancelled": "Cancelled"
+        },
+        "MarkAsContacted": "Mark as contacted",
+        "MarkAsConverted": "Mark as booked"
+      }
     },
     "Service": {
       "NavLabel": "Services",

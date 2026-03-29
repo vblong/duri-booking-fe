@@ -8,3 +8,12 @@
     font-size: medium;
   }
 }
+
+.wait-list-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}

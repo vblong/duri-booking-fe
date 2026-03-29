@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   ElementRef,
   EventEmitter,
   inject,
@@ -17,6 +18,8 @@ import {
 import { AppModule } from '../../../../app.module';
 import { TranslocoService } from '@jsverse/transloco';
 import { ALL_LANGUAGES } from '../../../../../../transloco.config';
+import { DeviceService } from '../../../../services/device.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 export interface GroupEvents {
   groupId: string;
@@ -59,6 +62,8 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   private readonly renderer = inject(Renderer2);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly transloco = inject(TranslocoService);
+  private readonly deviceService = inject(DeviceService);
+  private readonly df = inject(DestroyRef);
 
   @ViewChild('events', { static: true }) eventsElement!: ElementRef;
   @ViewChild('containerRef', { static: true }) containerElement!: ElementRef;
@@ -93,6 +98,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   @Output() dayShifted: EventEmitter<number> = new EventEmitter();
   @Output() dayResetted: EventEmitter<void> = new EventEmitter();
 
+  mobile: boolean = false
   shift = 0;
   ticks: Tick[] = [];
   startMinutes = 0;
@@ -117,6 +123,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    this.deviceService.isMobile$.pipe(takeUntilDestroyed(this.df)).subscribe((value: boolean) => this.mobile = value);
     this.preprocess();
   }
 

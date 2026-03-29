@@ -26,6 +26,20 @@
       }
     </mat-select> </mat-form-field>}
 </div>
+@if([StudioEmployeeRole.owner,
+StudioEmployeeRole.manager].includes(currentRole)){
+<div class="wait-list-container">
+  @if(waitList.length) {
+  <p>{{'Administration.Booking.WaitList.Info' | transloco: { num: waitList.length} }}</p>
+  <button mat-stroked-button [matBadge]="waitList.length"
+    (click)="onViewWaitList()">{{'Common.View' | transloco}}</button>
+  } @else {
+  <p>{{'Administration.Booking.WaitList.InfoEmpty' | transloco}}</p>
+  <button mat-stroked-button (click)="onAddToWaitList()">{{'Common.Create' | transloco }}</button>
+  }
+</div>
+}
+
 @if(initialized) {
 <app-day-view [currentDate]="selectedDate" [groupEvents]="calendarGroupEvents" [START_HOUR]="calendarStartHours"
   [END_HOUR]="calendarEndHours" (dayResetted)="onDayResetted()" (dayShifted)="onDayShifted($event)"

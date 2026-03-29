@@ -1,24 +1,23 @@
-<div class="container">
-  <mat-form-field appearance="outline" class="max-width">
-    <mat-label>Select team member</mat-label>
-    <mat-icon matPrefix>person</mat-icon>
-    <mat-select
-      [(ngModel)]="assignedEmployee"
-      (ngModelChange)="onAssignEmployee()"
-    >
-      <mat-select-trigger>
-        {{ triggerLabel }}
-      </mat-select-trigger>
-      @for(e of selectableEmployees; track e.id) {
-      <mat-option [value]="e.id">
-        <div class="employee">
-          <span class="name">{{
+<ng-container *ngIf="translationsLoaded">
+  <div class="container">
+    <mat-form-field appearance="outline" class="max-width">
+      <mat-label>{{ 'Client.Booking.SelectTeamMember' | transloco }}</mat-label>
+      <mat-icon matPrefix>person</mat-icon>
+      <mat-select [(ngModel)]="assignedEmployee" (ngModelChange)="onAssignEmployee()">
+        <mat-select-trigger>
+          {{ triggerLabel }}
+        </mat-select-trigger>
+        @for(e of selectableEmployees; track e.id) {
+        <mat-option [value]="e.id">
+          <div class="employee">
+            <span class="name">{{
             getAlias(e.id) ? getAlias(e.id) : e.name
           }}</span>
-          <span class="profession">{{ getEmployeeProfession(e.id) }}</span>
-        </div>
-      </mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
-</div>
+            <span class="profession">{{ getEmployeeProfession(e.id) }}</span>
+          </div>
+        </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</ng-container>

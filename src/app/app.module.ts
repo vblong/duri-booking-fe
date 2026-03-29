@@ -79,6 +79,7 @@ const modules = [
   DragDropModule,
   MatAutocompleteModule,
   MatMenuModule,
+  MatExpansionModule
 ];
 const directives = [TranslocoPipe];
 @NgModule({

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { AppModule } from '../../../../../../app.module';
 import { Studio } from '../../../../../../models/studio.model';
@@ -10,13 +10,13 @@ import { ClientBookingStore } from '../../../../../../services/client-booking.st
 import { NotificationService } from '../../../../../../services/notification.service';
 import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { WeekCalendarComponent } from '../../../../../ui/week-calendar/week-calendar.component';
 import {
   BookingHour,
   HourSelectionComponent,
 } from './hour-selection/hour-selection.component';
-import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
 
 export interface SelectableTimeslot {
   time: string;
@@ -30,12 +30,12 @@ export interface SelectableTimeslot {
   providers: [provideNativeDateAdapter()],
 })
 export class TimeSelectionComponent {
-  clientBookingStore = inject(ClientBookingStore);
-  clientBookingService = inject(ClientBookingService);
-  studioEmployeeStore = inject(StudioEmployeeStore);
-  studioStore = inject(StudioStore);
-  studioSettingStore = inject(StudioSettingsStore);
-  notification = inject(NotificationService);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly clientBookingService = inject(ClientBookingService);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioSettingStore = inject(StudioSettingsStore);
+  private readonly notification = inject(NotificationService);
 
   employees: UserRelationship[] = [];
   initialWeekDate!: Date;

@@ -1,5 +1,9 @@
+import { animate, style, transition, trigger } from '@angular/animations';
 import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
+import { environment } from '../../../../../environments/environment';
 import { AppModule } from '../../../../app.module';
 import { BookingType } from '../../../../models/booking-type.model';
 import {
@@ -8,30 +12,26 @@ import {
   ClientServiceExtra,
   ClientServiceGroup,
 } from '../../../../models/client-service.model';
+import { StudioSetting } from '../../../../models/studio-settings.model';
 import { Studio } from '../../../../models/studio.model';
 import { User } from '../../../../models/user.model';
 import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
 import { BookingTypeService } from '../../../../services/booking-type.service';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
+import { LoadingService } from '../../../../services/loading.service';
 import { NotificationService } from '../../../../services/notification.service';
 import { ServiceService } from '../../../../services/service.service';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
+import { StudioSettingsService } from '../../../../services/studio-settings.service';
 import { StudioService } from '../../../../services/studio.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
+import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
+import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
-import { MatDialog } from '@angular/material/dialog';
-import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
-import { StudioSetting } from '../../../../models/studio-settings.model';
-import { StudioSettingsService } from '../../../../services/studio-settings.service';
-import { trigger, transition, style, animate } from '@angular/animations';
-import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
-import { LoadingService } from '../../../../services/loading.service';
-import { AsyncPipe } from '@angular/common';
-import { environment } from '../../../../../environments/environment';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -49,7 +49,6 @@ export enum BOOKING_STATE {
     TimeSelectionComponent,
     FillDetailsComponent,
     TimeFormatPipePipe,
-    AsyncPipe,
   ],
   templateUrl: './client-booking.component.html',
   styleUrl: './client-booking.component.scss',
@@ -92,11 +91,11 @@ export class ClientBookingComponent implements OnInit {
   bookingTypeService = inject(BookingTypeService);
   serviceService = inject(ServiceService);
   loadingService = inject(LoadingService);
-
-  animatedPrice = false;
-
   route = inject(ActivatedRoute);
   router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
+
+  animatedPrice = false;
 
   readonly panelOpenState = signal(false);
   bookingStates = [
@@ -486,12 +485,8 @@ export class ClientBookingComponent implements OnInit {
   public onShowDynamicPricing() {
     this.matDialog.open(InformationDialogComponent, {
       data: {
-        title: 'Dynamic pricing',
-        description: `
-          <div>Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.</div>
-          <br>
-          <div>Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.</div>
-          `,
+        title: this.transloco.translate('Client.Booking.DynamicPricing'),
+        description: this.transloco.translate('Client.Booking.DynamicPricingDescription'),
       },
     });
   }

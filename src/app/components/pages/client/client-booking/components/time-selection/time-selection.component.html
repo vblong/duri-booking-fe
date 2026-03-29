@@ -1,16 +1,9 @@
-<h5>Datum und Uhrzeit für den Termin auswählen</h5>
+<h5>{{ 'Client.Booking.TimeSelection.Headline' | transloco}}</h5>
 <div class="time-selection-container">
-  <app-week-calendar
-    [initialDate]="initialWeekDate"
-    [pastDayMark]="true"
-    [weekDayMark]="closedDates"
-    (dateSelected)="onDateChanged($event)"
-  ></app-week-calendar>
+  <app-week-calendar [initialDate]="initialWeekDate" [pastDayMark]="true" [weekDayMark]="closedDates"
+    (dateSelected)="onDateChanged($event)"></app-week-calendar>
 
-  <app-hour-selection
-    [hint]="maxBookableDateExceeded ? 'Bookings are not yet open' : null"
-    [availableTimeSlots]="selectableTimeslots"
-    [bookingsOfEmployees]="bookingsOfEmployees"
-    (selectedTime)="onTimeSelected($event)"
-  ></app-hour-selection>
+  <app-hour-selection [hint]="maxBookableDateExceeded ? 'Bookings are not yet open' : null"
+    [availableTimeSlots]="selectableTimeslots" [bookingsOfEmployees]="bookingsOfEmployees"
+    (selectedTime)="onTimeSelected($event)"></app-hour-selection>
 </div>

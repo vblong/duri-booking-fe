@@ -1,7 +1,12 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, effect, EventEmitter, inject, Input, Output } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { SelectableTimeslot } from '../time-selection.component';
+import { MatDialog } from '@angular/material/dialog';
+import { JoinWaitListComponent } from '../join-wait-list/join-wait-list.component';
+import { Studio } from '../../../../../../../models/studio.model';
+import { StudioStore } from '../../../../../../../services/studio.store';
+import { WEEKDATES_LOWERCASE } from '../../../../../../../constants';
 
 export interface BookingHour {
   time: string;
@@ -18,7 +23,9 @@ export interface BookingHour {
   styleUrl: './hour-selection.component.scss',
 })
 export class HourSelectionComponent {
-  clientBookingStore = inject(ClientBookingStore);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly matDialog = inject(MatDialog);
+  private readonly studioStore = inject(StudioStore);
 
   hours: BookingHour[] = [];
   _availableTimeSlots: SelectableTimeslot[] = [];
@@ -33,6 +40,33 @@ export class HourSelectionComponent {
   @Input() bookingsOfEmployees: { [key: string]: number } = {};
 
   @Output() selectedTime: EventEmitter<BookingHour> = new EventEmitter();
+
+  selectedDate!: Date;
+  studio!: Studio;
+
+  get isPast() {
+    return this.selectedDate.getDate() < new Date().getDate();
+  }
+
+  get isWorkingDay() {
+    const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()];
+    const openingTime = this.studio[`${weekdate}OpeningTime` as keyof Studio]
+    const closingTime = this.studio[`${weekdate}ClosingTime` as keyof Studio]
+    return openingTime !== '00:00:00' || closingTime !== '00:00:00';
+  }
+
+  constructor() {
+    effect(() => {
+      const date = this.clientBookingStore.date();
+      this.selectedDate = date;
+    });
+
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    })
+  }
+
   generateHours() {
     const selectableTimePerEmployee: { [key: string]: string } = {};
     for (const st of this.availableTimeSlots) {
@@ -91,5 +125,11 @@ export class HourSelectionComponent {
       }
     });
     if (isSelected) this.selectedTime.emit(timeOption);
+  }
+
+  onOpenWaitListDialog() {
+    this.matDialog.open(JoinWaitListComponent, {
+      width: '80vw'
+    });
   }
 }

@@ -459,3 +459,10 @@ mat-card {
 .padding-5 {
   padding: 5px;
 }
+
+.horizontal-divider {
+  height: 1px;
+  width: 100%;
+  border-bottom: 1px solid var(--mat-sys-inverse-primary);
+  margin: 20px 0px;
+}

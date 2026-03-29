@@ -8,6 +8,7 @@ import {
 } from '../models/studio-employee.model';
 import { StudioEmployeeStore } from './studio-employee.store';
 import { ClientBookingStore } from './client-booking.store';
+import { TranslocoService } from '@jsverse/transloco';
 
 export interface UserRelationship extends User {
   relationShip: StudioEmployee;
@@ -20,13 +21,14 @@ export class StudioEmployeeService {
   private readonly http = inject(HttpClient);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly transloco = inject(TranslocoService);
 
   getByStudioId(id: string, createAnyoneUser: boolean = false) {
     return firstValueFrom(
       this.http.get<UserRelationship[]>(`studio-employee/${id}`).pipe(
         map((ur: UserRelationship[]) => {
           if (createAnyoneUser) {
-            const toBeSaved = [this.createDefaultAnyoneUser(id)];
+            const toBeSaved = [this.createDefaultAnyoneUser(id, this.transloco.translate('Client.Booking.Anyone'))];
             toBeSaved.push(...ur);
             return toBeSaved;
           }
@@ -98,14 +100,14 @@ export class StudioEmployeeService {
     return lastValueFrom(this.http.delete(`studio-employee/${relationshipId}`));
   }
 
-  private createDefaultAnyoneUser(studioId: string): UserRelationship {
+  private createDefaultAnyoneUser(studioId: string, dropdownLabel: string = 'Anyone'): UserRelationship {
     return {
       address: '',
       description: '',
       email: '',
       id: '0',
       image: '',
-      name: 'Anyone',
+      name: dropdownLabel,
       phoneNumber: '',
       role: '',
       createdAt: new Date(),

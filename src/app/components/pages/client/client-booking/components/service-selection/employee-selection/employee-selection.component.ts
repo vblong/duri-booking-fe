@@ -1,9 +1,10 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../../../app.module';
 import { User } from '../../../../../../../models/user.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { StudioEmployeeStore } from '../../../../../../../services/studio-employee.store';
 import { UserRelationship } from '../../../../../../../services/studio-employee.service';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-employee-selection',
@@ -11,13 +12,15 @@ import { UserRelationship } from '../../../../../../../services/studio-employee.
   templateUrl: './employee-selection.component.html',
   styleUrl: './employee-selection.component.scss',
 })
-export class EmployeeSelectionComponent {
+export class EmployeeSelectionComponent implements OnInit {
   private readonly clientBookingStore = inject(ClientBookingStore);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly transloco = inject(TranslocoService);
 
   employees!: UserRelationship[];
   selectableEmployees: User[] = [];
   assignedEmployee = '0'; // id of the employee
+  translationsLoaded: boolean = false;
 
   constructor() {
     effect(() => {
@@ -38,6 +41,12 @@ export class EmployeeSelectionComponent {
 
     effect(() => {
       this.employees = this.studioEmployeeStore.employees();
+    });
+  }
+
+  public ngOnInit(): void {
+    this.transloco.selectTranslation().subscribe(() => {
+      this.translationsLoaded = true;
     });
   }
 

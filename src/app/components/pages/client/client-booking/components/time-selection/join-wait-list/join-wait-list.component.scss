@@ -1,0 +1,24 @@
+.container {
+    padding: 5px 0px;
+
+    .services {
+        margin: 0px 0px 10px 0px;
+    }
+
+    .datetime {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        .title {
+            font-size: medium;
+        }
+        .content {
+            font-size: medium;
+            font-weight: bold;
+        }
+    }    
+
+    h3 {
+        margin-bottom: 5px;
+    }
+}

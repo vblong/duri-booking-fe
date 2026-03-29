@@ -1,6 +1,7 @@
 <div class="calendar-day-view-container">
   <div class="toolbar">
-    <button mat-button (click)="onShiftDay(-1)">
+    <button *ngIf="mobile" mat-icon-button (click)="onShiftDay(-1)"><mat-icon>keyboard_arrow_left</mat-icon></button>
+    <button *ngIf="!mobile" mat-button (click)="onShiftDay(-1)">
       <mat-icon>keyboard_arrow_left</mat-icon>{{ 'Common.Back' | transloco }}
     </button>
     <div class="current-date">
@@ -9,7 +10,10 @@
         <mat-icon>autorenew</mat-icon>
       </button>
     </div>
-    <button mat-button class="button-icon-suffix" (click)="onShiftDay(1)">
+    <button *ngIf="mobile" mat-icon-button class="button-icon-suffix" (click)="onShiftDay(1)">
+      <mat-icon>keyboard_arrow_right</mat-icon>
+    </button>
+    <button *ngIf="!mobile" mat-button class="button-icon-suffix" (click)="onShiftDay(1)">
       <mat-icon>keyboard_arrow_right</mat-icon>{{ 'Common.Next' | transloco }}
     </button>
   </div>

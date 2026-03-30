@@ -45,7 +45,12 @@ export class HourSelectionComponent {
   studio!: Studio;
 
   get isPast() {
-    return this.selectedDate.getDate() < new Date().getDate();
+    const selectedDate = new Date(this.selectedDate);
+    const now = new Date();
+
+    selectedDate.setHours(0, 0, 0, 0)
+    now.setHours(0, 0, 0, 0);
+    return selectedDate < now;
   }
 
   get isWorkingDay() {

@@ -17,7 +17,7 @@
   @if(dialogData?.image) {
   <img class="image" [src]="imageUrl" alt="service-group" />
   }
-  <div class="description" [innerHTML]="dialogData?.description"></div>
+  <div class="description" [innerHTML]="safeHtml"></div>
 </mat-dialog-content>
 <mat-dialog-actions>
   <button mat-flat-button mat-dialog-close (click)="onClose(false)">

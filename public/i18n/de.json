@@ -51,7 +51,11 @@
     "Custom": "Benutzerdefiniert",
     "From": "von",
     "To": "bis",
-    "OClock": "{{hour}} Uhr"
+    "OClock": "{{hour}} Uhr",
+    "Value": "Wert",
+    "ReadMore": "Mehr anzeigen",
+    "Yes": "Ja",
+    "No": "Nein"
   },
   "User": {
     "User": "Nutzer",
@@ -122,6 +126,11 @@
       },
       "Service": {
         "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
+      },
+      "FillDetails": {
+        "StorePolicies": "Geschäftsbedingungen",
+        "Accept": "Ich habe gelesen und verstanden",
+        "AcceptHint": "Bitte setzen Sie ein Häkchen bei „Ich habe gelesen und verstanden“."
       }
     }
   },
@@ -141,7 +150,25 @@
           "To": "bis"
         },
         "BookingSettings": {
-          "NavLabel": "Buchungseintellungen"
+          "NavLabel": "Buchungseintellungen",
+          "ClientSettings": {
+            "Title": "Kundeneinstellungen",
+            "AllowAnyone": "Auswahl von \"Beliebigen Mitarbeiter\" zulassen",
+            "AllowAnyoneHint": "Option \"Beliebige Mitarbeiter\" für Kunden bei der Buchung von Dienstleistungen anzeigen",
+            "MaximumBookableDate": "Maximales Buchungsdatum",
+            "MaximumBookableDateHint": "Frühestes Datum in der Zukunft, bis zu dem Kunden Ihre Dienstleistungen buchen können (1-180 Tage). In diesem Fall: {{value}}",
+            "CustomPolicies": "Benutzerdefinierte Richtlinien",
+            "CustomPoliciesHint": "Benutzerdefinierte Richtlinien, die auf Ihren Shop zugeschnitten sind und Kunden während der Buchung angezeigt werden",
+            "PolicyEditor": "Richtlinieneditor",
+            "PolicyTitle": "Titel",
+            "PolicyTitleHint": "Maximal 100 Zeichen",
+            "PolicyContent": "Inhalt",
+            "PolicyContentHint": "Maximal 1000 Zeichen",
+            "NeedConsent": "Zustimmung erforderlich",
+            "NeedConsentHint": "Der Kunde muss bestätigen, dass er die Richtlinie gelesen hat.",
+            "DeleteCustomPolicyTitle": "Benutzerdefinierte Richtlinie löschen",
+            "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?"
+          }
         }
       }
     },

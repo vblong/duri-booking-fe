@@ -51,7 +51,11 @@
     "Custom": "Tùy chỉnh",
     "From": "Từ",
     "To": "Đến",
-    "OClock": "{{hour}} giờ"
+    "OClock": "{{hour}} giờ",
+    "Value": "Giá trị",
+    "ReadMore": "Xem thêm",
+    "Yes": "Có",
+    "No": "Không"
   },
   "User": {
     "User": "Người dùng",
@@ -121,6 +125,11 @@
       },
       "Service": {
         "PricePerEmployee": "Giá cả và thời gian dịch vụ cho mỗi thành viên."
+      },
+      "FillDetails": {
+        "StorePolicies": "Chính sách cửa hàng",
+        "Accept": "Tôi đã đọc và hiểu",
+        "AcceptHint": "Vui lòng nhấp vào ô „Tôi đã đọc và hiểu“."
       }
     }
   },
@@ -140,7 +149,25 @@
           "To": "đến"
         },
         "BookingSettings": {
-          "NavLabel": "Thiết lập đặt lịch"
+          "NavLabel": "Thiết lập đặt lịch",
+          "ClientSettings": {
+            "Title": "Cài đặt khách hàng",
+            "AllowAnyone": "Cho phép lựa chọn \"Bất kỳ ai\"",
+            "AllowAnyoneHint": "Hiển thị tùy chọn \"Bất kỳ ai\" cho khách hàng khi đặt dịch vụ",
+            "MaximumBookableDate": "Ngày tối đa có thể đặt dịch vụ",
+            "MaximumBookableDateHint": "Ngày xa nhất trong tương lai mà khách hàng có thể đặt dịch vụ của bạn (1-180 ngày). Trong trường hợp này: {{value}}",
+            "CustomPolicies": "Chính sách tùy chỉnh",
+            "CustomPoliciesHint": "Các chính sách tùy chỉnh được thiết kế riêng cho cửa hàng của bạn và hiển thị cho khách hàng trong quá trình đặt dịch vụ",
+            "PolicyEditor": "Trình chỉnh sửa chính sách",
+            "PolicyTitle": "Tiêu đề",
+            "PolicyTitleHint": "Tối đa 100 kí tự",
+            "PolicyContent": "Nội dung",
+            "PolicyContentHint": "Tối đa 1000 kí tự",
+            "NeedConsent": "Cần sự đồng ý",
+            "NeedConsentHint": "Khách hàng cần đánh dấu để xác nhận họ đã đọc chính sách",
+            "DeleteCustomPolicyTitle": "Xóa chính sách tùy chỉnh",
+            "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?"
+          }
         }
       }
     },

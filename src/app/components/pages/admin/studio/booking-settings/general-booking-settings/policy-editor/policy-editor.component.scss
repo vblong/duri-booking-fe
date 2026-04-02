@@ -1,0 +1,22 @@
+:host ::ng-deep .ql-editor {
+  height: 300px;
+  resize: vertical;
+  overflow-y: scroll;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+:host ::ng-deep .ql-container {
+  resize: vertical;
+  overflow-y: scroll;
+}
+
+.form-grid {
+  padding: 5px 0px;
+
+  div#consent {
+    display: flex;
+    flex-direction: column;
+  }
+}

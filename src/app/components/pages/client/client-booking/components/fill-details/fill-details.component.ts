@@ -4,12 +4,17 @@ import { Router } from '@angular/router';
 import { AppModule } from '../../../../../../app.module';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
-import { ClientBookingStore } from '../../../../../../services/client-booking.store';
+import { ClientBookingStore, StudioCustomPolicy } from '../../../../../../services/client-booking.store';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { getImageURLByFilename } from '../../../../../../helper/file.helper';
 import { Constants } from '../../../../../../constants';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
+import { StudioSetting } from '../../../../../../models/studio-settings.model';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatDialog } from '@angular/material/dialog';
+import { InformationDialogComponent } from '../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
 
 export interface PaymentOption {
   name: string;
@@ -26,12 +31,14 @@ export interface PaymentOption {
 })
 export class FillDetailsComponent {
   SYMBOL = SYMBOL;
-  formBuilder = inject(FormBuilder);
-  router = inject(Router);
-  clientBookingStore = inject(ClientBookingStore);
-  clientBookingService = inject(ClientBookingService);
-  notification = inject(NotificationService);
+  private readonly formBuilder = inject(FormBuilder);
+  protected readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly studioSettingsStore = inject(StudioSettingsStore);
+  private readonly matDialog = inject(MatDialog);
 
+  attention = false;
+  studioSettings: StudioSetting[] = [];
+  studioCustomPolicies: StudioCustomPolicy[] = [];
   selectedServiceCatalogs: ClientServiceCatalog[] = [];
   selectedDate: Date | null = null;
   selectedTime: string = '';
@@ -66,9 +73,8 @@ export class FillDetailsComponent {
         (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
       ) as any;
     if (autoAssignedEmployee) {
-      return `${
-        autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
-      } (👥 Auto assigned)`;
+      return `${autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
+        } (👥 Auto assigned)`;
     }
     return '';
   }
@@ -99,11 +105,63 @@ export class FillDetailsComponent {
       this.userForm.patchValue(this.clientBookingStore.customerDetails());
     });
     this.selectedPaymenOption = this.paymentOptions?.[0];
+
+    effect(() => {
+      if (this.clientBookingStore.allPoliciesComplied()) this.attention = false;
+    })
+
+    effect(() => {
+      const policies = this.clientBookingStore.customPolicies();
+      this.loadCustomPolicies(policies);
+    })
   }
 
   public getImageUrl(filename: string): string {
     return filename
       ? getImageURLByFilename(filename)
       : Constants.PLACEHOLDER_IMAGE_URL;
+  }
+
+  private loadCustomPolicies(policies: StudioCustomPolicy[]) {
+    this.studioCustomPolicies = policies;
+  }
+
+  protected onPolicyCheckChange(id: number, event: MatCheckboxChange) {
+    this.clientBookingStore.checkCustomPolicy(id, event.checked)
+  }
+
+  public attentionToPolicies() {
+    this.triggerAttention();
+    this.scrollToTerms();
+  }
+
+  triggerAttention() {
+    this.attention = true;
+    const el = document.getElementById('terms-hint');
+    if (!el) return;
+
+    el.classList.remove('attention');
+
+    void el.offsetWidth;
+
+    el.classList.add('attention');
+  }
+
+  scrollToTerms() {
+    document.getElementById('terms-section')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+
+  onOpenPolicy(id: number) {
+    const policy = this.studioCustomPolicies.find(e => e.id === id);
+    if (!policy) return;
+    this.matDialog.open(InformationDialogComponent, {
+      data: {
+        title: policy.title,
+        description: policy.content
+      }
+    })
   }
 }

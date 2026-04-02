@@ -51,7 +51,11 @@
     "Custom": "Custom",
     "From": "From",
     "To": "To",
-    "OClock": "{{hour}} O'clock"
+    "OClock": "{{hour}} O'clock",
+    "Value": "Value",
+    "ReadMore": "Read more",
+    "Yes": "Yes",
+    "No": "No"
   },
   "User": {
     "User": "User",
@@ -121,6 +125,11 @@
       },
       "Service": {
         "PricePerEmployee": "Price and service duration per team member"
+      },
+      "FillDetails": {
+        "StorePolicies": "Store policies",
+        "Accept": "I've read and understand",
+        "AcceptHint": "Please check the „I've read and understand“ box."
       }
     }
   },
@@ -140,7 +149,25 @@
           "To": "To"
         },
         "BookingSettings": {
-          "NavLabel": "Booking settings"
+          "NavLabel": "Booking settings",
+          "ClientSettings": {
+            "Title": "Client settings",
+            "AllowAnyone": "Allow \"Anyone\" selection",
+            "AllowAnyoneHint": "Display \"Anyone\" option for client when booking services",
+            "MaximumBookableDate": "Maximum bookable date",
+            "MaximumBookableDateHint": " Farthest date in the future that customers can book your services (1-180 days). In this case: {{value}}",
+            "CustomPolicies": "Custom policies",
+            "CustomPoliciesHint": "Customized policies tailored to your store and display to clients during booking",
+            "PolicyEditor": "Policy editor",
+            "PolicyTitle": "Title",
+            "PolicyTitleHint": "Maximum 100 characters",
+            "PolicyContent": "Content",
+            "PolicyContentHint": "Maximum 1000 characters",
+            "NeedConsent": "Need consent",
+            "NeedConsentHint": "Client needs to check to confirm they have read the policy",
+            "DeleteCustomPolicyTitle": "Delete custom policy",
+            "DeleteCustomPolicyDescription": "Are you sure you want to delete this policy?"
+          }
         }
       }
     },

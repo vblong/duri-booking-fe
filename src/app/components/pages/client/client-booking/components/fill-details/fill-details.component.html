@@ -76,36 +76,30 @@
       <mat-form-field appearance="outline">
         <mat-label>Name</mat-label>
         <input matInput formControlName="name" required />
-        <mat-error
-          *ngIf="
+        <mat-error *ngIf="
             userForm.controls['name'].invalid &&
             userForm.controls['name'].touched
-          "
-        >
+          ">
           Name is required.
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" required />
-        <mat-error
-          *ngIf="
+        <mat-error *ngIf="
             userForm.controls['email'].invalid &&
             userForm.controls['email'].touched
-          "
-        >
+          ">
           Enter a valid email.
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Phone</mat-label>
         <input matInput formControlName="phone" required />
-        <mat-error
-          *ngIf="
+        <mat-error *ngIf="
             userForm.controls['phone'].invalid &&
             userForm.controls['phone'].touched
-          "
-        >
+          ">
           Phone is required.
         </mat-error>
       </mat-form-field>
@@ -131,15 +125,30 @@
     If you need to cancel an appointment, please let the salon know as early as
     possible so that your appointment can be rescheduled.
   </p>
+
+  <h4 id="terms-section">{{'Client.Booking.FillDetails.StorePolicies' | transloco}}</h4>
+  @for(p of studioCustomPolicies; track $index) {
+  <div class="custom-policy">
+    <div class="policy-title">
+      <p>{{p.title}}</p>
+      @if(p.content?.length) {
+      <button mat-button class="policy-content" (click)="onOpenPolicy(p.id)">{{'Common.ReadMore' | transloco}}</button>
+      }
+    </div>
+
+    <mat-checkbox [(ngModel)]="p.checked"
+      (change)="onPolicyCheckChange(p.id, $event)">{{'Client.Booking.FillDetails.Accept' | transloco}}</mat-checkbox>
+    <div id="terms-hint" class="error">
+      {{attention ? ('Client.Booking.FillDetails.AcceptHint' | transloco) : ''}}
+    </div>
+  </div>
+  }
 </div>
 
 <!-- PAYMENT -->
 <div class="details-container">
   <h3>Zahlung</h3>
-  <mat-radio-group
-    class="available-payment-options"
-    [(ngModel)]="selectedPaymenOption"
-  >
+  <mat-radio-group class="available-payment-options" [(ngModel)]="selectedPaymenOption">
     @for (option of paymentOptions; track option) {
     <div class="payment-option">
       <mat-radio-button class="payment-radio-button" [value]="option">{{

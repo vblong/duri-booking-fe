@@ -1,12 +1,12 @@
-<h2 mat-dialog-title>{{ dialogData?.title }}</h2>
+<h2 mat-dialog-title>{{ dialogData?.title | transloco}}</h2>
 <mat-dialog-content>
-  <p [innerHTML]="dialogData?.description"></p>
+  <p [innerHTML]="dialogData?.description | transloco"></p>
 </mat-dialog-content>
 <mat-dialog-actions>
   <button mat-flat-button mat-dialog-close (click)="onClose(false)">
-    {{ dialogData?.cancel ?? "No" }}
+    {{ dialogData?.cancel ?? "Common.No" | transloco }}
   </button>
   <button mat-button mat-dialog-close cdkFocusInitial (click)="onClose(true)">
-    {{ dialogData?.confirm ?? "Yes" }}
+    {{ dialogData?.confirm ?? "Common.Yes" | transloco }}
   </button>
 </mat-dialog-actions>

@@ -16,6 +16,15 @@ import {
 import { User } from '../models/user.model';
 import { StudioEmployeeStore } from './studio-employee.store';
 import { UserRelationship } from './studio-employee.service';
+import { StudioSetting } from '../models/studio-settings.model';
+
+export interface StudioCustomPolicy {
+  id: number;
+  title: string;
+  content?: string;
+  needConsent: boolean;
+  checked: boolean;
+}
 
 export type ClientBookingState = {
   employee: User | null;
@@ -31,6 +40,7 @@ export type ClientBookingState = {
   backendBooking: any;
   bookingTypeId: string;
   isLoadingTimeslots: boolean;
+  customPolicies: StudioCustomPolicy[];
 };
 
 const initialState: ClientBookingState = {
@@ -47,6 +57,7 @@ const initialState: ClientBookingState = {
   bookingTypeId: '',
   selectableEmployee: [],
   isLoadingTimeslots: false,
+  customPolicies: []
 };
 
 export const ClientBookingStore = signalStore(
@@ -184,6 +195,12 @@ export const ClientBookingStore = signalStore(
       return total;
     }),
   })),
+  withComputed(({ customPolicies }) => ({
+    allPoliciesComplied: computed(() => {
+      for (const p of customPolicies()) if (p.needConsent && !p.checked) return false;
+      return true;
+    })
+  })),
   withMethods((store) => {
     const studioEmployeeStore = inject(StudioEmployeeStore);
     return {
@@ -209,24 +226,24 @@ export const ClientBookingStore = signalStore(
                       ...sg,
                       services: correctSG
                         ? sg.services.map((s: ClientService) => {
-                            const serviceIdMatched = serviceId === s.id;
-                            const selectThisService =
-                              serviceIdMatched && selected;
-                            return {
-                              ...s,
-                              selected: selectThisService,
-                              serviceExtras: s.serviceExtras?.map(
-                                (se: ClientServiceExtra) => {
-                                  return {
-                                    ...se,
-                                    selected: selectThisService
-                                      ? serviceExtraIds.includes(se.id)
-                                      : false,
-                                  };
-                                }
-                              ),
-                            };
-                          })
+                          const serviceIdMatched = serviceId === s.id;
+                          const selectThisService =
+                            serviceIdMatched && selected;
+                          return {
+                            ...s,
+                            selected: selectThisService,
+                            serviceExtras: s.serviceExtras?.map(
+                              (se: ClientServiceExtra) => {
+                                return {
+                                  ...se,
+                                  selected: selectThisService
+                                    ? serviceExtraIds.includes(se.id)
+                                    : false,
+                                };
+                              }
+                            ),
+                          };
+                        })
                         : sg.services,
                     };
                   }
@@ -399,6 +416,20 @@ export const ClientBookingStore = signalStore(
           isLoadingTimeslots: value,
         }));
       },
+      initCustomPoliciesFromStudioSetting(studioSetting: StudioSetting | null | undefined) {
+        if (!studioSetting) return;
+        const customPolicies: StudioCustomPolicy[] = JSON.parse(JSON.stringify(studioSetting.value))
+        patchState(store, (state) => ({
+          ...state,
+          customPolicies: customPolicies.map((v, i) => ({ ...v, id: i }))
+        }));
+      },
+      checkCustomPolicy(id: number, value: boolean) {
+        patchState(store, (state) => ({
+          ...state,
+          customPolicies: state.customPolicies.map((e) => ({ ...e, checked: id === e.id ? value : e.checked }))
+        }));
+      }
     };
   })
 );

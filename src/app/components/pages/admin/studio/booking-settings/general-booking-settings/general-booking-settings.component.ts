@@ -1,11 +1,16 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { Studio } from '../../../../../../models/studio.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
+import { MatDialog } from '@angular/material/dialog';
+import { Observable } from 'rxjs';
+import { AppModule } from '../../../../../../app.module';
 import { StudioSetting } from '../../../../../../models/studio-settings.model';
-import { StudioSettingsService } from '../../../../../../services/studio-settings.service';
+import { Studio } from '../../../../../../models/studio.model';
+import { DeviceService } from '../../../../../../services/device.service';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { StudioSettingsService } from '../../../../../../services/studio-settings.service';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
+import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { PolicyEditorComponent } from './policy-editor/policy-editor.component';
 
 @Component({
   selector: 'app-general-booking-settings',
@@ -17,19 +22,28 @@ export class GeneralBookingSettingsComponent implements OnInit {
   private readonly studioSettingsStore = inject(StudioSettingsStore);
   private readonly studioSettingsService = inject(StudioSettingsService);
   private readonly notification = inject(NotificationService);
+  private readonly deviceService = inject(DeviceService);
+  private readonly matDialog = inject(MatDialog);
 
   @Input({ required: true }) studio!: Studio;
 
   settings: StudioSetting[] = [];
   form!: FormGroup;
+  mobile$: Observable<boolean> = this.deviceService.isMobile$;
 
   get maxBookableDate(): Date {
     const date = new Date();
     date.setDate(
       date.getDate() +
-        Number.parseInt(this.form?.get('maxBookableDate')?.value ?? 90),
+      Number.parseInt(this.form?.get('maxBookableDate')?.value ?? 90),
     );
     return date;
+  }
+
+  get customPolicies() {
+    const value = this.settings.find(e => e.key === 'customPolicies')?.value;
+    if (value) return JSON.parse(JSON.stringify(value));
+    return []
   }
 
   public ngOnInit(): void {
@@ -54,6 +68,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
         Validators.min(1),
         Validators.max(180),
       ]),
+      customPolicies: new FormControl([])
     });
   }
 
@@ -64,8 +79,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
 
       // Ignore settings that are not supported
       if (!control) continue;
-
-      control.patchValue(setting.value);
+      control.patchValue(structuredClone(setting.value));
     }
   }
 
@@ -86,5 +100,65 @@ export class GeneralBookingSettingsComponent implements OnInit {
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  protected onOpenPolicyEditor() {
+    const d = this.matDialog.open(PolicyEditorComponent, {
+      width: '90vw',
+    });
+    d.afterClosed().subscribe((result: { title: string, content: string, needConsent: boolean }) => {
+      if (result) {
+        this.form.get('customPolicies')?.patchValue(JSON.stringify([result]));
+        this.form.markAsDirty();
+        this.settings = this.settings.map((e) => ({
+          ...e,
+          value: e.key === 'customPolicies' ? JSON.parse(JSON.stringify([result])) : e.value
+        }))
+      }
+    })
+  }
+
+  protected onEditPolicy(index: number) {
+    const policy = this.customPolicies[index];
+    if (!policy) return;
+    const d = this.matDialog.open(PolicyEditorComponent, {
+      width: '90vw',
+      data: {
+        policy: policy
+      }
+    });
+    d.afterClosed().subscribe((result: { title: string, consent: string, needConsent: boolean }) => {
+      if (result) {
+        this.form.get('customPolicies')?.patchValue(JSON.stringify([result]));
+        this.form.markAsDirty();
+        this.settings = this.settings.map((e) => ({
+          ...e,
+          value: e.key === 'customPolicies' ? JSON.parse(JSON.stringify([result])) : e.value
+        }))
+      }
+    })
+  }
+
+  protected onDeletePolicy(index: number) {
+    const policy = this.customPolicies[index];
+    if (!policy) return;
+    const filteredPolicies = this.customPolicies.filter((e: any, i: number) => i !== index);
+    const d = this.matDialog.open(ConfirmationDialogComponent, {
+      width: '90vw',
+      data: {
+        title: 'Administration.Store.Settings.BookingSettings.ClientSettings.DeleteCustomPolicyTitle',
+        description: 'Administration.Store.Settings.BookingSettings.ClientSettings.DeleteCustomPolicyDescription'
+      }
+    });
+    d.afterClosed().subscribe((result: boolean) => {
+      if (result) {
+        this.form.get('customPolicies')?.patchValue(JSON.stringify(filteredPolicies));
+        this.form.markAsDirty();
+        this.settings = this.settings.map((e) => ({
+          ...e,
+          value: e.key === 'customPolicies' ? structuredClone(filteredPolicies) : e.value
+        }))
+      }
+    })
   }
 }

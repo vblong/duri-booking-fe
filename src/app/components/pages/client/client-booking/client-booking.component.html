@@ -30,7 +30,7 @@
     <!-- FILL DETAILS -->
     @if(bookingStates[currentBookingStateIndex] === BOOKING_STATE.FILL_DETAILS){
     <div class="step-container">
-      <app-fill-details (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"></app-fill-details>
+      <app-fill-details #fillDetailsComponent (back)="changeBookingState(BOOKING_STATE.SELECT_TIME)"></app-fill-details>
     </div>
     }
   </div>

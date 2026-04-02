@@ -2,21 +2,42 @@
   padding: 5px;
 }
 
-.form-group {
-  margin-top: 10px;
+.form-grid {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  .title {
-    flex: 1;
-  }
-  .setting-field {
-    flex: 1;
+  flex-direction: column;
+  gap: 20px;
+
+  .form-group {
+    margin-top: 10px;
     display: flex;
-    flex-direction: column;
-    .tip {
-      padding-left: 10px;
-      font-size: small;
+    flex-direction: row;
+    .title {
+      flex: 1;
+    }
+    .setting-field {
+      flex: 1;
+      display: flex;
+      border: 1px solid var(--duri-disable);
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 15px;
+      .tip {
+        padding-left: 10px;
+        font-size: small;
+      }
+
+      .custom-policy {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    &.mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 15px;
     }
   }
 }

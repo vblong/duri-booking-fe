@@ -1,0 +1,29 @@
+<p mat-dialog-title>{{'Administration.Store.Settings.BookingSettings.ClientSettings.PolicyEditor' | transloco}}</p>
+<mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form">
+        <mat-form-field class="form-group col-12" appearance="outline">
+            <mat-label>{{'Administration.Store.Settings.BookingSettings.ClientSettings.PolicyTitle' | transloco}}</mat-label>
+            <input matInput formControlName="title" required maxlength="100" />
+            <mat-hint>{{'Administration.Store.Settings.BookingSettings.ClientSettings.PolicyTitleHint' | transloco}}({{currentTitleLength}}/100)</mat-hint>
+        </mat-form-field>
+
+        <div class="form-group col-12" id="consent">
+            <mat-checkbox formControlName="needConsent">
+                {{'Administration.Store.Settings.BookingSettings.ClientSettings.NeedConsent' | transloco}}
+            </mat-checkbox>
+            <mat-hint>{{'Administration.Store.Settings.BookingSettings.ClientSettings.NeedConsentHint' | transloco}}</mat-hint>
+        </div>
+        <div class="form-group col-12">
+            <div class="description-label">
+                <mat-label>{{'Administration.Store.Settings.BookingSettings.ClientSettings.PolicyContent' | transloco}}</mat-label>
+            </div>
+            <quill-editor [maxLength]="500" formControlName="content" class="max-width"></quill-editor>
+            <mat-hint>{{'Administration.Store.Settings.BookingSettings.ClientSettings.PolicyContentHint' | transloco}}({{currentContentLength}}/1000)</mat-hint>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-dialog-close mat-button>{{'Common.Close' | transloco}}</button>
+    <button mat-dialog-close mat-flat-button [disabled]="!form.dirty || form.invalid"
+        (click)="onConfirm()">{{'Common.Confirm' | transloco}}</button>
+</mat-dialog-actions>

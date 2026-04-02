@@ -1,46 +1,60 @@
 <div class="container">
-  <h4>Client settings</h4>
+  <h4>{{'Administration.Store.Settings.BookingSettings.ClientSettings.Title' | transloco}}</h4>
   <form [formGroup]="form" class="form-grid form">
     <!-- Anyone option -->
-    <div class="form-group col-12 setting">
-      <h5 class="title">Allow "Anyone" selection</h5>
+    <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
+      <h5 class="title">{{'Administration.Store.Settings.BookingSettings.ClientSettings.AllowAnyone' | transloco}}</h5>
       <div class="setting-field">
-        <mat-checkbox formControlName="allowAnyoneBooking">Enable</mat-checkbox>
+        <mat-checkbox formControlName="allowAnyoneBooking">{{'Common.Enabled' | transloco}}</mat-checkbox>
         <mat-hint class="tip">
-          Display "Anyone" option for client when booking services.
+          {{'Administration.Store.Settings.BookingSettings.ClientSettings.AllowAnyoneHint' | transloco}}
         </mat-hint>
       </div>
     </div>
     <!-- Max bookable dates -->
-    <div class="form-group col-12 setting">
-      <h5 class="title">Maximum bookable date</h5>
-      <div class="setting-field">
+    <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
+      <h5 class="title">
+        {{'Administration.Store.Settings.BookingSettings.ClientSettings.MaximumBookableDate' | transloco}}</h5>
+      <div class="setting-field max-width">
         <mat-form-field class="max-width" appearance="outline">
-          <mat-label>Value</mat-label>
-          <input
-            matInput
-            formControlName="maxBookableDate"
-            type="number"
-            [min]="1"
-            [max]="180"
-          />
+          <mat-label>{{"Common.Value" | transloco}}</mat-label>
+          <input matInput formControlName="maxBookableDate" type="number" [min]="1" [max]="180" />
           <mat-hint>
-            Farthest date in the future that customers can book your services
-            (1-180 days). In this case:
-            {{ maxBookableDate | date: "dd.MM.yyyy" }}
+            {{'Administration.Store.Settings.BookingSettings.ClientSettings.MaximumBookableDateHint' | transloco : {value: maxBookableDate | date: "dd.MM.yyyy"} }}
           </mat-hint>
         </mat-form-field>
+      </div>
+    </div>
+    <!-- Custom policy -->
+    <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
+      <h5 class="title">{{'Administration.Store.Settings.BookingSettings.ClientSettings.CustomPolicies' | transloco}}
+      </h5>
+      <div class="setting-field">
+        @if(customPolicies.length === 0) {
+        <button mat-stroked-button (click)="onOpenPolicyEditor()">
+          <mat-icon>add</mat-icon>{{'Common.Add' | transloco }}
+        </button>
+        } @else {
+        @for(cp of customPolicies; track $index){
+        <div class="custom-policy">
+          <div class="custom-policy-title excerpt-2">{{cp.title}}</div>
+          <div class="policy-actions">
+            <button mat-icon-button (click)="onEditPolicy($index)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button (click)="onDeletePolicy($index)"><mat-icon>delete</mat-icon></button>
+          </div>
+        </div>
+        }
+        }
+        <mat-hint class="tip">
+          {{'Administration.Store.Settings.BookingSettings.ClientSettings.CustomPoliciesHint' | transloco}}
+        </mat-hint>
       </div>
     </div>
   </form>
 </div>
 
 <div class="action-buttons">
-  <button
-    mat-flat-button
-    [disabled]="!form.dirty || form.invalid"
-    (click)="onSave()"
-  >
-    <mat-icon>save</mat-icon>Save
+  <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+    <mat-icon>save</mat-icon>{{'Common.Save' | transloco}}
   </button>
 </div>

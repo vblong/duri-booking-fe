@@ -1,5 +1,5 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal, viewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
@@ -98,6 +98,9 @@ export class ClientBookingComponent implements OnInit {
   animatedPrice = false;
 
   readonly panelOpenState = signal(false);
+
+  fillDetailsComponent = viewChild<FillDetailsComponent>('fillDetailsComponent')
+
   bookingStates = [
     BOOKING_STATE.SELECT_SERVICE,
     BOOKING_STATE.SELECT_TIME,
@@ -270,6 +273,7 @@ export class ClientBookingComponent implements OnInit {
 
     this.loadServableServices();
     this.loadBookingTypes();
+    this.loadStoreSettings();
     this.loadEmployees();
   }
 
@@ -282,9 +286,7 @@ export class ClientBookingComponent implements OnInit {
   }
 
   async loadEmployees() {
-    this.studioSettings = await this.studioSettingsService.getAllPublic(
-      this.studioId,
-    );
+
     const allowAnyoneRawSetting: string | boolean =
       this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')?.value ??
       true;
@@ -294,6 +296,13 @@ export class ClientBookingComponent implements OnInit {
       this.studioId,
       allowAnyoneUser,
     );
+  }
+
+  private async loadStoreSettings() {
+    this.studioSettings = await this.studioSettingsService.getAllPublic(
+      this.studioId,
+    );
+    this.clientBookingStore.initCustomPoliciesFromStudioSetting(this.studioSettings.find(e => e.key === 'customPolicies'))
   }
 
   async loadBookingTypes() {
@@ -390,6 +399,13 @@ export class ClientBookingComponent implements OnInit {
 
   onBook() {
     if (this.canBook) {
+
+      const customPoliciesComplianced = this.clientBookingStore.allPoliciesComplied();
+      if (!customPoliciesComplianced) {
+        this.fillDetailsComponent()?.attentionToPolicies();
+        return;
+      }
+
       const date = this.clientBookingStore.dateTime();
       if (!date) {
         this.notification.showWarnResponse('Error: Date not found');

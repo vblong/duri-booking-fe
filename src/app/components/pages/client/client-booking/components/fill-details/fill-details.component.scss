@@ -2,6 +2,21 @@
   width: 100%;
 }
 
+.attention {
+  animation: shake 0.4s;
+  color: var(--duri-error);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
 .details-container {
   padding: 20px;
   border-radius: 10px;
@@ -93,6 +108,13 @@
       .payment-radio-button {
         margin: 5px;
       }
+    }
+  }
+
+  .custom-policy {
+    .policy-title {
+      margin: 10px 0px 0px 10px;
+      font-style: italic;
     }
   }
 }

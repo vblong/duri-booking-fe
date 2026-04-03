@@ -17,7 +17,7 @@
       </div>
       <div class="service-catalog-details">
         <div class="service-detail-info">
-          <h4>{{ selectedDate | date : "dd.MM.yyyy" }} {{ selectedTime }}</h4>
+          <h4>{{ selectedDate | date: "dd.MM.yyyy" }} {{ selectedTime }}</h4>
         </div>
       </div>
     </div>
@@ -31,12 +31,15 @@
         </div>
       </div>
     </div>
-    @for(serviceCatalog of selectedServiceCatalogs; track serviceCatalog.id) {
-    @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id) {
+    @for (serviceCatalog of selectedServiceCatalogs; track serviceCatalog.id) {
+    @for (
+    serviceGroup of serviceCatalog.serviceGroups;
+    track serviceGroup.id
+    ) {
     <div class="service-group">
       <h4>{{ serviceGroup.name }}</h4>
     </div>
-    @for(service of serviceGroup.services; track service.id) {
+    @for (service of serviceGroup.services; track service.id) {
     <div class="service-details">
       <div class="avatar">
         <img [src]="getImageUrl(service.image)" alt="avatar" />
@@ -45,23 +48,31 @@
         <div class="details-row">
           <h5>
             {{ service.name }} {{ SYMBOL.DOT }}
-            {{ service.durationInMinutes | timeFormatPipe : true }}
+            {{ service.durationInMinutes | timeFormatPipe: true }}
           </h5>
           <h5>{{ service.price }}{{ SYMBOL.EURO }}</h5>
         </div>
-        @if(service.serviceExtras?.length){ @for(serviceExtra of
-        service.serviceExtras; track serviceExtra.id) {
+        @if (service.serviceExtras?.length) {
+        @for (
+        serviceExtra of service.serviceExtras;
+        track serviceExtra.id
+        ) {
         <div class="details-row service-extra">
           <h5>
             + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
-            {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+            {{
+                        serviceExtra.durationInMinutes | timeFormatPipe: true
+                      }}
           </h5>
           <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
         </div>
-        } }
+        }
+        }
       </div>
     </div>
-    } } }
+    }
+    }
+    }
     <div class="subtotal">
       <h4>Total: {{ clientBookingStore.totalPrice() }}{{ SYMBOL.EURO }}</h4>
     </div>
@@ -126,20 +137,28 @@
     possible so that your appointment can be rescheduled.
   </p>
 
-  <h4 id="terms-section">{{'Client.Booking.FillDetails.StorePolicies' | transloco}}</h4>
-  @for(p of studioCustomPolicies; track $index) {
+  @if (studioCustomPolicies.length) {
+  <h4 id="terms-section">
+    {{ "Client.Booking.FillDetails.StorePolicies" | transloco }}
+  </h4>
+  }
+  @for (p of studioCustomPolicies; track $index) {
   <div class="custom-policy">
     <div class="policy-title">
-      <p>{{p.title}}</p>
-      @if(p.content?.length) {
-      <button mat-button class="policy-content" (click)="onOpenPolicy(p.id)">{{'Common.ReadMore' | transloco}}</button>
+      <p>{{ p.title }}</p>
+      @if (p.content?.length) {
+      <button mat-raised-button class="policy-content" (click)="onOpenPolicy(p.id)">
+        {{ "Common.ReadMore" | transloco }}
+      </button>
       }
     </div>
 
     <mat-checkbox [(ngModel)]="p.checked"
-      (change)="onPolicyCheckChange(p.id, $event)">{{'Client.Booking.FillDetails.Accept' | transloco}}</mat-checkbox>
+      (change)="onPolicyCheckChange(p.id, $event)">{{ "Client.Booking.FillDetails.Accept" | transloco }}</mat-checkbox>
     <div id="terms-hint" class="error">
-      {{attention ? ('Client.Booking.FillDetails.AcceptHint' | transloco) : ''}}
+      {{
+          attention ? ("Client.Booking.FillDetails.AcceptHint" | transloco) : ""
+        }}
     </div>
   </div>
   }
@@ -152,8 +171,8 @@
     @for (option of paymentOptions; track option) {
     <div class="payment-option">
       <mat-radio-button class="payment-radio-button" [value]="option">{{
-        option.name
-      }}</mat-radio-button>
+          option.name
+        }}</mat-radio-button>
     </div>
     }
   </mat-radio-group>

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { lastValueFrom, Observable } from 'rxjs';
 
 export interface AvailableTimeslotsResponseObject {
@@ -11,14 +12,16 @@ export interface AvailableTimeslotsResponseObject {
   providedIn: 'root',
 })
 export class ClientBookingService {
-  http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
+  private readonly translocoService = inject(TranslocoService);
+
   getAvailableTimeSlot(
     studioId: string,
     serviceIds: string[],
     date: Date,
     excludeBookingIds: string[],
     employeeId: string,
-    employeeIds: string[]
+    employeeIds: string[],
   ): Observable<AvailableTimeslotsResponseObject[]> {
     return this.http.post<AvailableTimeslotsResponseObject[]>(
       'available-timeslots',
@@ -29,7 +32,7 @@ export class ClientBookingService {
         excludeBookingIds: excludeBookingIds,
         employeeId: employeeId,
         employeeIds: employeeIds,
-      }
+      },
     );
   }
 
@@ -42,7 +45,7 @@ export class ClientBookingService {
     serviceIds: string[],
     bookingTypeId: string,
     employeeId: string,
-    dynamicEmployee: boolean
+    dynamicEmployee: boolean,
   ) {
     const yyyy = bookingTime.getFullYear();
     const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
@@ -62,6 +65,7 @@ export class ClientBookingService {
       employeeId: employeeId,
       bookingTypeId: bookingTypeId,
       dynamicEmployee: dynamicEmployee,
+      language: this.translocoService.getActiveLang(),
     };
     return this.http.post('make-booking', payload);
   }
@@ -72,7 +76,7 @@ export class ClientBookingService {
 
   cancelBooking(bookingId: string, sendNotification: boolean = true) {
     return this.http.delete<any>(
-      `booking-cancle/${bookingId}?sendNotification=${sendNotification}`
+      `booking-cancle/${bookingId}?sendNotification=${sendNotification}`,
     );
   }
 
@@ -85,25 +89,25 @@ export class ClientBookingService {
 
   editBookingNotes(id: string, input: any) {
     return lastValueFrom(
-      this.http.post<any>(`booking-edit-admin/${id}`, input)
+      this.http.post<any>(`booking-edit-admin/${id}`, input),
     );
   }
 
   editBookingTimeAdmin(id: string, input: any) {
     return lastValueFrom(
-      this.http.post<any>(`booking-edit-admin/${id}`, input)
+      this.http.post<any>(`booking-edit-admin/${id}`, input),
     );
   }
 
   changeTeamMember(
     bookingId: string,
     employeeId: string,
-    sendNotification: boolean
+    sendNotification: boolean,
   ) {
     return lastValueFrom(
       this.http.post<any>(`booking-edit/${bookingId}/employee/${employeeId}`, {
         sendNotification,
-      })
+      }),
     );
   }
 }

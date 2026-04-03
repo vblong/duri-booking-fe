@@ -10,12 +10,16 @@
     </a>
   </div>
 
-  <div *ngIf="loggedInUser" class="right-buttons">
-    <h5 class="welcome-text">{{ 'Common.HelloName' | transloco: {name: welcomeText} }}</h5>
+  <div class="right-buttons">
+    @if (loggedInUser) {
+    <h5 class="welcome-text">
+      {{ "Common.HelloName" | transloco: { name: welcomeText } }}
+    </h5>
 
     <button mat-icon-button class="button-icon" [matMenuTriggerFor]="menu">
       <mat-icon class="icon">account_circle</mat-icon>
     </button>
+    }
 
     <button mat-icon-button [matMenuTriggerFor]="langMenu" [matBadge]="currentLang">
       <mat-icon class="icon">language</mat-icon>

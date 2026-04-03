@@ -10,11 +10,21 @@
 }
 
 @keyframes shake {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  50% { transform: translateX(6px); }
-  75% { transform: translateX(-4px); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .details-container {
@@ -115,6 +125,9 @@
     .policy-title {
       margin: 10px 0px 0px 10px;
       font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
   }
 }

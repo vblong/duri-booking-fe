@@ -40,9 +40,16 @@ export class GeneralBookingSettingsComponent implements OnInit {
     return date;
   }
 
-  get customPolicies() {
-    const value = this.settings.find(e => e.key === 'customPolicies')?.value;
-    if (value && typeof value === 'string') return JSON.parse(value);
+  get customPolicies(): any {
+    let value = this.settings.find(e => e.key === 'customPolicies')?.value;
+    while (value && typeof value === 'string') {
+      try {
+        value = JSON.parse(value);
+      } catch {
+        break;
+      }
+    }
+    if (value) return value;
     return []
   }
 

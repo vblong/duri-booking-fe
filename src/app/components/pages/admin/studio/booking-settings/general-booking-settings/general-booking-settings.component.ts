@@ -42,7 +42,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
 
   get customPolicies() {
     const value = this.settings.find(e => e.key === 'customPolicies')?.value;
-    if (value) return JSON.parse(JSON.stringify(value));
+    if (value && typeof value === 'string') return JSON.parse(value);
     return []
   }
 
@@ -112,7 +112,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
         this.form.markAsDirty();
         this.settings = this.settings.map((e) => ({
           ...e,
-          value: e.key === 'customPolicies' ? JSON.parse(JSON.stringify([result])) : e.value
+          value: e.key === 'customPolicies' ? JSON.stringify([result]) : e.value
         }))
       }
     })
@@ -157,7 +157,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
         this.settings = this.settings.map((e) => ({
           ...e,
           value: e.key === 'customPolicies' ? structuredClone(filteredPolicies) : e.value
-        }))
+        }));
       }
     })
   }

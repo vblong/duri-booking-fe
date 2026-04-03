@@ -151,6 +151,8 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       }
 
       this.currentRole = this.studioEmployeeStore.currentRole();
+      if ([StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(this.currentRole))
+        this.loadWaitList();
     });
 
     effect(() => {
@@ -165,8 +167,6 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     this.transloco.selectTranslation().subscribe(() => {
       this.translationsLoaded = true;
     });
-    if ([StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(this.currentRole))
-      this.loadWaitList();
   }
 
   public ngAfterViewInit(): void {

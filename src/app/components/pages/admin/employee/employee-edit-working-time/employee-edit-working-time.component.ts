@@ -26,7 +26,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly matDialog = inject(MatDialog);
   private readonly seWorkingTimeService = inject(
-    StudioEmployeeWorkingTimeService
+    StudioEmployeeWorkingTimeService,
   );
   private readonly notification = inject(NotificationService);
 
@@ -63,7 +63,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     }
 
     this.shifts = await this.seWorkingTimeService.loadByRelationshipId(
-      this.employee.relationShip.id
+      this.employee.relationShip.id,
     );
     this.createForm();
   }
@@ -78,13 +78,13 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
           endTime: new FormControl(s.endTime.slice(0, 5)),
           dayOfWeek: new FormControl(s.dayOfWeek),
           studioEmployeeId: new FormControl(s.studioEmployeeId),
-        })
+        }),
       );
     });
     this.addForm = new FormGroup({
       dayOfWeek: new FormControl(null, [Validators.required]),
-      startTime: new FormControl(null, [Validators.required]),
-      endTime: new FormControl(null, [Validators.required]),
+      startTime: new FormControl('09:00', [Validators.required]),
+      endTime: new FormControl('18:00', [Validators.required]),
     });
   }
 

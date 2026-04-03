@@ -418,7 +418,13 @@ export const ClientBookingStore = signalStore(
       },
       initCustomPoliciesFromStudioSetting(studioSetting: StudioSetting | null | undefined) {
         if (!studioSetting) return;
-        const customPolicies: StudioCustomPolicy[] = JSON.parse(studioSetting.value);
+        let parsedValue: any = JSON.parse(studioSetting.value);
+        while (parsedValue && typeof parsedValue === 'string') {
+          try {
+            parsedValue = JSON.parse(parsedValue);
+          } catch { break }
+        }
+        const customPolicies: StudioCustomPolicy[] = structuredClone(parsedValue);
         patchState(store, (state) => ({
           ...state,
           customPolicies: customPolicies.map((v, i) => ({ ...v, id: i }))

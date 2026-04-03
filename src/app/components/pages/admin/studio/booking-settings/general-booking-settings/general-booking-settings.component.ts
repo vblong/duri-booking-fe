@@ -140,7 +140,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
         this.form.markAsDirty();
         this.settings = this.settings.map((e) => ({
           ...e,
-          value: e.key === 'customPolicies' ? JSON.parse(JSON.stringify([result])) : e.value
+          value: e.key === 'customPolicies' ? JSON.stringify([result]) : e.value
         }))
       }
     })

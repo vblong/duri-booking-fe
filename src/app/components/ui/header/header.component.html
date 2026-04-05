@@ -12,10 +12,6 @@
 
   <div class="right-buttons">
     @if (loggedInUser) {
-    <h5 class="welcome-text">
-      {{ "Common.HelloName" | transloco: { name: welcomeText } }}
-    </h5>
-
     <button mat-icon-button class="button-icon" [matMenuTriggerFor]="menu">
       <mat-icon class="icon">account_circle</mat-icon>
     </button>
@@ -38,6 +34,10 @@
 </div>
 
 <mat-menu #menu="matMenu">
+  <p class="welcome-text">
+    {{ "Common.HelloName" | transloco: { name: welcomeText } }}
+  </p>
+  <div class="horizontal-divider"></div>
   <button mat-menu-item (click)="onGoToProfile()">
     <mat-icon>account_circle</mat-icon>Profile
   </button>

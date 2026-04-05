@@ -28,7 +28,12 @@ export class StudioEmployeeService {
       this.http.get<UserRelationship[]>(`studio-employee/${id}`).pipe(
         map((ur: UserRelationship[]) => {
           if (createAnyoneUser) {
-            const toBeSaved = [this.createDefaultAnyoneUser(id, this.transloco.translate('Client.Booking.Anyone'))];
+            const toBeSaved = [
+              this.createDefaultAnyoneUser(
+                id,
+                this.transloco.translate('Client.Booking.Anyone'),
+              ),
+            ];
             toBeSaved.push(...ur);
             return toBeSaved;
           }
@@ -37,8 +42,8 @@ export class StudioEmployeeService {
         tap((ur: UserRelationship[]) => {
           this.studioEmployeeStore.setEmployees(ur);
           this.clientBookingStore.updateSelectableEmployees();
-        })
-      )
+        }),
+      ),
     );
   }
 
@@ -46,7 +51,7 @@ export class StudioEmployeeService {
     studioId: string,
     employeeId: string,
     alias: string,
-    description: string
+    description: string,
   ) {
     return lastValueFrom(
       this.http.post<StudioEmployee>('studio-employee', {
@@ -54,7 +59,7 @@ export class StudioEmployeeService {
         employeeId,
         alias,
         description,
-      })
+      }),
     );
   }
 
@@ -65,7 +70,7 @@ export class StudioEmployeeService {
     description: string;
   }) {
     return lastValueFrom(
-      this.http.post<StudioEmployee>('studio-employee/placeholder', input)
+      this.http.post<StudioEmployee>('studio-employee/placeholder', input),
     );
   }
 
@@ -74,7 +79,7 @@ export class StudioEmployeeService {
     employeeId: string,
     role: StudioEmployeeRole,
     alias: string,
-    description: string
+    description: string,
   ) {
     return lastValueFrom(
       this.http.put<UserRelationship>('studio-employee', {
@@ -83,7 +88,7 @@ export class StudioEmployeeService {
         role,
         alias,
         description,
-      })
+      }),
     );
   }
 
@@ -92,7 +97,7 @@ export class StudioEmployeeService {
       this.http.post<boolean>('studio-employee/remove', {
         studioId: studioId,
         employeeId: employeeId,
-      })
+      }),
     );
   }
 
@@ -100,7 +105,10 @@ export class StudioEmployeeService {
     return lastValueFrom(this.http.delete(`studio-employee/${relationshipId}`));
   }
 
-  private createDefaultAnyoneUser(studioId: string, dropdownLabel: string = 'Anyone'): UserRelationship {
+  private createDefaultAnyoneUser(
+    studioId: string,
+    dropdownLabel: string = 'Anyone',
+  ): UserRelationship {
     return {
       address: '',
       description: '',
@@ -122,22 +130,27 @@ export class StudioEmployeeService {
         alias: '',
         description: '',
       },
+      language: this.transloco.getActiveLang(),
     };
   }
 
   async emailExisted(email: string): Promise<boolean> {
     return lastValueFrom(
-      this.http.post<boolean>(`studio-employee/email/existed`, { email })
+      this.http.post<boolean>(`studio-employee/email/existed`, { email }),
     );
   }
 
   async getInvitation(
     token: string,
     userId: string,
-    email: string
+    email: string,
   ): Promise<any> {
     return lastValueFrom(
-      this.http.post(`studio-employee/invitation/get`, { token, userId, email })
+      this.http.post(`studio-employee/invitation/get`, {
+        token,
+        userId,
+        email,
+      }),
     );
   }
 
@@ -148,7 +161,7 @@ export class StudioEmployeeService {
     userId: string;
   }): Promise<any> {
     return lastValueFrom(
-      this.http.post(`studio-employee/invitation/accept`, payload)
+      this.http.post(`studio-employee/invitation/accept`, payload),
     );
   }
 
@@ -158,13 +171,13 @@ export class StudioEmployeeService {
     userId: string;
   }) {
     return lastValueFrom(
-      this.http.post(`studio-employee/invitation/decline`, payload)
+      this.http.post(`studio-employee/invitation/decline`, payload),
     );
   }
 
   async linkEmail(relationshipId: string, email: string) {
     return lastValueFrom(
-      this.http.post('studio-employee/link-email', { relationshipId, email })
+      this.http.post('studio-employee/link-email', { relationshipId, email }),
     );
   }
 }

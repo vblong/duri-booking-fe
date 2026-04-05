@@ -7,6 +7,7 @@ import { User } from '../../../models/user.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 import { ALL_LANGUAGES } from '../../../../../transloco.config';
+import { UserService } from '../../../services/user.service';
 
 @Component({
   selector: 'app-header',
@@ -15,9 +16,10 @@ import { ALL_LANGUAGES } from '../../../../../transloco.config';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
-  authService = inject(AuthService);
-  router = inject(Router);
-  systemStore = inject(SystemStore);
+  private readonly authService = inject(AuthService);
+  private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
+  private readonly systemStore = inject(SystemStore);
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
 
@@ -95,5 +97,10 @@ export class HeaderComponent implements OnInit {
   changeLang(lang: string) {
     this.transloco.setActiveLang(lang);
     localStorage.setItem('lang', lang);
+
+    if (this.loggedInUser) {
+      this.loggedInUser.language = lang;
+      this.userService.update(this.loggedInUser);
+    }
   }
 }

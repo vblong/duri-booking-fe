@@ -1,9 +1,10 @@
 import {
   ApplicationConfig,
+  DestroyRef,
   inject,
   isDevMode,
   provideAppInitializer,
-  provideZoneChangeDetection
+  provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
@@ -22,6 +23,9 @@ import { apiRedirectInterceptor } from './interceptors/api-redirect.interceptor'
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { loadingInterceptor } from './interceptors/loading.interceptor';
 import { TranslocoHttpLoader } from './transloco-loader';
+import { AuthService } from './services/auth.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { User } from './models/user.model';
 
 const QUILL_MODULE = {
   toolbar: [
@@ -81,9 +85,19 @@ export const appConfig: ApplicationConfig = {
     }),
     provideAppInitializer(() => {
       const transloco = inject(TranslocoService);
-
-      const savedLang = localStorage.getItem('lang') || 'de';
-      transloco.setActiveLang(savedLang);
-    })
+      const authService = inject(AuthService);
+      const destroyRef = inject(DestroyRef);
+      authService.user$
+        .pipe(takeUntilDestroyed(destroyRef))
+        .subscribe((u: User | null) => {
+          if (u && ALL_LANGUAGES.some((l) => l.key === u?.language)) {
+            localStorage.setItem('lang', u?.language);
+            transloco.setActiveLang(u.language);
+          } else {
+            const savedLang = localStorage.getItem('lang') || 'de';
+            transloco.setActiveLang(savedLang);
+          }
+        });
+    }),
   ],
 };

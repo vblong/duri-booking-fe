@@ -13,9 +13,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    .welcome-text {
-      color: var(--duri-secondary);
-    }
   }
 
   .left-buttons {
@@ -33,6 +30,11 @@
       }
     }
   }
+}
+
+.welcome-text {
+  color: var(--duri-primary);
+  padding: 0px 20px;
 }
 
 .icon {

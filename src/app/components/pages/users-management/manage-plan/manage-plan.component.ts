@@ -16,6 +16,7 @@ import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { Clipboard } from '@angular/cdk/clipboard';
 
 @Component({
   selector: 'app-manage-plan',
@@ -36,7 +37,9 @@ export class ManagePlanComponent implements OnInit {
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly notification = inject(NotificationService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly clipboard = inject(Clipboard);
 
+  paymentLink!: string;
   form!: FormGroup;
   user!: User;
   allPlans: SubscriptionPlan[] = [];
@@ -101,6 +104,32 @@ export class ManagePlanComponent implements OnInit {
       this.loadUserPlans();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  public async onCreatePaymentLink() {
+    try {
+      const selectedPlan = this.allPlans.find(
+        (e) => e.id === this.selectedPlanId,
+      );
+      if (selectedPlan) {
+        const result: any = await this.suService.createPaymentLink(
+          this.user.id,
+          selectedPlan?.code,
+        );
+        this.paymentLink = result?.url ?? null;
+      } else {
+        this.notification.showGeneralError();
+      }
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  protected onCopyPaymentLink() {
+    if (this.paymentLink.length) {
+      this.clipboard.copy(this.paymentLink);
+      this.notification.show('Common.Copied');
     }
   }
 

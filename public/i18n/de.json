@@ -55,7 +55,12 @@
     "Value": "Wert",
     "ReadMore": "Mehr anzeigen",
     "Yes": "Ja",
-    "No": "Nein"
+    "No": "Nein",
+    "Copy": "Kopie",
+    "Copied": "Kopiert",
+    "Select": "Auswählen",
+    "Selected": "Ausgewählt",
+    "Deselect": "Auswahl aufhaben"
   },
   "User": {
     "User": "Nutzer",
@@ -275,7 +280,27 @@
   "Profile": {
     "NavLabel": "Profil",
     "Billing": {
-      "NavLabel": "Abrechnung"
+      "NavLabel": "Abrechnung",
+      "NoPlan": "Sie haben kein aktives Abo",
+      "ChoosePlan": "Abo abschließen",
+      "ChoosePlanDescription": "Skalieren Sie Ihren Laden – überlassen Sie uns die Verwaltung.",
+      "PricePerMonth": "{{price}}€ / Monat",
+      "Feature": {
+        "MaxLocation": "Maximale Anzahl Standorte pro Filiale",
+        "MaxStore": "Maximale Anzahl Filialen",
+        "MaxEmployee": "Maximale Anzahl Mitarbeiter pro Filiale"
+      },
+      "YourPlan": "Ihr Abo: {{name}}",
+      "Status": {
+        "trialing": "In der Testphase",
+        "active": "Aktiv",
+        "cancelled": "Gekündigt",
+        "past_due": "Überfällig"
+      },
+      "RenewAt": "Verlängert am {{date}}",
+      "EndsAt": "Endet am {{date}}",
+      "CancelTitle": "Abo kündigen",
+      "CancelDescription": "Durch die Kündigung eines Abos funktionieren Ihre bestehenden Shops möglicherweise nicht mehr. Möchten Sie wirklich kündigen?"
     },
     "ChangePassword": {
       "NavLabel": "Passwort ändern"
@@ -296,6 +321,34 @@
         "whatsapp": "Whatsapp",
         "push_notification": "Push-Benachrichtigung"
       }
+    }
+  },
+  "Sysadmin": {
+    "Store": {
+      "NavLabel": "Geschäft"
+    },
+    "Payment": {
+      "NavLabel": "Zahlung"
+    },
+    "User": {
+      "NavLabel": "Benutzer",
+      "SearchUser": "Benutzer suchen",
+      "Details": "Details",
+      "SetPassword": "Passwort festlegen",
+      "ResetPassword": "Passwort zurücksetzen",
+      "SetRole": "Rolle festlegen",
+      "ManagePlan": "Abo verwalten",
+      "ManagePlanDialogTitle": "Abonnement von {{name}}",
+      "ManagePlanNoPlan": "Dieser Benutzer hat kein Abonnement",
+      "ManagePlanDropdownLabel": "Abonnement",
+      "ManagePlanAssignPlan": "Abo zuweisen",
+      "ManagePlanCreatePaymentLink": "Zahlungslink erstellen"
+    },
+    "Role": {
+      "NavLabel": "Rollen"
+    },
+    "Subscription": {
+      "NavLabel": "Abonnement"
     }
   }
 }

@@ -39,11 +39,11 @@ export class NotificationService {
     message: string,
     action?: string,
     duration?: number,
-    panelClass?: PanelClassType
+    panelClass?: PanelClassType,
   ) {
     const config = this.getConfig(panelClass, undefined);
     if (duration) config.duration = duration;
-    this.snackBar.open(message, action, config);
+    this.snackBar.open(this.transloco.translate(message), action, config);
     if (action) {
       this.snackBar._openedSnackBarRef
         ?.onAction()
@@ -72,38 +72,38 @@ export class NotificationService {
     }
     message = message || 'An unexpected error has occured';
     this.snackBar.open(
-      message,
+      this.transloco.translate(message),
       undefined,
-      this.getConfig('vui-notification-error', 5000)
+      this.getConfig('vui-notification-error', 5000),
     );
   }
 
   showWarnResponse(err: any) {
     this.snackBar.open(
-      err,
+      this.transloco.translate(err),
       undefined,
-      this.getConfig('vui-notification-warning', 5000)
+      this.getConfig('vui-notification-warning', 5000),
     );
   }
 
   showError(message: string) {
     if (!message.length) return;
     this.snackBar.open(
-      message,
+      this.transloco.translate(message),
       undefined,
-      this.getConfig('vui-notification-error')
+      this.getConfig('vui-notification-error'),
     );
   }
 
   showGeneralError() {
-    this.showError("An error has occured");
+    this.showError('An error has occured');
   }
 
   showSaved() {
     this.snackBar.open(
       this.transloco.translate('Common.Saved'),
       undefined,
-      this.getConfig('vui-notification-success')
+      this.getConfig('vui-notification-success'),
     );
   }
 
@@ -111,7 +111,7 @@ export class NotificationService {
     this.snackBar.open(
       this.transloco.translate('Common.Deleted'),
       undefined,
-      this.getConfig('vui-notification-success')
+      this.getConfig('vui-notification-success'),
     );
   }
 }

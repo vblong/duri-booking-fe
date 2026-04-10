@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { BillingService } from '../../../../../services/billing.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { DeviceService } from '../../../../../services/device.service';
 
 @Component({
   selector: 'app-change-plan',
@@ -21,6 +22,9 @@ export class ChangePlanComponent implements OnInit {
   protected readonly router = inject(Router);
   protected readonly location = inject(Location);
   private readonly notification = inject(NotificationService);
+  private readonly deviceService = inject(DeviceService);
+
+  mobile$ = this.deviceService.isMobile$;
 
   availablePlans: SubscriptionPlan[] = [];
 

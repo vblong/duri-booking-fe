@@ -1,33 +1,42 @@
-@if (noPlan) {
-  <p>You don't have an active plan</p>
-  <button
-    mat-stroked-button
-    (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])"
-  >
-    <mat-icon>sync</mat-icon>Choose a plan
-  </button>
+@for (p of allSubs; track p.id) {
+<mat-card>
+  <h3>
+    {{ "Profile.Billing.YourPlan" | transloco: { name: p.plan?.name } }} ({{
+        `Profile.Billing.Status.${p.status}` | transloco
+      }})
+  </h3>
+  <div class="price-renew">
+    <p>
+      {{ p.plan?.price ?? 0 }}{{ SYMBOL.EURO }} /
+      {{ p.plan?.interval }}
+    </p>
+    @if (p.status === "active" || p.status === "trialing") {
+    <h4 id="period-end">
+      {{
+            "Profile.Billing.RenewAt"
+              | transloco
+                : { date: (p.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm") }
+          }}
+    </h4>
+    } @else if (p.status === "past_due" || p.status === "cancelled") {
+    <h4 id="period-end">
+      {{
+            "Profile.Billing.EndsAt"
+              | transloco
+                : { date: (p.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm") }
+          }}
+    </h4>
+    }
+  </div>
+  @if (["trialing", "active"].includes(p.status)) {
+  <div class="actions">
+    <button mat-stroked-button id="cancel" (click)="onCancel(p.id)">
+      {{ "Common.Cancel" | transloco }}
+    </button>
+  </div>
+  }
+</mat-card>
 }
-@if (plan) {
-  <mat-card>
-    <h3>Your active plan: {{ currentPlan?.name }}</h3>
-    <div class="price-renew">
-      <p>
-        {{ currentPlan?.price ?? 0 }}{{ SYMBOL.EURO }} /
-        {{ currentPlan?.interval }}
-      </p>
-      <h4 id="period-end">
-        Renew at {{ plan.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm" }}
-      </h4>
-    </div>
-    <div class="actions">
-      <button mat-button id="cancel">Cancel plan</button>
-      <button
-        mat-stroked-button
-        id="change"
-        (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])"
-      >
-        <mat-icon>sync</mat-icon>Choose a plan
-      </button>
-    </div>
-  </mat-card>
-}
+<button mat-stroked-button (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])">
+  <mat-icon>sync</mat-icon>{{ "Profile.Billing.ChoosePlan" | transloco }}
+</button>

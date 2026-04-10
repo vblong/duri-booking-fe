@@ -55,7 +55,12 @@
     "Value": "Value",
     "ReadMore": "Read more",
     "Yes": "Yes",
-    "No": "No"
+    "No": "No",
+    "Copy": "Copy",
+    "Copied": "Copied",
+    "Select": "Select",
+    "Selected": "Selected",
+    "Deselect": "Deselect"
   },
   "User": {
     "User": "User",
@@ -274,7 +279,27 @@
   "Profile": {
     "NavLabel": "Profile",
     "Billing": {
-      "NavLabel": "Billing"
+      "NavLabel": "Billing",
+      "NoPlan": "You don't have an active plan",
+      "ChoosePlan": "Subscribe a plan",
+      "ChoosePlanDescription": "Scale your store — leave the management to to us.",
+      "PricePerMonth": "{{price}}€ / month",
+      "Feature": {
+        "MaxLocation": "Maximum location per store",
+        "MaxStore": "Maximum stores",
+        "MaxEmployee": "Maximum employees per store"
+      },
+      "YourPlan": "Your plan: {{name}}",
+      "Status": {
+        "trialing": "Trialing",
+        "active": "Active",
+        "cancelled": "Cancelled",
+        "past_due": "Past due"
+      },
+      "RenewAt": "Renew at {{date}}",
+      "EndsAt": "Ends at {{date}}",
+      "CancelTitle": "Cancel subscription",
+      "CancelDescription": "By cancelling a subscription, your existing stores may not work anymore. Are you sure you want to cancel?"
     },
     "ChangePassword": {
       "NavLabel": "Change passwort"
@@ -295,6 +320,36 @@
         "whatsapp": "Whatsapp",
         "push_notification": "Push notification"
       }
+    }
+  },
+  "Sysadmin": {
+    "Store": {
+      "NavLabel": "Store"
+    },
+    "Payment": {
+      "NavLabel": "Payment"
+    },
+    "User": {
+      "NavLabel": "User",
+      "SearchUser": "Search user",
+      "Details": "Details",
+      "SetPassword": "Set password",
+      "ResetPassword": "Reset random password",
+      "SetRole": "Set role",
+      "ManagePlan": "Manage plan",
+      "ManagePlanDialogTitle": "Subscription plan of {{name}}",
+      "ManagePlanNoPlan": "This user is not subscribing to any plan",
+      "ManagePlanDropdownLabel": "Subsription plan",
+      "ManagePlanAssignPlan": "Assign plan",
+      "ManagePlanAssignPlanHint": "Assign this plan to the user",
+      "ManagePlanCreatePaymentLink": "Create payment link",
+      "ManagePlanCreatePaymentLinkHint": "Create a payment link, user can use it to pay themselves"
+    },
+    "Role": {
+      "NavLabel": "Roles"
+    },
+    "Subscription": {
+      "NavLabel": "Subscription"
     }
   }
 }

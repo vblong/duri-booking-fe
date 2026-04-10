@@ -1,21 +1,20 @@
 import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { DialogRef } from '@angular/cdk/dialog';
+import { AppModule } from '../../../../../../app.module';
+import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { formatDate } from '../../../../../../helper/datetime.helper';
+import { Studio } from '../../../../../../models/studio.model';
 import {
   WaitList,
   WaitListStatus,
 } from '../../../../../../models/wait-list.model';
-import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
-import { formatDate } from '../../../../../../helper/datetime.helper';
 import { DeviceService } from '../../../../../../services/device.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { WaitListService } from '../../../../../../services/wait-list.service';
 import { NotificationService } from '../../../../../../services/notification.service';
-import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
-import { Studio } from '../../../../../../models/studio.model';
 import { StudioStore } from '../../../../../../services/studio.store';
+import { WaitListService } from '../../../../../../services/wait-list.service';
+import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
 
 @Component({
   selector: 'app-wait-list-view',

@@ -9,4 +9,34 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  .actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 1rem;
+    .assign-plan,
+    .payment-link {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      justify-content: flex-start;
+      align-items: center;
+    }
+  }
+}
+.payment-link {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
+  p {
+    background-color: var(--duri-disable);
+    padding: 15px;
+    border-radius: 15px;
+    a {
+      color: var(--mat-sys-outline);
+    }
+  }
 }

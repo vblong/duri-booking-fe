@@ -55,7 +55,12 @@
     "Value": "Giá trị",
     "ReadMore": "Xem thêm",
     "Yes": "Có",
-    "No": "Không"
+    "No": "Không",
+    "Copy": "Sao chép",
+    "Copied": "Đã sao chép",
+    "Select": " Chọn",
+    "Selected": "Đã chọn",
+    "Deselect": "Bỏ chọn"
   },
   "User": {
     "User": "Người dùng",
@@ -274,7 +279,27 @@
   "Profile": {
     "NavLabel": "Thông tin",
     "Billing": {
-      "NavLabel": "Thanh toán"
+      "NavLabel": "Thanh toán",
+      "NoPlan": "Bạn không có gói cước nào đang hoạt động",
+      "ChoosePlan": "Đăng ký gói cước",
+      "ChoosePlanDescription": "Mở rộng quy mô cửa hàng của bạn — hãy để chúng tôi quản lý.",
+      "PricePerMonth": "{{price}}€ / tháng",
+      "Feature": {
+        "MaxLocation": "Số lượng địa điểm tối đa cho mỗi cửa hàng",
+        "MaxStore": "Số lượng cửa hàng tối đa",
+        "MaxEmployee": "Số lượng nhân viên tối đa cho mỗi cửa hàng"
+      },
+      "YourPlan": "Gói cước của bạn: {{name}}",
+      "Status": {
+        "trialing": "Đang dùng thử",
+        "active": "Đang hoạt động",
+        "cancelled": "Đã hủy",
+        "past_due": "Quá hạn"
+      },
+      "RenewAt": "Gia hạn vào ngày {{date}}",
+      "EndsAt": "Kết thúc vào ngày {{date}}",
+      "CancelTitle": "Hủy đăng ký",
+      "CancelDescription": "Bằng cách hủy đăng ký, các cửa hàng hiện có của bạn có thể không hoạt động nữa. Bạn có chắc chắn muốn hủy không?"
     },
     "ChangePassword": {
       "NavLabel": "Đổi mật khẩu"
@@ -295,6 +320,34 @@
         "whatsapp": "Whatsapp",
         "push_notification": "App điện thoại"
       }
+    }
+  },
+  "Sysadmin": {
+    "Store": {
+      "NavLabel": "Cửa hàng"
+    },
+    "Payment": {
+      "NavLabel": "Thanh toán"
+    },
+    "User": {
+      "NavLabel": "Người dùng",
+      "SearchUser": "Tìm kiếm người dùng",
+      "Details": "Chi tiết",
+      "SetPassword": "Đặt mật khẩuPasswort festlegen",
+      "ResetPassword": "Reset mật khẩu",
+      "SetRole": "Set role",
+      "ManagePlan": "Quản lý gói",
+      "ManagePlanDialogTitle": "Gói đăng kí của {{name}}",
+      "ManagePlanNoPlan": "Người này không đăng kí gói nào",
+      "ManagePlanDropdownLabel": "Gói đăng kí",
+      "ManagePlanAssignPlan": "Gán gói",
+      "ManagePlanCreatePaymentLink": "Tạo liên kết thanh toán"
+    },
+    "Role": {
+      "NavLabel": "Role"
+    },
+    "Subscription": {
+      "NavLabel": "Gói đăng kí"
     }
   }
 }

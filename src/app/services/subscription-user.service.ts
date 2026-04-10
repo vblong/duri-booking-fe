@@ -42,4 +42,19 @@ export class SubscriptionUserService {
       this.http.put<SubscriptionUser>(`${this.ENDPOINT_PREFIX}/${id}`, input),
     );
   }
+
+  createPaymentLink(userId: string, priceId: string) {
+    return lastValueFrom(
+      this.http.post(`${this.ENDPOINT_PREFIX}/payment-link`, {
+        userId,
+        priceId,
+      }),
+    );
+  }
+
+  cancel(subId: number) {
+    return lastValueFrom(
+      this.http.post<any>(`${this.ENDPOINT_PREFIX}/cancel`, { subId }),
+    );
+  }
 }

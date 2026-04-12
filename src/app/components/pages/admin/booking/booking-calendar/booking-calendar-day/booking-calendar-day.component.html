@@ -1,4 +1,4 @@
-<div class="toolbar">
+<div class="toolbar" [class.mobile]="mobile$ | async">
   <!-- Choose calendar type  -->
   <ng-container *ngIf="translationsLoaded">
     <ng-container *ngIf="mobile$ | async">

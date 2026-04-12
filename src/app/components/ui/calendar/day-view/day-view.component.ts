@@ -107,6 +107,8 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   eventElements: HTMLElement[] = [];
   currentTimeElements: HTMLElement[] = [];
 
+  calendarContainerHeight = '90vh';
+
   get dateStr(): string {
     if (!this.currentDate) return '';
     const y = this.currentDate.getFullYear();
@@ -134,6 +136,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
 
   public setGroupEvent(ge: GroupEvents[], callby: string = '') {
     this.groupEvents = ge;
+    this.loadCalendarSettings();
     this.preprocess();
     this.processEvents();
   }
@@ -380,5 +383,10 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   public onShiftDay(by: number) {
     this.shift += by;
     this.dayShifted.emit(by);
+  }
+
+  private loadCalendarSettings() {
+    const calendarHeight = localStorage.getItem('calendarContainerHeight');
+    if (calendarHeight) this.calendarContainerHeight = `${calendarHeight}vh`;
   }
 }

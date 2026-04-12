@@ -1,10 +1,13 @@
 .toolbar {
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
   align-items: center;
   gap: 5px;
   margin-bottom: 10px;
+
+  &.mobile {
+    justify-content: space-evenly;
+  }
 
   button {
     font-size: medium;

@@ -61,7 +61,8 @@
     "Select": " Chọn",
     "Selected": "Đã chọn",
     "Deselect": "Bỏ chọn",
-    "Color": "Màu sắc"
+    "Color": "Màu sắc",
+    "Setting": "Cài đặt"
   },
   "User": {
     "User": "Người dùng",
@@ -202,7 +203,8 @@
       },
       "Calendar": {
         "CalendarSetting": "Cài đặt lịch",
-        "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại"
+        "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại",
+        "CalendarContainerHeight": "Chiều cao lịch"
       }
     },
     "Service": {

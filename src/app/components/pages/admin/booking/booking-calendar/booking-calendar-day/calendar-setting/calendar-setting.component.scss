@@ -18,3 +18,12 @@
     }
   }
 }
+
+.form-group {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep mat-slider#calendar-height-slider {
+  width: 100%;
+}

@@ -10,6 +10,19 @@
                 <input matInput type="color" formControlName="currentTimeColor" />
             </mat-form-field>
         </div>
+
+        <div class="form-group col-6">
+            {{
+        "Administration.Booking.Calendar.CalendarContainerHeight" | transloco
+      }}
+        </div>
+
+        <div class="form-group col-6">
+            <mat-slider [max]="150" [min]="70" discrete showTickMarks id="calendar-height-slider">
+                <input matSliderThumb matInput [value]="form.get('calendarContainerHeight')?.value"
+                    formControlName="calendarContainerHeight" #slider />
+            </mat-slider>
+        </div>
     </form>
 </div>
 

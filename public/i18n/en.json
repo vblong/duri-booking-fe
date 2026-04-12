@@ -61,7 +61,8 @@
     "Select": "Select",
     "Selected": "Selected",
     "Deselect": "Deselect",
-    "Color": "Color"
+    "Color": "Color",
+    "Setting": "Setting"
   },
   "User": {
     "User": "User",
@@ -202,7 +203,8 @@
       },
       "Calendar": {
         "CalendarSetting": "Calendar setting",
-        "CurrentTimeLineColor": "Current time line color"
+        "CurrentTimeLineColor": "Current time line color",
+        "CalendarContainerHeight": "Calendar height"
       }
     },
     "Service": {

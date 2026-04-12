@@ -1,46 +1,107 @@
 <div class="toolbar">
+  <!-- Choose calendar type  -->
   <ng-container *ngIf="translationsLoaded">
-    <mat-form-field appearance="outline">
-      <mat-label>{{'Administration.Booking.SelectView' | transloco}}</mat-label>
+    <ng-container *ngIf="mobile$ | async">
+      <button mat-icon-button [matMenuTriggerFor]="dayViewMenu">
+        <mat-icon>event_repeat</mat-icon>
+      </button>
+      <mat-menu #dayViewMenu="matMenu">
+        @for (v of views; track v.value) {
+        <button mat-menu-item (click)="selectedView = v.value; onViewChange()">
+          <mat-icon *ngIf="v.value === selectedView">check</mat-icon>{{ v.label | transloco }}
+        </button>
+        }
+      </mat-menu>
+    </ng-container>
+
+    <mat-form-field class="calendar-day" appearance="outline" [class.hidden]="mobile$ | async">
+      <mat-label>{{
+        "Administration.Booking.SelectView" | transloco
+      }}</mat-label>
       <mat-select [(ngModel)]="selectedView" (ngModelChange)="onViewChange()">
-        @for(v of views; track v.value) {
-        <mat-option [value]="v.value">{{ v.label | transloco}}</mat-option>
+        @for (v of views; track v.value) {
+        <mat-option [value]="v.value">{{ v.label | transloco }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
   </ng-container>
-  <mat-form-field appearance="outline">
-    <mat-label>{{'Common.Calendar' | transloco}}</mat-label>
+
+  <!-- Choose date  -->
+  <!-- mobile only -->
+  <button *ngIf="mobile$ | async" mat-icon-button (click)="picker.open()">
+    <mat-icon>event</mat-icon>
+  </button>
+
+  <mat-form-field appearance="outline" class="calendar-day" [class.hidden]="mobile$ | async">
+    <mat-label>{{ "Common.Calendar" | transloco }}</mat-label>
     <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()" />
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
 
-  @if([StudioEmployeeRole.owner,
-  StudioEmployeeRole.manager].includes(currentRole)){
-  <mat-form-field appearance="outline">
-    <mat-label>{{'Administration.Booking.SelectTeamMember' | transloco}}</mat-label>
+  <!-- Choose employee -->
+  @if (
+  [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(currentRole)
+  ) {
+  <ng-container *ngIf="mobile$ | async">
+    <ng-container *ngIf="mobile$ | async">
+      <button mat-icon-button [matBadge]="selectedEmployeeIds.length" [matMenuTriggerFor]="employeeMenu">
+        <mat-icon>people</mat-icon>
+      </button>
+      <mat-menu #employeeMenu="matMenu">
+        @for (e of employees; track e.id) {
+        <button mat-menu-item (click)="onEmployeeSelectionChanged(e.id)">
+          <mat-icon *ngIf="selectedEmployeeIds.includes(e.id)">check</mat-icon>{{ e.name }}
+        </button>
+        }
+      </mat-menu>
+    </ng-container>
+  </ng-container>
+
+  <mat-form-field appearance="outline" class="calendar-day" [class.hidden]="mobile$ | async">
+    <mat-label>{{
+        "Administration.Booking.SelectTeamMember" | transloco
+      }}</mat-label>
     <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeSelected()">
-      @for(e of employees; track e.id) {
+      @for (e of employees; track e.id) {
       <mat-option [value]="e.id">{{ e.name }}</mat-option>
       }
-    </mat-select> </mat-form-field>}
+    </mat-select>
+  </mat-form-field>
+  }
+
+  <!-- Open more settings -->
+  <button mat-icon-button (click)="settingOpen = !settingOpen">
+    <mat-icon>settings</mat-icon>
+  </button>
 </div>
-@if([StudioEmployeeRole.owner,
-StudioEmployeeRole.manager].includes(currentRole)){
+<mat-expansion-panel class="calendar-setting-wrapper" [expanded]="settingOpen">
+  <app-calendar-setting (changed)="onCalendarSettingChanged()"></app-calendar-setting>
+</mat-expansion-panel>
+@if (
+[StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(currentRole)
+) {
 <div class="wait-list-container">
-  @if(waitList.length) {
-  <p>{{'Administration.Booking.WaitList.Info' | transloco: { num: waitList.length} }}</p>
-  <button mat-stroked-button [matBadge]="waitList.length"
-    (click)="onViewWaitList()">{{'Common.View' | transloco}}</button>
+  @if (waitList.length) {
+  <p>
+    {{
+          "Administration.Booking.WaitList.Info"
+            | transloco: { num: waitList.length }
+        }}
+  </p>
+  <button mat-stroked-button [matBadge]="waitList.length" (click)="onViewWaitList()">
+    {{ "Common.View" | transloco }}
+  </button>
   } @else {
-  <p>{{'Administration.Booking.WaitList.InfoEmpty' | transloco}}</p>
-  <button mat-stroked-button (click)="onAddToWaitList()">{{'Common.Create' | transloco }}</button>
+  <p>{{ "Administration.Booking.WaitList.InfoEmpty" | transloco }}</p>
+  <button mat-stroked-button (click)="onAddToWaitList()">
+    {{ "Common.Create" | transloco }}
+  </button>
   }
 </div>
 }
 
-@if(initialized) {
+@if (initialized) {
 <app-day-view [currentDate]="selectedDate" [groupEvents]="calendarGroupEvents" [START_HOUR]="calendarStartHours"
   [END_HOUR]="calendarEndHours" (dayResetted)="onDayResetted()" (dayShifted)="onDayShifted($event)"
   (eventClicked)="onEventClicked($event)" (timeClicked)="onTimeClicked($event)" #dayView></app-day-view>

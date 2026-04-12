@@ -36,22 +36,24 @@ import {
 } from '../../../../../ui/calendar/day-view/day-view.component';
 import { BookingAddComponent } from '../../booking-add/booking-add.component';
 import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
-import {
-  createCalendarColors,
-  EVENT_COLOR,
-} from '../calendar-booking-colors';
+import { createCalendarColors, EVENT_COLOR } from '../calendar-booking-colors';
 import { AvailableViews, CalendarView } from '../calendar-views';
 import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
 import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
 import { TranslocoService } from '@jsverse/transloco';
 import { WaitListService } from '../../../../../../services/wait-list.service';
-import { WaitList, WaitListStatus } from '../../../../../../models/wait-list.model';
+import {
+  WaitList,
+  WaitListStatus,
+} from '../../../../../../models/wait-list.model';
 import { WaitListViewComponent } from '../wait-list-view/wait-list-view.component';
 import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
+import { CalendarSettingComponent } from './calendar-setting/calendar-setting.component';
+import { DeviceService } from '../../../../../../services/device.service';
 
 @Component({
   selector: 'app-booking-calendar-day',
-  imports: [AppModule, DayViewComponent],
+  imports: [AppModule, DayViewComponent, CalendarSettingComponent],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },
@@ -62,12 +64,15 @@ import { JoinWaitListComponent } from '../../../../client/client-booking/compone
 export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
   views = AvailableViews;
+  private readonly deviceService = inject(DeviceService);
   private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
   private readonly bookingService = inject(BookingService);
   private readonly authService = inject(AuthService);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
-  private readonly studioEmployeeWorkingTimeService = inject(StudioEmployeeWorkingTimeService);
+  private readonly studioEmployeeWorkingTimeService = inject(
+    StudioEmployeeWorkingTimeService,
+  );
   private readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
@@ -92,10 +97,13 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
   bookingTypes: BookingType[] = [];
-  employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {}
+  employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {};
   initialized: boolean = false;
   translationsLoaded: boolean = false;
   waitList: WaitList[] = [];
+  settingOpen = false;
+
+  mobile$ = this.deviceService.isMobile$;
 
   get studio(): Studio | null | undefined {
     return this.studioStore.getActive();
@@ -151,7 +159,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       }
 
       this.currentRole = this.studioEmployeeStore.currentRole();
-      if ([StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(this.currentRole))
+      if (
+        [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(
+          this.currentRole,
+        )
+      )
         this.loadWaitList();
     });
 
@@ -275,10 +287,15 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       const employee = this.employees.find((e) => e.id === eId);
       if (!employee) continue;
       const outOfShiftEvents = await this.createOutOfShiftEvents(employee);
-      this.calendarGroupEvents = this.calendarGroupEvents.map((ge: GroupEvents) => ({
-        ...ge,
-        events: ge.groupId === employee.id ? [...ge.events, ...outOfShiftEvents] : ge.events
-      }));
+      this.calendarGroupEvents = this.calendarGroupEvents.map(
+        (ge: GroupEvents) => ({
+          ...ge,
+          events:
+            ge.groupId === employee.id
+              ? [...ge.events, ...outOfShiftEvents]
+              : ge.events,
+        }),
+      );
     }
     this.cdr.detectChanges();
     this.dayView?.setGroupEvent(this.calendarGroupEvents, 'createGroupEvents');
@@ -290,11 +307,13 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     if (this.employeeShiftsCache[employee.id]) {
       shifts = this.employeeShiftsCache[employee.id];
     } else {
-      shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(employee.relationShip.id);
-      this.employeeShiftsCache[employee.id] = [...shifts]
+      shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
+        employee.relationShip.id,
+      );
+      this.employeeShiftsCache[employee.id] = [...shifts];
     }
-    const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()]
-    const todayShifts = shifts.filter(e => e.dayOfWeek === weekdate)
+    const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()];
+    const todayShifts = shifts.filter((e) => e.dayOfWeek === weekdate);
     const timeStrToMinutes = (input: string) => {
       const [h, m, _] = input.split(':');
       return (Number.parseInt(h) + 1) * 60 + Number.parseInt(m);
@@ -302,40 +321,43 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     const color = 'rgba(0,0,0,0.1)';
     let events: Event[] = [];
     for (let shift of todayShifts) {
-      events.push({
-        name: '',
-        id: shift.id,
-        start: (this.calendarStartHours) * 60,
-        end: timeStrToMinutes(shift.startTime),
-        borderColor: color,
-        backgroundColor: color,
-        fontColor: color,
-        zIndex: 0,
-        clickable: false
-      }, {
-        name: '',
-        id: shift.id,
-        start: timeStrToMinutes(shift.endTime),
-        end: (this.calendarEndHours + 2) * 60,
-        borderColor: color,
-        backgroundColor: color,
-        fontColor: color,
-        zIndex: 0,
-        clickable: false
-      });
+      events.push(
+        {
+          name: '',
+          id: shift.id,
+          start: this.calendarStartHours * 60,
+          end: timeStrToMinutes(shift.startTime),
+          borderColor: color,
+          backgroundColor: color,
+          fontColor: color,
+          zIndex: 0,
+          clickable: false,
+        },
+        {
+          name: '',
+          id: shift.id,
+          start: timeStrToMinutes(shift.endTime),
+          end: (this.calendarEndHours + 2) * 60,
+          borderColor: color,
+          backgroundColor: color,
+          fontColor: color,
+          zIndex: 0,
+          clickable: false,
+        },
+      );
     }
     if (events.length === 0) {
       events.push({
         name: '',
         id: employee.id,
-        start: (this.calendarStartHours) * 60,
+        start: this.calendarStartHours * 60,
         end: (this.calendarEndHours + 2) * 60,
         borderColor: color,
         backgroundColor: color,
         fontColor: color,
         zIndex: 0,
-        clickable: false
-      })
+        clickable: false,
+      });
     }
     return events;
   }
@@ -347,7 +369,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     let sEnd = close;
     if (Math.abs(sEnd - sStart) < Constants.MIN_WORKING_DAY_HOURS) {
       sStart = Constants.DEFAULT_OPENING_HOUR;
-      sEnd = Constants.DEFAULT_CLOSING_HOUR
+      sEnd = Constants.DEFAULT_CLOSING_HOUR;
     }
 
     if (this.calendarStartHours === 0 && this.calendarEndHours === 0) {
@@ -441,7 +463,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       if (startParts.date !== this.selectedDate.getUTCDate()) {
         inputStartStr = stringifyParts({
           ...startParts,
-          hours: this.calendarStartHours
+          hours: this.calendarStartHours,
         });
       }
       if (endParts.date !== this.selectedDate.getUTCDate()) {
@@ -494,7 +516,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       fontColor: fontColor,
       zIndex: 0,
       name: name,
-      clickable: true
+      clickable: true,
     };
   }
 
@@ -563,7 +585,9 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private getEarliestEventStartHour() {
     let value = 10e9;
     for (let e of this.calendarGroupEvents) {
-      const minPerEmployee = e.events.map(f => f.start).reduce((a, c) => Math.min(c, a), 10e9);
+      const minPerEmployee = e.events
+        .map((f) => f.start)
+        .reduce((a, c) => Math.min(c, a), 10e9);
       value = Math.min(value, minPerEmployee);
     }
     return Math.round(value / 60) - 1;
@@ -572,7 +596,9 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private getLatestEventEndHour() {
     let value = 0;
     for (let e of this.calendarGroupEvents) {
-      const maxPerEmployee = e.events.map(f => f.end).reduce((a, c) => Math.max(c, a), 0);
+      const maxPerEmployee = e.events
+        .map((f) => f.end)
+        .reduce((a, c) => Math.max(c, a), 0);
       value = Math.max(value, maxPerEmployee);
     }
     return Math.round(value / 60) - 1;
@@ -587,8 +613,13 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     this.waitList = await this.waitListService.getByStudio({
       studioId: this.studio?.id,
       dateFrom,
-      dateTo, includeFlexible: true,
-      statuses: [WaitListStatus.BOOKED, WaitListStatus.CONTACTED, WaitListStatus.WAITING]
+      dateTo,
+      includeFlexible: true,
+      statuses: [
+        WaitListStatus.BOOKED,
+        WaitListStatus.CONTACTED,
+        WaitListStatus.WAITING,
+      ],
     });
   }
 
@@ -597,8 +628,8 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       width: '80vw',
       data: {
         waitList: this.waitList,
-        date: this.selectedDate
-      }
+        date: this.selectedDate,
+      },
     });
     d.afterClosed().subscribe(() => this.loadWaitList());
   }
@@ -607,8 +638,22 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     this.matDialog.open(JoinWaitListComponent, {
       width: '80vw',
       data: {
-        admin: true
-      }
-    })
+        admin: true,
+      },
+    });
+  }
+
+  protected onCalendarSettingChanged() {
+    this.loadBookings();
+  }
+
+  protected onEmployeeSelectionChanged(eId: string) {
+    if (this.selectedEmployeeIds.includes(eId))
+      this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
+        (e) => e !== eId,
+      );
+    else this.selectedEmployeeIds.push(eId);
+
+    this.onEmployeeSelected();
   }
 }

@@ -1,0 +1,18 @@
+<div class="container">
+    <h4>{{ "Administration.Booking.Calendar.CalendarSetting" | transloco }}</h4>
+    <form [formGroup]="form" class="form-grid form">
+        <div class="form-group col-6">
+            {{ "Administration.Booking.Calendar.CurrentTimeLineColor" | transloco }}
+        </div>
+        <div class="form-group col-6">
+            <mat-form-field class="max-width" appearance="outline">
+                <mat-label>{{ "Common.Color" | transloco }}</mat-label>
+                <input matInput type="color" formControlName="currentTimeColor" />
+            </mat-form-field>
+        </div>
+    </form>
+</div>
+
+<button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+    <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+</button>

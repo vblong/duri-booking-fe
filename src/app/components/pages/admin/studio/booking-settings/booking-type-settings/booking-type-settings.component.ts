@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../../app.module';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -16,7 +16,7 @@ import { BookingTypeCreateComponent } from '../booking-type-create/booking-type-
   templateUrl: './booking-type-settings.component.html',
   styleUrl: './booking-type-settings.component.scss',
 })
-export class BookingTypeSettingsComponent {
+export class BookingTypeSettingsComponent implements OnInit {
   private readonly bookingTypeService = inject(BookingTypeService);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
@@ -62,7 +62,7 @@ export class BookingTypeSettingsComponent {
 
   private async loadBookingTypes() {
     this.bookingTypes = await this.bookingTypeService.getByStudioId(
-      this.studio.id
+      this.studio.id,
     );
   }
 

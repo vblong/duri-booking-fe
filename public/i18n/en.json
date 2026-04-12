@@ -60,7 +60,8 @@
     "Copied": "Copied",
     "Select": "Select",
     "Selected": "Selected",
-    "Deselect": "Deselect"
+    "Deselect": "Deselect",
+    "Color": "Color"
   },
   "User": {
     "User": "User",
@@ -198,6 +199,10 @@
         },
         "MarkAsContacted": "Mark as contacted",
         "MarkAsConverted": "Mark as booked"
+      },
+      "Calendar": {
+        "CalendarSetting": "Calendar setting",
+        "CurrentTimeLineColor": "Current time line color"
       }
     },
     "Service": {

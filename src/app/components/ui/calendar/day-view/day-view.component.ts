@@ -98,7 +98,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   @Output() dayShifted: EventEmitter<number> = new EventEmitter();
   @Output() dayResetted: EventEmitter<void> = new EventEmitter();
 
-  mobile: boolean = false
+  mobile: boolean = false;
   shift = 0;
   ticks: Tick[] = [];
   startMinutes = 0;
@@ -113,17 +113,22 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     const m = this.currentDate.getMonth() + 1;
     const d = this.currentDate.getDate();
     const lang = this.transloco.getActiveLang();
-    const locale = ALL_LANGUAGES.find(e => e.key === lang)
-    const weekdate = this.currentDate.toLocaleDateString(locale?.locale ?? 'de-DE', {
-      weekday: 'short',
-    });
+    const locale = ALL_LANGUAGES.find((e) => e.key === lang);
+    const weekdate = this.currentDate.toLocaleDateString(
+      locale?.locale ?? 'de-DE',
+      {
+        weekday: 'short',
+      },
+    );
     return `${weekdate} ${d.toString().padStart(2, '0')}.${m
       .toString()
       .padStart(2, '0')}.${y.toString().padStart(2, '0')}`;
   }
 
   ngOnInit(): void {
-    this.deviceService.isMobile$.pipe(takeUntilDestroyed(this.df)).subscribe((value: boolean) => this.mobile = value);
+    this.deviceService.isMobile$
+      .pipe(takeUntilDestroyed(this.df))
+      .subscribe((value: boolean) => (this.mobile = value));
     this.preprocess();
   }
 
@@ -194,7 +199,9 @@ export class DayViewComponent implements OnInit, AfterViewInit {
         if (active[i].end <= event.start) active.splice(i, 1);
       }
 
-      const usedColumns = new Set(active.filter(e => e.clickable).map((e) => e.zIndex));
+      const usedColumns = new Set(
+        active.filter((e) => e.clickable).map((e) => e.zIndex),
+      );
       let col = 0;
       while (usedColumns.has(col)) col++;
       event.zIndex = col;
@@ -209,7 +216,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     const hours = now.getHours() + 1;
     const min = now.getMinutes();
     const startMinutes = hours * 60 + min;
-    const calendarMaxMinutes = (this.END_HOUR + 1) * 60
+    const calendarMaxMinutes = (this.END_HOUR + 1) * 60 + 60;
     if (startMinutes >= calendarMaxMinutes) return; // out of bound
 
     // get the block
@@ -236,13 +243,19 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     let relativeWidth = groupWidth * this.groupEvents.length;
     relativeWidth *= 100;
     node.style.width = `${relativeWidth}%`;
+
+    // Get saved color
+    const backgroundColor = localStorage.getItem('currentTimeColor');
+    if (backgroundColor) node.style.backgroundColor = backgroundColor;
+
     blockElement.nativeElement.appendChild(node);
     this.currentTimeElements.push(node);
   }
 
   createEventElements(eventList: Event[], employeeIndex: number) {
     let maxColumn = 0;
-    for (const e of eventList) maxColumn = Math.max(maxColumn, Math.max(e.zIndex, 0));
+    for (const e of eventList)
+      maxColumn = Math.max(maxColumn, Math.max(e.zIndex, 0));
     for (const e of eventList) {
       const result = this.getEventBlockElement(e.start);
       if (result) {
@@ -251,7 +264,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
           e,
           result.tick,
           maxColumn,
-          employeeIndex
+          employeeIndex,
         );
       }
     }
@@ -276,7 +289,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     event: Event,
     tick: any,
     maxColumn: number,
-    employeeIndex: number
+    employeeIndex: number,
   ) {
     const rect = block.nativeElement.getBoundingClientRect();
     let node = document.createElement('div');
@@ -297,7 +310,8 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     // Calculate left
     const groupPosition = employeeIndex / this.groupEvents.length;
     const colWidth = groupWidth / (maxColumn + 1);
-    const relativeLeft = (groupPosition + Math.max(0, event.zIndex) * colWidth) * 100;
+    const relativeLeft =
+      (groupPosition + Math.max(0, event.zIndex) * colWidth) * 100;
     node.style.left = `${relativeLeft}%`;
 
     // Calculate width

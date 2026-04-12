@@ -60,7 +60,8 @@
     "Copied": "Đã sao chép",
     "Select": " Chọn",
     "Selected": "Đã chọn",
-    "Deselect": "Bỏ chọn"
+    "Deselect": "Bỏ chọn",
+    "Color": "Màu sắc"
   },
   "User": {
     "User": "Người dùng",
@@ -198,6 +199,10 @@
         },
         "MarkAsContacted": "Đánh dấu đã liên hệ",
         "MarkAsConverted": "Đánh dấu đã đặt chỗ"
+      },
+      "Calendar": {
+        "CalendarSetting": "Cài đặt lịch",
+        "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại"
       }
     },
     "Service": {

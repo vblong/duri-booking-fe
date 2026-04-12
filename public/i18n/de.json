@@ -60,7 +60,8 @@
     "Copied": "Kopiert",
     "Select": "Auswählen",
     "Selected": "Ausgewählt",
-    "Deselect": "Auswahl aufhaben"
+    "Deselect": "Auswahl aufhaben",
+    "Color": "Farbe"
   },
   "User": {
     "User": "Nutzer",
@@ -199,6 +200,10 @@
         },
         "MarkAsContacted": "Als kontaktiert markieren",
         "MarkAsConverted": "Als gebucht markieren"
+      },
+      "Calendar": {
+        "CalendarSetting": "Kalendareinstellungen",
+        "CurrentTimeLineColor": "Aktuelle Zeitlinienfarbe"
       }
     },
     "Service": {

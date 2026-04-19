@@ -1,0 +1,21 @@
+<h1 mat-dialog-title>
+    @if (editMode) {
+    {{ "Administration.Customer.Tags.EditTag" | transloco: { name: tag.name } }}
+    } @else {
+    {{ "Administration.Customer.Tags.NewTag" | transloco }}
+    }
+</h1>
+<mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form">
+        <mat-form-field class="form-group col-12" appearance="outline">
+            <mat-label>{{ "Common.Name" | transloco }}</mat-label>
+            <input matInput formControlName="name" />
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-close-button>{{ "Common.Close" | transloco }}</button>
+    <button mat-flat-button mat-close-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+        <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+    </button>
+</mat-dialog-actions>

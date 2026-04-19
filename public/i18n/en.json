@@ -62,7 +62,8 @@
     "Selected": "Selected",
     "Deselect": "Deselect",
     "Color": "Color",
-    "Setting": "Setting"
+    "Setting": "Setting",
+    "Type": "Type"
   },
   "User": {
     "User": "User",
@@ -270,6 +271,41 @@
         "Title": "Notifications",
         "DialogTitle": "Notification management",
         "DialogDescription": "You can turn on/off notifications for your teammates"
+      }
+    },
+    "Customer": {
+      "NavLabel": "Customers",
+      "NewCustomer": "New customer",
+      "NumBooking": "Total visits",
+      "LastVisitAt": "Last visit at",
+      "Tags": {
+        "NavLabel": "Tags",
+        "NewTag": "New tag",
+        "EditTag": "Edit {{name}}",
+        "DeleteTag": "Delete {{name}}?",
+        "DeleteTagDescription": "Tags will be removed from all customers.",
+        "SystemTagHint": "System tags are automatically created and can't be edited or deleted.",
+        "CustomTagHint": "Current custom tags / maximum: ({{num}} / {{maxNum}})",
+        "Type": {
+          "system": "System",
+          "custom": "Custom"
+        },
+        "NEW": {
+          "Label": "New",
+          "Description": "Booked 1 time."
+        },
+        "LOYAL": {
+          "Label": "Loyal",
+          "Description": "Booked more than 3 times under 30 days."
+        },
+        "VIP": {
+          "Label": "Vip",
+          "Description": "Top 10% highest payer."
+        },
+        "CHURN_RISK": {
+          "Label": "Churn risk",
+          "Description": "Booked more than 3 times and last time was more than 60 days ago."
+        }
       }
     },
     "Resource": {

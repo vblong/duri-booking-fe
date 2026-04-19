@@ -98,6 +98,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.Store.NavLabel',
           link: '/admin/studio',
           active: false,
+          expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
         },
         {
@@ -106,6 +107,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.Booking.NavLabel',
           link: '/admin/booking',
           active: false,
+          expandChildren: false,
           scope: [
             StudioEmployeeRole.manager,
             StudioEmployeeRole.owner,
@@ -118,6 +120,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.Service.NavLabel',
           link: '/admin/service-catalog',
           active: false,
+          expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
         },
         {
@@ -126,10 +129,31 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.Team.NavLabel',
           link: '/admin/employees',
           active: false,
+          expandChildren: false,
           scope: [
             StudioEmployeeRole.manager,
             StudioEmployeeRole.owner,
             StudioEmployeeRole.employee,
+          ],
+        },
+        {
+          icon: 'contact_phone',
+          iconType: 'material',
+          label: 'Administration.Customer.NavLabel',
+          link: '/admin/customers',
+          active: false,
+          expandChildren: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          children: [
+            {
+              icon: 'label',
+              iconType: 'material',
+              label: 'Administration.Customer.Tags.NavLabel',
+              link: '/admin/customers/tags',
+              active: false,
+              expandChildren: false,
+              scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+            },
           ],
         },
         {
@@ -138,10 +162,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.Resource.NavLabel',
           link: '/admin/resource',
           active: false,
-          scope: [
-            StudioEmployeeRole.manager,
-            StudioEmployeeRole.owner,
-          ],
+          expandChildren: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
         },
         {
           icon: 'link',
@@ -149,6 +171,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Administration.BookingLink',
           link: `/place/${this.studio.handle}`,
           active: false,
+          expandChildren: false,
           scope: [
             StudioEmployeeRole.manager,
             StudioEmployeeRole.owner,
@@ -172,6 +195,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           label: 'Store setting',
           link: '/admin/studio',
           active: false,
+          expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
         },
       ];

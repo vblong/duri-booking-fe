@@ -1,0 +1,81 @@
+<ng-container *ngIf="translationsLoaded">
+    <button [disabled]="lackSubscription" mat-stroked-button (click)="onCreateTag()">
+        <mat-icon>add</mat-icon>{{ "Administration.Customer.Tags.NewTag" | transloco }}
+    </button>
+    <div class="hint">
+        <p>
+            {{ "Administration.Customer.Tags.SystemTagHint" | transloco }}
+        </p>
+        <p>
+            {{
+        "Administration.Customer.Tags.CustomTagHint"
+          | transloco: { num: customTagsLength, maxNum: maxTags }
+      }}
+        </p>
+    </div>
+    <div class="form-grid form row-header">
+        @for (col of displayedColumns; track $index) {
+        @if (col.span) {
+        <div class="form-group label" [class]="'col-' + col.span">
+            {{ col.columnLabel | transloco }}
+        </div>
+        }
+        }
+    </div>
+
+    @for (t of customerTags; track t.id) {
+    <div class="form-grid form row">
+        @for (col of displayedColumns; track $index) {
+        @if (col.span) {
+        <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+            @switch (col.property) {
+            @case ("name") {
+            <mat-chip class="excerpt">
+                @if (t.type === "system") {
+                {{
+                      `Administration.Customer.Tags.${t.name}.Label` | transloco
+                    }}
+                } @else {
+                {{ t.name }}
+                }
+            </mat-chip>
+            <mat-icon *ngIf="t.type === 'system' && (mobile$ | async)" [matTooltip]="
+                    `Administration.Customer.Tags.${t.name}.Description`
+                      | transloco
+                  ">
+                info
+            </mat-icon>
+            }
+            @case ("description") {
+            @if (t.type === "system") {
+            {{
+                    `Administration.Customer.Tags.${t.name}.Description`
+                      | transloco
+                  }}
+            }
+            }
+            @case ("type") {
+            {{ `Administration.Customer.Tags.Type.${t.type}` | transloco }}
+            }
+            @case ("actions") {
+            <button *ngIf="t.type === 'custom'" mat-icon-button [matMenuTriggerFor]="menu"
+                (click)="selectedTagId = t.id">
+                <mat-icon>more_horiz</mat-icon>
+            </button>
+            }
+            }
+        </div>
+        }
+        }
+    </div>
+    }
+
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onEditTag()">
+            <mat-icon>edit</mat-icon>{{ "Common.Edit" | transloco }}
+        </button>
+        <button mat-menu-item (click)="onDeleteTag()">
+            <mat-icon>delete</mat-icon>{{ "Common.Delete" | transloco }}
+        </button>
+    </mat-menu>
+</ng-container>

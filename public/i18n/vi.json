@@ -62,7 +62,8 @@
     "Selected": "Đã chọn",
     "Deselect": "Bỏ chọn",
     "Color": "Màu sắc",
-    "Setting": "Cài đặt"
+    "Setting": "Cài đặt",
+    "Type": "Loại"
   },
   "User": {
     "User": "Người dùng",
@@ -270,6 +271,41 @@
         "Title": "Thông báo",
         "DialogTitle": "Quản lý thông báo",
         "DialogDescription": "Bạn có thể bật/tắt thông báo cho từng thành viên"
+      }
+    },
+    "Customer": {
+      "NavLabel": "Khách hàng",
+      "NewCustomer": "Khách hàng mới",
+      "NumBooking": "Đã đặt",
+      "LastVisitAt": "Đặt lần cuối",
+      "Tags": {
+        "NavLabel": "Nhãn",
+        "NewTag": "Nhãn mới",
+        "EditTag": "Sửa {{name}}",
+        "DeleteTag": "Xóa nhãn {{name}}?",
+        "DeleteTagDescription": "Nhãn sẽ bị gỡ khỏi toàn bộ khách hàng.",
+        "SystemTagHint": "Nhãn hệ thống được tạo tự động, không thể thay đổi và xóa bỏ.",
+        "CustomTagHint": "Số lượng nhãn tùy chỉnh / tối đa: ({{num}}/{{maxNum}})",
+        "Type": {
+          "system": "Hệ thống",
+          "custom": "Tùy chỉnh"
+        },
+        "NEW": {
+          "Label": "Mới",
+          "Description": "Đã đặt 1 lịch."
+        },
+        "LOYAL": {
+          "Label": "Trung thành",
+          "Description": "Đã đặt hơn 3 lần trong vòng 30 ngày."
+        },
+        "VIP": {
+          "Label": "Vip",
+          "Description": "Top 10% đã trả nhiều nhất."
+        },
+        "CHURN_RISK": {
+          "Label": "Sắp bỏ đi",
+          "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày."
+        }
       }
     },
     "Resource": {

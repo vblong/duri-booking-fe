@@ -20,6 +20,7 @@ export class UserProfileComponent implements AfterViewInit {
       iconType: 'material',
       label: 'Profile.NavLabel',
       active: false,
+      expandChildren: false,
       link: '/user-profile/info',
     },
     {
@@ -27,6 +28,7 @@ export class UserProfileComponent implements AfterViewInit {
       iconType: 'material',
       label: 'Profile.ChangePassword.NavLabel',
       active: false,
+      expandChildren: false,
       link: '/user-profile/change-password',
     },
     {
@@ -34,6 +36,7 @@ export class UserProfileComponent implements AfterViewInit {
       iconType: 'custom',
       label: 'Profile.Billing.NavLabel',
       active: false,
+      expandChildren: false,
       link: '/user-profile/subscription',
     },
     {
@@ -41,8 +44,9 @@ export class UserProfileComponent implements AfterViewInit {
       iconType: 'material',
       label: 'Profile.Notification.NavLabel',
       active: false,
-      link: '/user-profile/notifications'
-    }
+      expandChildren: false,
+      link: '/user-profile/notifications',
+    },
   ];
 
   public ngAfterViewInit(): void {

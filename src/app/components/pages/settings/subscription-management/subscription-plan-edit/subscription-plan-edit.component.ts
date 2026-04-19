@@ -64,6 +64,7 @@ export class SubscriptionPlanEditComponent implements OnInit {
       maxLocation: new FormControl(savedFeatures?.maxLocation ?? 1),
       maxStudio: new FormControl(savedFeatures?.maxStudio ?? 1),
       maxEmployees: new FormControl(savedFeatures?.maxEmployees ?? 1),
+      maxCustomTags: new FormControl(savedFeatures?.maxCustomTags ?? 10),
     });
   }
 

@@ -22,6 +22,7 @@ export class SettingsComponent {
       label: 'Sysadmin.Store.NavLabel',
       link: '/settings/studio',
       active: false,
+      expandChildren: false,
     },
     {
       icon: 'payment',
@@ -29,6 +30,7 @@ export class SettingsComponent {
       label: 'Sysadmin.Payment.NavLabel',
       link: '/settings/payment',
       active: false,
+      expandChildren: false,
     },
     {
       icon: 'people',
@@ -36,6 +38,7 @@ export class SettingsComponent {
       label: 'Sysadmin.User.NavLabel',
       link: '/settings/users',
       active: false,
+      expandChildren: false,
     },
     {
       icon: 'admin_panel_settings',
@@ -43,6 +46,7 @@ export class SettingsComponent {
       label: 'Sysadmin.Role.NavLabel',
       link: '/settings/role',
       active: false,
+      expandChildren: false,
     },
     {
       icon: 'subscription_plan',
@@ -50,6 +54,7 @@ export class SettingsComponent {
       label: 'Sysadmin.Subscription.NavLabel',
       link: '/settings/subscription',
       active: false,
+      expandChildren: false,
     },
   ];
 }

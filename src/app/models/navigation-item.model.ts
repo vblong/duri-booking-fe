@@ -8,6 +8,8 @@ export interface NavigationItem {
   active: boolean;
   scope?: StudioEmployeeRole[];
   rightButton?: NavItemButton;
+  children?: NavigationItem[];
+  expandChildren: boolean;
 }
 
 export interface NavItemButton {

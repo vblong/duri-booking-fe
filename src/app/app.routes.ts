@@ -73,6 +73,25 @@ export const routes: Routes = [
         component: EmployeeComponent,
       },
       {
+        path: 'customers',
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./components/pages/admin/customers/customers-list.component').then(
+                (m) => m.CustomersListComponent,
+              ),
+          },
+          {
+            path: 'tags',
+            loadComponent: () =>
+              import('./components/pages/admin/customers/customer-tag-list/customer-tag-list.component').then(
+                (m) => m.CustomerTagListComponent,
+              ),
+          },
+        ],
+      },
+      {
         path: 'resource',
         loadComponent: () =>
           import('./components/pages/admin/resource/resource.component').then(
@@ -140,8 +159,11 @@ export const routes: Routes = [
       },
       {
         path: 'notifications',
-        loadComponent: () => import('./components/pages/user-profile/user-notifications/user-notifications.component').then(m => m.UserNotificationsComponent)
-      }
+        loadComponent: () =>
+          import('./components/pages/user-profile/user-notifications/user-notifications.component').then(
+            (m) => m.UserNotificationsComponent,
+          ),
+      },
     ],
   },
   {

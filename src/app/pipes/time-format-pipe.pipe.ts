@@ -22,25 +22,24 @@ export class TimeFormatPipePipe implements PipeTransform {
 
     if (years > 0)
       result.push(
-        `${years}${short ? 'y' : 'year'}${!short && years > 1 ? 's' : ''}`
+        `${years}${short ? 'y' : 'year'}${!short && years > 1 ? 's' : ''}`,
       );
     if (months > 0)
       result.push(
-        `${months}${short ? 'm' : 'month'}${!short && months > 1 ? 's' : ''}`
+        `${months}${short ? 'm' : 'month'}${!short && months > 1 ? 's' : ''}`,
       );
     if (days > 0)
       result.push(
-        `${days}${short ? 'd' : ' day'}${!short && days > 1 ? 's' : ''}`
+        `${days}${short ? 'd' : ' day'}${!short && days > 1 ? 's' : ''}`,
       );
     if (hours > 0)
       result.push(
-        `${hours}${short ? 'h' : ' hour'}${!short && hours > 1 ? 's' : ''}`
+        `${hours}${short ? 'h' : ' hour'}${!short && hours > 1 ? 's' : ''}`,
       );
     if (remainingMinutes > 0)
       result.push(
-        `${remainingMinutes}${short ? 'm' : ' minute'}${
-          !short && remainingMinutes > 1 ? 's' : ''
-        }`
+        `${remainingMinutes}${short ? 'm' : ' minute'}${!short && remainingMinutes > 1 ? 's' : ''
+        }`,
       );
 
     return result.join(' ') || '0 minutes';

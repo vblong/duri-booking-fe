@@ -37,6 +37,7 @@ export class StudioDetailsComponent implements OnInit {
         label: 'Studio info',
         link: `/settings/studio/${this.studioId}/info`,
         active: false,
+        expandChildren: false,
         scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
       },
       {
@@ -45,13 +46,14 @@ export class StudioDetailsComponent implements OnInit {
         label: 'Payment methods',
         link: `/settings/studio/${this.studioId}/payment-methods`,
         active: false,
+        expandChildren: false,
         scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
       },
     ];
   }
-  private loadStudio() {}
+  private loadStudio() { }
 
-  private loadPaymentStudio() {}
+  private loadPaymentStudio() { }
 
   goBack() {
     this.router.navigate(['/settings/studio']);

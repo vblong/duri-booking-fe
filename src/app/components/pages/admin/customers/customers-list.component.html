@@ -1,0 +1,50 @@
+<button mat-stroked-button>
+    <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
+</button>
+
+<div class="form-grid form row-header">
+    @for (col of displayedColumns; track $index) {
+    @if (col.span) {
+    <div class="form-group label" [class]="'col-' + col.span">
+        {{ col.columnLabel | transloco }}
+    </div>
+    }
+    }
+</div>
+
+@for (c of customers; track c.id) {
+<div class="form-grid form row">
+    @for (col of displayedColumns; track $index) {
+    @if (col.span) {
+    <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+        @switch (col.property) {
+        @case ("name") {
+        {{ c.name }}
+        }
+        @case ("phone") {
+        {{ c.phone }}
+        }
+        @case ("tags") {
+        @for (t of c?.tags; track $index) {
+        <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)">
+            {{ getTagName(t.tagId) | transloco }}
+        </mat-chip>
+        }
+        }
+        @case ("totalVisits") {
+        {{ c.profile?.totalVisits | number }}
+        }
+        @case ("lastVisitAt") {
+        {{ c.profile?.lastVisitAt | date: "dd.MM.yyyy hh:mm" }}
+        }
+        @case ("actions") {
+        <button mat-icon-button>
+            <mat-icon>more_horiz</mat-icon>
+        </button>
+        }
+        }
+    </div>
+    }
+    }
+</div>
+}

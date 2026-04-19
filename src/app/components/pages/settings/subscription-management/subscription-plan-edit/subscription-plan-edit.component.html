@@ -1,8 +1,8 @@
 <h1 mat-dialog-title>
   @if (createMode) {
-    New subscription plan
+  New subscription plan
   } @else {
-    Edit plan {{ plan?.name }}
+  Edit plan {{ plan?.name }}
   }
 </h1>
 <mat-dialog-content>
@@ -55,12 +55,7 @@
         <!-- Num employees -->
         <mat-form-field appearance="outline" class="form-group col-6">
           <mat-label>Max employees</mat-label>
-          <input
-            matInput
-            type="number"
-            formControlName="maxEmployees"
-            [min]="1"
-          />
+          <input matInput type="number" formControlName="maxEmployees" [min]="1" />
         </mat-form-field>
         <!-- Max studio -->
         <mat-form-field appearance="outline" class="form-group col-6">
@@ -70,26 +65,24 @@
         <!-- Num location -->
         <mat-form-field appearance="outline" class="form-group col-6">
           <mat-label>Max location</mat-label>
-          <input
-            matInput
-            type="number"
-            formControlName="maxLocation"
-            [min]="1"
-          />
+          <input matInput type="number" formControlName="maxLocation" [min]="1" />
+        </mat-form-field>
+        <!-- Num location -->
+        <mat-form-field appearance="outline" class="form-group col-6">
+          <mat-label>{{
+            "Sysadmin.Subscription.Feature.MaxCustomTags" | transloco
+          }}</mat-label>
+          <input matInput type="number" formControlName="maxCustomTags" [min]="1" />
         </mat-form-field>
       </form>
     </mat-card>
   </div>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button
-    mat-button
-    [disabled]="
+  <button mat-button [disabled]="
       (!form.dirty || form.invalid) &&
       (!featureForm.dirty || featureForm.invalid)
-    "
-    (click)="onSave()"
-  >
+    " (click)="onSave()">
     <mat-icon>save</mat-icon>Save
   </button>
 </mat-dialog-actions>

@@ -26,7 +26,8 @@
         }
         @case ("tags") {
         @for (t of c?.tags; track $index) {
-        <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)">
+        <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)" onKeyPress #toolTip="matTooltip"
+            (click)="toolTip.show()">
             {{ getTagName(t.tagId) | transloco }}
         </mat-chip>
         }

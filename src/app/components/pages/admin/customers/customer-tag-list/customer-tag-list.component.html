@@ -30,7 +30,8 @@
         <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
             @switch (col.property) {
             @case ("name") {
-            <mat-chip class="excerpt">
+            <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.id)" #toolTip="matTooltip" (click)="toolTip.show()"
+                onKeyPress>
                 @if (t.type === "system") {
                 {{
                       `Administration.Customer.Tags.${t.name}.Label` | transloco
@@ -39,12 +40,6 @@
                 {{ t.name }}
                 }
             </mat-chip>
-            <mat-icon *ngIf="t.type === 'system' && (mobile$ | async)" [matTooltip]="
-                    `Administration.Customer.Tags.${t.name}.Description`
-                      | transloco
-                  ">
-                info
-            </mat-icon>
             }
             @case ("description") {
             @if (t.type === "system") {

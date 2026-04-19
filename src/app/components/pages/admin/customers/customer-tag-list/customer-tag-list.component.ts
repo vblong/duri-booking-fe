@@ -150,4 +150,14 @@ export class CustomerTagListComponent implements OnInit {
       }
     });
   }
+
+  protected getTagTooltip(tagId: number) {
+    const tag = this.customerTags.find((ct) => ct.id === tagId);
+    if (tag?.type === 'system') {
+      return this.transloco.translate(
+        `Administration.Customer.Tags.${tag.name}.Description`,
+      );
+    }
+    return '';
+  }
 }

@@ -1,0 +1,54 @@
+<div class="form-grid form row-header">
+    @for (col of displayedColumns; track $index) {
+    @if (col.span) {
+    <div class="form-group label" [class]="'col-' + col.span">
+        {{ col.columnLabel | transloco }}
+    </div>
+    }
+    }
+</div>
+
+@for (b of bookings; track b.id) {
+<div class="form-grid form row hover-effect cursor-pointer">
+    @for (col of displayedColumns; track $index) {
+    @if (col.span) {
+    <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+        @switch (col.property) {
+        @case ("service-overview") {
+        @for (sc of b.serviceCatalogs; track sc.id) {
+        @for (sg of sc.serviceGroups; track sg.id) {
+        @for (s of sg.services; track s.id) {
+        <div class="list-item service">
+            {{ s.name }}
+        </div>
+        @for (se of s.serviceExtras; track se.id) {
+        <div class="list-item service-extra">+ {{ se.name }}</div>
+        }
+        }
+        }
+        }
+        {{
+                "Common.ByEmployee"
+                  | transloco
+                    : {
+                        name: b.employee.name || b.employee.relationship?.alias,
+                      }
+              }}
+        }
+        @case ("price") {
+        {{ b.bookingTotalPrice }} {{ SYMBOL.EURO }}
+        }
+        @case ("date") {
+        {{ b.bookingTime | date: "dd.MM.yyyy HH:mm" }}
+        }
+        }
+    </div>
+    }
+    }
+</div>
+}
+<div class="load-more">
+    <button *ngIf="canLoadMore" mat-stroked-button (click)="onLoadMore()">
+        <mat-icon>loop</mat-icon>Load more
+    </button>
+</div>

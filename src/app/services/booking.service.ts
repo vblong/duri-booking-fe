@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, lastValueFrom, map } from 'rxjs';
+import { Booking } from '../models/booking.model';
 
 @Injectable({
   providedIn: 'root',
@@ -60,5 +61,19 @@ export class BookingService {
 
   create(input: any) {
     return firstValueFrom(this.http.post(`make-booking-admin`, input));
+  }
+
+  getByCustomerId(
+    customerId: number,
+    pageIndex: number,
+    pageSize: number,
+    deep: boolean = false,
+  ) {
+    const filters = { status: 'open' };
+    return lastValueFrom(
+      this.http.get<{ data: Booking[]; meta: any }>(
+        `booking/customer/${customerId}?pageIndex=${pageIndex}&pageSize=${pageSize}&deep=${deep}&status=${filters.status}`,
+      ),
+    );
   }
 }

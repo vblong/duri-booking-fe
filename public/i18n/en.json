@@ -1,147 +1,140 @@
 {
-  "Common": {
-    "HelloName": "Hi, {{name}}",
-    "Name": "Name",
-    "PhoneNumber": "Phone number",
-    "Edit": "Edit",
-    "Delete": "Delete",
-    "Deleted": "Deleted",
-    "Remove": "Remove",
-    "Save": "Save",
-    "Saved": "Saved",
-    "Close": "Close",
-    "Store": "Store",
-    "InStock": "In Stock",
-    "Available": "Available",
-    "Description": "Description",
-    "Price": "Price",
-    "Duration": "Duration",
-    "Enabled": "Enabled",
-    "Disabled": "Disabled",
-    "Cancel": "Cancel",
-    "Reset": "Reset",
-    "Next": "Next",
-    "Previous": "Previous",
-    "Today": "Today",
-    "Back": "Back",
-    "Calendar": "Calendar",
-    "Date": "Date",
-    "Day": "Day",
-    "Week": "Week",
-    "Weekdate": {
-      "Title": "Weekdate",
-      "Monday": "Monday",
-      "Tuesday": "Tuesday",
-      "Wednesday": "Wednesday",
-      "Thursday": "Thursday",
-      "Friday": "Friday",
-      "Saturday": "Saturday",
-      "Sunday": "Sunday"
-    },
-    "Login": "Login",
-    "Logout": "Logout",
-    "Home": "Home",
-    "Accept": "Accept",
-    "Decline": "Decline",
-    "Confirm": "Confirm",
-    "Actions": "Actions",
-    "View": "View",
-    "Create": "Create",
-    "Add": "Add",
-    "Custom": "Custom",
-    "From": "From",
-    "To": "To",
-    "OClock": "{{hour}} O'clock",
-    "Value": "Value",
-    "ReadMore": "Read more",
-    "Yes": "Yes",
-    "No": "No",
-    "Copy": "Copy",
-    "Copied": "Copied",
-    "Select": "Select",
-    "Selected": "Selected",
-    "Deselect": "Deselect",
-    "Color": "Color",
-    "Setting": "Setting",
-    "Type": "Type"
-  },
-  "User": {
-    "User": "User",
-    "Email": "Email",
-    "Password": "Password",
-    "Invitation": {
-      "UserHasBeenInvited": "{{inviter}} has invited you to become a member of {{studioName}}",
-      "InvitationAccepted": "Invitation accepted",
-      "InvitationAcceptedSubtitle": "You are now a member of {{studioName}}",
-      "InvitationDeclined": "Invitation declined",
-      "InvitationError": "Invitation not found",
-      "InvitationErrorSubtitle": "Contact your invitor or support at duri-booking@gmail.com",
-      "LoginRequired": "You need to login first to view this invitation",
-      "NotBelongToYou": "Only the invitee can view this invitation.",
-      "GoToStores": "To storess"
-    },
-    "Auth": {
-      "PasswordMinimumLength": "Minimum {{num}} characters.",
-      "NewPassword": "New password",
-      "NewPasswordRequired": "New password required",
-      "RepeatPassword": "Repeat password",
-      "RepeatPasswordRequired": "Repeat password required",
-      "PasswordMismatched": "Repeat password mismatched"
-    }
-  },
-  "LandingPage": {
-    "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
-    "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
-    "BookingScheduling": "Booking & Scheduling",
-    "Team": "Team",
-    "Payment": "Payment",
-    "GrowthMarketing": "Growth & Marketing",
-    "ContactUs": "Contact Us",
-    "Name": "Name",
-    "EmailPhone": "Email or phone",
-    "Message": "Message",
-    "Send": "Send",
-    "MessageSent": "Your message has been sent. We will contact you soon."
-  },
-  "Client": {
+  "Administration": {
     "Booking": {
+      "Calendar": {
+        "CalendarContainerHeight": "Calendar height",
+        "CalendarSetting": "Calendar setting",
+        "CurrentTimeLineColor": "Current time line color"
+      },
+      "NavLabel": "Bookings",
       "SelectTeamMember": "Select team member",
-      "Anyone": "Any team member",
-      "DynamicPricing": "Dynamic pricing",
-      "DynamicPricingDescription": "Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.",
-      "TimeSelection": {
-        "Headline": "Choose date and time",
-        "NoAvailableSlots": "No available slots",
-        "WaitList": {
-          "Ask": "Join the wait list?",
-          "Hint": "✅ Join the waitlist and we’ll contact you if a spot opens up.",
-          "Title": "Join waitlist",
-          "Services": "Services ({{num}})",
-          "ContactHeadline": "Contact info",
-          "PreferredTime": "Preferred time",
-          "Morning": "Morning",
-          "Afternoon": "Afternoon",
-          "NotesHint": "Your message to the store",
-          "NotesHintAdmin": "Notes",
-          "NameRequiredError": "Name is required",
-          "PhoneRequiredError": "Phone number is required",
-          "WaitListSentTitle": "🎉 You’re on the waitlist!",
-          "WaitListSentDescription": "The store will contact you if a spot becomes available.",
-          "WaitListSentKeepSurfing": "Keep booking",
-          "WaitListSentBackToStore": "Back to store"
+      "SelectView": "Select view",
+      "WaitList": {
+        "CustomerInfo": "Customer info",
+        "CustomerName": "Customer name:",
+        "CustomerNotes": "Customer notes:",
+        "CustomerPhone": "Customer phone:",
+        "Info": "{{num}} in the wait list",
+        "InfoEmpty": "No one in the wait list",
+        "MarkAsContacted": "Mark as contacted",
+        "MarkAsConverted": "Mark as booked",
+        "PreferredTime": "Preferred time",
+        "Status": {
+          "booked": "Booked",
+          "cancelled": "Cancelled",
+          "contacted": "Contacted",
+          "Title": "Status:",
+          "waiting": "Waiting"
+        },
+        "Title": "Wait list"
+      }
+    },
+    "BookingLink": "Booking link",
+    "Customer": {
+      "BasicInfo": "Basic info",
+      "BookingHistory": {
+        "Label": "Booking history"
+      },
+      "LastVisitAt": "Last visit at",
+      "NavLabel": "Customers",
+      "NewCustomer": "New customer",
+      "Note": {
+        "Label": "Note"
+      },
+      "NumBooking": "Total visits",
+      "Profile": {
+        "AvgSpent": "Average spending",
+        "CancelCount": "Cancel count",
+        "FavEmployee": "Favorite team member",
+        "FavService": "Favorite service",
+        "Label": "Profile",
+        "LastVisitAt": "Latest visit on",
+        "TotalSpent": "Total spent",
+        "TotalVisits": "Total bookings"
+      },
+      "Tags": {
+        "CHURN_RISK": {
+          "Description": "Booked more than 3 times and last time was more than 60 days ago.",
+          "Label": "Churn risk"
+        },
+        "CustomTagHint": "Current custom tags / maximum: ({{num}} / {{maxNum}})",
+        "DeleteTag": "Delete {{name}}?",
+        "DeleteTagDescription": "Tags will be removed from all customers.",
+        "EditTag": "Edit {{name}}",
+        "LOYAL": {
+          "Description": "Booked more than 3 times under 30 days.",
+          "Label": "Loyal"
+        },
+        "NavLabel": "Tags",
+        "NEW": {
+          "Description": "Booked 1 time.",
+          "Label": "New"
+        },
+        "NewTag": "New tag",
+        "SystemTagHint": "System tags are automatically created and can't be edited or deleted.",
+        "Type": {
+          "custom": "Custom",
+          "system": "System"
+        },
+        "VIP": {
+          "Description": "Top 10% highest payer.",
+          "Label": "Vip"
+        }
+      }
+    },
+    "Resource": {
+      "Delete": "Delete {{name}}?",
+      "DeleteDescription": "This cannot be undone",
+      "Edit": "Edit {{name}}",
+      "Name": "Resource",
+      "NavLabel": "Resource",
+      "New": "+ New resource",
+      "Quantity": "Quantity"
+    },
+    "Service": {
+      "Delete": {
+        "Resource": {
+          "Title": "Delete {{name}}?"
         }
       },
-      "Service": {
-        "PricePerEmployee": "Price and service duration per team member"
+      "Edit": {
+        "ApplyToEmployee": "Apply prices and duration to all current assigned employees",
+        "Duration": "Duration (minutes)",
+        "Employee": {
+          "ButtonLabel": "Team member",
+          "Delete": "Delete {{name}}?",
+          "DeleteDescription": "Are you sure you want to remove this member?",
+          "EditProperty": {
+            "Duration": "Duration (minutes)",
+            "Price": "Price",
+            "ResetHint": "Reset to base price & duration",
+            "Title": "Edit property"
+          },
+          "New": "Assign member",
+          "Title": "Service - Employee management"
+        },
+        "InternalHint": "This service is only bookable interally by store manager or owner",
+        "InternalOnly": "Internal only",
+        "Resource": {
+          "Edit": "Edit resource",
+          "EditHint": "Number of resources that will be used when this service is booked. For example, if you have 3 chairs and the service requires 2 chairs, then only 1 appointment for this service can be booked at the same time.",
+          "Header": "Resource management",
+          "MaxResourceExceeded": "When required resource is larger than your current available resources: {{ newResourceAvailable }}. You can still set this number but customers can't book this service. Set a smaller number or increase your resource quantity to ensure availability of the service.",
+          "New": "New resource"
+        },
+        "Title": "Edit {{name}}"
       },
-      "FillDetails": {
-        "StorePolicies": "Store policies",
-        "Accept": "I've read and understand",
-        "AcceptHint": "Please check the „I've read and understand“ box."
-      }
-    }
-  },
-  "Administration": {
+      "HideExtras": "Hide extras",
+      "NavLabel": "Services",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Service extra - Employee management"
+          }
+        }
+      },
+      "ViewExtras": "View extras"
+    },
     "Store": {
       "NavLabel": "Store setting",
       "NewStore": "New store",
@@ -150,249 +143,276 @@
         "BasicSettings": {
           "NavLabel": "Basic settings"
         },
-        "OpeningHours": {
-          "NavLabel": "Opening hours",
-          "Opened": "Opened",
-          "From": "From",
-          "To": "To"
-        },
         "BookingSettings": {
-          "NavLabel": "Booking settings",
           "ClientSettings": {
-            "Title": "Client settings",
             "AllowAnyone": "Allow \"Anyone\" selection",
             "AllowAnyoneHint": "Display \"Anyone\" option for client when booking services",
-            "MaximumBookableDate": "Maximum bookable date",
-            "MaximumBookableDateHint": " Farthest date in the future that customers can book your services (1-180 days). In this case: {{value}}",
             "CustomPolicies": "Custom policies",
             "CustomPoliciesHint": "Customized policies tailored to your store and display to clients during booking",
+            "DeleteCustomPolicyDescription": "Are you sure you want to delete this policy?",
+            "DeleteCustomPolicyTitle": "Delete custom policy",
+            "MaximumBookableDate": "Maximum bookable date",
+            "MaximumBookableDateHint": " Farthest date in the future that customers can book your services (1-180 days). In this case: {{value}}",
+            "NeedConsent": "Need consent",
+            "NeedConsentHint": "Client needs to check to confirm they have read the policy",
+            "PolicyContent": "Content",
+            "PolicyContentHint": "Maximum 1000 characters",
             "PolicyEditor": "Policy editor",
             "PolicyTitle": "Title",
             "PolicyTitleHint": "Maximum 100 characters",
-            "PolicyContent": "Content",
-            "PolicyContentHint": "Maximum 1000 characters",
-            "NeedConsent": "Need consent",
-            "NeedConsentHint": "Client needs to check to confirm they have read the policy",
-            "DeleteCustomPolicyTitle": "Delete custom policy",
-            "DeleteCustomPolicyDescription": "Are you sure you want to delete this policy?"
-          }
-        }
-      }
-    },
-    "Booking": {
-      "NavLabel": "Bookings",
-      "SelectTeamMember": "Select team member",
-      "SelectView": "Select view",
-      "WaitList": {
-        "Title": "Wait list",
-        "Info": "{{num}} in the wait list",
-        "InfoEmpty": "No one in the wait list",
-        "PreferredTime": "Preferred time",
-        "CustomerInfo": "Customer info",
-        "CustomerName": "Customer name:",
-        "CustomerPhone": "Customer phone:",
-        "CustomerNotes": "Customer notes:",
-        "Status": {
-          "Title": "Status:",
-          "waiting": "Waiting",
-          "contacted": "Contacted",
-          "booked": "Booked",
-          "cancelled": "Cancelled"
+            "Title": "Client settings"
+          },
+          "NavLabel": "Booking settings"
         },
-        "MarkAsContacted": "Mark as contacted",
-        "MarkAsConverted": "Mark as booked"
-      },
-      "Calendar": {
-        "CalendarSetting": "Calendar setting",
-        "CurrentTimeLineColor": "Current time line color",
-        "CalendarContainerHeight": "Calendar height"
-      }
-    },
-    "Service": {
-      "NavLabel": "Services",
-      "Edit": {
-        "Title": "Edit {{name}}",
-        "Duration": "Duration (minutes)",
-        "ApplyToEmployee": "Apply prices and duration to all current assigned employees",
-        "InternalOnly": "Internal only",
-        "InternalHint": "This service is only bookable interally by store manager or owner",
-        "Employee": {
-          "ButtonLabel": "Team member",
-          "Title": "Service - Employee management",
-          "New": "Assign member",
-          "Delete": "Delete {{name}}?",
-          "DeleteDescription": "Are you sure you want to remove this member?",
-          "EditProperty": {
-            "Title": "Edit property",
-            "Price": "Price",
-            "Duration": "Duration (minutes)",
-            "ResetHint": "Reset to base price & duration"
-          }
-        },
-        "Resource": {
-          "Header": "Resource management",
-          "New": "New resource",
-          "Edit": "Edit resource",
-          "EditHint": "Number of resources that will be used when this service is booked. For example, if you have 3 chairs and the service requires 2 chairs, then only 1 appointment for this service can be booked at the same time.",
-          "MaxResourceExceeded": "When required resource is larger than your current available resources: {{ newResourceAvailable }}. You can still set this number but customers can't book this service. Set a smaller number or increase your resource quantity to ensure availability of the service."
-        }
-      },
-      "Delete": {
-        "Resource": {
-          "Title": "Delete {{name}}?"
-        }
-      },
-      "ViewExtras": "View extras",
-      "HideExtras": "Hide extras",
-      "ServiceExtra": {
-        "Edit": {
-          "Employee": {
-            "Title": "Service extra - Employee management"
-          }
+        "OpeningHours": {
+          "From": "From",
+          "NavLabel": "Opening hours",
+          "Opened": "Opened",
+          "To": "To"
         }
       }
     },
     "Team": {
-      "TeamMemberName": "Member name",
-      "NavLabel": "Team",
       "Details": {
         "Title": "Details"
-      },
-      "WorkingTimes": {
-        "Title": "Working times"
-      },
-      "Services": {
-        "Title": "Services"
       },
       "LinkEmail": {
         "Title": "Link email"
       },
+      "NavLabel": "Team",
       "Notifications": {
-        "Title": "Notifications",
+        "DialogDescription": "You can turn on/off notifications for your teammates",
         "DialogTitle": "Notification management",
-        "DialogDescription": "You can turn on/off notifications for your teammates"
+        "Title": "Notifications"
+      },
+      "Services": {
+        "Title": "Services"
+      },
+      "TeamMemberName": "Member name",
+      "WorkingTimes": {
+        "Title": "Working times"
       }
-    },
-    "Customer": {
-      "NavLabel": "Customers",
-      "NewCustomer": "New customer",
-      "NumBooking": "Total visits",
-      "LastVisitAt": "Last visit at",
-      "Tags": {
-        "NavLabel": "Tags",
-        "NewTag": "New tag",
-        "EditTag": "Edit {{name}}",
-        "DeleteTag": "Delete {{name}}?",
-        "DeleteTagDescription": "Tags will be removed from all customers.",
-        "SystemTagHint": "System tags are automatically created and can't be edited or deleted.",
-        "CustomTagHint": "Current custom tags / maximum: ({{num}} / {{maxNum}})",
-        "Type": {
-          "system": "System",
-          "custom": "Custom"
-        },
-        "NEW": {
-          "Label": "New",
-          "Description": "Booked 1 time."
-        },
-        "LOYAL": {
-          "Label": "Loyal",
-          "Description": "Booked more than 3 times under 30 days."
-        },
-        "VIP": {
-          "Label": "Vip",
-          "Description": "Top 10% highest payer."
-        },
-        "CHURN_RISK": {
-          "Label": "Churn risk",
-          "Description": "Booked more than 3 times and last time was more than 60 days ago."
+    }
+  },
+  "Client": {
+    "Booking": {
+      "Anyone": "Any team member",
+      "DynamicPricing": "Dynamic pricing",
+      "DynamicPricingDescription": "Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.",
+      "FillDetails": {
+        "Accept": "I've read and understand",
+        "AcceptHint": "Please check the „I've read and understand“ box.",
+        "StorePolicies": "Store policies"
+      },
+      "SelectTeamMember": "Select team member",
+      "Service": {
+        "PricePerEmployee": "Price and service duration per team member"
+      },
+      "TimeSelection": {
+        "Headline": "Choose date and time",
+        "NoAvailableSlots": "No available slots",
+        "WaitList": {
+          "Afternoon": "Afternoon",
+          "Ask": "Join the wait list?",
+          "ContactHeadline": "Contact info",
+          "Hint": "✅ Join the waitlist and we’ll contact you if a spot opens up.",
+          "Morning": "Morning",
+          "NameRequiredError": "Name is required",
+          "NotesHint": "Your message to the store",
+          "NotesHintAdmin": "Notes",
+          "PhoneRequiredError": "Phone number is required",
+          "PreferredTime": "Preferred time",
+          "Services": "Services ({{num}})",
+          "Title": "Join waitlist",
+          "WaitListSentBackToStore": "Back to store",
+          "WaitListSentDescription": "The store will contact you if a spot becomes available.",
+          "WaitListSentKeepSurfing": "Keep booking",
+          "WaitListSentTitle": "🎉 You’re on the waitlist!"
         }
       }
+    }
+  },
+  "Common": {
+    "Accept": "Accept",
+    "Actions": "Actions",
+    "Add": "Add",
+    "Available": "Available",
+    "Back": "Back",
+    "ByEmployee": "by {{name}}",
+    "Calendar": "Calendar",
+    "Cancel": "Cancel",
+    "Close": "Close",
+    "Color": "Color",
+    "Confirm": "Confirm",
+    "Copied": "Copied",
+    "Copy": "Copy",
+    "Create": "Create",
+    "Custom": "Custom",
+    "Date": "Date",
+    "Day": "Day",
+    "Decline": "Decline",
+    "Delete": "Delete",
+    "Deleted": "Deleted",
+    "Description": "Description",
+    "Deselect": "Deselect",
+    "Disabled": "Disabled",
+    "Duration": "Duration",
+    "Edit": "Edit",
+    "Enabled": "Enabled",
+    "From": "From",
+    "HelloName": "Hi, {{name}}",
+    "Home": "Home",
+    "InStock": "In Stock",
+    "Login": "Login",
+    "Logout": "Logout",
+    "Name": "Name",
+    "Next": "Next",
+    "No": "No",
+    "OClock": "{{hour}} O'clock",
+    "PhoneNumber": "Phone number",
+    "Previous": "Previous",
+    "Price": "Price",
+    "ReadMore": "Read more",
+    "Remove": "Remove",
+    "Reset": "Reset",
+    "Save": "Save",
+    "Saved": "Saved",
+    "Search": "Search",
+    "SearchPlaceholder": "Search...",
+    "Select": "Select",
+    "Selected": "Selected",
+    "Setting": "Setting",
+    "Store": "Store",
+    "To": "To",
+    "Today": "Today",
+    "Type": "Type",
+    "Value": "Value",
+    "View": "View",
+    "Week": "Week",
+    "Weekdate": {
+      "Friday": "Friday",
+      "Monday": "Monday",
+      "Saturday": "Saturday",
+      "Sunday": "Sunday",
+      "Thursday": "Thursday",
+      "Title": "Weekdate",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday"
     },
-    "Resource": {
-      "NavLabel": "Resource",
-      "Name": "Resource",
-      "New": "+ New resource",
-      "Edit": "Edit {{name}}",
-      "Delete": "Delete {{name}}?",
-      "DeleteDescription": "This cannot be undone",
-      "Quantity": "Quantity"
-    },
-    "BookingLink": "Booking link"
+    "Yes": "Yes"
+  },
+  "LandingPage": {
+    "BookingScheduling": "Booking & Scheduling",
+    "ContactUs": "Contact Us",
+    "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
+    "EmailPhone": "Email or phone",
+    "GrowthMarketing": "Growth & Marketing",
+    "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
+    "Message": "Message",
+    "MessageSent": "Your message has been sent. We will contact you soon.",
+    "Name": "Name",
+    "Payment": "Payment",
+    "Send": "Send",
+    "Team": "Team"
   },
   "Profile": {
-    "NavLabel": "Profile",
     "Billing": {
-      "NavLabel": "Billing",
-      "NoPlan": "You don't have an active plan",
+      "CancelDescription": "By cancelling a subscription, your existing stores may not work anymore. Are you sure you want to cancel?",
+      "CancelTitle": "Cancel subscription",
       "ChoosePlan": "Subscribe a plan",
       "ChoosePlanDescription": "Scale your store — leave the management to to us.",
-      "PricePerMonth": "{{price}}€ / month",
+      "EndsAt": "Ends at {{date}}",
       "Feature": {
+        "MaxEmployee": "Maximum employees per store",
         "MaxLocation": "Maximum location per store",
-        "MaxStore": "Maximum stores",
-        "MaxEmployee": "Maximum employees per store"
+        "MaxStore": "Maximum stores"
       },
-      "YourPlan": "Your plan: {{name}}",
+      "NavLabel": "Billing",
+      "NoPlan": "You don't have an active plan",
+      "PricePerMonth": "{{price}}€ / month",
+      "RenewAt": "Renew at {{date}}",
       "Status": {
-        "trialing": "Trialing",
         "active": "Active",
         "cancelled": "Cancelled",
-        "past_due": "Past due"
+        "past_due": "Past due",
+        "trialing": "Trialing"
       },
-      "RenewAt": "Renew at {{date}}",
-      "EndsAt": "Ends at {{date}}",
-      "CancelTitle": "Cancel subscription",
-      "CancelDescription": "By cancelling a subscription, your existing stores may not work anymore. Are you sure you want to cancel?"
+      "YourPlan": "Your plan: {{name}}"
     },
     "ChangePassword": {
       "NavLabel": "Change passwort"
     },
+    "NavLabel": "Profile",
     "Notification": {
-      "NavLabel": "Notifications",
-      "Description": "You can turn on/off specific notifications by checking the boxes below.",
-      "Event": {
-        "Name": "Event",
-        "booking.new": "New booking",
-        "booking.rescheduled": "Booking rescheduled",
-        "booking.cancelled": "Booking cancelled",
-        "booking.changed": "Booking changed"
-      },
       "Channel": {
         "email": "Email",
+        "push_notification": "Push notification",
         "sms": "SMS",
-        "whatsapp": "Whatsapp",
-        "push_notification": "Push notification"
-      }
+        "whatsapp": "Whatsapp"
+      },
+      "Description": "You can turn on/off specific notifications by checking the boxes below.",
+      "Event": {
+        "booking.cancelled": "Booking cancelled",
+        "booking.changed": "Booking changed",
+        "booking.new": "New booking",
+        "booking.rescheduled": "Booking rescheduled",
+        "Name": "Event"
+      },
+      "NavLabel": "Notifications"
     }
   },
   "Sysadmin": {
-    "Store": {
-      "NavLabel": "Store"
-    },
     "Payment": {
       "NavLabel": "Payment"
-    },
-    "User": {
-      "NavLabel": "User",
-      "SearchUser": "Search user",
-      "Details": "Details",
-      "SetPassword": "Set password",
-      "ResetPassword": "Reset random password",
-      "SetRole": "Set role",
-      "ManagePlan": "Manage plan",
-      "ManagePlanDialogTitle": "Subscription plan of {{name}}",
-      "ManagePlanNoPlan": "This user is not subscribing to any plan",
-      "ManagePlanDropdownLabel": "Subsription plan",
-      "ManagePlanAssignPlan": "Assign plan",
-      "ManagePlanAssignPlanHint": "Assign this plan to the user",
-      "ManagePlanCreatePaymentLink": "Create payment link",
-      "ManagePlanCreatePaymentLinkHint": "Create a payment link, user can use it to pay themselves"
     },
     "Role": {
       "NavLabel": "Roles"
     },
+    "Store": {
+      "NavLabel": "Store"
+    },
     "Subscription": {
       "NavLabel": "Subscription"
+    },
+    "User": {
+      "Details": "Details",
+      "ManagePlan": "Manage plan",
+      "ManagePlanAssignPlan": "Assign plan",
+      "ManagePlanAssignPlanHint": "Assign this plan to the user",
+      "ManagePlanCreatePaymentLink": "Create payment link",
+      "ManagePlanCreatePaymentLinkHint": "Create a payment link, user can use it to pay themselves",
+      "ManagePlanDialogTitle": "Subscription plan of {{name}}",
+      "ManagePlanDropdownLabel": "Subsription plan",
+      "ManagePlanNoPlan": "This user is not subscribing to any plan",
+      "NavLabel": "User",
+      "ResetPassword": "Reset random password",
+      "SearchUser": "Search user",
+      "SetPassword": "Set password",
+      "SetRole": "Set role"
     }
+  },
+  "User": {
+    "Auth": {
+      "NewPassword": "New password",
+      "NewPasswordRequired": "New password required",
+      "PasswordMinimumLength": "Minimum {{num}} characters.",
+      "PasswordMismatched": "Repeat password mismatched",
+      "RepeatPassword": "Repeat password",
+      "RepeatPasswordRequired": "Repeat password required"
+    },
+    "Email": "Email",
+    "Invitation": {
+      "GoToStores": "To storess",
+      "InvitationAccepted": "Invitation accepted",
+      "InvitationAcceptedSubtitle": "You are now a member of {{studioName}}",
+      "InvitationDeclined": "Invitation declined",
+      "InvitationError": "Invitation not found",
+      "InvitationErrorSubtitle": "Contact your invitor or support at duri-booking@gmail.com",
+      "LoginRequired": "You need to login first to view this invitation",
+      "NotBelongToYou": "Only the invitee can view this invitation.",
+      "UserHasBeenInvited": "{{inviter}} has invited you to become a member of {{studioName}}"
+    },
+    "Password": "Password",
+    "User": "User"
   }
 }

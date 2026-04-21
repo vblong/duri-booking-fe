@@ -4,4 +4,6 @@ export class Paginable {
     searchTerm: string = '';
     sortOrder: 'asc' | 'desc' = 'asc';
     sortKey: string = 'name';
+    totalPages: number = 1;
+    totalItems: number = 10;
 }

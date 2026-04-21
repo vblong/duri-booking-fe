@@ -1,148 +1,140 @@
 {
-  "Common": {
-    "HelloName": "Hallo, {{name}}",
-    "Name": "Name",
-    "PhoneNumber": "Telefonnummer",
-    "Edit": "Bearbeiten",
-    "Delete": "Löschen",
-    "Deleted": "Glöscht",
-    "Remove": "Entfernen",
-    "Save": "Speichern",
-    "Saved": "Gespeichert",
-    "Close": "Schließen",
-    "Store": "Geschäft",
-    "InStock": "Auf Lager",
-    "Available": "Verfügbar",
-    "Description": "Beschreibung",
-    "Price": "Preis",
-    "Duration": "Dauer",
-    "Enabled": "Aktiviert",
-    "Disabled": "Deaktiviert",
-    "Cancel": "Abbrechen",
-    "Reset": "Zurücksetzen",
-    "Next": "Näschte",
-    "Previous": "Vorheriger",
-    "Today": "Heute",
-    "Back": "Zurück",
-    "Calendar": "Kalendar",
-    "Date": "Datum",
-    "Day": "Tag",
-    "Week": "Woche",
-    "Weekdate": {
-      "Title": "Wochentag",
-      "Monday": "Montag",
-      "Tuesday": "Dienstag",
-      "Wednesday": "Mittwoch",
-      "Thursday": "Donnerstag",
-      "Friday": "Freitag",
-      "Saturday": "Samstag",
-      "Sunday": "Sonntag"
-    },
-    "Login": "Anmelden",
-    "Logout": "Abmelden",
-    "Home": "Home",
-    "Accept": "Akzeptieren",
-    "Decline": "Ablehnen",
-    "Confirm": "Bestätigen",
-    "Actions": "Aktionen",
-    "View": "Anzeigen",
-    "Create": "Erstellen",
-    "Add": "Hinzüfugen",
-    "Custom": "Benutzerdefiniert",
-    "From": "von",
-    "To": "bis",
-    "OClock": "{{hour}} Uhr",
-    "Value": "Wert",
-    "ReadMore": "Mehr anzeigen",
-    "Yes": "Ja",
-    "No": "Nein",
-    "Copy": "Kopie",
-    "Copied": "Kopiert",
-    "Select": "Auswählen",
-    "Selected": "Ausgewählt",
-    "Deselect": "Auswahl aufhaben",
-    "Color": "Farbe",
-    "Setting": "Einstellung",
-    "Type": "Typ"
-  },
-  "User": {
-    "User": "Nutzer",
-    "Email": "Email",
-    "Password": "Passwort",
-    "Invitation": {
-      "UserHasBeenInvited": "{{inviter}} hat Sie eingeladen, Mitglied des {{studioName}} zu werden.",
-      "InvitationAccepted": "Einladung angenommen",
-      "InvitationAcceptedSubtitle": "Sie sind nun Mitglied von {{studioName}}",
-      "InvitationDeclined": "Einladung abgelehnt",
-      "InvitationError": "Einladung nicht gefunden",
-      "InvitationErrorSubtitle": "Wenden Sie sich an Ihren Einladenden oder an den Support unter duri-booking@gmail.com",
-      "LogoutRequired": "Sie müssen sich abmelden, um diese Einladung zu sehen.",
-      "LoginRequired": "Sie müssen sich anmelden, um diese Einladung anzuzeigen.",
-      "NotBelongToYou": "Nur die Eingeladenen werden diese Einladung sehen.",
-      "GoToStores": "Zu den Geschäften"
-    },
-    "Auth": {
-      "PasswordMinimumLength": "Mindestens {{num}} Zeichen.",
-      "NewPassword": "Neues Passwort",
-      "NewPasswordRequired": "Neues Passwort erforderlich",
-      "RepeatPassword": "Passwort wiederholen",
-      "RepeatPasswordRequired": "Passwort wiederholen erforderlich",
-      "PasswordMismatched": "Passwort stimmt nicht überein"
-    }
-  },
-  "LandingPage": {
-    "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
-    "Description": "Unsere Plattform hilft Salons, Termine, Dienstleistungen und Kunden in einem einfachen System zu verwalten. Reduzieren Sie Vermittlungsgebühren, vereinfachen Sie Buchungen und behalten Sie die volle Kontrolle über Ihr Geschäft. Entwickelt für moderne Salons, macht sie die Terminplanung für Mitarbeiter und Kunden mühelos. Starten Sie in wenigen Minuten und konzentrieren Sie sich auf das, was wirklich zählt — hervorragenden Service zu bieten.",
-    "BookingScheduling": "Buchungen & Terminplanung",
-    "Team": "Team",
-    "Payment": "Zahlung",
-    "GrowthMarketing": "Wachstum & Marketing",
-    "ContactUs": "Kontaktieren Sie uns",
-    "Name": "Name",
-    "EmailPhone": "E-Mail oder Telefon",
-    "Message": "Nachricht",
-    "Send": "Schicken",
-    "MessageSent": "Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen."
-  },
-  "Client": {
+  "Administration": {
     "Booking": {
+      "Calendar": {
+        "CalendarContainerHeight": "Kalenderhöhe",
+        "CalendarSetting": "Kalendareinstellungen",
+        "CurrentTimeLineColor": "Aktuelle Zeitlinienfarbe"
+      },
+      "NavLabel": "Buchungen",
       "SelectTeamMember": "Teamsmitglied auswählen",
-      "Anyone": "Beliebiger Mitarbeiter",
-      "DynamicPricing": "Dynamische Preise",
-      "DynamicPricingDescription": "Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.",
-      "TimeSelection": {
-        "Headline": "Datum und Uhrzeit für den Termin auswählen",
-        "NoAvailableSlots": "Keine verfügbaren Plätze",
-        "WaitList": {
-          "Ask": "Treten Sie der Warteliste bei?",
-          "Hint": "✅ Tragen Sie sich in die Warteliste ein und wir kontaktieren Sie, sobald ein Platz frei wird.",
-          "Title": "Warteliste beitreten",
-          "Services": "Dientsleitungen ({{num}})",
-          "ContactHeadline": "Kontaktinformationen",
-          "PreferredTime": "Bevorzugte Zeit",
-          "Morning": "Morgen",
-          "Afternoon": "Nachmittag",
-          "NotesHint": "Ihre Nachricht an den Laden",
-          "NotesHintAdmin": "Notizen",
-          "NameRequiredError": "Name erforderlich",
-          "PhoneRequiredError": "Telefonnummer erforderlich",
-          "WaitListSentTitle": "🎉 Du stehst auf der Warteliste!",
-          "WaitListSentDescription": "Das Geschäft meldet sich bei dir, sobald ein Platz frei wird.",
-          "WaitListSentKeepSurfing": "Weiter buchen",
-          "WaitListSentBackToStore": "Zurück zum Geschäft"
+      "SelectView": "Ansicht auswählen",
+      "WaitList": {
+        "CustomerInfo": "Kundeninformationen",
+        "CustomerName": "Kundenname:",
+        "CustomerNotes": "Kundennotizen:",
+        "CustomerPhone": "Kundentelefonnummer:",
+        "Info": "{{num}} Personen auf der Warteliste",
+        "InfoEmpty": "Niemand auf der Warteliste",
+        "MarkAsContacted": "Als kontaktiert markieren",
+        "MarkAsConverted": "Als gebucht markieren",
+        "PreferredTime": "Bevorzugte Zeit",
+        "Status": {
+          "booked": "Gebucht",
+          "cancelled": "Storniert",
+          "contacted": "Kontaktiert",
+          "Title": "Status:",
+          "waiting": "Wartet"
+        },
+        "Title": "Wartelist"
+      }
+    },
+    "BookingLink": "Buchungslink",
+    "Customer": {
+      "BasicInfo": "Grundlegende Informationen",
+      "BookingHistory": {
+        "Label": "Buchungsverlauf"
+      },
+      "LastVisitAt": "Letzter Besuch am",
+      "NavLabel": "Kunden",
+      "NewCustomer": "Neu Kunden",
+      "Note": {
+        "Label": "Notiz"
+      },
+      "NumBooking": "Gesamtbesuche",
+      "Profile": {
+        "AvgSpent": "Durchschnittliche Ausgaben",
+        "CancelCount": "Anzahl der Stornierungen",
+        "FavEmployee": "Lieblingsmitarbeiter",
+        "FavService": "Lieblingsdienst",
+        "Label": "Profil",
+        "LastVisitAt": "Letzter Besuch am",
+        "TotalSpent": "Gesamtausgaben",
+        "TotalVisits": "Anzahl der Buchungen"
+      },
+      "Tags": {
+        "CHURN_RISK": {
+          "Description": "Mehr als dreimal gebucht, die letzte Buchung liegt mehr als 60 Tage zurück.",
+          "Label": "Abwanderungsrisiko"
+        },
+        "CustomTagHint": "Anzahl Custom-Tags / Maximale Anzahl Custom-Tags: ({{num}} / {{maxNum}})",
+        "DeleteTag": "{{name}} löschen?",
+        "DeleteTagDescription": "Die Tags werden von allen Kunden entfernt.",
+        "EditTag": "{{name}} bearbeiten",
+        "LOYAL": {
+          "Description": "Mehr als dreimal innerhalb von 30 Tagen gebucht.",
+          "Label": "Loyal"
+        },
+        "NavLabel": "Tags",
+        "NEW": {
+          "Description": "Einmal gebucht.",
+          "Label": "Neu"
+        },
+        "NewTag": "Neu Tag",
+        "SystemTagHint": "System-Tags sind automatische erstellt, und d.h nicht bearbeitet oder gelöscht werden können.",
+        "Type": {
+          "custom": "Custom",
+          "system": "System"
+        },
+        "VIP": {
+          "Description": "Unter den 10 % der Kunden mit den höchsten Zahlungen.",
+          "Label": "Vip"
+        }
+      }
+    },
+    "Resource": {
+      "Delete": "{{name}} löschen?",
+      "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
+      "Edit": "{{name}} bearbeiten",
+      "Name": "Ressource",
+      "NavLabel": "Resource",
+      "New": "+ Neue Ressource",
+      "Quantity": "Menge"
+    },
+    "Service": {
+      "Delete": {
+        "Resource": {
+          "Title": "{{name}} löschen?"
         }
       },
-      "Service": {
-        "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
+      "Edit": {
+        "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
+        "Duration": "Dauer (Minuten)",
+        "Employee": {
+          "ButtonLabel": "Teamsmitglied",
+          "Delete": "{{name}} entfernen?",
+          "DeleteDescription": "Sind Sie sicher, dass Sie dieses Mitglied entfernen möchten?",
+          "EditProperty": {
+            "Duration": "Dauer (Minuten)",
+            "Price": "Preis",
+            "ResetHint": "Auf Originalpreis und -dauer zurücksetzen",
+            "Title": "Eigenschaft bearbeiten"
+          },
+          "New": "Mitglied zuweisen",
+          "Title": "Diensleitung - Teamsmitglied bearbeiten"
+        },
+        "InternalHint": "Dieser Service kann nur intern vom Filialleiter oder Inhaber gebucht werden.",
+        "InternalOnly": "Nur intern",
+        "Resource": {
+          "Edit": "Ressourcen bearbeiten",
+          "EditHint": "Zahl der Ressourcen, die verwendet werden, wenn dieser Service gebucht wird. Zum Beispiel, wenn Sie 3 Stühle haben und der Service 2 Stühle benötigt, dann kann nur 1 Termin für diesen Service gleichzeitig gebucht werden.",
+          "Header": "Ressourcenmanagement",
+          "MaxResourceExceeded": "Wenn der Ressourcenbedarf Ihre aktuell verfügbaren Ressourcen übersteigt: {{ newResourceAvailable }}. Sie können diese Zahl weiterhin festlegen, Kunden können diesen Service dann jedoch nicht buchen. Um die Verfügbarkeit des Services zu gewährleisten, legen Sie eine kleinere Zahl fest oder erhöhen Sie die Ressourcenmenge.",
+          "New": "Neue Ressource"
+        },
+        "Title": "{{name}} bearbeiten"
       },
-      "FillDetails": {
-        "StorePolicies": "Geschäftsbedingungen",
-        "Accept": "Ich habe gelesen und verstanden",
-        "AcceptHint": "Bitte setzen Sie ein Häkchen bei „Ich habe gelesen und verstanden“."
-      }
-    }
-  },
-  "Administration": {
+      "HideExtras": "Extra ausblenden",
+      "NavLabel": "Dienstleistungen",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Extra-Diensleitung - Teamsmitglied bearbeiten"
+          }
+        }
+      },
+      "ViewExtras": "Extra anzeigen"
+    },
     "Store": {
       "NavLabel": "Geschäft",
       "NewStore": "Neue Geschäft",
@@ -151,247 +143,275 @@
         "BasicSettings": {
           "NavLabel": "Grundeinstellungen"
         },
-        "OpeningHours": {
-          "NavLabel": "Öffnungszeiten",
-          "Opened": "Geöffnet",
-          "From": "von",
-          "To": "bis"
-        },
         "BookingSettings": {
-          "NavLabel": "Buchungseintellungen",
           "ClientSettings": {
-            "Title": "Kundeneinstellungen",
             "AllowAnyone": "Auswahl von \"Beliebigen Mitarbeiter\" zulassen",
             "AllowAnyoneHint": "Option \"Beliebige Mitarbeiter\" für Kunden bei der Buchung von Dienstleistungen anzeigen",
-            "MaximumBookableDate": "Maximales Buchungsdatum",
-            "MaximumBookableDateHint": "Frühestes Datum in der Zukunft, bis zu dem Kunden Ihre Dienstleistungen buchen können (1-180 Tage). In diesem Fall: {{value}}",
             "CustomPolicies": "Benutzerdefinierte Richtlinien",
             "CustomPoliciesHint": "Benutzerdefinierte Richtlinien, die auf Ihren Shop zugeschnitten sind und Kunden während der Buchung angezeigt werden",
+            "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?",
+            "DeleteCustomPolicyTitle": "Benutzerdefinierte Richtlinie löschen",
+            "MaximumBookableDate": "Maximales Buchungsdatum",
+            "MaximumBookableDateHint": "Frühestes Datum in der Zukunft, bis zu dem Kunden Ihre Dienstleistungen buchen können (1-180 Tage). In diesem Fall: {{value}}",
+            "NeedConsent": "Zustimmung erforderlich",
+            "NeedConsentHint": "Der Kunde muss bestätigen, dass er die Richtlinie gelesen hat.",
+            "PolicyContent": "Inhalt",
+            "PolicyContentHint": "Maximal 1000 Zeichen",
             "PolicyEditor": "Richtlinieneditor",
             "PolicyTitle": "Titel",
             "PolicyTitleHint": "Maximal 100 Zeichen",
-            "PolicyContent": "Inhalt",
-            "PolicyContentHint": "Maximal 1000 Zeichen",
-            "NeedConsent": "Zustimmung erforderlich",
-            "NeedConsentHint": "Der Kunde muss bestätigen, dass er die Richtlinie gelesen hat.",
-            "DeleteCustomPolicyTitle": "Benutzerdefinierte Richtlinie löschen",
-            "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?"
-          }
-        }
-      }
-    },
-    "Booking": {
-      "NavLabel": "Buchungen",
-      "SelectTeamMember": "Teamsmitglied auswählen",
-      "SelectView": "Ansicht auswählen",
-      "WaitList": {
-        "Title": "Wartelist",
-        "Info": "{{num}} Personen auf der Warteliste",
-        "InfoEmpty": "Niemand auf der Warteliste",
-        "PreferredTime": "Bevorzugte Zeit",
-        "CustomerInfo": "Kundeninformationen",
-        "CustomerName": "Kundenname:",
-        "CustomerPhone": "Kundentelefonnummer:",
-        "CustomerNotes": "Kundennotizen:",
-        "Status": {
-          "Title": "Status:",
-          "waiting": "Wartet",
-          "contacted": "Kontaktiert",
-          "booked": "Gebucht",
-          "cancelled": "Storniert"
+            "Title": "Kundeneinstellungen"
+          },
+          "NavLabel": "Buchungseintellungen"
         },
-        "MarkAsContacted": "Als kontaktiert markieren",
-        "MarkAsConverted": "Als gebucht markieren"
-      },
-      "Calendar": {
-        "CalendarSetting": "Kalendareinstellungen",
-        "CurrentTimeLineColor": "Aktuelle Zeitlinienfarbe",
-        "CalendarContainerHeight": "Kalenderhöhe"
-      }
-    },
-    "Service": {
-      "NavLabel": "Dienstleistungen",
-      "Edit": {
-        "Title": "{{name}} bearbeiten",
-        "Duration": "Dauer (Minuten)",
-        "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
-        "InternalOnly": "Nur intern",
-        "InternalHint": "Dieser Service kann nur intern vom Filialleiter oder Inhaber gebucht werden.",
-        "Employee": {
-          "ButtonLabel": "Teamsmitglied",
-          "Title": "Diensleitung - Teamsmitglied bearbeiten",
-          "New": "Mitglied zuweisen",
-          "Delete": "{{name}} entfernen?",
-          "DeleteDescription": "Sind Sie sicher, dass Sie dieses Mitglied entfernen möchten?",
-          "EditProperty": {
-            "Title": "Eigenschaft bearbeiten",
-            "Price": "Preis",
-            "Duration": "Dauer (Minuten)",
-            "ResetHint": "Auf Originalpreis und -dauer zurücksetzen"
-          }
-        },
-        "Resource": {
-          "Header": "Ressourcenmanagement",
-          "New": "Neue Ressource",
-          "Edit": "Ressourcen bearbeiten",
-          "EditHint": "Zahl der Ressourcen, die verwendet werden, wenn dieser Service gebucht wird. Zum Beispiel, wenn Sie 3 Stühle haben und der Service 2 Stühle benötigt, dann kann nur 1 Termin für diesen Service gleichzeitig gebucht werden.",
-          "MaxResourceExceeded": "Wenn der Ressourcenbedarf Ihre aktuell verfügbaren Ressourcen übersteigt: {{ newResourceAvailable }}. Sie können diese Zahl weiterhin festlegen, Kunden können diesen Service dann jedoch nicht buchen. Um die Verfügbarkeit des Services zu gewährleisten, legen Sie eine kleinere Zahl fest oder erhöhen Sie die Ressourcenmenge."
-        }
-      },
-      "Delete": {
-        "Resource": {
-          "Title": "{{name}} löschen?"
-        }
-      },
-      "ViewExtras": "Extra anzeigen",
-      "HideExtras": "Extra ausblenden",
-      "ServiceExtra": {
-        "Edit": {
-          "Employee": {
-            "Title": "Extra-Diensleitung - Teamsmitglied bearbeiten"
-          }
+        "OpeningHours": {
+          "From": "von",
+          "NavLabel": "Öffnungszeiten",
+          "Opened": "Geöffnet",
+          "To": "bis"
         }
       }
     },
     "Team": {
-      "TeamMemberName": "Name des Teammitglieds",
-      "NavLabel": "Team",
       "Details": {
         "Title": "Details"
-      },
-      "WorkingTimes": {
-        "Title": "Arbeitszeiten"
-      },
-      "Services": {
-        "Title": "Dientsleistungen"
       },
       "LinkEmail": {
         "Title": "Email verknüpfen"
       },
+      "NavLabel": "Team",
       "Notifications": {
-        "Title": "Benachrichtigungen",
+        "DialogDescription": "Sie können Benachrichtigungen für Ihre Teammitglieder ein- und ausschalten.",
         "DialogTitle": "Benachrichtigungsverwaltung",
-        "DialogDescription": "Sie können Benachrichtigungen für Ihre Teammitglieder ein- und ausschalten."
+        "Title": "Benachrichtigungen"
+      },
+      "Services": {
+        "Title": "Dientsleistungen"
+      },
+      "TeamMemberName": "Name des Teammitglieds",
+      "WorkingTimes": {
+        "Title": "Arbeitszeiten"
       }
-    },
-    "Customer": {
-      "NavLabel": "Kunden",
-      "NewCustomer": "Neu Kunden",
-      "NumBooking": "Gesamtbesuche",
-      "LastVisitAt": "Letzter Besuch am",
-      "Tags": {
-        "NavLabel": "Tags",
-        "NewTag": "Neu Tag",
-        "EditTag": "{{name}} bearbeiten",
-        "DeleteTag": "{{name}} löschen?",
-        "DeleteTagDescription": "Die Tags werden von allen Kunden entfernt.",
-        "SystemTagHint": "System-Tags sind automatische erstellt, und d.h nicht bearbeitet oder gelöscht werden können.",
-        "CustomTagHint": "Anzahl Custom-Tags / Maximale Anzahl Custom-Tags: ({{num}} / {{maxNum}})",
-        "Type": {
-          "system": "System",
-          "custom": "Custom"
-        },
-        "NEW": {
-          "Label": "Neu",
-          "Description": "Einmal gebucht."
-        },
-        "LOYAL": {
-          "Label": "Loyal",
-          "Description": "Mehr als dreimal innerhalb von 30 Tagen gebucht."
-        },
-        "VIP": {
-          "Label": "Vip",
-          "Description": "Unter den 10 % der Kunden mit den höchsten Zahlungen."
-        },
-        "CHURN_RISK": {
-          "Label": "Abwanderungsrisiko",
-          "Description": "Mehr als dreimal gebucht, die letzte Buchung liegt mehr als 60 Tage zurück."
+    }
+  },
+  "Client": {
+    "Booking": {
+      "Anyone": "Beliebiger Mitarbeiter",
+      "DynamicPricing": "Dynamische Preise",
+      "DynamicPricingDescription": "Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.",
+      "FillDetails": {
+        "Accept": "Ich habe gelesen und verstanden",
+        "AcceptHint": "Bitte setzen Sie ein Häkchen bei „Ich habe gelesen und verstanden“.",
+        "StorePolicies": "Geschäftsbedingungen"
+      },
+      "SelectTeamMember": "Teamsmitglied auswählen",
+      "Service": {
+        "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
+      },
+      "TimeSelection": {
+        "Headline": "Datum und Uhrzeit für den Termin auswählen",
+        "NoAvailableSlots": "Keine verfügbaren Plätze",
+        "WaitList": {
+          "Afternoon": "Nachmittag",
+          "Ask": "Treten Sie der Warteliste bei?",
+          "ContactHeadline": "Kontaktinformationen",
+          "Hint": "✅ Tragen Sie sich in die Warteliste ein und wir kontaktieren Sie, sobald ein Platz frei wird.",
+          "Morning": "Morgen",
+          "NameRequiredError": "Name erforderlich",
+          "NotesHint": "Ihre Nachricht an den Laden",
+          "NotesHintAdmin": "Notizen",
+          "PhoneRequiredError": "Telefonnummer erforderlich",
+          "PreferredTime": "Bevorzugte Zeit",
+          "Services": "Dientsleitungen ({{num}})",
+          "Title": "Warteliste beitreten",
+          "WaitListSentBackToStore": "Zurück zum Geschäft",
+          "WaitListSentDescription": "Das Geschäft meldet sich bei dir, sobald ein Platz frei wird.",
+          "WaitListSentKeepSurfing": "Weiter buchen",
+          "WaitListSentTitle": "🎉 Du stehst auf der Warteliste!"
         }
       }
+    }
+  },
+  "Common": {
+    "Accept": "Akzeptieren",
+    "Actions": "Aktionen",
+    "Add": "Hinzüfugen",
+    "Available": "Verfügbar",
+    "Back": "Zurück",
+    "ByEmployee": "von {{name}}",
+    "Calendar": "Kalendar",
+    "Cancel": "Abbrechen",
+    "Close": "Schließen",
+    "Color": "Farbe",
+    "Confirm": "Bestätigen",
+    "Copied": "Kopiert",
+    "Copy": "Kopie",
+    "Create": "Erstellen",
+    "Custom": "Benutzerdefiniert",
+    "Date": "Datum",
+    "Day": "Tag",
+    "Decline": "Ablehnen",
+    "Delete": "Löschen",
+    "Deleted": "Glöscht",
+    "Description": "Beschreibung",
+    "Deselect": "Auswahl aufhaben",
+    "Disabled": "Deaktiviert",
+    "Duration": "Dauer",
+    "Edit": "Bearbeiten",
+    "Enabled": "Aktiviert",
+    "From": "von",
+    "HelloName": "Hallo, {{name}}",
+    "Home": "Home",
+    "InStock": "Auf Lager",
+    "Login": "Anmelden",
+    "Logout": "Abmelden",
+    "Name": "Name",
+    "Next": "Näschte",
+    "No": "Nein",
+    "OClock": "{{hour}} Uhr",
+    "PhoneNumber": "Telefonnummer",
+    "Previous": "Vorheriger",
+    "Price": "Preis",
+    "ReadMore": "Mehr anzeigen",
+    "Remove": "Entfernen",
+    "Reset": "Zurücksetzen",
+    "Save": "Speichern",
+    "Saved": "Gespeichert",
+    "Search": "Suche",
+    "SearchPlaceholder": "Suche...",
+    "Select": "Auswählen",
+    "Selected": "Ausgewählt",
+    "Setting": "Einstellung",
+    "Store": "Geschäft",
+    "To": "bis",
+    "Today": "Heute",
+    "Type": "Typ",
+    "Value": "Wert",
+    "View": "Anzeigen",
+    "Week": "Woche",
+    "Weekdate": {
+      "Friday": "Freitag",
+      "Monday": "Montag",
+      "Saturday": "Samstag",
+      "Sunday": "Sonntag",
+      "Thursday": "Donnerstag",
+      "Title": "Wochentag",
+      "Tuesday": "Dienstag",
+      "Wednesday": "Mittwoch"
     },
-    "Resource": {
-      "NavLabel": "Resource",
-      "Name": "Ressource",
-      "New": "+ Neue Ressource",
-      "Edit": "{{name}} bearbeiten",
-      "Delete": "{{name}} löschen?",
-      "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
-      "Quantity": "Menge"
-    },
-    "BookingLink": "Buchungslink"
+    "Yes": "Ja"
+  },
+  "LandingPage": {
+    "BookingScheduling": "Buchungen & Terminplanung",
+    "ContactUs": "Kontaktieren Sie uns",
+    "Description": "Unsere Plattform hilft Salons, Termine, Dienstleistungen und Kunden in einem einfachen System zu verwalten. Reduzieren Sie Vermittlungsgebühren, vereinfachen Sie Buchungen und behalten Sie die volle Kontrolle über Ihr Geschäft. Entwickelt für moderne Salons, macht sie die Terminplanung für Mitarbeiter und Kunden mühelos. Starten Sie in wenigen Minuten und konzentrieren Sie sich auf das, was wirklich zählt — hervorragenden Service zu bieten.",
+    "EmailPhone": "E-Mail oder Telefon",
+    "GrowthMarketing": "Wachstum & Marketing",
+    "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
+    "Message": "Nachricht",
+    "MessageSent": "Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen.",
+    "Name": "Name",
+    "Payment": "Zahlung",
+    "Send": "Schicken",
+    "Team": "Team"
   },
   "Profile": {
-    "NavLabel": "Profil",
     "Billing": {
-      "NavLabel": "Abrechnung",
-      "NoPlan": "Sie haben kein aktives Abo",
+      "CancelDescription": "Durch die Kündigung eines Abos funktionieren Ihre bestehenden Shops möglicherweise nicht mehr. Möchten Sie wirklich kündigen?",
+      "CancelTitle": "Abo kündigen",
       "ChoosePlan": "Abo abschließen",
       "ChoosePlanDescription": "Skalieren Sie Ihren Laden – überlassen Sie uns die Verwaltung.",
-      "PricePerMonth": "{{price}}€ / Monat",
+      "EndsAt": "Endet am {{date}}",
       "Feature": {
+        "MaxEmployee": "Maximale Anzahl Mitarbeiter pro Filiale",
         "MaxLocation": "Maximale Anzahl Standorte pro Filiale",
-        "MaxStore": "Maximale Anzahl Filialen",
-        "MaxEmployee": "Maximale Anzahl Mitarbeiter pro Filiale"
+        "MaxStore": "Maximale Anzahl Filialen"
       },
-      "YourPlan": "Ihr Abo: {{name}}",
+      "NavLabel": "Abrechnung",
+      "NoPlan": "Sie haben kein aktives Abo",
+      "PricePerMonth": "{{price}}€ / Monat",
+      "RenewAt": "Verlängert am {{date}}",
       "Status": {
-        "trialing": "In der Testphase",
         "active": "Aktiv",
         "cancelled": "Gekündigt",
-        "past_due": "Überfällig"
+        "past_due": "Überfällig",
+        "trialing": "In der Testphase"
       },
-      "RenewAt": "Verlängert am {{date}}",
-      "EndsAt": "Endet am {{date}}",
-      "CancelTitle": "Abo kündigen",
-      "CancelDescription": "Durch die Kündigung eines Abos funktionieren Ihre bestehenden Shops möglicherweise nicht mehr. Möchten Sie wirklich kündigen?"
+      "YourPlan": "Ihr Abo: {{name}}"
     },
     "ChangePassword": {
       "NavLabel": "Passwort ändern"
     },
+    "NavLabel": "Profil",
     "Notification": {
-      "NavLabel": "Benachrichtigungen",
-      "Description": "Sie können bestimmte Benachrichtigungen aktivieren/deaktivieren, indem Sie die untenstehenden Kästchen ankreuzen.",
-      "Event": {
-        "Name": "Event",
-        "booking.new": "Neue Buchung",
-        "booking.rescheduled": "Buchung verschoben",
-        "booking.cancelled": "Buchung stoniert",
-        "booking.changed": "Buchung verändert"
-      },
       "Channel": {
         "email": "Email",
+        "push_notification": "Push-Benachrichtigung",
         "sms": "SMS",
-        "whatsapp": "Whatsapp",
-        "push_notification": "Push-Benachrichtigung"
-      }
+        "whatsapp": "Whatsapp"
+      },
+      "Description": "Sie können bestimmte Benachrichtigungen aktivieren/deaktivieren, indem Sie die untenstehenden Kästchen ankreuzen.",
+      "Event": {
+        "booking.cancelled": "Buchung stoniert",
+        "booking.changed": "Buchung verändert",
+        "booking.new": "Neue Buchung",
+        "booking.rescheduled": "Buchung verschoben",
+        "Name": "Event"
+      },
+      "NavLabel": "Benachrichtigungen"
     }
   },
   "Sysadmin": {
-    "Store": {
-      "NavLabel": "Geschäft"
-    },
     "Payment": {
       "NavLabel": "Zahlung"
-    },
-    "User": {
-      "NavLabel": "Benutzer",
-      "SearchUser": "Benutzer suchen",
-      "Details": "Details",
-      "SetPassword": "Passwort festlegen",
-      "ResetPassword": "Passwort zurücksetzen",
-      "SetRole": "Rolle festlegen",
-      "ManagePlan": "Abo verwalten",
-      "ManagePlanDialogTitle": "Abonnement von {{name}}",
-      "ManagePlanNoPlan": "Dieser Benutzer hat kein Abonnement",
-      "ManagePlanDropdownLabel": "Abonnement",
-      "ManagePlanAssignPlan": "Abo zuweisen",
-      "ManagePlanCreatePaymentLink": "Zahlungslink erstellen"
     },
     "Role": {
       "NavLabel": "Rollen"
     },
+    "Store": {
+      "NavLabel": "Geschäft"
+    },
     "Subscription": {
       "NavLabel": "Abonnement"
+    },
+    "User": {
+      "Details": "Details",
+      "ManagePlan": "Abo verwalten",
+      "ManagePlanAssignPlan": "Abo zuweisen",
+      "ManagePlanCreatePaymentLink": "Zahlungslink erstellen",
+      "ManagePlanDialogTitle": "Abonnement von {{name}}",
+      "ManagePlanDropdownLabel": "Abonnement",
+      "ManagePlanNoPlan": "Dieser Benutzer hat kein Abonnement",
+      "NavLabel": "Benutzer",
+      "ResetPassword": "Passwort zurücksetzen",
+      "SearchUser": "Benutzer suchen",
+      "SetPassword": "Passwort festlegen",
+      "SetRole": "Rolle festlegen"
     }
+  },
+  "User": {
+    "Auth": {
+      "NewPassword": "Neues Passwort",
+      "NewPasswordRequired": "Neues Passwort erforderlich",
+      "PasswordMinimumLength": "Mindestens {{num}} Zeichen.",
+      "PasswordMismatched": "Passwort stimmt nicht überein",
+      "RepeatPassword": "Passwort wiederholen",
+      "RepeatPasswordRequired": "Passwort wiederholen erforderlich"
+    },
+    "Email": "Email",
+    "Invitation": {
+      "GoToStores": "Zu den Geschäften",
+      "InvitationAccepted": "Einladung angenommen",
+      "InvitationAcceptedSubtitle": "Sie sind nun Mitglied von {{studioName}}",
+      "InvitationDeclined": "Einladung abgelehnt",
+      "InvitationError": "Einladung nicht gefunden",
+      "InvitationErrorSubtitle": "Wenden Sie sich an Ihren Einladenden oder an den Support unter duri-booking@gmail.com",
+      "LoginRequired": "Sie müssen sich anmelden, um diese Einladung anzuzeigen.",
+      "LogoutRequired": "Sie müssen sich abmelden, um diese Einladung zu sehen.",
+      "NotBelongToYou": "Nur die Eingeladenen werden diese Einladung sehen.",
+      "UserHasBeenInvited": "{{inviter}} hat Sie eingeladen, Mitglied des {{studioName}} zu werden."
+    },
+    "Password": "Passwort",
+    "User": "Nutzer"
   }
 }

@@ -1,0 +1,80 @@
+@if (profile) {
+<div class="container">
+    <div id="left">
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.TotalVisits" | transloco }}
+            </div>
+            <div class="info-value">
+                {{ profile.totalVisits | number: "1.0-0" }}
+            </div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.TotalSpent" | transloco }}
+            </div>
+            <div class="info-value">{{ profile.totalSpent }} {{ SYMBOL.EURO }}</div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.AvgSpent" | transloco }}
+            </div>
+            <div class="info-value">{{ profile.avgSpent }} {{ SYMBOL.EURO }}</div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.CancelCount" | transloco }}
+            </div>
+            <div class="info-value">{{ profile.cancelCount }}</div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.LastVisitAt" | transloco }}
+            </div>
+            <div class="info-value">
+                {{ profile.lastVisitAt | date: "dd.MM.yyyy HH:mm" }}
+            </div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.FavEmployee" | transloco }}
+            </div>
+            <div class="info-value">{{ favEmployeeName }}</div>
+        </div>
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Profile.FavService" | transloco }}
+            </div>
+            <div class="info-value">{{ favService ? favService.name : "" }}</div>
+        </div>
+    </div>
+    <div id="right">
+        <div class="item-info">
+            <div class="info-label">
+                {{ "Administration.Customer.Tags.NavLabel" | transloco }}
+            </div>
+            <div class="info-value">
+                <mat-form-field appearance="outline" class="max-width">
+                    <input type="text" matInput [placeholder]="'Common.SearchPlaceholder' | transloco"
+                        [(ngModel)]="tagSearchTerm" [matAutocomplete]="auto" />
+                    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                        @for (option of selectableTags; track option) {
+                        <mat-option [value]="option.id" (onSelectionChange)="onTagChanged(option.id)">
+                            {{ option.name }}
+                        </mat-option>
+                        }
+                    </mat-autocomplete>
+                </mat-form-field>
+                @for (t of customerTags; track t.id) {
+                <mat-chip>
+                    {{ t.name }}
+                    <button matChipRemove (click)="onRemoveTag(t.id)">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+}

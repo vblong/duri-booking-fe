@@ -86,17 +86,17 @@ export class NotificationService {
     );
   }
 
-  showError(message: string) {
+  showError(message: string, translate: boolean = true) {
     if (!message.length) return;
     this.snackBar.open(
-      this.transloco.translate(message),
+      translate ? this.transloco.translate(message) : message,
       undefined,
       this.getConfig('vui-notification-error'),
     );
   }
 
   showGeneralError() {
-    this.showError('An error has occured');
+    this.showError('An error has occured', false);
   }
 
   showSaved() {

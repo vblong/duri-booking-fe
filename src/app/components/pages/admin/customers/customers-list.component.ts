@@ -1,7 +1,11 @@
 import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../app.module';
 import { CustomerService } from '../../../../services/customer.service';
-import { Customer, CustomerTag } from '../../../../models/customer.model';
+import {
+  Customer,
+  CustomerTag,
+  CustomerTagType,
+} from '../../../../models/customer.model';
 import { StudioStore } from '../../../../services/studio.store';
 import { Studio } from '../../../../models/studio.model';
 import { Paginable } from '../../../../models/Pagination.model';
@@ -10,6 +14,8 @@ import { CustomerTagService } from '../../../../services/customer-tag.service';
 import { DeviceService } from '../../../../services/device.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
+import { MatDialog } from '@angular/material/dialog';
+import { CustomersCreateEditComponent } from './customers-create-edit/customers-create-edit.component';
 
 @Component({
   selector: 'app-customers-list',
@@ -24,6 +30,7 @@ export class CustomersListComponent implements OnInit {
   private readonly deviceService = inject(DeviceService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
+  private readonly matDialog = inject(MatDialog);
 
   mobile$ = this.deviceService.isMobile$;
 
@@ -72,11 +79,6 @@ export class CustomersListComponent implements OnInit {
         property: 'lastVisitAt',
         span: isMobile ? 0 : 2,
       },
-      {
-        columnLabel: '',
-        property: 'actions',
-        span: isMobile ? 2 : 1,
-      },
     ];
   }
 
@@ -92,9 +94,13 @@ export class CustomersListComponent implements OnInit {
   }
 
   protected getTagName(tagId: number) {
-    const tagName = this.customerTags.find((ct) => ct.id === tagId)?.name ?? '';
+    const tag = this.customerTags.find((t) => t.id === tagId);
+    const tagName = tag?.name ?? '';
     if (!tagName?.length) return '';
-    return `Administration.Customer.Tags.${tagName}.Label`;
+    if (tag?.type === CustomerTagType.CUSTOM) return tagName;
+    return this.transloco.translate(
+      `Administration.Customer.Tags.${tagName}.Label`,
+    );
   }
 
   protected getTagTooltip(tagId: number) {
@@ -105,5 +111,16 @@ export class CustomersListComponent implements OnInit {
       );
     }
     return '';
+  }
+
+  protected onEdit(customerId: number) {
+    const d = this.matDialog.open(CustomersCreateEditComponent, {
+      data: {
+        customer: this.customers.find((c) => c.id === customerId),
+        storeTags: this.customerTags,
+      },
+      width: '80vw',
+    });
+    d.afterClosed().subscribe(() => this.loadData());
   }
 }

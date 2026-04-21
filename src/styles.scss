@@ -467,3 +467,11 @@ mat-card {
   border-bottom: 1px solid var(--mat-sys-inverse-primary);
   margin: 20px 0px;
 }
+
+.hover-effect:hover {
+  box-shadow: 1px 1px 10px var(--mat-sys-inverse-primary);
+}
+
+.cursor-pointer:hover {
+  cursor: pointer;
+}

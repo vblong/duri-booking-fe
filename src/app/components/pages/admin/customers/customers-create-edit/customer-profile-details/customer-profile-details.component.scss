@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  div {
+    flex: 1;
+    .item-info {
+      margin: 10px 0px;
+      display: flex;
+      flex-direction: row;
+
+      .info-label {
+        flex: 2;
+        font-size: medium;
+      }
+      .info-value {
+        flex: 2;
+        font-size: medium;
+        font-weight: bold;
+      }
+    }
+
+    &#right {
+      .item-info {
+        flex-direction: column;
+      }
+    }
+  }
+}
+
+mat-chip {
+  margin-right: 5px;
+  margin-bottom: 5px;
+}

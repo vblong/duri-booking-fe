@@ -1,147 +1,140 @@
 {
-  "Common": {
-    "HelloName": "Chào {{name}}",
-    "Name": "Tên",
-    "PhoneNumber": "Số điện thoại",
-    "Edit": "Chỉnh sửa",
-    "Delete": "Xóa",
-    "Deleted": "Đã xóa",
-    "Remove": "Xóa",
-    "Save": "Lưu",
-    "Saved": "Đã lưu",
-    "Close": "Đóng",
-    "Store": "Cửa hàng",
-    "InStock": "Trong Kho",
-    "Available": "Có Sẵn",
-    "Description": "Mô tả",
-    "Price": "Giá",
-    "Duration": "Thời gian làm",
-    "Enabled": "Bật",
-    "Disabled": "Tắt",
-    "Cancel": "Hủy",
-    "Reset": "Đặt lại",
-    "Next": "Tiếp",
-    "Previous": "Trước",
-    "Today": "Hôm nay",
-    "Back": "Quay lại",
-    "Calendar": "Lịch",
-    "Date": "Ngày",
-    "Day": "Ngày",
-    "Week": "Tuần",
-    "Weekdate": {
-      "Title": "Thứ",
-      "Monday": "Thứ hai",
-      "Tuesday": "Thứ ba",
-      "Wednesday": "Thứ tư",
-      "Thursday": "Thứ năm",
-      "Friday": "Thứ sáu",
-      "Saturday": "Thứ bảy",
-      "Sunday": "Chủ nhật"
-    },
-    "Login": "Đăng nhập",
-    "Logout": "Đăng xuất",
-    "Home": "Trang chủ",
-    "Accept": "Chấp nhận",
-    "Decline": "Từ chối",
-    "Confirm": "Xác nhận",
-    "Actions": "Hoạt động",
-    "View": "Xem",
-    "Create": "Tạo",
-    "Add": "Thêm",
-    "Custom": "Tùy chỉnh",
-    "From": "Từ",
-    "To": "Đến",
-    "OClock": "{{hour}} giờ",
-    "Value": "Giá trị",
-    "ReadMore": "Xem thêm",
-    "Yes": "Có",
-    "No": "Không",
-    "Copy": "Sao chép",
-    "Copied": "Đã sao chép",
-    "Select": " Chọn",
-    "Selected": "Đã chọn",
-    "Deselect": "Bỏ chọn",
-    "Color": "Màu sắc",
-    "Setting": "Cài đặt",
-    "Type": "Loại"
-  },
-  "User": {
-    "User": "Người dùng",
-    "Email": "Email",
-    "Password": "Mật khẩu",
-    "Invitation": {
-      "UserHasBeenInvited": "{{inviter}} đã mời bạn tham gia {{studioName}}",
-      "InvitationAccepted": "Đã chấp nhận lời mời",
-      "InvitationAcceptedSubtitle": "Giờ đây bạn đã là thành viên của {{studioName}}",
-      "InvitationDeclined": "Đã từ chối lời mời",
-      "InvitationError": "Không tìm thấy lời mời",
-      "InvitationErrorSubtitle": "Liên lạc với người mời hoặc hỗ trợ tại duri-booking@gmail.com",
-      "LoginRequired": "Bạn cần phải đăng nhập để xem được lời mời này",
-      "NotBelongToYou": "Chỉ có người được mời mới xem được lời mời này",
-      "GoToStores": "Đến cửa hàng"
-    },
-    "Auth": {
-      "PasswordMinimumLength": "Mật khẩu phải ít nhất {{num}} kí tự",
-      "NewPassword": "Mật khẩu mới",
-      "NewPasswordRequired": "Bắt buộc điền mật khẩu",
-      "RepeatPassword": "Nhập lại mật khẩu",
-      "RepeatPasswordRequired": "Bắt buộc điền mật khẩu lần hai",
-      "PasswordMismatched": "Mật khẩu không khớp nhau"
-    }
-  },
-  "LandingPage": {
-    "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
-    "Description": "Nền tảng của chúng tôi giúp các salon quản lý cuộc hẹn, dịch vụ và khách hàng trong một hệ thống đơn giản. Giảm phí hoa hồng, tối ưu hóa việc đặt lịch và giữ quyền kiểm soát toàn bộ hoạt động kinh doanh của bạn. Được thiết kế cho các salon hiện đại, giúp việc lập lịch trở nên dễ dàng cho cả nhân viên và khách hàng. Bắt đầu trong vài phút và tập trung vào điều quan trọng nhất — mang đến dịch vụ tuyệt vời.",
-    "BookingScheduling": "Quản lý lịch hẹn",
-    "Team": "Quản lý nhân sự",
-    "Payment": "Thanh toán dễ dàng",
-    "GrowthMarketing": "Marketing",
-    "ContactUs": "Liên hệ",
-    "Name": "Tên",
-    "EmailPhone": "Email hoặc số điện thoại",
-    "Message": "Nội dung",
-    "Send": "Gửi",
-    "MessageSent": "Cám ơn bạn đã gửi. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất."
-  },
-  "Client": {
+  "Administration": {
     "Booking": {
+      "Calendar": {
+        "CalendarContainerHeight": "Chiều cao lịch",
+        "CalendarSetting": "Cài đặt lịch",
+        "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại"
+      },
+      "NavLabel": "Lịch hẹn",
       "SelectTeamMember": "Chọn thành viên",
-      "Anyone": "Bất kì ai",
-      "DynamicPricing": "Giá linh hoạt",
-      "DynamicPricingDescription": "Giá cả và thời gian dịch vụ có thể thay đổi tùy thuộc vào thành viên nhóm được chọn. Giá cuối cùng và thời gian sẽ được hiển thị rõ ràng ở bước cuối cùng trước khi bạn xác nhận đặt chỗ.",
-      "TimeSelection": {
-        "Headline": "Chọn ngày và giờ",
-        "NoAvailableSlots": "Không còn giờ nào trống",
-        "WaitList": {
-          "Ask": "Đăng kí danh sách chờ?",
-          "Hint": "✅ Khi đã đăng ký vào danh sách chờchờ, cửa hàng sẽ liên hệ với bạn nếu có lịch trống.",
-          "Title": "Tham gia danh sách chờ",
-          "Services": "Dịch vụ ({{num}})",
-          "ContactHeadline": "Thông tin liên hệ",
-          "PreferredTime": "Giờ thích hợp",
-          "Morning": "Buổi sáng",
-          "Afternoon": "Buổi chiều",
-          "NotesHint": "Lời nhắn của bạn tới cửa hàng",
-          "NotesHintAdmin": "Ghi chú",
-          "NameRequiredError": "Bắt buộc điền tên",
-          "PhoneRequiredError": "Bắt buộc điền số điện thoại",
-          "WaitListSentTitle": "🎉 Bạn đã vào danh sách chờ!",
-          "WaitListSentDescription": "Cửa hàng sẽ liên hệ với bạn khi có chỗ trống.",
-          "WaitListSentKeepSurfing": "Tiếp tục đặt lịch",
-          "WaitListSentBackToStore": "Trở về trang chính"
+      "SelectView": "Chọn chế độ",
+      "WaitList": {
+        "CustomerInfo": "Thông tin khách hàng",
+        "CustomerName": "Tên khách hàng:",
+        "CustomerNotes": "Ghi chú của khách hàng:",
+        "CustomerPhone": "Số điện thoại khách hàng:",
+        "Info": "{{num}} trong danh sách chờ",
+        "InfoEmpty": "Danh sách chờ trống",
+        "MarkAsContacted": "Đánh dấu đã liên hệ",
+        "MarkAsConverted": "Đánh dấu đã đặt chỗ",
+        "PreferredTime": "Giờ mong muốn",
+        "Status": {
+          "booked": "Đã đặt chỗ",
+          "cancelled": "Đã hủy",
+          "contacted": "Đã liên hệ",
+          "Title": "Trạng thái:",
+          "waiting": "Đang chờ"
+        },
+        "Title": "Danh sách chờ"
+      }
+    },
+    "BookingLink": "Liên kết đặt lịch",
+    "Customer": {
+      "BasicInfo": "Thông tin cơ bản",
+      "BookingHistory": {
+        "Label": "Lịch sử"
+      },
+      "LastVisitAt": "Đặt lần cuối",
+      "NavLabel": "Khách hàng",
+      "NewCustomer": "Khách hàng mới",
+      "Note": {
+        "Label": "Ghi chú"
+      },
+      "NumBooking": "Đã đặt",
+      "Profile": {
+        "AvgSpent": "Chi trung bình",
+        "CancelCount": "Số lần hủy",
+        "FavEmployee": "Thành viên ưa thích",
+        "FavService": "Dịch vụ ưa thích",
+        "Label": "Hồ sơ",
+        "LastVisitAt": "Lịch hẹn mới nhất",
+        "TotalSpent": "Chi tổng cộng",
+        "TotalVisits": "Tổng số lịch hẹn"
+      },
+      "Tags": {
+        "CHURN_RISK": {
+          "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày.",
+          "Label": "Sắp bỏ đi"
+        },
+        "CustomTagHint": "Số lượng nhãn tùy chỉnh / tối đa: ({{num}}/{{maxNum}})",
+        "DeleteTag": "Xóa nhãn {{name}}?",
+        "DeleteTagDescription": "Nhãn sẽ bị gỡ khỏi toàn bộ khách hàng.",
+        "EditTag": "Sửa {{name}}",
+        "LOYAL": {
+          "Description": "Đã đặt hơn 3 lần trong vòng 30 ngày.",
+          "Label": "Trung thành"
+        },
+        "NavLabel": "Nhãn",
+        "NEW": {
+          "Description": "Đã đặt 1 lịch.",
+          "Label": "Mới"
+        },
+        "NewTag": "Nhãn mới",
+        "SystemTagHint": "Nhãn hệ thống được tạo tự động, không thể thay đổi và xóa bỏ.",
+        "Type": {
+          "custom": "Tùy chỉnh",
+          "system": "Hệ thống"
+        },
+        "VIP": {
+          "Description": "Top 10% đã trả nhiều nhất.",
+          "Label": "Vip"
+        }
+      }
+    },
+    "Resource": {
+      "Delete": "Xóa {{name}}",
+      "DeleteDescription": "Tài sản bị xóa sẽ không thể phục hồi",
+      "Edit": "Sửa {{name}}",
+      "Name": "Tài sản",
+      "NavLabel": "Tài sản",
+      "New": "+ Tài sản mới",
+      "Quantity": "Số lượng"
+    },
+    "Service": {
+      "Delete": {
+        "Resource": {
+          "Title": "Xóa {{name}}?"
         }
       },
-      "Service": {
-        "PricePerEmployee": "Giá cả và thời gian dịch vụ cho mỗi thành viên."
+      "Edit": {
+        "ApplyToEmployee": "Áp dụng thay đổi giá và thời gian làm cho toàn bộ nhân viên đang được chỉ định",
+        "Duration": "Thời gian làm (phút)",
+        "Employee": {
+          "ButtonLabel": "Thành viên",
+          "Delete": "Xóa {{name}}?",
+          "DeleteDescription": "Bạn có chắc muốn xóa không?",
+          "EditProperty": {
+            "Duration": "Thời gian làm (minutes)",
+            "Price": "Giá",
+            "ResetHint": "Trở về giá và thời gian gốc",
+            "Title": "Sửa thuộc tính"
+          },
+          "New": "Thêm thành viên",
+          "Title": "Quản lý dịch vụ - nhân viên"
+        },
+        "InternalHint": "Dịch vụ này chỉ có thể đặt nội bộ bởi quản lý hoặc chủ cửa hàng",
+        "InternalOnly": "Dịch vụ nội bộ",
+        "Resource": {
+          "Edit": "Quản lý tài sản",
+          "EditHint": "Số lượng tài sản sẽ được sử dụng khi dịch vụ này được đặt. Ví dụ, nếu bạn có 3 ghế và dịch vụ yêu cầu 2 ghế, thì chỉ có thể đặt 1 lịch cho dịch vụ này cùng lúc.",
+          "Header": "Quản lý tài sản",
+          "MaxResourceExceeded": "Khi số lượng tài sản yêu cầu lớn hơn số lượng tài sản hiện có của bạn: {{ newResourceAvailable }}. Khách hàng sẽ không thể đặt dịch vụ này. Hãy đặt một số nhỏ hơn hoặc tăng số lượng tài sản của bạn để đảm bảo dịch vụ có thể đặt được.",
+          "New": "Thêm tài sản"
+        },
+        "Title": "Sửa {{name}}"
       },
-      "FillDetails": {
-        "StorePolicies": "Chính sách cửa hàng",
-        "Accept": "Tôi đã đọc và hiểu",
-        "AcceptHint": "Vui lòng nhấp vào ô „Tôi đã đọc và hiểu“."
-      }
-    }
-  },
-  "Administration": {
+      "HideExtras": "Ẩn dịch vụ extra",
+      "NavLabel": "Dịch vụ",
+      "ServiceExtra": {
+        "Edit": {
+          "Employee": {
+            "Title": "Quản lý dịch vụ extra - nhân viên"
+          }
+        }
+      },
+      "ViewExtras": "Xem dịch vụ extra"
+    },
     "Store": {
       "NavLabel": "Cài đặt cửa hàng",
       "NewStore": "Thêm cửa hàng",
@@ -150,247 +143,274 @@
         "BasicSettings": {
           "NavLabel": "Thông tin cơ bản"
         },
-        "OpeningHours": {
-          "NavLabel": "Giờ mở cửa",
-          "Opened": "Mở",
-          "From": "từ",
-          "To": "đến"
-        },
         "BookingSettings": {
-          "NavLabel": "Thiết lập đặt lịch",
           "ClientSettings": {
-            "Title": "Cài đặt khách hàng",
             "AllowAnyone": "Cho phép lựa chọn \"Bất kỳ ai\"",
             "AllowAnyoneHint": "Hiển thị tùy chọn \"Bất kỳ ai\" cho khách hàng khi đặt dịch vụ",
-            "MaximumBookableDate": "Ngày tối đa có thể đặt dịch vụ",
-            "MaximumBookableDateHint": "Ngày xa nhất trong tương lai mà khách hàng có thể đặt dịch vụ của bạn (1-180 ngày). Trong trường hợp này: {{value}}",
             "CustomPolicies": "Chính sách tùy chỉnh",
             "CustomPoliciesHint": "Các chính sách tùy chỉnh được thiết kế riêng cho cửa hàng của bạn và hiển thị cho khách hàng trong quá trình đặt dịch vụ",
+            "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?",
+            "DeleteCustomPolicyTitle": "Xóa chính sách tùy chỉnh",
+            "MaximumBookableDate": "Ngày tối đa có thể đặt dịch vụ",
+            "MaximumBookableDateHint": "Ngày xa nhất trong tương lai mà khách hàng có thể đặt dịch vụ của bạn (1-180 ngày). Trong trường hợp này: {{value}}",
+            "NeedConsent": "Cần sự đồng ý",
+            "NeedConsentHint": "Khách hàng cần đánh dấu để xác nhận họ đã đọc chính sách",
+            "PolicyContent": "Nội dung",
+            "PolicyContentHint": "Tối đa 1000 kí tự",
             "PolicyEditor": "Trình chỉnh sửa chính sách",
             "PolicyTitle": "Tiêu đề",
             "PolicyTitleHint": "Tối đa 100 kí tự",
-            "PolicyContent": "Nội dung",
-            "PolicyContentHint": "Tối đa 1000 kí tự",
-            "NeedConsent": "Cần sự đồng ý",
-            "NeedConsentHint": "Khách hàng cần đánh dấu để xác nhận họ đã đọc chính sách",
-            "DeleteCustomPolicyTitle": "Xóa chính sách tùy chỉnh",
-            "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?"
-          }
-        }
-      }
-    },
-    "Booking": {
-      "NavLabel": "Lịch hẹn",
-      "SelectTeamMember": "Chọn thành viên",
-      "SelectView": "Chọn chế độ",
-      "WaitList": {
-        "Title": "Danh sách chờ",
-        "Info": "{{num}} trong danh sách chờ",
-        "InfoEmpty": "Danh sách chờ trống",
-        "PreferredTime": "Giờ mong muốn",
-        "CustomerInfo": "Thông tin khách hàng",
-        "CustomerName": "Tên khách hàng:",
-        "CustomerPhone": "Số điện thoại khách hàng:",
-        "CustomerNotes": "Ghi chú của khách hàng:",
-        "Status": {
-          "Title": "Trạng thái:",
-          "waiting": "Đang chờ",
-          "contacted": "Đã liên hệ",
-          "booked": "Đã đặt chỗ",
-          "cancelled": "Đã hủy"
+            "Title": "Cài đặt khách hàng"
+          },
+          "NavLabel": "Thiết lập đặt lịch"
         },
-        "MarkAsContacted": "Đánh dấu đã liên hệ",
-        "MarkAsConverted": "Đánh dấu đã đặt chỗ"
-      },
-      "Calendar": {
-        "CalendarSetting": "Cài đặt lịch",
-        "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại",
-        "CalendarContainerHeight": "Chiều cao lịch"
-      }
-    },
-    "Service": {
-      "NavLabel": "Dịch vụ",
-      "Edit": {
-        "Title": "Sửa {{name}}",
-        "Duration": "Thời gian làm (phút)",
-        "ApplyToEmployee": "Áp dụng thay đổi giá và thời gian làm cho toàn bộ nhân viên đang được chỉ định",
-        "InternalOnly": "Dịch vụ nội bộ",
-        "InternalHint": "Dịch vụ này chỉ có thể đặt nội bộ bởi quản lý hoặc chủ cửa hàng",
-        "Employee": {
-          "ButtonLabel": "Thành viên",
-          "Title": "Quản lý dịch vụ - nhân viên",
-          "New": "Thêm thành viên",
-          "Delete": "Xóa {{name}}?",
-          "DeleteDescription": "Bạn có chắc muốn xóa không?",
-          "EditProperty": {
-            "Title": "Sửa thuộc tính",
-            "Price": "Giá",
-            "Duration": "Thời gian làm (minutes)",
-            "ResetHint": "Trở về giá và thời gian gốc"
-          }
-        },
-        "Resource": {
-          "Header": "Quản lý tài sản",
-          "New": "Thêm tài sản",
-          "Edit": "Quản lý tài sản",
-          "EditHint": "Số lượng tài sản sẽ được sử dụng khi dịch vụ này được đặt. Ví dụ, nếu bạn có 3 ghế và dịch vụ yêu cầu 2 ghế, thì chỉ có thể đặt 1 lịch cho dịch vụ này cùng lúc.",
-          "MaxResourceExceeded": "Khi số lượng tài sản yêu cầu lớn hơn số lượng tài sản hiện có của bạn: {{ newResourceAvailable }}. Khách hàng sẽ không thể đặt dịch vụ này. Hãy đặt một số nhỏ hơn hoặc tăng số lượng tài sản của bạn để đảm bảo dịch vụ có thể đặt được."
-        }
-      },
-      "Delete": {
-        "Resource": {
-          "Title": "Xóa {{name}}?"
-        }
-      },
-      "ViewExtras": "Xem dịch vụ extra",
-      "HideExtras": "Ẩn dịch vụ extra",
-      "ServiceExtra": {
-        "Edit": {
-          "Employee": {
-            "Title": "Quản lý dịch vụ extra - nhân viên"
-          }
+        "OpeningHours": {
+          "From": "từ",
+          "NavLabel": "Giờ mở cửa",
+          "Opened": "Mở",
+          "To": "đến"
         }
       }
     },
     "Team": {
-      "TeamMemberName": "Tên thành viên",
-      "NavLabel": "Thành viên",
       "Details": {
         "Title": "Thông tin"
-      },
-      "WorkingTimes": {
-        "Title": "Giờ làm việc"
-      },
-      "Services": {
-        "Title": "Dịch vụ"
       },
       "LinkEmail": {
         "Title": "Liên kết email"
       },
+      "NavLabel": "Thành viên",
       "Notifications": {
-        "Title": "Thông báo",
+        "DialogDescription": "Bạn có thể bật/tắt thông báo cho từng thành viên",
         "DialogTitle": "Quản lý thông báo",
-        "DialogDescription": "Bạn có thể bật/tắt thông báo cho từng thành viên"
+        "Title": "Thông báo"
+      },
+      "Services": {
+        "Title": "Dịch vụ"
+      },
+      "TeamMemberName": "Tên thành viên",
+      "WorkingTimes": {
+        "Title": "Giờ làm việc"
       }
-    },
-    "Customer": {
-      "NavLabel": "Khách hàng",
-      "NewCustomer": "Khách hàng mới",
-      "NumBooking": "Đã đặt",
-      "LastVisitAt": "Đặt lần cuối",
-      "Tags": {
-        "NavLabel": "Nhãn",
-        "NewTag": "Nhãn mới",
-        "EditTag": "Sửa {{name}}",
-        "DeleteTag": "Xóa nhãn {{name}}?",
-        "DeleteTagDescription": "Nhãn sẽ bị gỡ khỏi toàn bộ khách hàng.",
-        "SystemTagHint": "Nhãn hệ thống được tạo tự động, không thể thay đổi và xóa bỏ.",
-        "CustomTagHint": "Số lượng nhãn tùy chỉnh / tối đa: ({{num}}/{{maxNum}})",
-        "Type": {
-          "system": "Hệ thống",
-          "custom": "Tùy chỉnh"
-        },
-        "NEW": {
-          "Label": "Mới",
-          "Description": "Đã đặt 1 lịch."
-        },
-        "LOYAL": {
-          "Label": "Trung thành",
-          "Description": "Đã đặt hơn 3 lần trong vòng 30 ngày."
-        },
-        "VIP": {
-          "Label": "Vip",
-          "Description": "Top 10% đã trả nhiều nhất."
-        },
-        "CHURN_RISK": {
-          "Label": "Sắp bỏ đi",
-          "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày."
+    }
+  },
+  "Client": {
+    "Booking": {
+      "Anyone": "Bất kì ai",
+      "DynamicPricing": "Giá linh hoạt",
+      "DynamicPricingDescription": "Giá cả và thời gian dịch vụ có thể thay đổi tùy thuộc vào thành viên nhóm được chọn. Giá cuối cùng và thời gian sẽ được hiển thị rõ ràng ở bước cuối cùng trước khi bạn xác nhận đặt chỗ.",
+      "FillDetails": {
+        "Accept": "Tôi đã đọc và hiểu",
+        "AcceptHint": "Vui lòng nhấp vào ô „Tôi đã đọc và hiểu“.",
+        "StorePolicies": "Chính sách cửa hàng"
+      },
+      "SelectTeamMember": "Chọn thành viên",
+      "Service": {
+        "PricePerEmployee": "Giá cả và thời gian dịch vụ cho mỗi thành viên."
+      },
+      "TimeSelection": {
+        "Headline": "Chọn ngày và giờ",
+        "NoAvailableSlots": "Không còn giờ nào trống",
+        "WaitList": {
+          "Afternoon": "Buổi chiều",
+          "Ask": "Đăng kí danh sách chờ?",
+          "ContactHeadline": "Thông tin liên hệ",
+          "Hint": "✅ Khi đã đăng ký vào danh sách chờchờ, cửa hàng sẽ liên hệ với bạn nếu có lịch trống.",
+          "Morning": "Buổi sáng",
+          "NameRequiredError": "Bắt buộc điền tên",
+          "NotesHint": "Lời nhắn của bạn tới cửa hàng",
+          "NotesHintAdmin": "Ghi chú",
+          "PhoneRequiredError": "Bắt buộc điền số điện thoại",
+          "PreferredTime": "Giờ thích hợp",
+          "Services": "Dịch vụ ({{num}})",
+          "Title": "Tham gia danh sách chờ",
+          "WaitListSentBackToStore": "Trở về trang chính",
+          "WaitListSentDescription": "Cửa hàng sẽ liên hệ với bạn khi có chỗ trống.",
+          "WaitListSentKeepSurfing": "Tiếp tục đặt lịch",
+          "WaitListSentTitle": "🎉 Bạn đã vào danh sách chờ!"
         }
       }
+    }
+  },
+  "Common": {
+    "Accept": "Chấp nhận",
+    "Actions": "Hoạt động",
+    "Add": "Thêm",
+    "Available": "Có Sẵn",
+    "Back": "Quay lại",
+    "ByEmployee": "thực hiện bởi {{name}}",
+    "Calendar": "Lịch",
+    "Cancel": "Hủy",
+    "Close": "Đóng",
+    "Color": "Màu sắc",
+    "Confirm": "Xác nhận",
+    "Copied": "Đã sao chép",
+    "Copy": "Sao chép",
+    "Create": "Tạo",
+    "Custom": "Tùy chỉnh",
+    "Date": "Ngày",
+    "Day": "Ngày",
+    "Decline": "Từ chối",
+    "Delete": "Xóa",
+    "Deleted": "Đã xóa",
+    "Description": "Mô tả",
+    "Deselect": "Bỏ chọn",
+    "Disabled": "Tắt",
+    "Duration": "Thời gian làm",
+    "Edit": "Chỉnh sửa",
+    "Enabled": "Bật",
+    "From": "Từ",
+    "HelloName": "Chào {{name}}",
+    "Home": "Trang chủ",
+    "InStock": "Trong Kho",
+    "Login": "Đăng nhập",
+    "Logout": "Đăng xuất",
+    "Name": "Tên",
+    "Next": "Tiếp",
+    "No": "Không",
+    "OClock": "{{hour}} giờ",
+    "PhoneNumber": "Số điện thoại",
+    "Previous": "Trước",
+    "Price": "Giá",
+    "ReadMore": "Xem thêm",
+    "Remove": "Xóa",
+    "Reset": "Đặt lại",
+    "Save": "Lưu",
+    "Saved": "Đã lưu",
+    "Search": "Tìm kiếm",
+    "SearchPlaceholder": "Tìm kiếm...",
+    "Select": " Chọn",
+    "Selected": "Đã chọn",
+    "Setting": "Cài đặt",
+    "Store": "Cửa hàng",
+    "To": "Đến",
+    "Today": "Hôm nay",
+    "Type": "Loại",
+    "Value": "Giá trị",
+    "View": "Xem",
+    "Week": "Tuần",
+    "Weekdate": {
+      "Friday": "Thứ sáu",
+      "Monday": "Thứ hai",
+      "Saturday": "Thứ bảy",
+      "Sunday": "Chủ nhật",
+      "Thursday": "Thứ năm",
+      "Title": "Thứ",
+      "Tuesday": "Thứ ba",
+      "Wednesday": "Thứ tư"
     },
-    "Resource": {
-      "NavLabel": "Tài sản",
-      "Name": "Tài sản",
-      "New": "+ Tài sản mới",
-      "Edit": "Sửa {{name}}",
-      "Delete": "Xóa {{name}}",
-      "DeleteDescription": "Tài sản bị xóa sẽ không thể phục hồi",
-      "Quantity": "Số lượng"
-    },
-    "BookingLink": "Liên kết đặt lịch"
+    "Yes": "Có"
+  },
+  "LandingPage": {
+    "BookingScheduling": "Quản lý lịch hẹn",
+    "ContactUs": "Liên hệ",
+    "Description": "Nền tảng của chúng tôi giúp các salon quản lý cuộc hẹn, dịch vụ và khách hàng trong một hệ thống đơn giản. Giảm phí hoa hồng, tối ưu hóa việc đặt lịch và giữ quyền kiểm soát toàn bộ hoạt động kinh doanh của bạn. Được thiết kế cho các salon hiện đại, giúp việc lập lịch trở nên dễ dàng cho cả nhân viên và khách hàng. Bắt đầu trong vài phút và tập trung vào điều quan trọng nhất — mang đến dịch vụ tuyệt vời.",
+    "EmailPhone": "Email hoặc số điện thoại",
+    "GrowthMarketing": "Marketing",
+    "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
+    "Message": "Nội dung",
+    "MessageSent": "Cám ơn bạn đã gửi. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.",
+    "Name": "Tên",
+    "Payment": "Thanh toán dễ dàng",
+    "Send": "Gửi",
+    "Team": "Quản lý nhân sự"
   },
   "Profile": {
-    "NavLabel": "Thông tin",
     "Billing": {
-      "NavLabel": "Thanh toán",
-      "NoPlan": "Bạn không có gói cước nào đang hoạt động",
+      "CancelDescription": "Bằng cách hủy đăng ký, các cửa hàng hiện có của bạn có thể không hoạt động nữa. Bạn có chắc chắn muốn hủy không?",
+      "CancelTitle": "Hủy đăng ký",
       "ChoosePlan": "Đăng ký gói cước",
       "ChoosePlanDescription": "Mở rộng quy mô cửa hàng của bạn — hãy để chúng tôi quản lý.",
-      "PricePerMonth": "{{price}}€ / tháng",
+      "EndsAt": "Kết thúc vào ngày {{date}}",
       "Feature": {
+        "MaxEmployee": "Số lượng nhân viên tối đa cho mỗi cửa hàng",
         "MaxLocation": "Số lượng địa điểm tối đa cho mỗi cửa hàng",
-        "MaxStore": "Số lượng cửa hàng tối đa",
-        "MaxEmployee": "Số lượng nhân viên tối đa cho mỗi cửa hàng"
+        "MaxStore": "Số lượng cửa hàng tối đa"
       },
-      "YourPlan": "Gói cước của bạn: {{name}}",
+      "NavLabel": "Thanh toán",
+      "NoPlan": "Bạn không có gói cước nào đang hoạt động",
+      "PricePerMonth": "{{price}}€ / tháng",
+      "RenewAt": "Gia hạn vào ngày {{date}}",
       "Status": {
-        "trialing": "Đang dùng thử",
         "active": "Đang hoạt động",
         "cancelled": "Đã hủy",
-        "past_due": "Quá hạn"
+        "past_due": "Quá hạn",
+        "trialing": "Đang dùng thử"
       },
-      "RenewAt": "Gia hạn vào ngày {{date}}",
-      "EndsAt": "Kết thúc vào ngày {{date}}",
-      "CancelTitle": "Hủy đăng ký",
-      "CancelDescription": "Bằng cách hủy đăng ký, các cửa hàng hiện có của bạn có thể không hoạt động nữa. Bạn có chắc chắn muốn hủy không?"
+      "YourPlan": "Gói cước của bạn: {{name}}"
     },
     "ChangePassword": {
       "NavLabel": "Đổi mật khẩu"
     },
+    "NavLabel": "Thông tin",
     "Notification": {
-      "NavLabel": "Thông báo",
-      "Description": "Bạn có thể bật hoặc tắt thông báo về các sự kiện thông qua các kênh cụ thể bằng cách nhấp vào ô bên dưới.",
-      "Event": {
-        "Name": "Sự kiện",
-        "booking.new": "Có lịch hẹn mới",
-        "booking.rescheduled": "Lịch hẹn đổi giờ",
-        "booking.cancelled": "Lịch hẹn bị hủy",
-        "booking.changed": "Lịch hẹn thay đổi"
-      },
       "Channel": {
         "email": "Email",
+        "push_notification": "App điện thoại",
         "sms": "SMS",
-        "whatsapp": "Whatsapp",
-        "push_notification": "App điện thoại"
-      }
+        "whatsapp": "Whatsapp"
+      },
+      "Description": "Bạn có thể bật hoặc tắt thông báo về các sự kiện thông qua các kênh cụ thể bằng cách nhấp vào ô bên dưới.",
+      "Event": {
+        "booking.cancelled": "Lịch hẹn bị hủy",
+        "booking.changed": "Lịch hẹn thay đổi",
+        "booking.new": "Có lịch hẹn mới",
+        "booking.rescheduled": "Lịch hẹn đổi giờ",
+        "Name": "Sự kiện"
+      },
+      "NavLabel": "Thông báo"
     }
   },
   "Sysadmin": {
-    "Store": {
-      "NavLabel": "Cửa hàng"
-    },
     "Payment": {
       "NavLabel": "Thanh toán"
-    },
-    "User": {
-      "NavLabel": "Người dùng",
-      "SearchUser": "Tìm kiếm người dùng",
-      "Details": "Chi tiết",
-      "SetPassword": "Đặt mật khẩuPasswort festlegen",
-      "ResetPassword": "Reset mật khẩu",
-      "SetRole": "Set role",
-      "ManagePlan": "Quản lý gói",
-      "ManagePlanDialogTitle": "Gói đăng kí của {{name}}",
-      "ManagePlanNoPlan": "Người này không đăng kí gói nào",
-      "ManagePlanDropdownLabel": "Gói đăng kí",
-      "ManagePlanAssignPlan": "Gán gói",
-      "ManagePlanCreatePaymentLink": "Tạo liên kết thanh toán"
     },
     "Role": {
       "NavLabel": "Role"
     },
+    "Store": {
+      "NavLabel": "Cửa hàng"
+    },
     "Subscription": {
       "NavLabel": "Gói đăng kí"
+    },
+    "User": {
+      "Details": "Chi tiết",
+      "ManagePlan": "Quản lý gói",
+      "ManagePlanAssignPlan": "Gán gói",
+      "ManagePlanCreatePaymentLink": "Tạo liên kết thanh toán",
+      "ManagePlanDialogTitle": "Gói đăng kí của {{name}}",
+      "ManagePlanDropdownLabel": "Gói đăng kí",
+      "ManagePlanNoPlan": "Người này không đăng kí gói nào",
+      "NavLabel": "Người dùng",
+      "ResetPassword": "Reset mật khẩu",
+      "SearchUser": "Tìm kiếm người dùng",
+      "SetPassword": "Đặt mật khẩuPasswort festlegen",
+      "SetRole": "Set role"
     }
+  },
+  "User": {
+    "Auth": {
+      "NewPassword": "Mật khẩu mới",
+      "NewPasswordRequired": "Bắt buộc điền mật khẩu",
+      "PasswordMinimumLength": "Mật khẩu phải ít nhất {{num}} kí tự",
+      "PasswordMismatched": "Mật khẩu không khớp nhau",
+      "RepeatPassword": "Nhập lại mật khẩu",
+      "RepeatPasswordRequired": "Bắt buộc điền mật khẩu lần hai"
+    },
+    "Email": "Email",
+    "Invitation": {
+      "GoToStores": "Đến cửa hàng",
+      "InvitationAccepted": "Đã chấp nhận lời mời",
+      "InvitationAcceptedSubtitle": "Giờ đây bạn đã là thành viên của {{studioName}}",
+      "InvitationDeclined": "Đã từ chối lời mời",
+      "InvitationError": "Không tìm thấy lời mời",
+      "InvitationErrorSubtitle": "Liên lạc với người mời hoặc hỗ trợ tại duri-booking@gmail.com",
+      "LoginRequired": "Bạn cần phải đăng nhập để xem được lời mời này",
+      "NotBelongToYou": "Chỉ có người được mời mới xem được lời mời này",
+      "UserHasBeenInvited": "{{inviter}} đã mời bạn tham gia {{studioName}}"
+    },
+    "Password": "Mật khẩu",
+    "User": "Người dùng"
   }
 }

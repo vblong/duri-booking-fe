@@ -62,6 +62,7 @@ const modules = [
   MatFormFieldModule,
   MatCheckboxModule,
   MatExpansionModule,
+  MatAutocompleteModule,
   MatChipsModule,
   MatTableModule,
   MatStepperModule,
@@ -77,9 +78,8 @@ const modules = [
   MatTreeModule,
   MatSlideToggleModule,
   DragDropModule,
-  MatAutocompleteModule,
   MatMenuModule,
-  MatExpansionModule
+  MatExpansionModule,
 ];
 const directives = [TranslocoPipe];
 @NgModule({

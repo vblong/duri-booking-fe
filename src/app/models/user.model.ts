@@ -13,5 +13,6 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
   relationShip?: StudioEmployee;
+  relationship?: StudioEmployee;
   language: string;
 }

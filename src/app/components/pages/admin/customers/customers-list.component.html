@@ -13,7 +13,7 @@
 </div>
 
 @for (c of customers; track c.id) {
-<div class="form-grid form row">
+<div class="form-grid form row row-button hover-effect" onKeyPress (click)="onEdit(c.id)">
     @for (col of displayedColumns; track $index) {
     @if (col.span) {
     <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
@@ -28,7 +28,7 @@
         @for (t of c?.tags; track $index) {
         <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)" onKeyPress #toolTip="matTooltip"
             (click)="toolTip.show()">
-            {{ getTagName(t.tagId) | transloco }}
+            {{ getTagName(t.tagId) }}
         </mat-chip>
         }
         }
@@ -37,11 +37,6 @@
         }
         @case ("lastVisitAt") {
         {{ c.profile?.lastVisitAt | date: "dd.MM.yyyy hh:mm" }}
-        }
-        @case ("actions") {
-        <button mat-icon-button>
-            <mat-icon>more_horiz</mat-icon>
-        </button>
         }
         }
     </div>

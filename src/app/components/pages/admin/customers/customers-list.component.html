@@ -19,7 +19,7 @@
     <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
         @switch (col.property) {
         @case ("name") {
-        {{ c.name }}
+        {{ isBirthdayToday(c.id) ? SYMBOL.CAKE : "" }} {{ c.name }}
         }
         @case ("phone") {
         {{ c.phone }}

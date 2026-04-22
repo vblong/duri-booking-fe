@@ -16,6 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
 import { CustomersCreateEditComponent } from './customers-create-edit/customers-create-edit.component';
+import { SYMBOL } from '../../../../enum/symbol.enum';
 
 @Component({
   selector: 'app-customers-list',
@@ -24,6 +25,7 @@ import { CustomersCreateEditComponent } from './customers-create-edit/customers-
   styleUrl: './customers-list.component.scss',
 })
 export class CustomersListComponent implements OnInit {
+  SYMBOL = SYMBOL;
   private readonly customerService = inject(CustomerService);
   private readonly studioStore = inject(StudioStore);
   private readonly customerTagService = inject(CustomerTagService);
@@ -122,5 +124,17 @@ export class CustomersListComponent implements OnInit {
       width: '80vw',
     });
     d.afterClosed().subscribe(() => this.loadData());
+  }
+
+  protected isBirthdayToday(customerId: number) {
+    const cus = this.customers.find((c) => c.id === customerId);
+    if (!cus) return false;
+    if (!cus.birthday) return false;
+    const now = new Date();
+    const birthday = new Date(cus.birthday);
+    return (
+      now.getDate() === birthday.getDate() &&
+      now.getMonth() === birthday.getMonth()
+    );
   }
 }

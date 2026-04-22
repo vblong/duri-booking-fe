@@ -10,9 +10,19 @@ import {
 import { CustomerProfileDetailsComponent } from './customer-profile-details/customer-profile-details.component';
 import { CustomerBookingHistoryComponent } from './customer-booking-history/customer-booking-history.component';
 import { CustomerNoteComponent } from './customer-note/customer-note.component';
+import { CustomerService } from '../../../../../services/customer.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import {
+  MAT_DATE_LOCALE,
+  provideNativeDateAdapter,
+} from '@angular/material/core';
 
 @Component({
   selector: 'app-customers-create-edit',
+  providers: [
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },
+  ],
   imports: [
     AppModule,
     CustomerProfileDetailsComponent,
@@ -24,12 +34,24 @@ import { CustomerNoteComponent } from './customer-note/customer-note.component';
 })
 export class CustomersCreateEditComponent implements OnInit {
   protected readonly dialogData = inject(MAT_DIALOG_DATA);
+  private readonly customerService = inject(CustomerService);
+  private readonly noti = inject(NotificationService);
 
   form!: FormGroup;
   editMode: boolean = false;
   customer!: Customer;
   customerProfile!: CustomerProfile;
   customerTags!: CustomerTag[];
+
+  get isBirthdayTodate() {
+    if (!this.customer.birthday) return false;
+    const now = new Date();
+    const birthday = new Date(this.customer.birthday);
+    return (
+      now.getDate() === birthday.getDate() &&
+      now.getMonth() === birthday.getMonth()
+    );
+  }
 
   public ngOnInit(): void {
     this.createForm();
@@ -57,6 +79,7 @@ export class CustomersCreateEditComponent implements OnInit {
       phone: new FormControl(null, [Validators.required]),
       email: new FormControl(null, [Validators.email]),
       gender: new FormControl(null),
+      birthday: new FormControl(null),
       nameVerified: new FormControl(false),
       emailVerified: new FormControl(false),
     });
@@ -67,6 +90,12 @@ export class CustomersCreateEditComponent implements OnInit {
   }
 
   protected async onSave() {
-    console.log('lets save');
+    try {
+      await this.customerService.update(this.form.value);
+      this.noti.showSaved();
+      this.form.markAsPristine();
+    } catch (err) {
+      this.noti.showHttpErrorResponse(err);
+    }
   }
 }

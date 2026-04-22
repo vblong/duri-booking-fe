@@ -80,7 +80,8 @@
           "Description": "Unter den 10 % der Kunden mit den höchsten Zahlungen.",
           "Label": "Vip"
         }
-      }
+      },
+      "TodayIsBirthday": "🎂 Heute Geburtstag"
     },
     "Resource": {
       "Delete": "{{name}} löschen?",
@@ -238,6 +239,7 @@
     "Add": "Hinzüfugen",
     "Available": "Verfügbar",
     "Back": "Zurück",
+    "Birthday": "Geburtstag",
     "ByEmployee": "von {{name}}",
     "Calendar": "Kalendar",
     "Cancel": "Abbrechen",
@@ -259,16 +261,20 @@
     "Duration": "Dauer",
     "Edit": "Bearbeiten",
     "Enabled": "Aktiviert",
+    "Female": "Weiblich",
     "From": "von",
+    "Gender": "Geschlecht",
     "HelloName": "Hallo, {{name}}",
     "Home": "Home",
     "InStock": "Auf Lager",
     "Login": "Anmelden",
     "Logout": "Abmelden",
+    "Male": "Männlich",
     "Name": "Name",
     "Next": "Näschte",
     "No": "Nein",
     "OClock": "{{hour}} Uhr",
+    "Other": "Andere",
     "PhoneNumber": "Telefonnummer",
     "Previous": "Vorheriger",
     "Price": "Preis",

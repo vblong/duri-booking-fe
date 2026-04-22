@@ -20,7 +20,33 @@
             <input matInput formControlName="email" />
         </mat-form-field>
 
-        <button mat-flat-button [disabled]="form.invalid || !form.dirty" (click)="onSave()">
+        <!-- gender -->
+        <mat-form-field appearance="outline" class="form-group col-6">
+            <mat-label>{{ "Common.Gender" | transloco }}</mat-label>
+            <mat-select formControlName="gender">
+                <mat-option value="male">{{ "Common.Male" | transloco }}</mat-option>
+                <mat-option value="female">
+                    {{ "Common.Female" | transloco }}
+                </mat-option>
+                <mat-option value="other">
+                    {{ "Common.Other" | transloco }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- birthday -->
+        <mat-form-field appearance="outline" class="form-group col-6">
+            <mat-label>{{ "Common.Birthday" | transloco }}</mat-label>
+            <input matInput formControlName="birthday" [matDatepicker]="picker" />
+            <mat-hint *ngIf="isBirthdayTodate">
+                {{ "Administration.Customer.TodayIsBirthday" | transloco }}
+            </mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- [disabled]="form.invalid || !form.dirty" -->
+        <button mat-flat-button (click)="onSave()">
             <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
         </button>
     </form>

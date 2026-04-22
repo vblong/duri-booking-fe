@@ -80,7 +80,8 @@
           "Description": "Top 10% highest payer.",
           "Label": "Vip"
         }
-      }
+      },
+      "TodayIsBirthday": "🎂 Birthday today"
     },
     "Resource": {
       "Delete": "Delete {{name}}?",
@@ -238,6 +239,7 @@
     "Add": "Add",
     "Available": "Available",
     "Back": "Back",
+    "Birthday": "Birthday",
     "ByEmployee": "by {{name}}",
     "Calendar": "Calendar",
     "Cancel": "Cancel",
@@ -259,16 +261,20 @@
     "Duration": "Duration",
     "Edit": "Edit",
     "Enabled": "Enabled",
+    "Female": "Female",
     "From": "From",
+    "Gender": "gGender",
     "HelloName": "Hi, {{name}}",
     "Home": "Home",
     "InStock": "In Stock",
     "Login": "Login",
     "Logout": "Logout",
+    "Male": "Male",
     "Name": "Name",
     "Next": "Next",
     "No": "No",
     "OClock": "{{hour}} O'clock",
+    "Other": "Other",
     "PhoneNumber": "Phone number",
     "Previous": "Previous",
     "Price": "Price",

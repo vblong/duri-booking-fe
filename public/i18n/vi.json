@@ -80,7 +80,8 @@
           "Description": "Top 10% đã trả nhiều nhất.",
           "Label": "Vip"
         }
-      }
+      },
+      "TodayIsBirthday": "🎂 Sinh nhật vào hôm nay"
     },
     "Resource": {
       "Delete": "Xóa {{name}}",
@@ -238,6 +239,7 @@
     "Add": "Thêm",
     "Available": "Có Sẵn",
     "Back": "Quay lại",
+    "Birthday": "Ngày sinh",
     "ByEmployee": "thực hiện bởi {{name}}",
     "Calendar": "Lịch",
     "Cancel": "Hủy",
@@ -259,16 +261,20 @@
     "Duration": "Thời gian làm",
     "Edit": "Chỉnh sửa",
     "Enabled": "Bật",
+    "Female": "Nữ",
     "From": "Từ",
+    "Gender": "Giới tính",
     "HelloName": "Chào {{name}}",
     "Home": "Trang chủ",
     "InStock": "Trong Kho",
     "Login": "Đăng nhập",
     "Logout": "Đăng xuất",
+    "Male": "Nam",
     "Name": "Tên",
     "Next": "Tiếp",
     "No": "Không",
     "OClock": "{{hour}} giờ",
+    "Other": "Khác",
     "PhoneNumber": "Số điện thoại",
     "Previous": "Trước",
     "Price": "Giá",

@@ -61,11 +61,13 @@ export class CustomerProfileDetailsComponent implements OnInit {
   }
 
   protected async loadFavService() {
-    const service = await this.serviceService.getByid(
-      this.profile.favServiceId,
-    );
-    if (service) this.favService = service;
-    this.cdr.detectChanges();
+    if (this.profile.favServiceId) {
+      const service = await this.serviceService.getByid(
+        this.profile.favServiceId,
+      );
+      if (service) this.favService = service;
+      this.cdr.detectChanges();
+    }
   }
 
   constructor() {

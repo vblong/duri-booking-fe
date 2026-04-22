@@ -21,4 +21,8 @@ export class CustomerService {
             }),
         );
     }
+
+    update(customer: Customer) {
+        return lastValueFrom(this.http.post<Customer>('customer', customer));
+    }
 }

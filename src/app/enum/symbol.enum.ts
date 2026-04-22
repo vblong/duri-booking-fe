@@ -5,5 +5,6 @@ export enum SYMBOL {
   NOTES = '📝',
   AUTO_ASSIGNED = '👥',
   MORNING = '☀️',
-  NIGHT = '🌙'
+  NIGHT = '🌙',
+  CAKE = '🎂',
 }

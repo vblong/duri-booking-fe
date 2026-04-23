@@ -2,64 +2,86 @@
   <ng-container *ngIf="bookingType">
     {{ bookingType.name }}
   </ng-container>
-  @if(studioEmployeeStore.canManageBooking()) {
+  @if (studioEmployeeStore.canManageBooking()) {
   <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
-    Copy Id<mat-icon>content_copy</mat-icon></button>}
+    Copy Id<mat-icon>content_copy</mat-icon>
+  </button>
+  }
 </div>
 
 <mat-dialog-content>
-  @if(booking) {
+  @if (booking) {
   <div class="container">
     <div class="booking-info">
       <!-- Time -->
       <div class="info-title">
         <span>Time</span>
-        @if(studioEmployeeStore.canManageBooking()) {
+        @if (studioEmployeeStore.canManageBooking()) {
         <button mat-button (click)="editTime = !editTime">
           <mat-icon *ngIf="editTime">close</mat-icon>
           <mat-icon *ngIf="!editTime">edit</mat-icon>
-          @if(!editTime) {Change time} @else { Close }
+          @if (!editTime) {
+          Change time
+          } @else {
+          Close
+          }
         </button>
         }
       </div>
       <span class="info-data">
-        @if(editTime) {
+        @if (editTime) {
         <app-booking-edit-time [booking]="booking" [bookingType]="bookingType" (cancelled)="editTime = false"
           (changed)="onTimeChanged()"></app-booking-edit-time>
-        } @else { Duration: <strong>{{ bookingDurationText }}</strong>
+        } @else {
+        Duration: <strong>{{ bookingDurationText }}</strong>
         }
       </span>
     </div>
 
     <!-- Services -->
-    @if(isNormalBooking) {
+    @if (isNormalBooking) {
     <div class="booking-info">
       <div class="info-title">
         <span>Services</span>
       </div>
-      @for(serviceCatalog of booking.serviceCatalogs; track serviceCatalog.id) {
-      @for(serviceGroup of serviceCatalog.serviceGroups; track serviceGroup.id )
-      { @for(service of serviceGroup.services; track service.id) {
+      @for (
+      serviceCatalog of booking.serviceCatalogs;
+      track serviceCatalog.id
+      ) {
+      @for (
+      serviceGroup of serviceCatalog.serviceGroups;
+      track serviceGroup.id
+      ) {
+      @for (service of serviceGroup.services; track service.id) {
       <span class="info-data list-item">
         <em>{{ service.name }}</em> {{ SYMBOL.DOT }} {{ service.price
-        }}{{ SYMBOL.EURO }}
+                  }}{{ SYMBOL.EURO }}
         {{ SYMBOL.DOT }}
-        {{ service.durationInMinutes | timeFormatPipe : true }}
-        @if(service.serviceExtras.length) {
+        {{ service.durationInMinutes | timeFormatPipe: true }}
+        @if (service.serviceExtras.length) {
         <ul>
-          @for(serviceExtra of service.serviceExtras; track serviceExtra.id) {
+          @for (
+          serviceExtra of service.serviceExtras;
+          track serviceExtra.id
+          ) {
           <li class="info-data service-data">
             <span>
-              + {{ serviceExtra.name }} {{ SYMBOL.DOT }} {{ serviceExtra.price
-              }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-              {{ serviceExtra.durationInMinutes | timeFormatPipe : true }}
+              + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+              {{ serviceExtra.price }}{{ SYMBOL.EURO }}
+              {{ SYMBOL.DOT }}
+              {{
+                              serviceExtra.durationInMinutes
+                                | timeFormatPipe: true
+                            }}
             </span>
           </li>
           }
         </ul>
         }
       </span>
-      } } }
+      }
+      }
+      }
     </div>
     }
 
@@ -75,16 +97,20 @@
     <div class="booking-info">
       <div class="info-title">
         <span>Team member</span>
-        @if(studioEmployeeStore.canManageBooking()) {
+        @if (studioEmployeeStore.canManageBooking()) {
         <button mat-button (click)="editEmployee = !editEmployee">
           <mat-icon *ngIf="editEmployee">close</mat-icon>
           <mat-icon *ngIf="!editEmployee">edit</mat-icon>
-          @if(!editEmployee) {Change member} @else { Close }
+          @if (!editEmployee) {
+          Change member
+          } @else {
+          Close
+          }
         </button>
         }
       </div>
       <span class="info-data">
-        @if(editEmployee) {
+        @if (editEmployee) {
         <app-booking-edit-employee [booking]="booking" [bookingType]="bookingType" (cancelled)="editEmployee = false"
           (employeeIdChanged)="onEmployeeChanged($event)"></app-booking-edit-employee>
         } @else {
@@ -97,20 +123,39 @@
     </div>
 
     <!-- Customer -->
-    @if(studioEmployeeStore.canManageBooking() && isNormalBooking) {
+    @if (studioEmployeeStore.canManageBooking() && isNormalBooking) {
     <div class="booking-info">
       <div class="info-title">
         <span>Customer</span>
+        @if (studioEmployeeStore.canManageBooking() && customer) {
+        <button mat-button (click)="onOpenCustomer()">
+          <mat-icon>edit</mat-icon>{{ "Common.Edit" | transloco }}
+        </button>
+        }
       </div>
       <span class="info-data">Name: {{ booking.customerName }}</span>
       <span class="info-data">Phone: {{ booking.customerPhone }}</span>
       <span class="info-data">Email: {{ booking.customerEmail }}</span>
+      <span *ngIf="customer?.note?.length" class="info-data note">{{
+            customer.note
+          }}</span>
+      @for (t of customerTags; track t.id) {
+      @if (t.type === "system") {
+      <mat-chip>
+        {{ `Administration.Customer.Tags.${t.name}.Label` | transloco }}
+      </mat-chip>
+      } @else {
+      <mat-chip>{{ t.name }}</mat-chip>
+      }
+      }
     </div>
-    } @if(isNormalBooking) {
+    }
+    @if (isNormalBooking) {
     <div class="booking-info">
       <div class="info-title"><span>Payment</span></div>
       <span class="info-data">
-        Payment type: {{ booking.paymentType }} - {{ booking.paymentStatus }}
+        Payment type: {{ booking.paymentType }} -
+        {{ booking.paymentStatus }}
       </span>
     </div>
     }
@@ -118,7 +163,7 @@
   }
 </mat-dialog-content>
 <mat-dialog-actions class="action-buttons">
-  @if(editMode){
+  @if (editMode) {
   <div class="left">
     <div class="audit">
       <p *ngIf="bookedAt.length">Booked at {{ bookedAt }}</p>
@@ -127,9 +172,11 @@
   </div>
   <div class="right">
     <button class="action-button" mat-button mat-dialog-close>Close</button>
-    @if(!isCancelled && studioEmployeeStore.canManageBooking()) {
+    @if (!isCancelled && studioEmployeeStore.canManageBooking()) {
     <button mat-button class="action-button" (click)="onCancelBooking()">
-      Cancel<mat-icon>delete</mat-icon></button>}
+      Cancel<mat-icon>delete</mat-icon>
+    </button>
+    }
   </div>
   }
 </mat-dialog-actions>

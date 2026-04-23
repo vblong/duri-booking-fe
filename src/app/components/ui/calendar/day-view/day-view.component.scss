@@ -101,6 +101,14 @@
       .material-icons {
         font-size: medium;
       }
+      .event-tag {
+        border: 1px solid var(--sx-color-neutral);
+        padding: 2px;
+        border-radius: 5px;
+      }
+    }
+    .event-info.tag {
+      display: -webkit-inline-box;
     }
     .title {
       font-size: medium;

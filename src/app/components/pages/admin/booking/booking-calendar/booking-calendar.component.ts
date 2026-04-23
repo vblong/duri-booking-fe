@@ -18,14 +18,17 @@ import { NgIf } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { AppModule } from '../../../../../app.module';
+import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
+import { CustomerTag } from '../../../../../models/customer.model';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
 import { User } from '../../../../../models/user.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
+import { CustomerTagService } from '../../../../../services/customer-tag.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioStore } from '../../../../../services/studio.store';
@@ -55,7 +58,9 @@ export class BookingCalendarComponent
   StudioEmployeeRole = StudioEmployeeRole;
   CalendarView = CalendarView;
   views = AvailableViews;
+  SYMBOL = SYMBOL;
 
+  private readonly customerTagService = inject(CustomerTagService);
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly bookingService = inject(BookingService);
@@ -75,6 +80,7 @@ export class BookingCalendarComponent
   eventIds: Set<string> = new Set();
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
+  customerTags: CustomerTag[] = [];
 
   @Input() bookings: any[] = [];
   @Output() dateSelected: EventEmitter<Date> = new EventEmitter();
@@ -143,6 +149,7 @@ export class BookingCalendarComponent
 
   private async init(): Promise<void> {
     await this.loadStudio();
+    await this.loadStoreTags();
     await this.loadBookingTypes();
     this.calendarColors = createCalendarColors(this.allBookingTypes);
     this.createCalendar();
@@ -177,6 +184,12 @@ export class BookingCalendarComponent
       this.activeStudio.id,
     );
     return true;
+  }
+
+  private async loadStoreTags() {
+    this.customerTags = await this.customerTagService.getFromByStudio(
+      this.activeStudio.id,
+    );
   }
 
   private async loadBookings() {

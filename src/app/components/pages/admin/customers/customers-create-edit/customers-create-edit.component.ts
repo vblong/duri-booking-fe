@@ -1,22 +1,23 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  MAT_DATE_LOCALE,
+  provideNativeDateAdapter,
+} from '@angular/material/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import {
   Customer,
   CustomerProfile,
   CustomerTag,
+  CustomerTagMap,
 } from '../../../../../models/customer.model';
-import { CustomerProfileDetailsComponent } from './customer-profile-details/customer-profile-details.component';
-import { CustomerBookingHistoryComponent } from './customer-booking-history/customer-booking-history.component';
-import { CustomerNoteComponent } from './customer-note/customer-note.component';
 import { CustomerService } from '../../../../../services/customer.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import {
-  MAT_DATE_LOCALE,
-  provideNativeDateAdapter,
-} from '@angular/material/core';
 import { DeviceService } from '../../../../../services/device.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import { CustomerBookingHistoryComponent } from './customer-booking-history/customer-booking-history.component';
+import { CustomerProfileDetailsComponent } from './customer-profile-details/customer-profile-details.component';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -28,7 +29,6 @@ import { DeviceService } from '../../../../../services/device.service';
     AppModule,
     CustomerProfileDetailsComponent,
     CustomerBookingHistoryComponent,
-    CustomerNoteComponent,
   ],
   templateUrl: './customers-create-edit.component.html',
   styleUrl: './customers-create-edit.component.scss',
@@ -45,6 +45,8 @@ export class CustomersCreateEditComponent implements OnInit {
   customer!: Customer;
   customerProfile!: CustomerProfile;
   customerTags!: CustomerTag[];
+
+  customerUpdated$ = new Subject<Customer>();
 
   get isBirthdayTodate() {
     if (!this.customer.birthday) return false;
@@ -83,6 +85,7 @@ export class CustomersCreateEditComponent implements OnInit {
       email: new FormControl(null, [Validators.email]),
       gender: new FormControl(null),
       birthday: new FormControl(null),
+      note: new FormControl(null),
       nameVerified: new FormControl(false),
       emailVerified: new FormControl(false),
     });
@@ -94,11 +97,17 @@ export class CustomersCreateEditComponent implements OnInit {
 
   protected async onSave() {
     try {
-      await this.customerService.update(this.form.value);
+      const saved = await this.customerService.update(this.form.value);
       this.noti.showSaved();
       this.form.markAsPristine();
+      this.customerUpdated$.next({ ...this.customer, ...saved });
     } catch (err) {
       this.noti.showHttpErrorResponse(err);
     }
+  }
+
+  protected async onTagUpdated(customerTags: CustomerTagMap[]) {
+    this.customer.tags = [...customerTags];
+    this.customerUpdated$.next({ ...this.customer });
   }
 }

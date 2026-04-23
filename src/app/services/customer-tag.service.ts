@@ -1,15 +1,21 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { lastValueFrom } from 'rxjs';
+import { lastValueFrom, tap } from 'rxjs';
 import { CustomerTag } from '../models/customer.model';
+import { CustomerTagStore } from './customer-tag.stores';
 
 @Injectable({ providedIn: 'root' })
 export class CustomerTagService {
     private readonly _http = inject(HttpClient);
+    private readonly customerTagStore = inject(CustomerTagStore);
 
     public getFromByStudio(studioId: string) {
         return lastValueFrom(
-            this._http.get<CustomerTag[]>(`customer-tag/${studioId}`),
+            this._http.get<CustomerTag[]>(`customer-tag/${studioId}`).pipe(
+                tap((customerTag: CustomerTag[]) => {
+                    this.customerTagStore.set(customerTag);
+                }),
+            ),
         );
     }
 

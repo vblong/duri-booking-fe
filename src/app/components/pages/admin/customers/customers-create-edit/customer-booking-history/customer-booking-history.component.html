@@ -9,7 +9,7 @@
 </div>
 
 @for (b of bookings; track b.id) {
-<div class="form-grid form row hover-effect cursor-pointer">
+<div class="form-grid form row hover-effect cursor-pointer" onKeyPress (click)="onOpenBooking(b.id)">
     @for (col of displayedColumns; track $index) {
     @if (col.span) {
     <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">

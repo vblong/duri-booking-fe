@@ -169,7 +169,7 @@ export class CustomersListComponent implements OnInit {
         customer: this.customers.find((c) => c.id === customerId),
         storeTags: this.customerTags,
       },
-      width: '80vw',
+      width: '90vw',
     });
     d.afterClosed().subscribe(() => this.loadData());
   }

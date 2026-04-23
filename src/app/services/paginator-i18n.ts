@@ -40,13 +40,20 @@ export class PaginatorI18n extends MatPaginatorIntl {
         pageSize: number,
         length: number,
     ): string => {
+        let from = page * pageSize + 1;
+        let to = Math.min(length, from + pageSize - 1);
+
         if (length === 0) {
             return this.transloco.translate('Common.Paginator.PageIndexOfOne');
         }
         const amountPages = Math.ceil(length / pageSize);
+
         return this.transloco.translate('Common.Paginator.PageIndexOfPages', {
             num: page + 1,
             total: amountPages,
+            totalItems: length,
+            from,
+            to,
         });
     };
 }

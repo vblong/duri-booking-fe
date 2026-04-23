@@ -37,4 +37,14 @@ export class CustomerService {
     update(customer: Customer) {
         return lastValueFrom(this.http.post<Customer>('customer', customer));
     }
+
+    getByBookingIds(studioId: string, bookingIds: string[]) {
+        const params = new HttpParams().set('ids', bookingIds.join(','));
+        return lastValueFrom(
+            this.http.get<Customer[]>(
+                `customer-profile/studio/${studioId}/bookings`,
+                { params },
+            ),
+        );
+    }
 }

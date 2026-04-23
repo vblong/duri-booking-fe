@@ -49,6 +49,12 @@
     border-radius: 10px;
   }
 }
+.info-data.note {
+  padding: 10px;
+  background-color: var(--duri-disable);
+  border-radius: 5px;
+  font-style: italic;
+}
 .service-data {
   display: flex;
 }
@@ -60,4 +66,9 @@
 .green {
   font-weight: bold;
   color: green;
+}
+
+mat-chip {
+  margin-right: 5px;
+  margin-bottom: 5px;
 }

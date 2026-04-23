@@ -58,7 +58,7 @@
       "Tags": {
         "CHURN_RISK": {
           "Description": "Mehr als dreimal gebucht, die letzte Buchung liegt mehr als 60 Tage zurück.",
-          "Label": "Abwanderungsrisiko"
+          "Label": "💔 Abwanderungsrisiko"
         },
         "CustomTagHint": "Anzahl Custom-Tags / Maximale Anzahl Custom-Tags: ({{num}} / {{maxNum}})",
         "DeleteTag": "{{name}} löschen?",
@@ -66,12 +66,12 @@
         "EditTag": "{{name}} bearbeiten",
         "LOYAL": {
           "Description": "Mehr als dreimal innerhalb von 30 Tagen gebucht.",
-          "Label": "Loyal"
+          "Label": "💖 Loyal"
         },
         "NavLabel": "Tags",
         "NEW": {
           "Description": "Einmal gebucht.",
-          "Label": "Neu"
+          "Label": "🆕 Neu"
         },
         "NewTag": "Neu Tag",
         "SystemTagHint": "System-Tags sind automatische erstellt, und d.h nicht bearbeitet oder gelöscht werden können.",
@@ -81,7 +81,7 @@
         },
         "VIP": {
           "Description": "Unter den 10 % der Kunden mit den höchsten Zahlungen.",
-          "Label": "Vip"
+          "Label": "👑 Vip"
         }
       },
       "TodayIsBirthday": "🎂 Heute Geburtstag"
@@ -285,8 +285,8 @@
       "ItemsPerPage": "Elemente pro Seite",
       "LastPage": "Letzte Seite",
       "NextPage": "Nächste Seite",
-      "PageIndexOfOne": "Seite 1 von 1",
-      "PageIndexOfPages": "Seite {{num}} von {{total}}",
+      "PageIndexOfOne": "Von 1 - 1",
+      "PageIndexOfPages": "Von {{from}} - {{to}} von {{totalItems}}",
       "PreviousPage": "Vorherige Seite"
     },
     "PhoneNumber": "Telefonnummer",

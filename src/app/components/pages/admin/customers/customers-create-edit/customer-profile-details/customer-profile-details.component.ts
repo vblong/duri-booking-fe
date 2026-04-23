@@ -3,9 +3,11 @@ import {
   ChangeDetectorRef,
   Component,
   effect,
+  EventEmitter,
   inject,
   Input,
   OnInit,
+  Output,
 } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { AppModule } from '../../../../../../app.module';
@@ -13,6 +15,7 @@ import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import {
   CustomerProfile,
   CustomerTag,
+  CustomerTagMap,
   CustomerTagType,
 } from '../../../../../../models/customer.model';
 import { Service } from '../../../../../../models/service.model';
@@ -44,6 +47,8 @@ export class CustomerProfileDetailsComponent implements OnInit {
   @Input() profile!: CustomerProfile;
   @Input() customerTags: CustomerTag[] = [];
   @Input() allTags: CustomerTag[] = [];
+
+  @Output() tagUpdated: EventEmitter<CustomerTagMap[]> = new EventEmitter();
 
   tagSearchTerm: string = '';
   employees: UserRelationship[] = [];
@@ -105,6 +110,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
       this.customerTags = this.customerTags.filter((t) => t.id !== tagId);
       this.tagSearchTerm = '';
       this.cdr.detectChanges();
+      this.emitChanges();
     } catch (err: any) {
       this.noti.showHttpErrorResponse(err);
     }
@@ -121,6 +127,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
       this.customerTags.push(tag);
       this.tagSearchTerm = '';
       this.cdr.detectChanges();
+      this.emitChanges();
     } catch (err: any) {
       this.noti.showHttpErrorResponse(err);
     }
@@ -133,6 +140,17 @@ export class CustomerProfileDetailsComponent implements OnInit {
     if (tag?.type === CustomerTagType.CUSTOM) return tagName;
     return this.transloco.translate(
       `Administration.Customer.Tags.${tagName}.Label`,
+    );
+  }
+
+  private emitChanges() {
+    this.tagUpdated.emit(
+      this.customerTags.map((t: CustomerTag) => ({
+        tagId: t.id,
+        customerId: this.profile.customerId,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })),
     );
   }
 }

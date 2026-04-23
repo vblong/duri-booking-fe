@@ -58,7 +58,7 @@
       "Tags": {
         "CHURN_RISK": {
           "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày.",
-          "Label": "Sắp bỏ đi"
+          "Label": "💔 Sắp bỏ đi"
         },
         "CustomTagHint": "Số lượng nhãn tùy chỉnh / tối đa: ({{num}}/{{maxNum}})",
         "DeleteTag": "Xóa nhãn {{name}}?",
@@ -66,12 +66,12 @@
         "EditTag": "Sửa {{name}}",
         "LOYAL": {
           "Description": "Đã đặt hơn 3 lần trong vòng 30 ngày.",
-          "Label": "Trung thành"
+          "Label": "💖 Trung thành"
         },
         "NavLabel": "Nhãn",
         "NEW": {
           "Description": "Đã đặt 1 lịch.",
-          "Label": "Mới"
+          "Label": "🆕 Mới"
         },
         "NewTag": "Nhãn mới",
         "SystemTagHint": "Nhãn hệ thống được tạo tự động, không thể thay đổi và xóa bỏ.",
@@ -81,7 +81,7 @@
         },
         "VIP": {
           "Description": "Top 10% đã trả nhiều nhất.",
-          "Label": "Vip"
+          "Label": "👑 Vip"
         }
       },
       "TodayIsBirthday": "🎂 Sinh nhật vào hôm nay"
@@ -285,8 +285,8 @@
       "ItemsPerPage": "Số mục trên mỗi trang",
       "LastPage": "Trang cuối cùng",
       "NextPage": "Trang tiếp theo",
-      "PageIndexOfOne": "Trang 1/1",
-      "PageIndexOfPages": "Trang {{num}} trên {{total}}",
+      "PageIndexOfOne": "Từ 1 - 1",
+      "PageIndexOfPages": "Từ {{from}} - {{to}} trên tổng số {{totalItems}}",
       "PreviousPage": "Trang trước đó"
     },
     "PhoneNumber": "Số điện thoại",

@@ -1,4 +1,11 @@
-import { Component, effect, inject, Input, OnInit } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  Input,
+  OnInit,
+} from '@angular/core';
 import { AppModule } from '../../../../../../app.module';
 import {
   CustomerProfile,
@@ -13,6 +20,9 @@ import { UserRelationship } from '../../../../../../services/studio-employee.ser
 import { TableColumn } from '../../../../../../models/tableColumn.model';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { DeviceService } from '../../../../../../services/device.service';
+import { MatDialog } from '@angular/material/dialog';
+import { BookingEditComponent } from '../../../booking/booking-edit/booking-edit.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-customer-booking-history',
@@ -26,6 +36,8 @@ export class CustomerBookingHistoryComponent implements OnInit {
   private readonly bookingService = inject(BookingService);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly deviceService = inject(DeviceService);
+  private readonly matDialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
 
   @Input() profile!: CustomerProfile;
   @Input() customerTags: CustomerTag[] = [];
@@ -95,6 +107,27 @@ export class CustomerBookingHistoryComponent implements OnInit {
 
   protected async onLoadMore() {
     this.paginable.pageIndex += 1;
+    this.loadData();
+  }
+
+  protected onOpenBooking(bookingId: string) {
+    const dialog = this.matDialog.open(BookingEditComponent, {
+      data: {
+        bookingId: bookingId,
+        editMode: true,
+      },
+      width: '80%',
+      height: '80%',
+    });
+    dialog.componentInstance.dirty$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((dirty: boolean) => {
+        if (dirty) this.reloadData();
+      });
+  }
+
+  private reloadData() {
+    this.paginable = new Paginable();
     this.loadData();
   }
 }

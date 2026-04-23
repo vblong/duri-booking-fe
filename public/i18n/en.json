@@ -58,7 +58,7 @@
       "Tags": {
         "CHURN_RISK": {
           "Description": "Booked more than 3 times and last time was more than 60 days ago.",
-          "Label": "Churn risk"
+          "Label": "💔 Churn risk"
         },
         "CustomTagHint": "Current custom tags / maximum: ({{num}} / {{maxNum}})",
         "DeleteTag": "Delete {{name}}?",
@@ -66,12 +66,12 @@
         "EditTag": "Edit {{name}}",
         "LOYAL": {
           "Description": "Booked more than 3 times under 30 days.",
-          "Label": "Loyal"
+          "Label": "💖 Loyal"
         },
         "NavLabel": "Tags",
         "NEW": {
           "Description": "Booked 1 time.",
-          "Label": "New"
+          "Label": "🆕 New"
         },
         "NewTag": "New tag",
         "SystemTagHint": "System tags are automatically created and can't be edited or deleted.",
@@ -81,7 +81,7 @@
         },
         "VIP": {
           "Description": "Top 10% highest payer.",
-          "Label": "Vip"
+          "Label": "👑 Vip"
         }
       },
       "TodayIsBirthday": "🎂 Birthday today"
@@ -285,8 +285,8 @@
       "ItemsPerPage": "Items per page",
       "LastPage": "Last page",
       "NextPage": "Next page",
-      "PageIndexOfOne": "Page 1 of 1",
-      "PageIndexOfPages": "Page {{num}} of {{total}}",
+      "PageIndexOfOne": "From 1 - 1",
+      "PageIndexOfPages": "From {{from}} - {{to}} of {{totalItems}}",
       "PreviousPage": "Previous page"
     },
     "PhoneNumber": "Phone number",

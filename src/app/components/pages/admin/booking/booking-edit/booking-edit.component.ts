@@ -1,6 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, effect, inject, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
   MAT_DIALOG_DATA,
@@ -18,12 +17,16 @@ import { BookingService } from '../../../../../services/booking.service';
 import { ClientBookingService } from '../../../../../services/client-booking.service';
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
+import { BookingEditEmployeeComponent } from './booking-edit-employee/booking-edit-employee.component';
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 import { EditNoteComponent } from './edit-note/edit-note.component';
-import { BookingEditEmployeeComponent } from './booking-edit-employee/booking-edit-employee.component';
-import { UserRelationship } from '../../../../../services/studio-employee.service';
+import { CustomerTagStore } from '../../../../../services/customer-tag.stores';
+import { Customer, CustomerTag } from '../../../../../models/customer.model';
+import { CustomersCreateEditComponent } from '../../customers/customers-create-edit/customers-create-edit.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-booking-edit',
@@ -39,18 +42,19 @@ import { UserRelationship } from '../../../../../services/studio-employee.servic
   templateUrl: './booking-edit.component.html',
   styleUrl: './booking-edit.component.scss',
 })
-export class BookingEditComponent implements OnInit {
+export class BookingEditComponent {
   SYMBOL = SYMBOL;
-  dialogData = inject(MAT_DIALOG_DATA);
-  studioEmployeeStore = inject(StudioEmployeeStore);
-  bookingService = inject(BookingService);
-  clientBookingService = inject(ClientBookingService);
-  bookingTypeService = inject(BookingTypeService);
-  notification = inject(NotificationService);
-  deviceService = inject(DeviceService);
-  fb = inject(FormBuilder);
-  dialogRef = inject(MatDialogRef);
-  dialog = inject(MatDialog);
+  protected readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly dialogData = inject(MAT_DIALOG_DATA);
+  private readonly bookingService = inject(BookingService);
+  private readonly clientBookingService = inject(ClientBookingService);
+  private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly notification = inject(NotificationService);
+  private readonly deviceService = inject(DeviceService);
+  private readonly dialogRef = inject(MatDialogRef);
+  private readonly dialog = inject(MatDialog);
+  private readonly customerTagStore = inject(CustomerTagStore);
+  private readonly destroyRef = inject(DestroyRef);
 
   booking: any;
   bookingType!: BookingType;
@@ -58,6 +62,10 @@ export class BookingEditComponent implements OnInit {
   editMode = false;
   editTime = false;
   editEmployee = false;
+  customers: Customer[] = [];
+  customer!: Customer;
+  allTags: CustomerTag[] = [];
+  customerTags: CustomerTag[] = [];
 
   dirty$ = new Subject<boolean>();
 
@@ -74,7 +82,7 @@ export class BookingEditComponent implements OnInit {
     const end = new Date(this.booking.bookingEndTime);
     const endStr = formatDate(
       end,
-      `${start.getUTCDate() == end.getUTCDate() ? '' : 'dd.MM.yyyy'} HH:mm`
+      `${start.getUTCDate() == end.getUTCDate() ? '' : 'dd.MM.yyyy'} HH:mm`,
     );
 
     return `${startStr} to ${endStr}`;
@@ -84,7 +92,7 @@ export class BookingEditComponent implements OnInit {
     if (!this.booking?.createdAt) return '';
     return `${formatDate(
       new Date(this.booking.createdAt),
-      'dd.MM.yyyy, HH:mm'
+      'dd.MM.yyyy, HH:mm',
     )}`;
   }
 
@@ -99,18 +107,38 @@ export class BookingEditComponent implements OnInit {
     effect(() => {
       this.employees = this.studioEmployeeStore.employees() ?? [];
     });
+
+    effect(() => {
+      this.allTags = this.customerTagStore.items() ?? [];
+      this.init();
+    });
   }
 
-  ngOnInit() {
+  private async init() {
     this.editMode = this.dialogData?.editMode ?? false;
-    this.loadBooking();
+    this.customers = this.dialogData?.customers ?? [];
+    await this.loadBooking();
+    this.initCustomer();
+  }
+
+  private initCustomer() {
+    const customer = this.customers.find(
+      (c) => c.id === this.booking?.customerId,
+    );
+    if (!customer) return;
+    this.customer = customer;
+    const tagOfCustomers = customer?.tags?.map((t) => t.tagId);
+    this.customerTags = this.allTags.filter((t) =>
+      tagOfCustomers?.includes(t.id),
+    );
   }
 
   public async loadBooking() {
+    this.customerTags = this.customerTagStore.items() ?? [];
     try {
       if (this.dialogData?.bookingId) {
         const booking: any = await firstValueFrom(
-          this.bookingService.getBookingById(this.dialogData?.bookingId)
+          this.bookingService.getBookingById(this.dialogData?.bookingId),
         );
         if (booking?.length) this.booking = booking[0];
         this.loadBookingTypes();
@@ -122,14 +150,14 @@ export class BookingEditComponent implements OnInit {
 
   private async loadBookingTypes() {
     this.bookingType = await this.bookingTypeService.getById(
-      this.booking.bookingTypeId
+      this.booking.bookingTypeId,
     );
   }
 
   onCancelBooking() {
     if (!this.booking || this.isCancelled) {
       this.notification.showWarnResponse(
-        'Booking not found or already cancelled'
+        'Booking not found or already cancelled',
       );
       return;
     }
@@ -170,5 +198,26 @@ export class BookingEditComponent implements OnInit {
   public onEmployeeChanged(event: { employeeId: string; bookingId: string }) {
     this.dirty$.next(true);
     this.dialogRef.close({ remove: event.bookingId });
+  }
+
+  protected onOpenCustomer() {
+    const d = this.dialog.open(CustomersCreateEditComponent, {
+      data: {
+        customer: this.customer,
+        storeTags: this.allTags,
+      },
+      width: '90vw',
+    });
+
+    d.componentInstance.customerUpdated$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((customer: Customer) => {
+        this.customers = this.customers.map((v: Customer) => {
+          if (v.id === customer.id) return customer;
+          return v;
+        });
+        this.initCustomer();
+        this.dirty$.next(true);
+      });
   }
 }

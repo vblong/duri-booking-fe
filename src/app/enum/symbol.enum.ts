@@ -7,4 +7,8 @@ export enum SYMBOL {
   MORNING = '☀️',
   NIGHT = '🌙',
   CAKE = '🎂',
+  LOYAL = '💖',
+  CHURN_RISK = '💔',
+  VIP = '👑',
+  NEW = '🆕',
 }

@@ -111,5 +111,5 @@
 </div>
 }
 <mat-paginator [length]="paginable.totalItems" [pageSize]="paginable.pageSize" [pageSizeOptions]="[5, 10, 25, 100]"
-    (page)="handlePageEvent($event)">
+    [showFirstLastButtons]="true" (page)="handlePageEvent($event)">
 </mat-paginator>

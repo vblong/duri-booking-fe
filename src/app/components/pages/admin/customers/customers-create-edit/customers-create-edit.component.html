@@ -49,6 +49,14 @@
             <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
 
+        <!-- Note -->
+        <mat-form-field class="form-group col-12">
+            <mat-label>
+                {{ "Administration.Customer.Note.Label" | transloco }}
+            </mat-label>
+            <textarea matInput class="max-width" [rows]="5" formControlName="note"></textarea>
+        </mat-form-field>
+
         <button mat-flat-button [disabled]="form.invalid || !form.dirty" (click)="onSave()">
             <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
         </button>
@@ -58,13 +66,10 @@
     <mat-tab-group mat-align-tabs="center">
         <mat-tab [label]="'Administration.Customer.Profile.Label' | transloco">
             <app-customer-profile-details [profile]="customerProfile" [allTags]="dialogData?.storeTags"
-                [customerTags]="customerTags"></app-customer-profile-details>
+                [customerTags]="customerTags" (tagUpdated)="onTagUpdated($event)"></app-customer-profile-details>
         </mat-tab>
         <mat-tab [label]="'Administration.Customer.BookingHistory.Label' | transloco">
             <app-customer-booking-history [profile]="customerProfile"></app-customer-booking-history>
-        </mat-tab>
-        <mat-tab [label]="'Administration.Customer.Note.Label' | transloco">
-            <app-customer-note></app-customer-note>
         </mat-tab>
     </mat-tab-group>
 </mat-dialog-content>

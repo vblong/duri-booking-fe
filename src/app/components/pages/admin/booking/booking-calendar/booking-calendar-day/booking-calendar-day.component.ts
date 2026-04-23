@@ -50,6 +50,13 @@ import { WaitListViewComponent } from '../wait-list-view/wait-list-view.componen
 import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
 import { CalendarSettingComponent } from './calendar-setting/calendar-setting.component';
 import { DeviceService } from '../../../../../../services/device.service';
+import {
+  Customer,
+  CustomerTag,
+  CustomerTagType,
+} from '../../../../../../models/customer.model';
+import { CustomerTagStore } from '../../../../../../services/customer-tag.stores';
+import { CustomerService } from '../../../../../../services/customer.service';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -65,6 +72,8 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   StudioEmployeeRole = StudioEmployeeRole;
   views = AvailableViews;
   private readonly deviceService = inject(DeviceService);
+  private readonly customerTagStore = inject(CustomerTagStore);
+  private readonly customerService = inject(CustomerService);
   private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
   private readonly bookingService = inject(BookingService);
@@ -102,6 +111,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   translationsLoaded: boolean = false;
   waitList: WaitList[] = [];
   settingOpen = false;
+  allTags: CustomerTag[] = [];
+  customers: Customer[] = [];
+  customersOwnColor: {
+    [key: number]: { numBooking: number; ownColor: string };
+  } = {};
 
   mobile$ = this.deviceService.isMobile$;
 
@@ -173,6 +187,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       this.calendarColors = createCalendarColors(this.bookingTypes);
       this.loadBookings();
     });
+
+    effect(() => {
+      const tags = this.customerTagStore.items();
+      this.allTags = tags ?? [];
+    });
   }
 
   public ngOnInit(): void {
@@ -233,6 +252,9 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
         return true;
       }),
     );
+    this.generateCustomerColors();
+
+    await this.loadCustomers();
     this.createGroupEvents();
     await this.updateTeamMemberToRoute();
   }
@@ -257,6 +279,64 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     return `${y}-${m}-${d}`;
   }
 
+  private generateCustomerColors() {
+    for (const k of Object.keys(this.bookings)) {
+      for (const b of this.bookings[k]) {
+        if (b.customerId in this.customersOwnColor) {
+          this.customersOwnColor[b.customerId].numBooking += 1;
+          this.customersOwnColor[b.customerId].ownColor = this.generateColor(
+            b.customerId,
+          );
+        } else {
+          this.customersOwnColor[b.customerId] = {
+            numBooking: 1,
+            ownColor: '',
+          };
+        }
+      }
+    }
+  }
+
+  private getHue(customerId: number): number {
+    return (customerId * 137.508) % 360; // golden angle approximation
+  }
+
+  private hslToHex(h: number, s: number, l: number): string {
+    s /= 100;
+    l /= 100;
+
+    const k = (n: number) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+
+    const f = (n: number) =>
+      Math.round(
+        255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))),
+      );
+
+    const r = f(0);
+    const g = f(8);
+    const b = f(4);
+
+    return '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+
+  private generateColor(customerId: number): string {
+    const hue = this.getHue(customerId);
+    return this.hslToHex(hue, 60, 50);
+  }
+
+  private async loadCustomers() {
+    if (!this.studio) return;
+    let bookingIds = new Set<string>();
+    for (const k of Object.keys(this.bookings)) {
+      for (const b of this.bookings[k]) bookingIds.add(b?.id);
+    }
+    this.customers = await this.customerService.getByBookingIds(
+      this.studio.id,
+      Array.from(bookingIds),
+    );
+    return true;
+  }
   private async createGroupEvents() {
     const groupEvents = [];
     for (const eId of this.selectedEmployeeIds) {
@@ -298,7 +378,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       );
     }
     this.cdr.detectChanges();
-    this.dayView?.setGroupEvent(this.calendarGroupEvents, 'createGroupEvents');
+    this.dayView?.setGroupEvent(this.calendarGroupEvents);
   }
 
   private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
@@ -440,7 +520,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       (e) => e.id === booking?.bookingTypeId,
     );
     const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
-    const borderColor = this.calendarColors[calendarId].lightColors.main;
+    const borderColor = this.getBookingEventBorderColor(booking, calendarId);
     const backgroundColor =
       this.calendarColors[calendarId].lightColors.container;
     const fontColor = this.calendarColors[calendarId].lightColors.onContainer;
@@ -517,7 +597,37 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       zIndex: 0,
       name: name,
       clickable: true,
+      tags: this.createEventTags(booking),
     };
+  }
+
+  private getBookingEventBorderColor(booking: any, calendarId: string) {
+    if (
+      booking?.customerId &&
+      this.customersOwnColor[booking?.customerId].ownColor?.length
+    )
+      return this.customersOwnColor[booking?.customerId].ownColor;
+    return this.calendarColors[calendarId].lightColors.main;
+  }
+
+  private createEventTags(booking: any): string[] {
+    const results: string[] = [];
+    const cus = this.customers.find((c) => c.id === booking?.customerId);
+    if (!cus) return results;
+    const tagIds = cus.tags?.map((t) => t.tagId);
+    const tags = this.allTags.filter((t) => tagIds?.includes(t.id));
+    for (const t of tags) {
+      if (t.type === CustomerTagType.SYSTEM) {
+        results.push(
+          this.transloco.translate(
+            `Administration.Customer.Tags.${t.name}.Label`,
+          ),
+        );
+      } else {
+        results.push(t.name);
+      }
+    }
+    return results;
   }
 
   onDayShifted(shift: number) {
@@ -535,6 +645,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       data: {
         bookingId: bookingId,
         editMode: true,
+        customers: this.customers,
       },
       width: '80%',
       height: '80%',

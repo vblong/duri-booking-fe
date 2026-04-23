@@ -50,6 +50,7 @@ export interface Event {
   left?: number;
   zIndex: number;
   clickable?: boolean;
+  tags?: string[];
 }
 @Component({
   selector: 'app-day-view',
@@ -134,7 +135,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     this.preprocess();
   }
 
-  public setGroupEvent(ge: GroupEvents[], callby: string = '') {
+  public setGroupEvent(ge: GroupEvents[]) {
     this.groupEvents = ge;
     this.loadCalendarSettings();
     this.preprocess();
@@ -303,6 +304,15 @@ export class DayViewComponent implements OnInit, AfterViewInit {
     }
     if (event.people) {
       node.innerHTML += `<div class="event-info"><span class='material-icons'>person</span><span>${event.people}</span></div>`;
+    }
+    if (event.tags) {
+      const tagElements = event.tags
+        .map((val: string) => `<div class='event-tag'>${val}</div>`)
+        .join('');
+      node.innerHTML += `
+      <div class="event-info tag">
+      ${tagElements}
+      </div>`;
     }
     const groupWidth = 1 / this.groupEvents.length;
 

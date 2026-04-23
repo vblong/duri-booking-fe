@@ -1,6 +1,72 @@
-<button mat-stroked-button>
-    <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
-</button>
+<div class="toolbar">
+    <div class="search">
+        <mat-form-field class="max-width search-bar" appearance="outline">
+            <mat-icon matPrefix>search</mat-icon>
+            <mat-icon *ngIf="searchTermEle.value.length > 0" matSuffix onKeyPress
+                (click)="searchTermEle.value = ''">close</mat-icon>
+            <input #searchTermEle matInput [placeholder]="'Administration.Customer.SearchHint' | transloco"
+                [formControl]="searchTerm" />
+        </mat-form-field>
+    </div>
+    <div class="filter">
+        <button mat-button (click)="openedFilter = !openedFilter">
+            <mat-icon>filter_alt</mat-icon>{{ "Common.Filter" | transloco }}
+        </button>
+    </div>
+    <div class="new-customer">
+        <button *ngIf="!(mobile$ | async)" mat-stroked-button>
+            <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
+        </button>
+        <button *ngIf="mobile$ | async" mat-icon-button>
+            <mat-icon>add</mat-icon>
+        </button>
+    </div>
+</div>
+
+<mat-expansion-panel [expanded]="openedFilter">
+    <h4>{{ "Common.Filter" | transloco }}</h4>
+    <form [formGroup]="filtersForm" class="form-grid form">
+        <!-- Filter by tag -->
+        <div class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            {{ "Administration.Customer.FilterByTags" | transloco }}
+        </div>
+        <div class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            <mat-form-field class="max-width" appearance="outline">
+                <mat-label>
+                    {{ "Administration.Customer.Tags.NavLabel" | transloco }}
+                </mat-label>
+                <mat-select multiple formControlName="tagIds">
+                    @for (t of customerTags; track t.id) {
+                    <mat-option [value]="t.id">
+                        {{ getTagName(t.id) }}
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <!-- Filter by fav employee id -->
+        <div class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            {{ "Administration.Customer.FilterByFavEmployee" | transloco }}
+        </div>
+        <div class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            <mat-form-field class="max-width" appearance="outline">
+                <mat-label>
+                    {{ "Administration.Booking.SelectTeamMember" | transloco }}
+                </mat-label>
+                <mat-select multiple formControlName="favEmployeeIds">
+                    @for (e of employees; track e.id) {
+                    <mat-option [value]="e.id">
+                        {{ e.relationShip?.alias || e.name }}
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </form>
+    <button [disabled]="!filtersForm.dirty || filtersForm.invalid" mat-flat-button (click)="onApplyFilters()">
+        {{ "Common.Apply" | transloco }}
+    </button>
+</mat-expansion-panel>
 
 <div class="form-grid form row-header">
     @for (col of displayedColumns; track $index) {
@@ -44,3 +110,6 @@
     }
 </div>
 }
+<mat-paginator [length]="paginable.totalItems" [pageSize]="paginable.pageSize" [pageSizeOptions]="[5, 10, 25, 100]"
+    (page)="handlePageEvent($event)">
+</mat-paginator>

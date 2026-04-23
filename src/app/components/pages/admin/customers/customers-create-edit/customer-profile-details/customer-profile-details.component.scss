@@ -26,6 +26,10 @@
       }
     }
   }
+
+  &.mobile {
+    flex-direction: column;
+  }
 }
 
 mat-chip {

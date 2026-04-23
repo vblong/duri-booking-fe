@@ -16,6 +16,7 @@ import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { DeviceService } from '../../../../../services/device.service';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -36,7 +37,9 @@ export class CustomersCreateEditComponent implements OnInit {
   protected readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly customerService = inject(CustomerService);
   private readonly noti = inject(NotificationService);
+  private readonly deviceService = inject(DeviceService);
 
+  mobile$ = this.deviceService.isMobile$;
   form!: FormGroup;
   editMode: boolean = false;
   customer!: Customer;

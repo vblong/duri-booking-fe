@@ -7,3 +7,21 @@ mat-chip {
   margin-right: 5px;
   margin-bottom: 5px;
 }
+
+.search-bar {
+  margin-top: 10px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .search,
+  .filter {
+    flex: 1;
+  }
+
+  .filter {
+    text-align: right;
+  }
+}

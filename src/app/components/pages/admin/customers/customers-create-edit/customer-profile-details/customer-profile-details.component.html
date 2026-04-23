@@ -1,5 +1,5 @@
 @if (profile) {
-<div class="container">
+<div class="container" [class.mobile]="mobile$ | async">
     <div id="left">
         <div class="item-info">
             <div class="info-label">
@@ -60,14 +60,14 @@
                     <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
                         @for (option of selectableTags; track option) {
                         <mat-option [value]="option.id" (onSelectionChange)="onTagChanged(option.id)">
-                            {{ option.name }}
+                            {{ getTagName(option.id) }}
                         </mat-option>
                         }
                     </mat-autocomplete>
                 </mat-form-field>
                 @for (t of customerTags; track t.id) {
                 <mat-chip>
-                    {{ t.name }}
+                    {{ getTagName(t.id) }}
                     <button matChipRemove (click)="onRemoveTag(t.id)">
                         <mat-icon>cancel</mat-icon>
                     </button>

@@ -17,16 +17,26 @@ import { TranslocoService } from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
 import { CustomersCreateEditComponent } from './customers-create-edit/customers-create-edit.component';
 import { SYMBOL } from '../../../../enum/symbol.enum';
-
+import {
+  MatPaginatorIntl,
+  MatPaginatorModule,
+} from '@angular/material/paginator';
+import { PaginatorI18n } from '../../../../services/paginator-i18n';
+import { FormControl, FormGroup } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { StudioEmployeeStore } from '../../../../services/studio-employee.store';
+import { UserRelationship } from '../../../../services/studio-employee.service';
 @Component({
   selector: 'app-customers-list',
-  imports: [AppModule],
+  imports: [AppModule, MatPaginatorModule],
   templateUrl: './customers-list.component.html',
   styleUrl: './customers-list.component.scss',
+  providers: [{ provide: MatPaginatorIntl, useClass: PaginatorI18n }],
 })
 export class CustomersListComponent implements OnInit {
   SYMBOL = SYMBOL;
   private readonly customerService = inject(CustomerService);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly studioStore = inject(StudioStore);
   private readonly customerTagService = inject(CustomerTagService);
   private readonly deviceService = inject(DeviceService);
@@ -41,6 +51,10 @@ export class CustomersListComponent implements OnInit {
   customerTags: CustomerTag[] = [];
   paginable: Paginable = new Paginable();
   displayedColumns: TableColumn[] = [];
+  searchTerm = new FormControl('');
+  openedFilter: boolean = false;
+  filtersForm!: FormGroup;
+  employees: UserRelationship[] = [];
 
   constructor() {
     effect(() => {
@@ -50,12 +64,36 @@ export class CustomersListComponent implements OnInit {
         this.loadData();
       }
     });
+
+    effect(() => {
+      this.employees = this.studioEmployeeStore.employees() ?? [];
+    });
   }
 
   public ngOnInit(): void {
     this.mobile$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((isMobile: boolean) => this.buildTableHeaders(isMobile));
+
+    this.searchTerm?.valueChanges
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        debounceTime(300),
+        distinctUntilChanged(),
+      )
+      .subscribe((value) => {
+        this.paginable.searchTerm = value ?? '';
+        this.loadData();
+      });
+
+    this.createForm();
+  }
+
+  private createForm() {
+    this.filtersForm = new FormGroup({
+      tagIds: new FormControl(null),
+      favEmployeeIds: new FormControl(null),
+    });
   }
 
   private async buildTableHeaders(isMobile: boolean) {
@@ -85,10 +123,20 @@ export class CustomersListComponent implements OnInit {
   }
 
   private async loadData() {
-    this.customers = await this.customerService.getByStudioId(
+    const { data, meta } = await this.customerService.getByStudioId(
       this.studio.id,
       this.paginable,
+      {
+        tagIds: this.filtersForm.get('tagIds')?.value,
+        favEmployeeIds: this.filtersForm.get('favEmployeeIds')?.value,
+      },
     );
+
+    this.customers = data;
+    this.paginable.totalItems = meta.totalItems;
+    this.paginable.totalPages = meta.totalPages;
+    this.paginable.pageIndex = meta.pageIndex;
+    this.paginable.pageSize = meta.pageSize;
 
     this.customerTags = await this.customerTagService.getFromByStudio(
       this.studio.id,
@@ -136,5 +184,15 @@ export class CustomersListComponent implements OnInit {
       now.getDate() === birthday.getDate() &&
       now.getMonth() === birthday.getMonth()
     );
+  }
+
+  protected handlePageEvent(event: any) {
+    this.paginable.pageSize = event.pageSize;
+    this.paginable.pageIndex = event.pageIndex + 1;
+    this.loadData();
+  }
+
+  protected async onApplyFilters() {
+    this.loadData();
   }
 }

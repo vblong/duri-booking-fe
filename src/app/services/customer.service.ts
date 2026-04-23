@@ -8,17 +8,29 @@ import { Paginable } from '../models/Pagination.model';
 export class CustomerService {
     private readonly http = inject(HttpClient);
 
-    getByStudioId(studioId: string, paginable: Paginable) {
-        const params = new HttpParams()
+    getByStudioId(
+        studioId: string,
+        paginable: Paginable,
+        filters: { tagIds: string[]; favEmployeeIds: string[] },
+    ) {
+        let params = new HttpParams()
             .set('pageSize', paginable.pageSize)
             .set('pageIndex', paginable.pageIndex)
             .set('searchTerm', paginable.searchTerm)
             .set('sortOrder', paginable.sortOrder)
             .set('sortKey', paginable.sortKey);
+        if (filters?.tagIds?.length)
+            params = params.set('tagIds', filters.tagIds.join(','));
+        if (filters?.favEmployeeIds?.length)
+            params = params.set('favEmployeeIds', filters.favEmployeeIds.join(','));
+
         return lastValueFrom(
-            this.http.get<Customer[]>(`customer-profile/studio/${studioId}`, {
-                params,
-            }),
+            this.http.get<{ data: Customer[]; meta: Paginable }>(
+                `customer-profile/studio/${studioId}`,
+                {
+                    params,
+                },
+            ),
         );
     }
 

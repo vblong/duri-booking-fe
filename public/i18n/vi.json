@@ -35,6 +35,8 @@
       "BookingHistory": {
         "Label": "Lịch sử"
       },
+      "FilterByFavEmployee": "Lọc theo thành viên ưa thích",
+      "FilterByTags": "Lọc theo nhãn",
       "LastVisitAt": "Đặt lần cuối",
       "NavLabel": "Khách hàng",
       "NewCustomer": "Khách hàng mới",
@@ -52,6 +54,7 @@
         "TotalSpent": "Chi tổng cộng",
         "TotalVisits": "Tổng số lịch hẹn"
       },
+      "SearchHint": "Tên, số điện thoại hoặc email...",
       "Tags": {
         "CHURN_RISK": {
           "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày.",
@@ -237,6 +240,7 @@
     "Accept": "Chấp nhận",
     "Actions": "Hoạt động",
     "Add": "Thêm",
+    "Apply": "Áp dụng",
     "Available": "Có Sẵn",
     "Back": "Quay lại",
     "Birthday": "Ngày sinh",
@@ -262,6 +266,7 @@
     "Edit": "Chỉnh sửa",
     "Enabled": "Bật",
     "Female": "Nữ",
+    "Filter": "Lọc",
     "From": "Từ",
     "Gender": "Giới tính",
     "HelloName": "Chào {{name}}",
@@ -275,6 +280,15 @@
     "No": "Không",
     "OClock": "{{hour}} giờ",
     "Other": "Khác",
+    "Paginator": {
+      "FirstPage": "Trang đầu tiên",
+      "ItemsPerPage": "Số mục trên mỗi trang",
+      "LastPage": "Trang cuối cùng",
+      "NextPage": "Trang tiếp theo",
+      "PageIndexOfOne": "Trang 1/1",
+      "PageIndexOfPages": "Trang {{num}} trên {{total}}",
+      "PreviousPage": "Trang trước đó"
+    },
     "PhoneNumber": "Số điện thoại",
     "Previous": "Trước",
     "Price": "Giá",

@@ -35,6 +35,8 @@
       "BookingHistory": {
         "Label": "Buchungsverlauf"
       },
+      "FilterByFavEmployee": "Nach Lieblingsteamsmitglied filtern",
+      "FilterByTags": "Nach Tags filtern",
       "LastVisitAt": "Letzter Besuch am",
       "NavLabel": "Kunden",
       "NewCustomer": "Neu Kunden",
@@ -52,6 +54,7 @@
         "TotalSpent": "Gesamtausgaben",
         "TotalVisits": "Anzahl der Buchungen"
       },
+      "SearchHint": "Name, Phonenummer, oder Email...",
       "Tags": {
         "CHURN_RISK": {
           "Description": "Mehr als dreimal gebucht, die letzte Buchung liegt mehr als 60 Tage zurück.",
@@ -237,6 +240,7 @@
     "Accept": "Akzeptieren",
     "Actions": "Aktionen",
     "Add": "Hinzüfugen",
+    "Apply": "Anwenden",
     "Available": "Verfügbar",
     "Back": "Zurück",
     "Birthday": "Geburtstag",
@@ -262,6 +266,7 @@
     "Edit": "Bearbeiten",
     "Enabled": "Aktiviert",
     "Female": "Weiblich",
+    "Filter": "Filter",
     "From": "von",
     "Gender": "Geschlecht",
     "HelloName": "Hallo, {{name}}",
@@ -275,6 +280,15 @@
     "No": "Nein",
     "OClock": "{{hour}} Uhr",
     "Other": "Andere",
+    "Paginator": {
+      "FirstPage": "Erste Seite",
+      "ItemsPerPage": "Elemente pro Seite",
+      "LastPage": "Letzte Seite",
+      "NextPage": "Nächste Seite",
+      "PageIndexOfOne": "Seite 1 von 1",
+      "PageIndexOfPages": "Seite {{num}} von {{total}}",
+      "PreviousPage": "Vorherige Seite"
+    },
     "PhoneNumber": "Telefonnummer",
     "Previous": "Vorheriger",
     "Price": "Preis",

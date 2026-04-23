@@ -13,6 +13,7 @@ import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import {
   CustomerProfile,
   CustomerTag,
+  CustomerTagType,
 } from '../../../../../../models/customer.model';
 import { Service } from '../../../../../../models/service.model';
 import { CustomerTagMapService } from '../../../../../../services/customer-tag-map.service';
@@ -20,6 +21,8 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { ServiceService } from '../../../../../../services/service.service';
 import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { DeviceService } from '../../../../../../services/device.service';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-customer-profile-details',
@@ -35,6 +38,8 @@ export class CustomerProfileDetailsComponent implements OnInit {
   private readonly noti = inject(NotificationService);
   private readonly serviceService = inject(ServiceService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly deviceService = inject(DeviceService);
+  private readonly transloco = inject(TranslocoService);
 
   @Input() profile!: CustomerProfile;
   @Input() customerTags: CustomerTag[] = [];
@@ -43,6 +48,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
   tagSearchTerm: string = '';
   employees: UserRelationship[] = [];
   favService!: Service;
+  mobile$ = this.deviceService.isMobile$;
 
   get favEmployeeName() {
     const ur = this.employees.find((e) => e.id === this.profile.favEmployeeId);
@@ -55,9 +61,10 @@ export class CustomerProfileDetailsComponent implements OnInit {
     const lc = this.tagSearchTerm?.length
       ? this.tagSearchTerm.toLowerCase()
       : '';
-    return this.allTags.filter(
+    const res = this.allTags.filter(
       (e) => !selectedIds.has(e.id) && e.name?.toLowerCase().includes(lc),
     );
+    return res;
   }
 
   protected async loadFavService() {
@@ -117,5 +124,15 @@ export class CustomerProfileDetailsComponent implements OnInit {
     } catch (err: any) {
       this.noti.showHttpErrorResponse(err);
     }
+  }
+
+  protected getTagName(tagId: number) {
+    const tag = this.allTags.find((t) => t.id === tagId);
+    const tagName = tag?.name ?? '';
+    if (!tagName?.length) return '';
+    if (tag?.type === CustomerTagType.CUSTOM) return tagName;
+    return this.transloco.translate(
+      `Administration.Customer.Tags.${tagName}.Label`,
+    );
   }
 }

@@ -55,7 +55,6 @@ export class EmployeeLinkEmailComponent implements OnInit {
   }
 
   private async checkEmailExistance() {
-    const emailControl = this.form.get('email');
     const email = this.form.get('email')?.value;
     if (email?.length) {
       this.emailExisted = await this.studioEmployeeService.emailExisted(email);

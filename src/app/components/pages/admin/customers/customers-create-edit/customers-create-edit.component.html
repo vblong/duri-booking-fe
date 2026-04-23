@@ -9,19 +9,22 @@
         </mat-form-field>
 
         <!-- Phone -->
-        <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+            [class.col-12]="mobile$ | async">
             <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
             <input matInput formControlName="phone" />
         </mat-form-field>
 
         <!-- Email -->
-        <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+            [class.col-12]="mobile$ | async">
             <mat-label>{{ "User.Email" | transloco }}</mat-label>
             <input matInput formControlName="email" />
         </mat-form-field>
 
         <!-- gender -->
-        <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+            [class.col-12]="mobile$ | async">
             <mat-label>{{ "Common.Gender" | transloco }}</mat-label>
             <mat-select formControlName="gender">
                 <mat-option value="male">{{ "Common.Male" | transloco }}</mat-option>
@@ -35,7 +38,8 @@
         </mat-form-field>
 
         <!-- birthday -->
-        <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+            [class.col-12]="mobile$ | async">
             <mat-label>{{ "Common.Birthday" | transloco }}</mat-label>
             <input matInput formControlName="birthday" [matDatepicker]="picker" />
             <mat-hint *ngIf="isBirthdayTodate">
@@ -45,8 +49,7 @@
             <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
 
-        <!-- [disabled]="form.invalid || !form.dirty" -->
-        <button mat-flat-button (click)="onSave()">
+        <button mat-flat-button [disabled]="form.invalid || !form.dirty" (click)="onSave()">
             <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
         </button>
     </form>

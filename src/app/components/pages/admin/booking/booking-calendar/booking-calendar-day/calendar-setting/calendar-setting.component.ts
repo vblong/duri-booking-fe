@@ -44,9 +44,6 @@ export class CalendarSettingComponent implements OnInit {
     this.form
       .get('calendarContainerHeight')
       ?.valueChanges.subscribe((val) => console.log(val));
-    this.form.valueChanges.subscribe((value) =>
-      console.log('value changed?', value),
-    );
   }
 
   protected onSave() {

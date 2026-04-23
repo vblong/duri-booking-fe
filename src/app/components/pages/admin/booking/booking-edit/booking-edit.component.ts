@@ -134,7 +134,6 @@ export class BookingEditComponent {
   }
 
   public async loadBooking() {
-    this.customerTags = this.customerTagStore.items() ?? [];
     try {
       if (this.dialogData?.bookingId) {
         const booking: any = await firstValueFrom(

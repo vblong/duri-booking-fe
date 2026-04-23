@@ -280,6 +280,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   }
 
   private generateCustomerColors() {
+    this.customersOwnColor = {};
     for (const k of Object.keys(this.bookings)) {
       for (const b of this.bookings[k]) {
         if (b.customerId in this.customersOwnColor) {

@@ -66,11 +66,17 @@ export const routes: Routes = [
       },
       {
         path: 'service-group-create',
-        component: ServiceGroupCreateEditComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component').then(
+            (m) => m.ServiceGroupCreateEditComponent,
+          ),
       },
       {
         path: 'employees',
-        component: EmployeeComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/employee/employee.component').then(
+            (m) => m.EmployeeComponent,
+          ),
       },
       {
         path: 'customers',

@@ -195,4 +195,14 @@ export class CustomersListComponent implements OnInit {
   protected async onApplyFilters() {
     this.loadData();
   }
+
+  protected onNewCustomer() {
+    const d = this.matDialog.open(CustomersCreateEditComponent, {
+      data: {
+        storeTags: this.customerTags,
+      },
+      width: '90vw',
+    });
+    d.afterClosed().subscribe(() => this.loadData());
+  }
 }

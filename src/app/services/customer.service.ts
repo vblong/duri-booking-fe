@@ -34,8 +34,12 @@ export class CustomerService {
         );
     }
 
-    update(customer: Customer) {
+    create(customer: Partial<Customer>) {
         return lastValueFrom(this.http.post<Customer>('customer', customer));
+    }
+
+    update(customer: Customer) {
+        return lastValueFrom(this.http.put<Customer>('customer', customer));
     }
 
     getByBookingIds(studioId: string, bookingIds: string[]) {

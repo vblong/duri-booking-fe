@@ -14,10 +14,10 @@
         </button>
     </div>
     <div class="new-customer">
-        <button *ngIf="!(mobile$ | async)" mat-stroked-button>
+        <button *ngIf="!(mobile$ | async)" mat-stroked-button (click)="onNewCustomer()">
             <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
         </button>
-        <button *ngIf="mobile$ | async" mat-icon-button>
+        <button *ngIf="mobile$ | async" mat-icon-button (click)="onNewCustomer()">
             <mat-icon>add</mat-icon>
         </button>
     </div>

@@ -18,6 +18,8 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { CustomerBookingHistoryComponent } from './customer-booking-history/customer-booking-history.component';
 import { CustomerProfileDetailsComponent } from './customer-profile-details/customer-profile-details.component';
 import { Subject } from 'rxjs';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -38,8 +40,10 @@ export class CustomersCreateEditComponent implements OnInit {
   private readonly customerService = inject(CustomerService);
   private readonly noti = inject(NotificationService);
   private readonly deviceService = inject(DeviceService);
+  private readonly studioStore = inject(StudioStore);
 
   mobile$ = this.deviceService.isMobile$;
+  studio!: Studio;
   form!: FormGroup;
   editMode: boolean = false;
   customer!: Customer;
@@ -49,7 +53,7 @@ export class CustomersCreateEditComponent implements OnInit {
   customerUpdated$ = new Subject<Customer>();
 
   get isBirthdayTodate() {
-    if (!this.customer.birthday) return false;
+    if (!this.customer?.birthday) return false;
     const now = new Date();
     const birthday = new Date(this.customer.birthday);
     return (
@@ -88,6 +92,7 @@ export class CustomersCreateEditComponent implements OnInit {
       note: new FormControl(null),
       nameVerified: new FormControl(false),
       emailVerified: new FormControl(false),
+      storeId: new FormControl(null),
     });
   }
 
@@ -97,10 +102,24 @@ export class CustomersCreateEditComponent implements OnInit {
 
   protected async onSave() {
     try {
-      const saved = await this.customerService.update(this.form.value);
-      this.noti.showSaved();
-      this.form.markAsPristine();
-      this.customerUpdated$.next({ ...this.customer, ...saved });
+      if (this.editMode) {
+        const saved = await this.customerService.update(this.form.value);
+        this.noti.showSaved();
+        this.form.markAsPristine();
+        this.customerUpdated$.next({ ...this.customer, ...saved });
+      } else {
+        const studio = this.studioStore.getActive();
+        if (!studio) {
+          this.noti.showGeneralError();
+          return;
+        }
+        await this.customerService.create({
+          ...this.form.value,
+          storeId: studio.id,
+        });
+        this.noti.showSaved();
+        this.form.markAsPristine();
+      }
     } catch (err) {
       this.noti.showHttpErrorResponse(err);
     }

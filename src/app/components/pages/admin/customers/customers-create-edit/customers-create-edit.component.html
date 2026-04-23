@@ -1,4 +1,10 @@
-<h1 mat-dialog-title>{{ customer.name }}</h1>
+@if (customer) {
+<h1 mat-dialog-title>{{ customer?.name }}</h1>
+} @else {
+<h1 mat-dialog-title>
+    {{ "Administration.Customer.NewCustomer" | transloco }}
+</h1>
+}
 <mat-dialog-content>
     <h3>{{ "Administration.Customer.BasicInfo" | transloco }}</h3>
     <form [formGroup]="form" class="form-grid form">
@@ -62,6 +68,7 @@
         </button>
     </form>
 
+    @if (editMode) {
     <div class="horizontal-divider"></div>
     <mat-tab-group mat-align-tabs="center">
         <mat-tab [label]="'Administration.Customer.Profile.Label' | transloco">
@@ -72,6 +79,7 @@
             <app-customer-booking-history [profile]="customerProfile"></app-customer-booking-history>
         </mat-tab>
     </mat-tab-group>
+    }
 </mat-dialog-content>
 <mat-dialog-actions>
     <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>

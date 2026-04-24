@@ -51,4 +51,12 @@ export class CustomerService {
             ),
         );
     }
+
+    searchByPhone(storeId: string, phone: string) {
+        return lastValueFrom(
+            this.http.get<Customer | null>(
+                `customer/store/${storeId}/phone/${phone}`,
+            ),
+        );
+    }
 }

@@ -6,9 +6,17 @@
         "CalendarSetting": "Calendar setting",
         "CurrentTimeLineColor": "Current time line color"
       },
+      "Customer": {
+        "FoundFromPhone": "Existing customer found"
+      },
       "NavLabel": "Bookings",
       "SelectTeamMember": "Select team member",
       "SelectView": "Select view",
+      "Service": {
+        "NoServiceAvailable": "No service available",
+        "SelectService": "Select service",
+        "SelectServiceHint": "Select at least 1 service"
+      },
       "WaitList": {
         "CustomerInfo": "Customer info",
         "CustomerName": "Customer name:",

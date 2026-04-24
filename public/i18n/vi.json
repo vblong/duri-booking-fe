@@ -6,9 +6,17 @@
         "CalendarSetting": "Cài đặt lịch",
         "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại"
       },
+      "Customer": {
+        "FoundFromPhone": "Tìm thấy khách hàng qua số điện thoại"
+      },
       "NavLabel": "Lịch hẹn",
       "SelectTeamMember": "Chọn thành viên",
       "SelectView": "Chọn chế độ",
+      "Service": {
+        "NoServiceAvailable": "Không có dịch vụ nào khả dụng",
+        "SelectService": "Chọn dịch vụ",
+        "SelectServiceHint": "Chọn ít nhất 1 dịch vụ"
+      },
       "WaitList": {
         "CustomerInfo": "Thông tin khách hàng",
         "CustomerName": "Tên khách hàng:",

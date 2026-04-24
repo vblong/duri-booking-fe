@@ -1,10 +1,12 @@
 import {
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   effect,
   inject,
   OnInit,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
   FormControl,
@@ -19,27 +21,27 @@ import {
 } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
+import { sortArray } from '../../../../../helper/array.helper';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
+import { ClientServiceV2 } from '../../../../../models/client-service.model';
 import { ServiceCatalog } from '../../../../../models/service-catalog.model';
 import { ServiceExtra } from '../../../../../models/service-extra.model';
 import { ServiceGroup } from '../../../../../models/service-group.model';
 import { Service } from '../../../../../models/service.model';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
+import { Studio } from '../../../../../models/studio.model';
 import { User } from '../../../../../models/user.model';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
+import { CustomerService } from '../../../../../services/customer.service';
 import { NotificationService } from '../../../../../services/notification.service';
-import { ServiceCatalogService } from '../../../../../services/service-catalog.service';
-import { ServiceExtraService } from '../../../../../services/service-extra.service';
-import { ServiceGroupService } from '../../../../../services/service-group.service';
 import { ServiceService } from '../../../../../services/service.service';
+import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioService } from '../../../../../services/studio.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
-import { ClientServiceV2 } from '../../../../../models/client-service.model';
-import { Studio } from '../../../../../models/studio.model';
-import { sortArray } from '../../../../../helper/array.helper';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { DeviceService } from '../../../../../services/device.service';
 
 type SortableServiceTypes =
   | ServiceCatalog[]
@@ -58,19 +60,21 @@ type SortableServiceTypes =
   styleUrl: './booking-add.component.scss',
 })
 export class BookingAddComponent implements OnInit {
-  studioStore = inject(StudioStore);
-  studioService = inject(StudioService);
-  studioEmployeeStore = inject(StudioEmployeeStore);
-  serviceCatalogService = inject(ServiceCatalogService);
-  serviceGroupService = inject(ServiceGroupService);
-  serviceService = inject(ServiceService);
-  serviceExtraService = inject(ServiceExtraService);
-  bookingService = inject(BookingService);
-  bookingTypeService = inject(BookingTypeService);
-  notification = inject(NotificationService);
-  matDialogRef = inject(MatDialogRef);
-  cdr = inject(ChangeDetectorRef);
-  dialogData = inject(MAT_DIALOG_DATA);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioService = inject(StudioService);
+  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
+  private readonly serviceService = inject(ServiceService);
+  private readonly bookingService = inject(BookingService);
+  private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly notification = inject(NotificationService);
+  private readonly matDialogRef = inject(MatDialogRef);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly dialogData = inject(MAT_DIALOG_DATA);
+  private readonly customerService = inject(CustomerService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly deviceService = inject(DeviceService);
+
+  mobile$ = this.deviceService.isMobile$;
 
   form!: FormGroup;
 
@@ -84,6 +88,7 @@ export class BookingAddComponent implements OnInit {
   bookingTypes: BookingType[] = [];
   selectedDate!: Date;
   servableServices: ClientServiceV2[] = [];
+  foundCustomer: boolean = false;
 
   expandedServiceGroup = '';
 
@@ -249,6 +254,44 @@ export class BookingAddComponent implements OnInit {
       bookingTypeId: new FormControl('', [Validators.required]),
       sendEmail: new FormControl(true),
     });
+
+    this.form
+      .get('phone')
+      ?.valueChanges.pipe(
+        takeUntilDestroyed(this.destroyRef),
+        debounceTime(300),
+        distinctUntilChanged(),
+      )
+      .subscribe((val: string) => this.searchCustomerByPhone(`${val}`));
+  }
+
+  private async searchCustomerByPhone(phone: string) {
+    if (!this.activeStudio || !phone?.length) return;
+    const customer = await this.customerService.searchByPhone(
+      this.activeStudio.id,
+      phone,
+    );
+    if (customer) {
+      this.form.patchValue(
+        {
+          customerId: customer.id,
+          name: customer?.name ?? '',
+          email: customer?.email ?? '',
+        },
+        { emitEvent: false },
+      );
+      this.foundCustomer = true;
+    } else {
+      this.form.patchValue(
+        {
+          customerId: null,
+          name: '',
+          email: '',
+        },
+        { emitEvent: false },
+      );
+      this.foundCustomer = false;
+    }
   }
 
   private reValidateForm() {

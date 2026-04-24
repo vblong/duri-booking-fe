@@ -6,9 +6,17 @@
         "CalendarSetting": "Kalendareinstellungen",
         "CurrentTimeLineColor": "Aktuelle Zeitlinienfarbe"
       },
+      "Customer": {
+        "FoundFromPhone": "Bestehender Kunde gefunden"
+      },
       "NavLabel": "Buchungen",
       "SelectTeamMember": "Teamsmitglied auswählen",
       "SelectView": "Ansicht auswählen",
+      "Service": {
+        "NoServiceAvailable": "Kein Service verfügbar",
+        "SelectService": "Service auswählen",
+        "SelectServiceHint": "Wählen Sie mindestens 1 Service aus"
+      },
       "WaitList": {
         "CustomerInfo": "Kundeninformationen",
         "CustomerName": "Kundenname:",

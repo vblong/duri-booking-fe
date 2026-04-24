@@ -14,8 +14,6 @@
       background-color: var(--mat-sys-inverse-primary);
       border-radius: 10px;
     }
-    .service-data {
-    }
   }
 }
 
@@ -34,4 +32,8 @@
   .left {
     font-size: small;
   }
+}
+
+form {
+  padding: 5px 0px;
 }

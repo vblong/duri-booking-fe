@@ -4,7 +4,11 @@ import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
 import {
   Customer,
@@ -20,6 +24,8 @@ import { CustomerProfileDetailsComponent } from './customer-profile-details/cust
 import { Subject } from 'rxjs';
 import { StudioStore } from '../../../../../services/studio.store';
 import { Studio } from '../../../../../models/studio.model';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -40,7 +46,10 @@ export class CustomersCreateEditComponent implements OnInit {
   private readonly customerService = inject(CustomerService);
   private readonly noti = inject(NotificationService);
   private readonly deviceService = inject(DeviceService);
+  private readonly matDialog = inject(MatDialog);
   private readonly studioStore = inject(StudioStore);
+  private readonly transloco = inject(TranslocoService);
+  private readonly dialogRef = inject(MatDialogRef);
 
   mobile$ = this.deviceService.isMobile$;
   studio!: Studio;
@@ -128,5 +137,30 @@ export class CustomersCreateEditComponent implements OnInit {
   protected async onTagUpdated(customerTags: CustomerTagMap[]) {
     this.customer.tags = [...customerTags];
     this.customerUpdated$.next({ ...this.customer });
+  }
+
+  protected async onDelete() {
+    try {
+      const confirmDialog = this.matDialog.open(ConfirmationDialogComponent, {
+        data: {
+          title: this.transloco.translate('Administration.Customer.Delete', {
+            name: this.customer?.name ?? '',
+          }),
+          description: 'Administration.Customer.DeleteHint',
+        },
+      });
+      confirmDialog.afterClosed().subscribe(async (result: boolean) => {
+        if (result) {
+          await this.customerService.delete(
+            this.customer.storeId,
+            this.customer.id,
+          );
+          this.noti.showDeleted();
+          this.dialogRef.close();
+        }
+      });
+    } catch (err: any) {
+      this.noti.showHttpErrorResponse(err);
+    }
   }
 }

@@ -83,4 +83,7 @@
 </mat-dialog-content>
 <mat-dialog-actions>
     <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+    <button mat-button class="delete-button" (click)="onDelete()">
+        <mat-icon>delete</mat-icon>{{ "Common.Delete" | transloco }}
+    </button>
 </mat-dialog-actions>

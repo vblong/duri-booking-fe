@@ -43,6 +43,8 @@
       "BookingHistory": {
         "Label": "Lịch sử"
       },
+      "Delete": "Xóa {{name}}?",
+      "DeleteHint": "Khi xóa khách hàng này, dữ liệu liên quan cũng sẽ bị xóa theo, bao gồm lịch sử các lịch hẹn cũ, nhãn và thông tin hồ sơ. Bạn có chắc muốn xóa không?",
       "FilterByFavEmployee": "Lọc theo thành viên ưa thích",
       "FilterByTags": "Lọc theo nhãn",
       "LastVisitAt": "Đặt lần cuối",

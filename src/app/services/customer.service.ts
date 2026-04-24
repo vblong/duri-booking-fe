@@ -59,4 +59,8 @@ export class CustomerService {
             ),
         );
     }
+
+    delete(storeId: string, customerId: number) {
+        return lastValueFrom(this.http.delete(`customer/${storeId}/${customerId}`));
+    }
 }

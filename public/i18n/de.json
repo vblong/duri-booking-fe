@@ -43,6 +43,8 @@
       "BookingHistory": {
         "Label": "Buchungsverlauf"
       },
+      "Delete": "{{name}} löschen?",
+      "DeleteHint": "Durch das Löschen dieses Kunden werden auch alle zugehörigen Daten gelöscht, einschließlich Buchungshistorie, Tags und Profile. Möchten Sie die Daten wirklich löschen?",
       "FilterByFavEmployee": "Nach Lieblingsteamsmitglied filtern",
       "FilterByTags": "Nach Tags filtern",
       "LastVisitAt": "Letzter Besuch am",

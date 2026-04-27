@@ -1,31 +1,11 @@
 import { Routes } from '@angular/router';
-import { AdminComponent } from './components/pages/admin/admin.component';
 import { AdminResolver } from './components/pages/admin/admin.resolver';
-import { BookingComponent } from './components/pages/admin/booking/booking.component';
-import { EmployeeComponent } from './components/pages/admin/employee/employee.component';
-import { NoStudioComponent } from './components/pages/admin/no-studio/no-studio.component';
-import { ServiceCatalogComponent } from './components/pages/admin/service-catalog/service-catalog.component';
-import { ServiceGroupCreateEditComponent } from './components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component';
-import { ServiceGroupComponent } from './components/pages/admin/service-group/service-group.component';
-import { ServiceDetailsComponent } from './components/pages/admin/service/service-details/service-details.component';
-import { StudioComponent } from './components/pages/admin/studio/studio.component';
 import { ClientBookingDetailsComponent } from './components/pages/client/client-booking-details/client-booking-details.component';
 import { ClientBookingComponent } from './components/pages/client/client-booking/client-booking.component';
 import { ClientBookingResolver } from './components/pages/client/client-booking/client-booking.resolver';
 import { ConfirmComponent } from './components/pages/client/client-booking/components/confirm/confirm.component';
 import { LoginComponent } from './components/pages/login/login.component';
 import { RegisterComponent } from './components/pages/register/register.component';
-import { PaymentSettingComponent } from './components/pages/settings/payment-setting/payment-setting.component';
-import { SettingsComponent } from './components/pages/settings/settings.component';
-import { StudioInfoComponent } from './components/pages/settings/studio-management-studio-details/studio-info/studio-info.component';
-import { StudioPaymentMethodsComponent } from './components/pages/settings/studio-management-studio-details/studio-payment-methods/studio-payment-methods.component';
-import { StudioDetailsComponent } from './components/pages/settings/studio-management/studio-details/studio-details.component';
-import { StudioListComponent } from './components/pages/settings/studio-management/studio-list/studio-list.component';
-import { StudioManagementComponent } from './components/pages/settings/studio-management/studio-management.component';
-import { UsersManagementComponent } from './components/pages/settings/users-management/users-management.component';
-import { UserChangePasswordComponent } from './components/pages/user-profile/user-change-password/user-change-password.component';
-import { UserInfoComponent } from './components/pages/user-profile/user-info/user-info.component';
-import { UserProfileComponent } from './components/pages/user-profile/user-profile.component';
 import { AdminGuard } from './guards/admin.guard';
 import { AuthGuard } from './guards/auth.guard';
 
@@ -39,30 +19,63 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    component: AdminComponent,
+    loadComponent: () =>
+      import('./components/pages/admin/admin.component').then(
+        (m) => m.AdminComponent,
+      ),
     resolve: { studios: AdminResolver },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'booking' },
-      { path: 'no-studio', component: NoStudioComponent },
-      { path: 'studio', component: StudioComponent },
+      {
+        path: 'no-studio',
+        loadComponent: () =>
+          import('./components/pages/admin/no-studio/no-studio.component').then(
+            (m) => m.NoStudioComponent,
+          ),
+      },
+      {
+        path: 'studio',
+        loadComponent: () =>
+          import('./components/pages/admin/studio/studio.component').then(
+            (m) => m.StudioComponent,
+          ),
+      },
       {
         path: 'booking',
-        component: BookingComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/booking/booking.component').then(
+            (m) => m.BookingComponent,
+          ),
       },
       {
         path: 'service-catalog',
-        component: ServiceCatalogComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/service-catalog/service-catalog.component').then(
+            (m) => m.ServiceCatalogComponent,
+          ),
       },
       {
         path: 'service-group/:id',
-        component: ServiceGroupComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/service-group/service-group.component').then(
+            (m) => m.ServiceGroupComponent,
+          ),
         children: [
-          { path: 'edit', component: ServiceGroupCreateEditComponent },
+          {
+            path: 'edit',
+            loadComponent: () =>
+              import('./components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component').then(
+                (m) => m.ServiceGroupCreateEditComponent,
+              ),
+          },
         ],
       },
       {
         path: 'service-details/:id',
-        component: ServiceDetailsComponent,
+        loadComponent: () =>
+          import('./components/pages/admin/service/service-details/service-details.component').then(
+            (m) => m.ServiceDetailsComponent,
+          ),
       },
       {
         path: 'service-group-create',
@@ -116,7 +129,10 @@ export const routes: Routes = [
   },
   {
     path: 'user-profile',
-    component: UserProfileComponent,
+    loadComponent: () =>
+      import('./components/pages/user-profile/user-profile.component').then(
+        (m) => m.UserProfileComponent,
+      ),
     canActivate: [AuthGuard],
     children: [
       {
@@ -126,11 +142,17 @@ export const routes: Routes = [
       },
       {
         path: 'info',
-        component: UserInfoComponent,
+        loadComponent: () =>
+          import('./components/pages/user-profile/user-info/user-info.component').then(
+            (m) => m.UserInfoComponent,
+          ),
       },
       {
         path: 'change-password',
-        component: UserChangePasswordComponent,
+        loadComponent: () =>
+          import('./components/pages/user-profile/user-change-password/user-change-password.component').then(
+            (m) => m.UserChangePasswordComponent,
+          ),
       },
       {
         path: 'subscription',
@@ -174,7 +196,10 @@ export const routes: Routes = [
   },
   {
     path: 'settings',
-    component: SettingsComponent,
+    loadComponent: () =>
+      import('./components/pages/settings/settings.component').then(
+        (m) => m.SettingsComponent,
+      ),
     canActivate: [AuthGuard, AdminGuard],
     children: [
       {
@@ -184,21 +209,39 @@ export const routes: Routes = [
       },
       {
         path: 'studio',
-        component: StudioManagementComponent,
+        loadComponent: () =>
+          import('./components/pages/settings/studio-management/studio-management.component').then(
+            (m) => m.StudioManagementComponent,
+          ),
         children: [
-          { path: '', component: StudioListComponent },
+          {
+            path: '',
+            loadComponent: () =>
+              import('./components/pages/settings/studio-management/studio-list/studio-list.component').then(
+                (m) => m.StudioListComponent,
+              ),
+          },
           {
             path: ':id',
-            component: StudioDetailsComponent,
+            loadComponent: () =>
+              import('./components/pages/settings/studio-management/studio-details/studio-details.component').then(
+                (m) => m.StudioDetailsComponent,
+              ),
             children: [
               { path: '', redirectTo: 'info', pathMatch: 'prefix' },
               {
                 path: 'info',
-                component: StudioInfoComponent,
+                loadComponent: () =>
+                  import('./components/pages/settings/studio-management-studio-details/studio-info/studio-info.component').then(
+                    (m) => m.StudioInfoComponent,
+                  ),
               },
               {
                 path: 'payment-methods',
-                component: StudioPaymentMethodsComponent,
+                loadComponent: () =>
+                  import('./components/pages/settings/studio-management-studio-details/studio-payment-methods/studio-payment-methods.component').then(
+                    (m) => m.StudioPaymentMethodsComponent,
+                  ),
               },
             ],
           },
@@ -206,11 +249,17 @@ export const routes: Routes = [
       },
       {
         path: 'payment',
-        component: PaymentSettingComponent,
+        loadComponent: () =>
+          import('./components/pages/settings/payment-setting/payment-setting.component').then(
+            (m) => m.PaymentSettingComponent,
+          ),
       },
       {
         path: 'users',
-        component: UsersManagementComponent,
+        loadComponent: () =>
+          import('./components/pages/settings/users-management/users-management.component').then(
+            (m) => m.UsersManagementComponent,
+          ),
       },
       {
         path: 'role',

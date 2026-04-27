@@ -22,6 +22,10 @@ jobs:
             cd /root/duri-booking-fe
             git stash
 
+            echo "🧹 Cleaning node_modules and cache"
+            rm -rf /root/duri-booking-fe/node-modules
+            npm cache clean --force
+
             git pull origin main            
             npm install
 

@@ -13,7 +13,7 @@ export function dateToBookingString(date: Date) {
 export function formatDate(
   date: Date,
   format: string,
-  utc: boolean = false
+  utc: boolean = false,
 ): string {
   const pad = (n: number, len = 2) => n.toString().padStart(len, '0');
 
@@ -69,6 +69,6 @@ export function dateParser(dateStr: string, format: string): Date | null {
     values.dd || 1,
     values.HH || 0,
     values.mm || 0,
-    values.ss || 0
+    values.ss || 0,
   );
 }

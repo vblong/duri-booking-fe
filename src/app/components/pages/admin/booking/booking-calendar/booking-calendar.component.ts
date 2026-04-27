@@ -35,12 +35,13 @@ import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
 import { createCalendarColors, EVENT_COLOR } from './calendar-booking-colors';
 import { AvailableViews, CalendarView } from './calendar-views';
+import 'temporal-polyfill/global';
 
 export interface ScheduleXEvent {
   id: any;
   title: any;
-  start: string;
-  end: string;
+  start: any;
+  end: any;
   description?: string;
   location?: string;
   people?: string[];
@@ -156,9 +157,9 @@ export class BookingCalendarComponent
     await this.loadBookings();
   }
 
-  private changeDate(input: string) {
+  private changeDate(input: any) {
     if (input) {
-      const parts = input.split('-');
+      const parts = input.toString().split('-');
       if (parts.length < 3) {
         this.notification.showWarnResponse('Error processing date');
         return;
@@ -201,12 +202,14 @@ export class BookingCalendarComponent
       this.notification.showWarnResponse('Cannot find employee');
       return;
     }
+
     this.bookings = await this.bookingService.getBookingByDateStr(
-      this.currentWeek.start.split(' ')[0],
-      this.currentWeek.end.split(' ')[0],
+      this.currentWeek.start.toString().split('T')[0],
+      this.currentWeek.end.toString().split('T')[0],
       this.employeeId,
       this.activeStudio.id,
     );
+
     const events = this.calendarBookingEvents();
     this.addEvents(events);
   }
@@ -244,7 +247,6 @@ export class BookingCalendarComponent
         gridHeight: window.innerHeight - 250,
       },
       events: [],
-      selectedDate: formatDate(new Date(), 'yyyy-MM-dd'),
       views: [createViewWeek()],
       callbacks: {
         onEventClick(event, e) {
@@ -252,7 +254,7 @@ export class BookingCalendarComponent
           if (id.length) thisComponent.bookingIdSelected.emit(id);
         },
         onClickDateTime(dateTime, e) {
-          const asDate = new Date(dateTime);
+          const asDate = new Date(dateTime.epochMilliseconds);
           thisComponent.dateSelected.emit(asDate);
         },
         onSelectedDateUpdate(date) {
@@ -268,8 +270,11 @@ export class BookingCalendarComponent
 
   private calendarBookingEvents(): ScheduleXEvent[] {
     const xCalendarFormat = (datetime: string) => {
-      const lastIdx = datetime.lastIndexOf(':00');
-      return lastIdx === datetime.length - 3 ? datetime.slice(0, -3) : datetime;
+      const [date, time] = datetime.split(' ');
+      const isoString = `${date}T${time}.000Z[UTC]`;
+      const plainDateTime = Temporal.ZonedDateTime.from(isoString);
+
+      return plainDateTime;
     };
 
     return this.bookings.map((booking) => {

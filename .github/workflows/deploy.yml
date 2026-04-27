@@ -20,6 +20,8 @@ jobs:
           passphrase: ${{ secrets.CENTOS_SSH_PASSPHRASE }}
           script: |
             cd /root/duri-booking-fe
+            git stash
+
             git pull origin main            
             npm install
 
@@ -28,7 +30,7 @@ jobs:
 
             echo "Set node max space size to 4096"
             export NODE_OPTIONS=--max-old-space-size=4096
-            
+
             echo "⚙️ Running ng build..."
             ng build --configuration=production
 

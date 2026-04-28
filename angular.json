@@ -61,9 +61,7 @@
             "polyfills": [
               "zone.js"
             ],
-            "scripts": [
-              "node_modules/apexcharts/dist/apexcharts.min.js"
-            ],
+            "scripts": [],
             "styles": [
               "src/styles.scss",
               "node_modules/@schedule-x/theme-default/dist/calendar.css",

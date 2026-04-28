@@ -2,7 +2,7 @@
   {{ serviceCatalog ? "Edit service catalog" : "Create service catalog" }}
 </h2>
 <mat-dialog-content>
-  <mat-form-field>
+  <mat-form-field appearance="outline" class="max-width">
     <mat-label>Name</mat-label>
     <input matInput [(ngModel)]="name" />
   </mat-form-field>

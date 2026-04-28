@@ -3,46 +3,39 @@
   Back
 </button>
 
-@if(editMode) {
+@if (editMode) {
 <h2>Edit service group</h2>
 } @else {
 <h2>Create new service group</h2>
-} @if(form) {
+}
+@if (form) {
 <form [formGroup]="form" class="form-grid form">
   <div class="form-group col-12">
-    <mat-form-field class="max-width">
+    <mat-form-field class="max-width" appearance="outline">
       <mat-label>Name</mat-label>
       <input formControlName="name" matInput />
     </mat-form-field>
   </div>
 
   <div class="form-group col-12">
-    <mat-form-field class="max-width">
+    <mat-form-field class="max-width" appearance="outline">
       <mat-label>Description</mat-label>
       <textarea [rows]="20" formControlName="description" matInput></textarea>
     </mat-form-field>
   </div>
 
-  @if(!editMode){
+  @if (!editMode) {
   <div class="form-group col-12">
     <mat-label>Image</mat-label>
     <button mat-button (click)="fileInput.click()">Choose file</button>
     <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
     <mat-label>{{ imageForm.value?.name }}</mat-label>
   </div>
-  <img
-    *ngIf="imagePreviewUrl"
-    [src]="imagePreviewUrl"
-    width="200"
-    alt="preview"
-  />}
+  <img *ngIf="imagePreviewUrl" [src]="imagePreviewUrl" width="200" alt="preview" />
+  }
 </form>
 <div class="action-buttons">
-  <button
-    [disabled]="!form.dirty || form.invalid"
-    mat-flat-button
-    (click)="onSave()"
-  >
+  <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
     {{ editMode ? "Save" : "Create" }}
   </button>
 </div>

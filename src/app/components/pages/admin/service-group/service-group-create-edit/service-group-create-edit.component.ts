@@ -47,7 +47,7 @@ export class ServiceGroupCreateEditComponent implements OnInit {
   createForm() {
     this.form = new FormGroup({
       name: new FormControl('', [Validators.required]),
-      description: new FormControl('', [Validators.required]),
+      description: new FormControl(''),
       sortOrder: new FormControl(0),
       serviceCatalogId: new FormControl(this.serviceCatalogId),
     });
@@ -56,7 +56,7 @@ export class ServiceGroupCreateEditComponent implements OnInit {
 
   async mapServiceGroup() {
     const serviceGroup: ServiceGroup = await this.serviceGroupService.getById(
-      this.serviceGroupId
+      this.serviceGroupId,
     );
     this.form.patchValue(serviceGroup);
     if (serviceGroup?.image)
@@ -77,9 +77,9 @@ export class ServiceGroupCreateEditComponent implements OnInit {
           "Can't load image",
           '',
           10000,
-          'vui-notification-error'
+          'vui-notification-error',
         );
-        return Promise.reject(new Error(err as any));
+        throw new Error(err as any);
       }
     }
   }
@@ -103,7 +103,7 @@ export class ServiceGroupCreateEditComponent implements OnInit {
         delete payload['image'];
         result = await this.serviceGroupService.update(
           this.serviceGroupId,
-          payload
+          payload,
         );
       } else {
         this.location.back();

@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -64,6 +64,7 @@ export enum Range {
     MatSelectModule,
     FormsModule,
     MatDatepickerModule,
+    CommonModule,
   ],
   providers: [
     provideNativeDateAdapter(),

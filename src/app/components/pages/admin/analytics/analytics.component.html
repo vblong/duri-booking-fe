@@ -1,48 +1,42 @@
 <div class="toolbar">
     @if (translationsLoaded) {
-    <div class="range-selection">
-        <mat-form-field appearance="outline">
-            <mat-label>
-                {{ "Administration.Analytics.Series.TimeRange" | transloco }}
-            </mat-label>
-            <mat-select [(ngModel)]="selectedRange" (ngModelChange)="onRangeChanged()">
-                @for (r of rangeOptions; track $index) {
-                <mat-option [value]="r">
-                    {{ `Administration.Analytics.Series.${r}` | transloco }}
-                </mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
-    </div>
+    <mat-form-field appearance="outline">
+        <mat-label>
+            {{ "Administration.Analytics.Series.TimeRange" | transloco }}
+        </mat-label>
+        <mat-select [(ngModel)]="selectedRange" (ngModelChange)="onRangeChanged()">
+            @for (r of rangeOptions; track $index) {
+            <mat-option [value]="r">
+                {{ `Administration.Analytics.Series.${r}` | transloco }}
+            </mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
     }
-    <div class="range-selection">
-        <mat-form-field appearance="outline">
-            <mat-label>
-                {{ "Administration.Analytics.Series.ChooseTimeRange" | transloco }}
-            </mat-label>
-            <mat-date-range-input [disabled]="selectedRange !== Range.CUSTOM" [rangePicker]="picker">
-                <input matStartDate placeholder="Start date" [(ngModel)]="from" />
-                <input matEndDate placeholder="End date" [(ngModel)]="to" (ngModelChange)="onRangeChanged()" />
-            </mat-date-range-input>
-            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-date-range-picker #picker></mat-date-range-picker>
-        </mat-form-field>
-    </div>
+    <mat-form-field appearance="outline">
+        <mat-label>
+            {{ "Administration.Analytics.Series.ChooseTimeRange" | transloco }}
+        </mat-label>
+        <mat-date-range-input [disabled]="selectedRange !== Range.CUSTOM" [rangePicker]="picker">
+            <input matStartDate placeholder="Start date" [(ngModel)]="from" />
+            <input matEndDate placeholder="End date" [(ngModel)]="to" (ngModelChange)="onRangeChanged()" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+    </mat-form-field>
 
-    <div class="employee-selection">
-        <mat-form-field appearance="outline">
-            <mat-label>{{
-        "Administration.Booking.SelectTeamMember" | transloco
-      }}</mat-label>
-            <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeChanged()">
-                @for (e of studioEmployeeStore.employees(); track e.id) {
-                <mat-option [value]="e.id">
-                    {{ e?.relationShip?.alias || e.name }}
-                </mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
-    </div>
+    <mat-form-field appearance="outline">
+        <mat-label>{{
+      "Administration.Booking.SelectTeamMember" | transloco
+    }}</mat-label>
+        <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeChanged()">
+            @for (e of studioEmployeeStore.employees(); track e.id) {
+            <mat-option [value]="e.id">
+                {{ e?.relationShip?.alias || e.name }}
+            </mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
 </div>
 @if (overview) {
 <div class="kpi" [class.mobile]="mobile$ | async">
@@ -60,7 +54,9 @@
             <mat-icon>euro</mat-icon>
             <p>{{ "Administration.Analytics.KPI.Revenue" | transloco }}</p>
         </div>
-        <div class="value">{{ overview.kpis.totalRevenue }}{{ SYMBOL.EURO }}</div>
+        <div class="value">
+            {{ overview.kpis.totalRevenue | number: ".0" }}{{ SYMBOL.EURO }}
+        </div>
     </div>
     <div class="data-box hover-effect" [class.mobile]="mobile$ | async">
         <div class="title">

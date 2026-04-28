@@ -1,5 +1,30 @@
 {
   "Administration": {
+    "Analytics": {
+      "KPI": {
+        "BookingCount": "Number of bookings",
+        "CustomerCount": "Number of customers",
+        "Revenue": "Revenue",
+        "TotalRevenue": "Total revenue"
+      },
+      "Report": "Report",
+      "Series": {
+        "ChooseTimeRange": "Choose time range",
+        "Custom": "Custom",
+        "Last30Days": "Last 30 days",
+        "Last3Months": "Last 3 months",
+        "Last6Months": "Last 6 months",
+        "Last7Days": "Last 7 days",
+        "LastYear": "Last year",
+        "OverviewRevenueChartTitle": "Revenue chart",
+        "ThisYear": "This year",
+        "TimeRange": "Time range"
+      },
+      "TopEmployee": "Top team member",
+      "TopEmployeeValue": "Earned {{num}}",
+      "TopService": "Top service",
+      "TopServiceValue": "Booked {{num}} times"
+    },
     "Booking": {
       "Calendar": {
         "CalendarContainerHeight": "Calendar height",

@@ -1,5 +1,30 @@
 {
   "Administration": {
+    "Analytics": {
+      "KPI": {
+        "BookingCount": "Số lịch hẹn",
+        "CustomerCount": "Số khách hàng",
+        "Revenue": "Doanh thu",
+        "TotalRevenue": "Tổng doanh thu"
+      },
+      "Report": "Báo cáo",
+      "Series": {
+        "ChooseTimeRange": "Chọn khoảng thời gian",
+        "Custom": "Tùy chỉnh",
+        "Last30Days": "30 ngày trước",
+        "Last3Months": "3 tháng trước",
+        "Last6Months": "6 tháng trước",
+        "Last7Days": "7 ngày trước",
+        "LastYear": "Năm ngoái",
+        "OverviewRevenueChartTitle": "Biểu đồ doanh thu",
+        "ThisYear": "Năm nay",
+        "TimeRange": "Khoảng thời gian"
+      },
+      "TopEmployee": "Thành viên top",
+      "TopEmployeeValue": "Kiếm được {{num}}",
+      "TopService": "Dịch vụ top",
+      "TopServiceValue": "Đặt {{num}} lần"
+    },
     "Booking": {
       "Calendar": {
         "CalendarContainerHeight": "Chiều cao lịch",

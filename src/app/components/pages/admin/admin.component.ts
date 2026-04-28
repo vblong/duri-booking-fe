@@ -157,6 +157,15 @@ export class AdminComponent implements OnInit, AfterViewInit {
           ],
         },
         {
+          icon: 'auto_graph',
+          iconType: 'material',
+          label: 'Administration.Analytics.Report',
+          link: '/admin/analytics',
+          active: false,
+          expandChildren: false,
+          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+        },
+        {
           icon: 'inventory_2',
           iconType: 'material',
           label: 'Administration.Resource.NavLabel',

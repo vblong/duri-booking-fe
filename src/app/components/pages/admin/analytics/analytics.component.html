@@ -1,0 +1,116 @@
+<div class="toolbar">
+    @if (translationsLoaded) {
+    <div class="range-selection">
+        <mat-form-field appearance="outline">
+            <mat-label>
+                {{ "Administration.Analytics.Series.TimeRange" | transloco }}
+            </mat-label>
+            <mat-select [(ngModel)]="selectedRange" (ngModelChange)="onRangeChanged()">
+                @for (r of rangeOptions; track $index) {
+                <mat-option [value]="r">
+                    {{ `Administration.Analytics.Series.${r}` | transloco }}
+                </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </div>
+    }
+    <div class="range-selection">
+        <mat-form-field appearance="outline">
+            <mat-label>
+                {{ "Administration.Analytics.Series.ChooseTimeRange" | transloco }}
+            </mat-label>
+            <mat-date-range-input [disabled]="selectedRange !== Range.CUSTOM" [rangePicker]="picker">
+                <input matStartDate placeholder="Start date" [(ngModel)]="from" />
+                <input matEndDate placeholder="End date" [(ngModel)]="to" (ngModelChange)="onRangeChanged()" />
+            </mat-date-range-input>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+    </div>
+
+    <div class="employee-selection">
+        <mat-form-field appearance="outline">
+            <mat-label>{{
+        "Administration.Booking.SelectTeamMember" | transloco
+      }}</mat-label>
+            <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeChanged()">
+                @for (e of studioEmployeeStore.employees(); track e.id) {
+                <mat-option [value]="e.id">
+                    {{ e?.relationShip?.alias || e.name }}
+                </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </div>
+</div>
+@if (overview) {
+<div class="kpi" [class.mobile]="mobile$ | async">
+    <div class="data-box hover-effect" [class.mobile]="mobile$ | async">
+        <div class="title">
+            <mat-icon>event</mat-icon>
+            <p>
+                {{ "Administration.Analytics.KPI.BookingCount" | transloco }}
+            </p>
+        </div>
+        <div class="value">{{ overview.kpis.bookingCount }}</div>
+    </div>
+    <div class="data-box hover-effect" [class.mobile]="mobile$ | async">
+        <div class="title">
+            <mat-icon>euro</mat-icon>
+            <p>{{ "Administration.Analytics.KPI.Revenue" | transloco }}</p>
+        </div>
+        <div class="value">{{ overview.kpis.totalRevenue }}{{ SYMBOL.EURO }}</div>
+    </div>
+    <div class="data-box hover-effect" [class.mobile]="mobile$ | async">
+        <div class="title">
+            <mat-icon>people</mat-icon>
+            <p>{{ "Administration.Analytics.KPI.CustomerCount" | transloco }}</p>
+        </div>
+        <div class="value">{{ overview.uniqueCustomers }}</div>
+    </div>
+</div>
+@if (chartOptions) {
+<div class="series" [class.mobile]="mobile$ | async">
+    <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
+        [title]="chartOptions.title" [tooltip]="tooltip"></apx-chart>
+</div>
+}
+
+<div class="leaderboard" [class.mobile]="mobile$ | async">
+    <div class="top hover-effect" [class.mobile]="mobile$ | async">
+        <div class="title">
+            <mat-icon>military_tech</mat-icon>
+            <p>{{ topEmployee().name }}</p>
+        </div>
+        <div class="value">
+            <p class="primary">
+                {{
+            "Administration.Analytics.TopEmployeeValue"
+              | transloco: { num: topEmployee().revenue }
+          }}
+            </p>
+            <p class="secondary">
+                {{ "Administration.Analytics.TopEmployee" | transloco }}
+            </p>
+        </div>
+    </div>
+    <div class="top hover-effect" [class.mobile]="mobile$ | async">
+        <div class="title">
+            <mat-icon>emoji_events</mat-icon>
+            <p>{{ topService.name }}</p>
+        </div>
+        <div class="value">
+            <p class="primary">
+                {{
+            "Administration.Analytics.TopServiceValue"
+              | transloco: { num: topService.revenue }
+          }}
+            </p>
+            <p class="secondary">
+                {{ "Administration.Analytics.TopService" | transloco }}
+            </p>
+        </div>
+    </div>
+</div>
+}

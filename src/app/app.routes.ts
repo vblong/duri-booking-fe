@@ -117,6 +117,13 @@ export const routes: Routes = [
             (m) => m.ResourceComponent,
           ),
       },
+      {
+        path: 'analytics',
+        loadComponent: () =>
+          import('./components/pages/admin/analytics/analytics.component').then(
+            (m) => m.AnalyticsComponent,
+          ),
+      },
     ],
     canActivate: [AuthGuard],
   },

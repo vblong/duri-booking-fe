@@ -8,6 +8,7 @@ import { LoginComponent } from './components/pages/login/login.component';
 import { RegisterComponent } from './components/pages/register/register.component';
 import { AdminGuard } from './guards/admin.guard';
 import { AuthGuard } from './guards/auth.guard';
+import { AnonymOrSameLoggedInGuard } from './guards/anonymous.guard';
 
 export const routes: Routes = [
   {
@@ -314,6 +315,7 @@ export const routes: Routes = [
   },
   {
     path: 'reset-password',
+    canActivate: [AnonymOrSameLoggedInGuard],
     loadComponent: () =>
       import('./components/pages/auth/forget-password/forget-password.component').then(
         (m) => m.ForgetPasswordComponent,

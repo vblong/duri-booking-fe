@@ -236,16 +236,37 @@
   "Client": {
     "Booking": {
       "Anyone": "Bất kì ai",
+      "BookNow": "Đặt ngay",
+      "ContactInfo": "Thông tin liên lạc",
       "DynamicPricing": "Giá linh hoạt",
       "DynamicPricingDescription": "Giá cả và thời gian dịch vụ có thể thay đổi tùy thuộc vào thành viên nhóm được chọn. Giá cuối cùng và thời gian sẽ được hiển thị rõ ràng ở bước cuối cùng trước khi bạn xác nhận đặt chỗ.",
+      "ExtrasOptional": "Bổ sung (tùy chọn)",
       "FillDetails": {
         "Accept": "Tôi đã đọc và hiểu",
         "AcceptHint": "Vui lòng nhấp vào ô „Tôi đã đọc và hiểu“.",
+        "AutoAssigned": "(👥 Chọn tự động)",
+        "CancellationConditions": "Hủy lịch",
+        "CancellationConditionsHint": "Nếu bạn muốn hủy lịch, hãy thông báo cho cửa hàng càng sớm càng tốt.",
+        "EmailIsRequired": "Email hợp lệ là bắt buộc",
+        "NameIsRequired": "Tên là bắt buộc",
+        "PhoneIsRequired": "Số điện thoại là bắt buộc",
+        "RebookingConditions": "Điều kiện đổi giờ",
+        "RebookingConditionsHint": "Nếu kế hoạch của bạn thay đổi, bạn có thể đặt lại lịch 1 giờ trước khi lịch của bạn bắt đầu",
+        "SalonsGuidelines": "Chính sách cửa hàng",
         "StorePolicies": "Chính sách cửa hàng"
+      },
+      "Payment": {
+        "Label": "Thanh toán",
+        "PayOnSite": "Thanh toán trực tiếp",
+        "PayOnsiteDescription": "Bạn trả trực tiếp tại cửa hàng sau khi dịch vụ hoàn tất."
       },
       "SelectTeamMember": "Chọn thành viên",
       "Service": {
+        "NoServiceAvailable": "Không có dịch vụ nào khả dụng",
         "PricePerEmployee": "Giá cả và thời gian dịch vụ cho mỗi thành viên."
+      },
+      "Studio": {
+        "NotFound": "Cửa hàng không hoạt động hoặc không tồn tại"
       },
       "TimeSelection": {
         "Headline": "Chọn ngày và giờ",
@@ -269,6 +290,18 @@
           "WaitListSentTitle": "🎉 Bạn đã vào danh sách chờ!"
         }
       }
+    },
+    "CancelBooking": "Hủy lịch hẹn",
+    "CancelBookingDescription": "Bạn chỉ có thể hủy trước lịch hẹn của bạn {{num}} giờ. Bạn có muốn hủy không?",
+    "ConfirmBooking": {
+      "BookingNotFound": "Không tìm thấy lịch hẹn",
+      "CancellationTooltip": "Chỉ có thể hủy lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
+      "Customer": "Khách hàng",
+      "EmailSentHint": "Email xác nhận đã được gửi về email của bạn. Lưu ý có thể nằm trong thùng thư rác.",
+      "Headline": "Cám ơn! Lịch hẹn của bạn đã được xác nhận",
+      "HeadlineCancelled": "Lịch hẹn đã bị hủy",
+      "RescheduleTooltip": "Chỉ có thể đặt lại lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
+      "Services": "Dịch vụ"
     }
   },
   "Common": {
@@ -307,6 +340,7 @@
     "HelloName": "Chào {{name}}",
     "Home": "Trang chủ",
     "InStock": "Trong Kho",
+    "Loading": "Đang tải...",
     "Login": "Đăng nhập",
     "Logout": "Đăng xuất",
     "Male": "Nam",
@@ -329,6 +363,7 @@
     "Price": "Giá",
     "ReadMore": "Xem thêm",
     "Remove": "Xóa",
+    "Reschedule": "Đổi giờ",
     "Reset": "Đặt lại",
     "Save": "Lưu",
     "Saved": "Đã lưu",
@@ -338,9 +373,35 @@
     "Selected": "Đã chọn",
     "Setting": "Cài đặt",
     "Store": "Cửa hàng",
+    "Time": {
+      "Long": {
+        "Day": "Ngày",
+        "Days": "Ngày",
+        "Hour": "Giờ",
+        "Hours": "Giờ",
+        "Minute": "Phút",
+        "Minutes": "Phút",
+        "Month": "Tháng",
+        "Months": "Tháng",
+        "Second": "Giây",
+        "Seconds": "Giây",
+        "Year": "Năm",
+        "Years": "Năm"
+      },
+      "Short": {
+        "Day": "ng",
+        "Hour": "g",
+        "Minute": "p",
+        "Month": "th",
+        "Second": "s",
+        "Year": "năm"
+      }
+    },
     "To": "Đến",
     "Today": "Hôm nay",
+    "Total": "Tổng cộng",
     "Type": "Loại",
+    "Update": "Cập nhật",
     "Value": "Giá trị",
     "View": "Xem",
     "Week": "Tuần",
@@ -446,10 +507,17 @@
   },
   "User": {
     "Auth": {
+      "EmailVerificationFailed": "Xác thực email thất bại: {{message}}",
+      "EmailVerificationSuccessful": "Xác thực email thành công.",
       "NewPassword": "Mật khẩu mới",
       "NewPasswordRequired": "Bắt buộc điền mật khẩu",
       "PasswordMinimumLength": "Mật khẩu phải ít nhất {{num}} kí tự",
       "PasswordMismatched": "Mật khẩu không khớp nhau",
+      "PasswordReset": "Đặt lại mật khẩu",
+      "PasswordResetEmailSent": "Một liên kết đặt lại sẽ được gửi đến tài khoản email của bạn",
+      "PasswordResetHint": "Cung cấp địa chỉ email liên kết với tài khoản của bạn để khôi phục mật khẩu.",
+      "PasswordResetSetNewPassword": "Đặt mật khẩu mới cho email {{email}}",
+      "Register": "Đăng kí",
       "RepeatPassword": "Nhập lại mật khẩu",
       "RepeatPasswordRequired": "Bắt buộc điền mật khẩu lần hai"
     },

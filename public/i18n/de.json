@@ -236,16 +236,37 @@
   "Client": {
     "Booking": {
       "Anyone": "Beliebiger Mitarbeiter",
+      "BookNow": "Jetzt buchen",
+      "ContactInfo": "Kontaktinformationen",
       "DynamicPricing": "Dynamische Preise",
       "DynamicPricingDescription": "Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.",
+      "ExtrasOptional": "Extras (Optional)",
       "FillDetails": {
         "Accept": "Ich habe gelesen und verstanden",
         "AcceptHint": "Bitte setzen Sie ein Häkchen bei „Ich habe gelesen und verstanden“.",
+        "AutoAssigned": "(👥 Automatisch zugewiesen)",
+        "CancellationConditions": "Stornierung",
+        "CancellationConditionsHint": "Wenn Sie einen Termin absagen müssen, informieren Sie den Salon bitte so früh wie möglich, damit Ihr Termin neu vereinbart werden kann.",
+        "EmailIsRequired": "Gültige Email erforderlich",
+        "NameIsRequired": "Name erforderlich",
+        "OtherPolicies": "Others",
+        "PhoneIsRequired": "Telefonnummer erforderlich",
+        "RebookingConditions": "Umbuchungsbedingungen",
+        "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu einer Stunde vorher umbuchen.",
         "StorePolicies": "Geschäftsbedingungen"
+      },
+      "Payment": {
+        "Label": "Zahlung",
+        "PayOnSite": "Vor ort zahlen",
+        "PayOnsiteDescription": "Du bezahlst vor Ort nach deiner Behandlung."
       },
       "SelectTeamMember": "Teamsmitglied auswählen",
       "Service": {
+        "NoServiceAvailable": "Kein Service verfügbar",
         "PricePerEmployee": "Preis und Servicedauer pro Teammitglied"
+      },
+      "Studio": {
+        "NotFound": "Nicht betriebenes Studio oder Studio nicht gefunden"
       },
       "TimeSelection": {
         "Headline": "Datum und Uhrzeit für den Termin auswählen",
@@ -269,6 +290,18 @@
           "WaitListSentTitle": "🎉 Du stehst auf der Warteliste!"
         }
       }
+    },
+    "CancelBooking": "Buchung stornieren",
+    "CancelBookingDescription": "Sie können Ihre Buchung bis zu {{num}} Stunden vor Ihrem Termin stornieren. Möchten Sie wirklich stornieren?",
+    "ConfirmBooking": {
+      "BookingNotFound": "Buchung nicht gefunden",
+      "CancellationTooltip": "Eine Stornierung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
+      "Customer": "Kunde",
+      "EmailSentHint": "Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet. Bitte beachten Sie, dass diese möglicherweise in Ihrem Spam-Ordner gelandet ist.",
+      "Headline": "Vielen Dank! Ihre Buchung wurde bestätigt.",
+      "HeadlineCancelled": "Die Buchung wurde storniert.",
+      "RescheduleTooltip": "Eine Terminverschiebung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
+      "Services": "Leistungen"
     }
   },
   "Common": {
@@ -300,6 +333,11 @@
     "Duration": "Dauer",
     "Edit": "Bearbeiten",
     "Enabled": "Aktiviert",
+    "Error": {
+      "Forbidden": "Verbotene Aktion",
+      "General": "Es ist ein Fehler aufgetreten",
+      "NotFound": "Nicht gefunden"
+    },
     "Female": "Weiblich",
     "Filter": "Filter",
     "From": "von",
@@ -307,6 +345,7 @@
     "HelloName": "Hallo, {{name}}",
     "Home": "Home",
     "InStock": "Auf Lager",
+    "Loading": "Laden...",
     "Login": "Anmelden",
     "Logout": "Abmelden",
     "Male": "Männlich",
@@ -329,6 +368,7 @@
     "Price": "Preis",
     "ReadMore": "Mehr anzeigen",
     "Remove": "Entfernen",
+    "Reschedule": "Verschieben",
     "Reset": "Zurücksetzen",
     "Save": "Speichern",
     "Saved": "Gespeichert",
@@ -338,9 +378,35 @@
     "Selected": "Ausgewählt",
     "Setting": "Einstellung",
     "Store": "Geschäft",
+    "Time": {
+      "Long": {
+        "Day": "Tag",
+        "Days": "Tage",
+        "Hour": "Stunde",
+        "Hours": "Stunden",
+        "Minute": "Minute",
+        "Minutes": "Minuten",
+        "Month": "Monat",
+        "Months": "Monate",
+        "Second": "Sekunde",
+        "Seconds": "Sekunden",
+        "Year": "Jahr",
+        "Years": "Jahre"
+      },
+      "Short": {
+        "Day": "Tg.",
+        "Hour": "Std.",
+        "Minute": "Min.",
+        "Month": "Mon.",
+        "Second": "Sek.",
+        "Year": "J."
+      }
+    },
     "To": "bis",
     "Today": "Heute",
+    "Total": "Gesamt",
     "Type": "Typ",
+    "Update": "Aktulisieren",
     "Value": "Wert",
     "View": "Anzeigen",
     "Week": "Woche",
@@ -446,10 +512,17 @@
   },
   "User": {
     "Auth": {
+      "EmailVerificationFailed": "Die E-Mail-Verifizierung ist fehlgeschlagen: {{message}}",
+      "EmailVerificationSuccessful": "Ihre E-Mail-Adresse wurde erfolgreich verifiziert.",
       "NewPassword": "Neues Passwort",
       "NewPasswordRequired": "Neues Passwort erforderlich",
       "PasswordMinimumLength": "Mindestens {{num}} Zeichen.",
       "PasswordMismatched": "Passwort stimmt nicht überein",
+      "PasswordReset": "Passwort zurücksetzen",
+      "PasswordResetEmailSent": "Ein Link zum Zurücksetzen wurde an Ihre E-Mail-Adresse gesendet",
+      "PasswordResetHint": "Geben Sie die mit Ihrem Konto verknüpfte E-Mail-Adresse ein, um Ihr Passwort wiederherzustellen.",
+      "PasswordResetSetNewPassword": "Legen Sie Ihr neues Passwort für die E-Mail-Adresse {{email}} fest",
+      "Register": "Registrieren",
       "RepeatPassword": "Passwort wiederholen",
       "RepeatPasswordRequired": "Passwort wiederholen erforderlich"
     },

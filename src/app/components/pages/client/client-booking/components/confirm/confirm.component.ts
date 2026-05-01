@@ -13,6 +13,7 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { StudioStore } from '../../../../../../services/studio.store';
 import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-confirm',
@@ -24,13 +25,14 @@ export class ConfirmComponent implements OnInit {
   SYMBOL = SYMBOL;
   HOURS_BEFORE_EDIT = 6;
 
-  route = inject(ActivatedRoute);
-  router = inject(Router);
-  notification = inject(NotificationService);
-  clientBookingService = inject(ClientBookingService);
-  clientBookingStore = inject(ClientBookingStore);
-  studioStore = inject(StudioStore);
-  dialog = inject(MatDialog);
+  private readonly transloco = inject(TranslocoService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly notification = inject(NotificationService);
+  private readonly clientBookingService = inject(ClientBookingService);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly studioStore = inject(StudioStore);
+  private readonly dialog = inject(MatDialog);
 
   studio!: Studio;
   bookingId: string = '';
@@ -89,13 +91,18 @@ export class ConfirmComponent implements OnInit {
         this.isGreaterThanEditHours(this.booking.bookingTime);
       this.cancelTooltip = this.canCancel
         ? ''
-        : `Cancellation is only possible ${this.HOURS_BEFORE_EDIT} hours before your appoinment`;
+        : this.transloco.translate(
+          'Client.ConfirmBooking.CancellationTooltip',
+          { num: this.HOURS_BEFORE_EDIT },
+        );
       this.canEdit =
         this.isGreaterThanEditHours(this.booking.bookingTime) &&
         this.booking.status === 'open';
       this.editTooltip = this.canEdit
         ? ''
-        : `Reschedule is only possible ${this.HOURS_BEFORE_EDIT} hours before your appointment`;
+        : this.transloco.translate('Client.ConfirmBooking.RescheduleTooltip', {
+          num: this.HOURS_BEFORE_EDIT,
+        });
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
@@ -136,8 +143,11 @@ export class ConfirmComponent implements OnInit {
     }
     const dialog = this.dialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Cancel booking',
-        description: `You can cancel your booking up to ${this.HOURS_BEFORE_EDIT} hours before your appointment. Do you really want to cancel?`,
+        title: 'Client.CancelBooking',
+        description: this.transloco.translate(
+          'Client.CancelBookingDescription',
+          { num: this.HOURS_BEFORE_EDIT },
+        ),
       },
     });
     dialog.afterClosed().subscribe((result: boolean) => {

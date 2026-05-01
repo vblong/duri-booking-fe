@@ -23,9 +23,9 @@ import { ClientBookingStore } from '../../../../../../../services/client-booking
 export class ServiceSelectionServiceExtraComponent {
   SYMBOL = SYMBOL;
 
-  _bottomSheetRef =
+  private readonly _bottomSheetRef =
     inject<MatBottomSheetRef<ServiceSelectionServiceExtraComponent>>(
-      MatBottomSheetRef
+      MatBottomSheetRef,
     );
   clientBookingStore = inject(ClientBookingStore);
   sheetData = inject(MAT_BOTTOM_SHEET_DATA);
@@ -95,7 +95,7 @@ export class ServiceSelectionServiceExtraComponent {
       this.serviceGroup.id,
       this.service.id,
       Array.from(this.selectedServiceExtraIds),
-      false
+      false,
     );
     this._bottomSheetRef.dismiss();
   }
@@ -104,7 +104,7 @@ export class ServiceSelectionServiceExtraComponent {
       this.serviceGroup.id,
       this.service.id,
       Array.from(this.selectedServiceExtraIds),
-      true
+      true,
     );
     this._bottomSheetRef.dismiss();
   }
@@ -112,7 +112,7 @@ export class ServiceSelectionServiceExtraComponent {
   onUpdate() {
     this.clientBookingStore.updateSelectedServiceExtra(
       this.service.id,
-      Array.from(this.selectedServiceExtraIds)
+      Array.from(this.selectedServiceExtraIds),
     );
     this._bottomSheetRef.dismiss();
   }

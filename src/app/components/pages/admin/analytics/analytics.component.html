@@ -26,9 +26,9 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-        <mat-label>{{
-      "Administration.Booking.SelectTeamMember" | transloco
-    }}</mat-label>
+        <mat-label>
+            {{ "Administration.Booking.SelectTeamMember" | transloco }}
+        </mat-label>
         <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeChanged()">
             @for (e of studioEmployeeStore.employees(); track e.id) {
             <mat-option [value]="e.id">
@@ -58,7 +58,8 @@
             {{ overview.kpis.totalRevenue | number: ".0" }}{{ SYMBOL.EURO }}
         </div>
     </div>
-    <div class="data-box hover-effect" [class.mobile]="mobile$ | async">
+    <div class="data-box hover-effect cursor-pointer" [class.mobile]="mobile$ | async" onKeyPress
+        (click)="router.navigate(['/admin/customers'])">
         <div class="title">
             <mat-icon>people</mat-icon>
             <p>{{ "Administration.Analytics.KPI.CustomerCount" | transloco }}</p>
@@ -83,8 +84,8 @@
             <p class="primary">
                 {{
             "Administration.Analytics.TopEmployeeValue"
-              | transloco: { num: topEmployee().revenue }
-          }}
+              | transloco: { num: topEmployee().revenue | number: ".0" }
+          }}{{ SYMBOL.EURO }}
             </p>
             <p class="secondary">
                 {{ "Administration.Analytics.TopEmployee" | transloco }}

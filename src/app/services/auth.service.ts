@@ -1,10 +1,11 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, lastValueFrom, map, of, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import { NotificationService } from './notification.service';
 import { SystemService } from './system.service';
 import { TokenService } from './token.service';
+import { SKIP_AUTH } from '../interceptors/auth.interceptor';
 
 export type LoginResponse = {
   token: string;
@@ -28,8 +29,14 @@ export class AuthService {
     return !!token;
   }
 
-  me() {
-    return this.http.get('me', {}).pipe(
+  me(skipInterceptor: boolean = false) {
+    const headers = skipInterceptor
+      ? {
+        context: new HttpContext().set(SKIP_AUTH, true),
+      }
+      : {};
+
+    return this.http.get('me', headers).pipe(
       map((me: any) => {
         if (me?.message?.includes('Invalid token')) return null;
         return me;

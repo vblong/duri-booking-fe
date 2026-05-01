@@ -1,4 +1,6 @@
 <p style="padding: 10px" [innerHTML]="dialogData.content"></p>
 <mat-dialog-actions>
-  <button mat-stroked-button matDialogClose>Close</button>
+  <button mat-stroked-button matDialogClose>
+    {{ "Common.Close" | transloco }}
+  </button>
 </mat-dialog-actions>

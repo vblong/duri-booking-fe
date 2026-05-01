@@ -9,5 +9,5 @@ import { AppModule } from '../../../../../../../app.module';
   styleUrl: './service-details-dialog.component.scss',
 })
 export class ServiceDetailsDialogComponent {
-  dialogData = inject(MAT_DIALOG_DATA);
+  protected readonly dialogData = inject(MAT_DIALOG_DATA);
 }

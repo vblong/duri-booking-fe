@@ -236,16 +236,37 @@
   "Client": {
     "Booking": {
       "Anyone": "Any team member",
+      "BookNow": "Book now",
+      "ContactInfo": "Contact info",
       "DynamicPricing": "Dynamic pricing",
       "DynamicPricingDescription": "Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.",
+      "ExtrasOptional": "Extras (Optional)",
       "FillDetails": {
         "Accept": "I've read and understand",
         "AcceptHint": "Please check the „I've read and understand“ box.",
+        "AutoAssigned": "(👥 Auto assigned)",
+        "CancellationConditions": "Cancellation",
+        "CancellationConditionsHint": "If you need to cancel an appointment, please let the salon know as early as possible so that your appointment can be rescheduled.",
+        "EmailIsRequired": "Valid email is required",
+        "NameIsRequired": "Name is required",
+        "OtherPolicies": "Others",
+        "PhoneIsRequired": "Phone is required",
+        "RebookingConditions": "Rebooking conditions",
+        "RebookingConditionsHint": "If your plans change, you can rebook your booking up to 1 hour before the appointment.",
         "StorePolicies": "Store policies"
+      },
+      "Payment": {
+        "Label": "Payment",
+        "PayOnSite": "Pay on site",
+        "PayOnsiteDescription": "You pay on site after your treatment."
       },
       "SelectTeamMember": "Select team member",
       "Service": {
+        "NoServiceAvailable": "No service available",
         "PricePerEmployee": "Price and service duration per team member"
+      },
+      "Studio": {
+        "NotFound": "Unoperated studio or studio is not found"
       },
       "TimeSelection": {
         "Headline": "Choose date and time",
@@ -269,6 +290,18 @@
           "WaitListSentTitle": "🎉 You’re on the waitlist!"
         }
       }
+    },
+    "CancelBooking": "Cancel booking",
+    "CancelBookingDescription": "You can cancel your booking up to {{num}} hours before your appointment. Do you really want to cancel?",
+    "ConfirmBooking": {
+      "BookingNotFound": "Booking not found",
+      "CancellationTooltip": "Cancellation is only possible {{num}} hours before your appoinment",
+      "Customer": "Customer",
+      "EmailSentHint": "A confirmation has been sent to your email, please note that it may be contained inside a spam folder",
+      "Headline": "Thank! Your booking is confirmed",
+      "HeadlineCancelled": "Booking has been cancelled",
+      "RescheduleTooltip": "Reschedule is only possible {{num}} hours before your appointment",
+      "Services": "Services"
     }
   },
   "Common": {
@@ -300,6 +333,11 @@
     "Duration": "Duration",
     "Edit": "Edit",
     "Enabled": "Enabled",
+    "Error": {
+      "Forbidden": "Forbidden action",
+      "General": "An error has occured",
+      "NotFound": "Not found"
+    },
     "Female": "Female",
     "Filter": "Filter",
     "From": "From",
@@ -307,6 +345,7 @@
     "HelloName": "Hi, {{name}}",
     "Home": "Home",
     "InStock": "In Stock",
+    "Loading": "Loading",
     "Login": "Login",
     "Logout": "Logout",
     "Male": "Male",
@@ -329,6 +368,7 @@
     "Price": "Price",
     "ReadMore": "Read more",
     "Remove": "Remove",
+    "Reschedule": "Reschedule",
     "Reset": "Reset",
     "Save": "Save",
     "Saved": "Saved",
@@ -338,9 +378,35 @@
     "Selected": "Selected",
     "Setting": "Setting",
     "Store": "Store",
+    "Time": {
+      "Long": {
+        "Day": "Day",
+        "Days": "Days",
+        "Hour": "Hour",
+        "Hours": "Hours",
+        "Minute": "Minute",
+        "Minutes": "Minutes",
+        "Month": "Month",
+        "Months": "Months",
+        "Second": "Second",
+        "Seconds": "Seconds",
+        "Year": "Year",
+        "Years": "Years"
+      },
+      "Short": {
+        "Day": "d",
+        "Hour": "h",
+        "Minute": "m",
+        "Month": "m",
+        "Second": "s",
+        "Year": "y"
+      }
+    },
     "To": "To",
     "Today": "Today",
+    "Total": "Total",
     "Type": "Type",
+    "Update": "Update",
     "Value": "Value",
     "View": "View",
     "Week": "Week",
@@ -448,10 +514,17 @@
   },
   "User": {
     "Auth": {
+      "EmailVerificationFailed": "Email verification failed: {{message}}",
+      "EmailVerificationSuccessful": "Your email has been verified successfully",
       "NewPassword": "New password",
       "NewPasswordRequired": "New password required",
       "PasswordMinimumLength": "Minimum {{num}} characters.",
       "PasswordMismatched": "Repeat password mismatched",
+      "PasswordReset": "Reset password",
+      "PasswordResetEmailSent": "A reset link is sent to your email account",
+      "PasswordResetHint": "Provide the email address associated with your account to recover your password.",
+      "PasswordResetSetNewPassword": "Set your new password for email {{email}}",
+      "Register": "Sign up",
       "RepeatPassword": "Repeat password",
       "RepeatPasswordRequired": "Repeat password required"
     },

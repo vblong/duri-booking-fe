@@ -19,7 +19,7 @@ export class NotificationService {
 
   getConfig(panelClass?: PanelClassType, duration?: number): MatSnackBarConfig {
     return {
-      duration: duration === undefined ? this.defaultDuration : duration,
+      duration: duration ?? this.defaultDuration,
       panelClass: panelClass || this.defaultPanelClass,
       horizontalPosition: 'center' as MatSnackBarHorizontalPosition,
       verticalPosition: 'top' as MatSnackBarVerticalPosition,
@@ -41,7 +41,7 @@ export class NotificationService {
     duration?: number,
     panelClass?: PanelClassType,
   ) {
-    const config = this.getConfig(panelClass, undefined);
+    const config = this.getConfig(panelClass);
     if (duration) config.duration = duration;
     this.snackBar.open(this.transloco.translate(message), action, config);
     if (action) {
@@ -70,7 +70,7 @@ export class NotificationService {
         message += msg + '\n';
       }
     }
-    message = message || 'An unexpected error has occured';
+    message = message || 'Common.Error.General';
     this.snackBar.open(
       this.transloco.translate(message),
       undefined,
@@ -96,7 +96,15 @@ export class NotificationService {
   }
 
   showGeneralError() {
-    this.showError('An error has occured', false);
+    this.showError('Common.Error.General');
+  }
+
+  showForbiddenError() {
+    this.showError('Common.Error.Forbidden');
+  }
+
+  showNotFoundError() {
+    this.showError('Common.Error.NotFound');
   }
 
   showSaved() {

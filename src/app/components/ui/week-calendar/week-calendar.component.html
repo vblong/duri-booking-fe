@@ -4,8 +4,8 @@
       <mat-icon class="color-primary">arrow_back_ios</mat-icon>
     </button>
     <h4>
-      {{ currentWeek[0].date | date : "dd.MM.yy" }} to
-      {{ currentWeek[currentWeek.length - 1].date | date : "dd.MM.yy" }}
+      {{ currentWeek[0].date | date: "dd.MM.yy" }} {{ "Common.To" | transloco }}
+      {{ currentWeek[currentWeek.length - 1].date | date: "dd.MM.yy" }}
     </h4>
     <button mat-icon-button (click)="onNextWeek()">
       <mat-icon class="color-primary">arrow_forward_ios</mat-icon>
@@ -18,19 +18,11 @@
       <div class="date">
         <h5>{{ date.day }}</h5>
       </div>
-      <div
-        class="weekdate"
-        [class.currentDate]="date.selected"
-        [class.pastDate]="pastDayMark && isPast(date.date)"
-        [class.markDate]="weekDayMark.length && isMarkDate(date.date)"
-      >
-        <div
-          matBadge="{{ weekBadge[i] }}"
-          [matBadgeHidden]="!weekBadge[i]"
-          matRipple
-          (click)="onDateSelected(date)"
-        >
-          <h5>{{ date.date | date : "dd" }}</h5>
+      <div class="weekdate" [class.currentDate]="date.selected" [class.pastDate]="pastDayMark && isPast(date.date)"
+        [class.markDate]="weekDayMark.length && isMarkDate(date.date)">
+        <div onKeyPress matBadge="{{ weekBadge[i] }}" [matBadgeHidden]="!weekBadge[i]" matRipple
+          (click)="onDateSelected(date)">
+          <h5>{{ date.date | date: "dd" }}</h5>
         </div>
       </div>
     </div>

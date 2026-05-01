@@ -36,6 +36,7 @@ import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { Router } from '@angular/router';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;
@@ -82,6 +83,7 @@ export class AnalyticsComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
+  protected readonly router = inject(Router);
   protected readonly studioEmployeeStore = inject(StudioEmployeeStore);
 
   @ViewChild('chart') chart!: ChartComponent;
@@ -128,7 +130,7 @@ export class AnalyticsComponent implements OnInit {
       if (e) {
         return {
           name: e.relationShip?.alias || e.name,
-          revenue: `${this.overview.topEmployee.revenue}${SYMBOL.EURO}`,
+          revenue: this.overview.topEmployee.revenue,
         };
       }
     }

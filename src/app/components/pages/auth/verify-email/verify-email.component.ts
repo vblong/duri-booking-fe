@@ -24,7 +24,7 @@ export class VerifyEmailComponent implements OnInit {
   public ngOnInit() {
     const { email, token } = this.route.snapshot.queryParams;
     if (!email || !token) {
-      this.notification.showError('An unexpected error has occured');
+      this.notification.showGeneralError();
       return;
     }
     this.email = email;

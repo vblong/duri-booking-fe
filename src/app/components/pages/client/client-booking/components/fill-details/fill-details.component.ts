@@ -1,20 +1,21 @@
 import { Component, effect, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { AppModule } from '../../../../../../app.module';
-import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
-import { ClientBookingService } from '../../../../../../services/client-booking.service';
-import { ClientBookingStore, StudioCustomPolicy } from '../../../../../../services/client-booking.store';
-import { NotificationService } from '../../../../../../services/notification.service';
-import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
-import { SYMBOL } from '../../../../../../enum/symbol.enum';
-import { getImageURLByFilename } from '../../../../../../helper/file.helper';
-import { Constants } from '../../../../../../constants';
-import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
-import { StudioSetting } from '../../../../../../models/studio-settings.model';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
+import { AppModule } from '../../../../../../app.module';
+import { Constants } from '../../../../../../constants';
+import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { getImageURLByFilename } from '../../../../../../helper/file.helper';
+import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
+import { StudioSetting } from '../../../../../../models/studio-settings.model';
+import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import {
+  ClientBookingStore,
+  StudioCustomPolicy,
+} from '../../../../../../services/client-booking.store';
+import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
 import { InformationDialogComponent } from '../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
+import { TranslocoService } from '@jsverse/transloco';
 
 export interface PaymentOption {
   name: string;
@@ -35,6 +36,7 @@ export class FillDetailsComponent {
   protected readonly clientBookingStore = inject(ClientBookingStore);
   private readonly studioSettingsStore = inject(StudioSettingsStore);
   private readonly matDialog = inject(MatDialog);
+  private readonly transloco = inject(TranslocoService);
 
   attention = false;
   studioSettings: StudioSetting[] = [];
@@ -45,8 +47,8 @@ export class FillDetailsComponent {
   selectedPaymenOption: PaymentOption | null = null;
   paymentOptions: PaymentOption[] = [
     {
-      name: 'Vor Ort zahlen',
-      headline: 'Du bezahlst vor Ort nach deiner Behandlung.',
+      name: 'Client.Booking.Payment.PayOnSite',
+      headline: 'Client.Booking.Payment.PayOnsiteDescription',
       description: '',
       selected: true,
     },
@@ -70,11 +72,11 @@ export class FillDetailsComponent {
     const autoAssignedEmployee = this.clientBookingStore
       .selectableEmployee()
       .find(
-        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId()
+        (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId(),
       ) as any;
     if (autoAssignedEmployee) {
       return `${autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
-        } (👥 Auto assigned)`;
+        } ${this.transloco.translate('Client.Booking.FillDetails.AutoAssigned')}`;
     }
     return '';
   }
@@ -100,7 +102,7 @@ export class FillDetailsComponent {
         this.clientBookingStore.selectedServiceCatalogs();
       this.selectedDate = this.clientBookingStore.dateTime();
       this.selectedTime = `${pad(this.selectedDate?.getUTCHours() ?? 0)}:${pad(
-        this.selectedDate?.getUTCMinutes() ?? 0
+        this.selectedDate?.getUTCMinutes() ?? 0,
       )}`;
       this.userForm.patchValue(this.clientBookingStore.customerDetails());
     });
@@ -108,12 +110,12 @@ export class FillDetailsComponent {
 
     effect(() => {
       if (this.clientBookingStore.allPoliciesComplied()) this.attention = false;
-    })
+    });
 
     effect(() => {
       const policies = this.clientBookingStore.customPolicies();
       this.loadCustomPolicies(policies);
-    })
+    });
   }
 
   public getImageUrl(filename: string): string {
@@ -127,7 +129,7 @@ export class FillDetailsComponent {
   }
 
   protected onPolicyCheckChange(id: number, event: MatCheckboxChange) {
-    this.clientBookingStore.checkCustomPolicy(id, event.checked)
+    this.clientBookingStore.checkCustomPolicy(id, event.checked);
   }
 
   public attentionToPolicies() {
@@ -150,18 +152,18 @@ export class FillDetailsComponent {
   scrollToTerms() {
     document.getElementById('terms-section')?.scrollIntoView({
       behavior: 'smooth',
-      block: 'center'
+      block: 'center',
     });
   }
 
   onOpenPolicy(id: number) {
-    const policy = this.studioCustomPolicies.find(e => e.id === id);
+    const policy = this.studioCustomPolicies.find((e) => e.id === id);
     if (!policy) return;
     this.matDialog.open(InformationDialogComponent, {
       data: {
         title: policy.title,
-        description: policy.content
-      }
-    })
+        description: policy.content,
+      },
+    });
   }
 }

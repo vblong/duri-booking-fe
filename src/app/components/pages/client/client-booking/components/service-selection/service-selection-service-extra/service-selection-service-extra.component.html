@@ -1,30 +1,36 @@
-@if(service) { @if(serviceImage) {
+@if (service) {
+@if (serviceImage) {
 <img [src]="serviceImage" class="service-image" alt="service" />
 }
 
 <div class="header">
   <h4>{{ service.name }}</h4>
   <span>
-    {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
+    {{
+        clientBookingStore.employee()?.id === "0"
+          ? ("Common.From" | transloco)
+          : ""
+      }}
     {{ service.price }}{{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-    {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
-    {{ service.durationInMinutes | timeFormatPipe : true }}</span
-  >
+    {{
+        clientBookingStore.employee()?.id === "0"
+          ? ("Common.From" | transloco)
+          : ""
+      }}
+    {{ service.durationInMinutes | timeFormatPipe: true }}</span>
   <span>{{ service.description }}</span>
 </div>
-} @if(serviceExtras.length) {
+}
+@if (serviceExtras.length) {
 <div class="content">
-  <h4 class="title">Extras (Optional)</h4>
-  @for(se of serviceExtras; track $index) {
+  <h4 class="title">{{ "Client.Booking.ExtrasOptional" | transloco }}</h4>
+  @for (se of serviceExtras; track $index) {
   <div class="service-extra">
     <div id="left" class="info">
-      <mat-checkbox
-        [checked]="isServiceExtraSelected(se.id)"
-        (change)="onToggleServiceExtra(se.id)"
-      ></mat-checkbox>
+      <mat-checkbox [checked]="isServiceExtraSelected(se.id)" (change)="onToggleServiceExtra(se.id)"></mat-checkbox>
       <div>
         <h5>{{ se.name }}</h5>
-        <h5>+ {{ se.durationInMinutes | timeFormatPipe : true }}</h5>
+        <h5>+ {{ se.durationInMinutes | timeFormatPipe: true }}</h5>
       </div>
     </div>
     <div id="right" class="info">
@@ -36,16 +42,19 @@
 }
 
 <div class="footer">
-  @if(updateMode) {
+  @if (updateMode) {
   <button mat-button (click)="onRemove()">
-    Remove<mat-icon>delete</mat-icon>
+    {{ "Common.Remove" | transloco }}
+    <mat-icon>delete</mat-icon>
   </button>
   <button mat-flat-button (click)="onUpdate()">
-    {{ "Update" }} {{ totalPrice }}{{ SYMBOL.EURO }}
+    {{ "Common.Update" | transloco }} {{ totalPrice }}{{ SYMBOL.EURO }}
   </button>
-  } @else {<button mat-flat-button (click)="onSave()">
-    Add {{ totalPrice }}{{ SYMBOL.EURO }}</button
-  >}
+  } @else {
+  <button mat-flat-button (click)="onSave()">
+    {{ "Common.Add" | transloco }} {{ totalPrice }}{{ SYMBOL.EURO }}
+  </button>
+  }
 </div>
 
 <br />

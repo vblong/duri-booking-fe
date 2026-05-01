@@ -1,22 +1,14 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-  Input,
-} from '@angular/core';
+import { Component, effect, inject, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AppModule } from '../../../../../../app.module';
-import { ClientBookingStore } from '../../../../../../services/client-booking.store';
-import { NotificationService } from '../../../../../../services/notification.service';
-import { ServiceService } from '../../../../../../services/service.service';
-import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
 import {
   ClientServiceCatalog,
   ClientServiceGroup,
 } from '../../../../../../models/client-service.model';
-import { ServiceSelectionServiceCatalogComponent } from './service-selection-service-catalog/service-catalog.component';
+import { ClientBookingStore } from '../../../../../../services/client-booking.store';
 import { EmployeeSelectionComponent } from './employee-selection/employee-selection.component';
+import { ServiceDetailsDialogComponent } from './service-details-dialog/service-details-dialog.component';
+import { ServiceSelectionServiceCatalogComponent } from './service-selection-service-catalog/service-catalog.component';
 
 @Component({
   selector: 'app-service-selection',
@@ -29,16 +21,12 @@ import { EmployeeSelectionComponent } from './employee-selection/employee-select
   styleUrl: './service-selection.component.scss',
 })
 export class ServiceSelectionComponent {
-  dialog = inject(MatDialog);
-  notification = inject(NotificationService);
+  private readonly dialog = inject(MatDialog);
+  private readonly clientBookingStore = inject(ClientBookingStore);
 
   ALL_SERVICES: ClientServiceCatalog[] = [];
 
   @Input() studioId: string = '';
-
-  serviceService = inject(ServiceService);
-  clientBookingStore = inject(ClientBookingStore);
-  cdr = inject(ChangeDetectorRef);
 
   expandedServiceCatalogId: string = '';
   expandedServiceGroupId: string = '';
@@ -57,7 +45,7 @@ export class ServiceSelectionComponent {
         .find((sc) => sc.id === serviceCatalogId) ?? null;
     const count = sc?.serviceGroups.reduce((result, serviceGroup) => {
       const numOfSelectedServices = serviceGroup.services.filter(
-        (s) => s.selected
+        (s) => s.selected,
       ).length;
       return result + numOfSelectedServices;
     }, 0);
@@ -86,7 +74,7 @@ export class ServiceSelectionComponent {
     event.stopPropagation();
     const serviceGroup =
       this.ALL_SERVICES.find(
-        (sc) => sc.id === serviceCatalogId
+        (sc) => sc.id === serviceCatalogId,
       )?.serviceGroups.find((sg) => sg.id === serviceGroupId) ?? null;
     if (serviceGroup)
       this.dialog.open(ServiceDetailsDialogComponent, {

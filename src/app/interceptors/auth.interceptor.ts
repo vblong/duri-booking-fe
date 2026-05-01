@@ -1,4 +1,5 @@
 import {
+  HttpContextToken,
   HttpErrorResponse,
   HttpEvent,
   HttpHandlerFn,
@@ -22,9 +23,11 @@ import { TokenService } from '../services/token.service';
 let isRefreshing = false;
 const refreshTokenSubject = new BehaviorSubject<LoginResponse | null>(null);
 
+export const SKIP_AUTH = new HttpContextToken<boolean>(() => false);
+
 export const authInterceptor: HttpInterceptorFn = (
   req: HttpRequest<any>,
-  next: HttpHandlerFn
+  next: HttpHandlerFn,
 ): Observable<HttpEvent<any>> => {
   const tokenService = inject(TokenService);
   const authService = inject(AuthService);
@@ -43,12 +46,13 @@ export const authInterceptor: HttpInterceptorFn = (
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
+        if (req.context.get(SKIP_AUTH)) return throwError(() => error);
         return handle401Error(authReq, next, authService, tokenService, router);
       } else if (error.status === 403) {
         router.navigate(['/']);
       }
       return throwError(() => error);
-    })
+    }),
   );
 };
 
@@ -57,7 +61,7 @@ function handle401Error(
   next: any,
   authService: AuthService,
   tokenService: TokenService,
-  router: Router
+  router: Router,
 ): Observable<HttpEvent<any>> {
   if (!isRefreshing) {
     isRefreshing = true;
@@ -79,7 +83,7 @@ function handle401Error(
         tokenService.clear();
         router.navigate(['/login']);
         return throwError(() => err);
-      })
+      }),
     );
   }
 
@@ -99,6 +103,6 @@ function handle401Error(
       tokenService.clear();
       router.navigate(['/login']);
       return throwError(() => err);
-    })
+    }),
   );
 }

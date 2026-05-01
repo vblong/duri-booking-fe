@@ -74,48 +74,53 @@
     }
     }
     <div class="subtotal">
-      <h4>Total: {{ clientBookingStore.totalPrice() }}{{ SYMBOL.EURO }}</h4>
+      <h4>
+        {{ "Common.Total" | transloco }}: {{ clientBookingStore.totalPrice()
+        }}{{ SYMBOL.EURO }}
+      </h4>
     </div>
   </div>
 </div>
 
 <!-- CUSTOMER's DETAILS -->
 <div class="details-container">
-  <h3>Deine daten</h3>
+  <h3>{{ "Client.Booking.ContactInfo" | transloco }}</h3>
   <div class="customer-details">
     <form [formGroup]="userForm">
       <mat-form-field appearance="outline">
-        <mat-label>Name</mat-label>
+        <mat-label>{{ "Common.Name" | transloco }}</mat-label>
         <input matInput formControlName="name" required />
         <mat-error *ngIf="
             userForm.controls['name'].invalid &&
             userForm.controls['name'].touched
           ">
-          Name is required.
+          {{ "Client.Booking.FillDetails.NameIsRequired" | transloco }}
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Email</mat-label>
+        <mat-label>{{ "User.Email" | transloco }}</mat-label>
         <input matInput type="email" formControlName="email" required />
         <mat-error *ngIf="
             userForm.controls['email'].invalid &&
             userForm.controls['email'].touched
           ">
-          Enter a valid email.
+          {{ "Client.Booking.FillDetails.EmailIsRequired" | transloco }}
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Phone</mat-label>
+        <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
         <input matInput formControlName="phone" required />
         <mat-error *ngIf="
             userForm.controls['phone'].invalid &&
             userForm.controls['phone'].touched
           ">
-          Phone is required.
+          {{ "Client.Booking.FillDetails.PhoneIsRequired" | transloco }}
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Notes</mat-label>
+        <mat-label>{{
+          "Administration.Customer.Note.Label" | transloco
+        }}</mat-label>
         <textarea rows="5" matInput formControlName="notes"></textarea>
       </mat-form-field>
     </form>
@@ -124,17 +129,15 @@
 
 <!-- SALON GUIDELINES -->
 <div class="details-container">
-  <h3>Salon's Guidelines</h3>
+  <h3>{{ "Client.Booking.FillDetails.StorePolicies" | transloco }}</h3>
   <p></p>
-  <h4>Rebooking conditions</h4>
+  <h4>{{ "Client.Booking.FillDetails.RebookingConditions" | transloco }}</h4>
   <p>
-    If your plans change, you can rebook your booking up to 1 hour before the
-    appointment.
+    {{ "Client.Booking.FillDetails.RebookingConditionsHint" | transloco }}
   </p>
-  <h4>Cancellation</h4>
+  <h4>{{ "Client.Booking.FillDetails.CancellationConditions" | transloco }}</h4>
   <p>
-    If you need to cancel an appointment, please let the salon know as early as
-    possible so that your appointment can be rescheduled.
+    {{ "Client.Booking.FillDetails.CancellationConditionsHint" | transloco }}
   </p>
 
   @if (studioCustomPolicies.length) {
@@ -166,19 +169,19 @@
 
 <!-- PAYMENT -->
 <div class="details-container">
-  <h3>Zahlung</h3>
+  <h3>{{ "Client.Booking.Payment.Label" | transloco }}</h3>
   <mat-radio-group class="available-payment-options" [(ngModel)]="selectedPaymenOption">
     @for (option of paymentOptions; track option) {
     <div class="payment-option">
-      <mat-radio-button class="payment-radio-button" [value]="option">{{
-          option.name
-        }}</mat-radio-button>
+      <mat-radio-button class="payment-radio-button" [value]="option">
+        {{ option.name | transloco }}
+      </mat-radio-button>
     </div>
     }
   </mat-radio-group>
 
-  <h3>{{ selectedPaymenOption?.headline }}</h3>
+  <h3>{{ selectedPaymenOption?.headline | transloco }}</h3>
   <p>
-    {{ selectedPaymenOption?.description }}
+    {{ selectedPaymenOption?.description | transloco }}
   </p>
 </div>

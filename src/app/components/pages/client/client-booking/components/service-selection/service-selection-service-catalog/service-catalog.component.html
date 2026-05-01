@@ -1,7 +1,6 @@
-@if(serviceCatalog){ @for(serviceGroup of serviceCatalog.serviceGroups; track
-$index) {
-<app-service-selection-service-group
-  [serviceGroup]="serviceGroup"
-  [serviceCatalog]="serviceCatalog"
-></app-service-selection-service-group>
-} }
+@if (serviceCatalog) {
+@for (serviceGroup of serviceCatalog.serviceGroups; track $index) {
+<app-service-selection-service-group [serviceGroup]="serviceGroup"
+  [serviceCatalog]="serviceCatalog"></app-service-selection-service-group>
+}
+}

@@ -27,9 +27,9 @@ import { ServiceSelectionServiceComponent } from '../service-selection-service/s
 })
 export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
   EXCERPT_LENGTH = 50;
-  clientBookingStore = inject(ClientBookingStore);
-  matDialog = inject(MatDialog);
-  cdr = inject(ChangeDetectorRef);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly matDialog = inject(MatDialog);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   @ViewChild('excerptDescription')
   excerptDescription!: ElementRef<HTMLDivElement>;
@@ -60,7 +60,7 @@ export class ServiceSelectionServiceGroupComponent implements AfterViewChecked {
 
   get minPrice() {
     return this.serviceGroup?.services.reduce(
-      (val, curr) => (curr.price < val ? curr.price : val),
+      (val, curr) => Math.min(curr.price, val),
       99999999,
     );
   }

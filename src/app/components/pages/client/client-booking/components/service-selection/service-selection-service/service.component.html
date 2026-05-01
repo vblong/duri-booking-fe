@@ -1,38 +1,44 @@
-@if(service) {
+@if (service) {
 <div class="container">
-  <div
-    class="left"
-    (keypress)="onViewDescription()"
-    (click)="onViewDescription()"
-  >
+  <div class="left" (keypress)="onViewDescription()" (click)="onViewDescription()">
     <div class="image">
-      @if(service.image){
-      <img alt="avatar" class="service-image" [src]="serviceImage" />}
+      @if (service.image) {
+      <img alt="avatar" class="service-image" [src]="serviceImage" />
+      }
     </div>
     <div class="info-text">
       <h5>{{ service.name }}</h5>
       <div class="info">
         <h5>
-          {{ clientBookingStore.employee()?.id === "0" ? "ab" : "" }}
+          {{
+              clientBookingStore.employee()?.id === "0"
+                ? ("Common.From" | transloco)
+                : ""
+            }}
           {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-          {{ service.durationInMinutes | timeFormatPipe : true }}
+          {{ service.durationInMinutes | timeFormatPipe: true }}
         </h5>
       </div>
       <span class="description excerpt">{{ service.description }}</span>
     </div>
   </div>
   <div class="right">
-    @if(service.selected) { @if(service.serviceExtras?.length) {
+    @if (service.selected) {
+    @if (service.serviceExtras?.length) {
     <button mat-flat-button (click)="onEditServices()">
-      Edit<mat-icon>edit</mat-icon>
+      {{ "Common.Edit" | transloco }}
+      <mat-icon>edit</mat-icon>
     </button>
     } @else {
     <button mat-flat-button (click)="onDeselectService()">
-      Remove<mat-icon>remove_circle_outline</mat-icon>
+      {{ "Common.Remove" | transloco }}
+      <mat-icon>remove_circle_outline</mat-icon>
     </button>
-    } }@else {
+    }
+    } @else {
     <button mat-button (click)="onSelectService()">
-      Select<mat-icon>add_circle_outline</mat-icon>
+      {{ "Common.Select" | transloco }}
+      <mat-icon>add_circle_outline</mat-icon>
     </button>
     }
   </div>

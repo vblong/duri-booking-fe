@@ -1,5 +1,13 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { Component, effect, inject, OnInit, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
@@ -32,6 +40,7 @@ import { ConfirmBookingChangedComponent } from './components/confirm-booking-cha
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -76,30 +85,33 @@ export enum BOOKING_STATE {
   ],
 })
 export class ClientBookingComponent implements OnInit {
-  studioId!: string;
-  studioSlug!: string;
   BOOKING_STATE = BOOKING_STATE;
 
-  matDialog = inject(MatDialog);
-  studioEmployeeService = inject(StudioEmployeeService);
-  studioStore = inject(StudioStore);
-  studioService = inject(StudioService);
-  studioSettingsService = inject(StudioSettingsService);
-  notification = inject(NotificationService);
-  clientBookingStore = inject(ClientBookingStore);
-  clientBookingService = inject(ClientBookingService);
-  bookingTypeService = inject(BookingTypeService);
-  serviceService = inject(ServiceService);
-  loadingService = inject(LoadingService);
-  route = inject(ActivatedRoute);
-  router = inject(Router);
+  private readonly matDialog = inject(MatDialog);
+  private readonly studioEmployeeService = inject(StudioEmployeeService);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioSettingsService = inject(StudioSettingsService);
+  private readonly notification = inject(NotificationService);
+  private readonly clientBookingService = inject(ClientBookingService);
+  private readonly bookingTypeService = inject(BookingTypeService);
+  private readonly serviceService = inject(ServiceService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
+  private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly clientBookingStore = inject(ClientBookingStore);
+
+  studioId!: string;
+  studioSlug!: string;
+  studioLoading: boolean = true;
   animatedPrice = false;
 
   readonly panelOpenState = signal(false);
 
-  fillDetailsComponent = viewChild<FillDetailsComponent>('fillDetailsComponent')
+  fillDetailsComponent = viewChild<FillDetailsComponent>(
+    'fillDetailsComponent',
+  );
 
   bookingStates = [
     BOOKING_STATE.SELECT_SERVICE,
@@ -214,24 +226,28 @@ export class ClientBookingComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.route.data.subscribe((dataFromResolver) => {
-      let { studio } = dataFromResolver;
-      if (studio) {
-        this.studio = studio;
-        this.studioId = studio.id;
-      }
-
-      if (!studio) {
-        const studioFromStore = this.studioStore.getActive();
-        if (studioFromStore) {
-          this.studio = studioFromStore;
-          this.studioId = studioFromStore.id;
+    this.route.data
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((dataFromResolver) => {
+        let { studio } = dataFromResolver;
+        if (studio) {
+          this.studio = studio;
+          this.studioId = studio.id;
         }
-      }
 
-      if (this.studio) this.init();
-      else this.router.navigate(['/']);
-    });
+        if (!studio) {
+          const studioFromStore = this.studioStore.getActive();
+          if (studioFromStore) {
+            this.studio = studioFromStore;
+            this.studioId = studioFromStore.id;
+          }
+        }
+
+        this.studioLoading = false;
+
+        if (this.studio) this.init();
+        else this.router.navigate(['/']);
+      });
 
     /**
      * @deprecated
@@ -286,7 +302,6 @@ export class ClientBookingComponent implements OnInit {
   }
 
   async loadEmployees() {
-
     const allowAnyoneRawSetting: string | boolean =
       this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')?.value ??
       true;
@@ -302,7 +317,9 @@ export class ClientBookingComponent implements OnInit {
     this.studioSettings = await this.studioSettingsService.getAllPublic(
       this.studioId,
     );
-    this.clientBookingStore.initCustomPoliciesFromStudioSetting(this.studioSettings.find(e => e.key === 'customPolicies'))
+    this.clientBookingStore.initCustomPoliciesFromStudioSetting(
+      this.studioSettings.find((e) => e.key === 'customPolicies'),
+    );
   }
 
   async loadBookingTypes() {
@@ -399,8 +416,8 @@ export class ClientBookingComponent implements OnInit {
 
   onBook() {
     if (this.canBook) {
-
-      const customPoliciesComplianced = this.clientBookingStore.allPoliciesComplied();
+      const customPoliciesComplianced =
+        this.clientBookingStore.allPoliciesComplied();
       if (!customPoliciesComplianced) {
         this.fillDetailsComponent()?.attentionToPolicies();
         return;
@@ -502,7 +519,9 @@ export class ClientBookingComponent implements OnInit {
     this.matDialog.open(InformationDialogComponent, {
       data: {
         title: this.transloco.translate('Client.Booking.DynamicPricing'),
-        description: this.transloco.translate('Client.Booking.DynamicPricingDescription'),
+        description: this.transloco.translate(
+          'Client.Booking.DynamicPricingDescription',
+        ),
       },
     });
   }

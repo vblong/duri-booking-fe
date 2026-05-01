@@ -1,8 +1,8 @@
 import { Component, inject, Input } from '@angular/core';
-import { AppModule } from '../../../../../../../app.module';
 
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { environment } from '../../../../../../../../environments/environment';
 import { Constants } from '../../../../../../../constants';
 import { SYMBOL } from '../../../../../../../enum/symbol.enum';
@@ -14,10 +14,12 @@ import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ServiceSelectionServiceExtraComponent } from '../service-selection-service-extra/service-selection-service-extra.component';
 import { ServiceInfoDialogComponent } from './service-info-dialog/service-info-dialog.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-service-selection-service',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [TranslocoPipe, MatIconModule, MatButtonModule, TimeFormatPipePipe],
   templateUrl: './service.component.html',
   styleUrl: './service.component.scss',
 })
@@ -116,7 +118,7 @@ export class ServiceSelectionServiceComponent {
   onViewDescription() {
     this.matDialog.open(ServiceInfoDialogComponent, {
       data: {
-        service: this.service
+        service: this.service,
       },
       width: '80vw',
     });

@@ -64,16 +64,20 @@
       </button>
       }
       <div class="short-info">
-        <h4 [@priceChange]="
+        <h6 [@priceChange]="
               clientBookingStore.isLoadingTimeslots() && anyoneMode
             ">
           {{
               totalDuration
-                ? (totalDuration | timeFormatPipe: true : false) + " •"
+                ? (totalDuration | timeFormatPipe: true : false)
                 : ""
             }}
+        </h6>
+        <h6 [@priceChange]="
+              clientBookingStore.isLoadingTimeslots() && anyoneMode
+            ">
           {{ totalPrice }}€
-        </h4>
+        </h6>
         <h6 *ngIf="clientBookingStore.employee()?.id === '0'" [@priceChange]="
               clientBookingStore.isLoadingTimeslots() && anyoneMode
             " class="excerpt">

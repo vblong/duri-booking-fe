@@ -7,20 +7,18 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { HeaderComponent } from '../header/header.component';
-import { ToolbarComponent } from '../toolbar/toolbar.component';
-import { AppModule } from '../../../app.module';
-import { SystemStore } from '../../../services/system.store';
-import { MatDrawer } from '@angular/material/sidenav';
-import { AuthService } from '../../../services/auth.service';
-import { DeviceService } from '../../../services/device.service';
+import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, switchMap } from 'rxjs';
 import { NavigationItem } from '../../../models/navigation-item.model';
-
+import { AuthService } from '../../../services/auth.service';
+import { DeviceService } from '../../../services/device.service';
+import { SystemStore } from '../../../services/system.store';
+import { HeaderComponent } from '../header/header.component';
+import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   selector: 'app-base-page',
-  imports: [HeaderComponent, ToolbarComponent, AppModule],
+  imports: [HeaderComponent, ToolbarComponent, MatSidenavModule],
   templateUrl: './base-page.component.html',
   styleUrl: './base-page.component.scss',
 })
@@ -49,7 +47,7 @@ export class BasePageComponent implements OnInit, AfterViewInit {
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
-        switchMap(() => this.deviceService.isMobile$)
+        switchMap(() => this.deviceService.isMobile$),
       )
       .subscribe((isMobile) => {
         if (isMobile && this.drawer.opened) {

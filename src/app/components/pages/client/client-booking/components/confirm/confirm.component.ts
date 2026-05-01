@@ -1,8 +1,12 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, effect, inject, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppModule } from '../../../../../../app.module';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { ClientServiceCatalog } from '../../../../../../models/client-service.model';
 import { Studio } from '../../../../../../models/studio.model';
@@ -13,11 +17,21 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { StudioStore } from '../../../../../../services/studio.store';
 import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-confirm',
-  imports: [AppModule, BasePageComponent, TimeFormatPipePipe, DatePipe],
+  imports: [
+    NgIf,
+    NgFor,
+    MatButtonModule,
+    TranslocoPipe,
+    MatCardModule,
+    MatTooltipModule,
+    MatIconModule,
+    BasePageComponent,
+    TimeFormatPipePipe,
+    DatePipe,
+  ],
   templateUrl: './confirm.component.html',
   styleUrl: './confirm.component.scss',
 })

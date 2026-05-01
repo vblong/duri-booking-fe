@@ -7,9 +7,9 @@ import {
   Input,
   ViewChild,
 } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { environment } from '../../../../../../../../environments/environment';
-import { AppModule } from '../../../../../../../app.module';
 import { Constants } from '../../../../../../../constants';
 import {
   ClientServiceCatalog,
@@ -18,10 +18,11 @@ import {
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { InformationDialogComponent } from '../../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
 import { ServiceSelectionServiceComponent } from '../service-selection-service/service.component';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-service-selection-service-group',
-  imports: [AppModule, ServiceSelectionServiceComponent],
+  imports: [MatButtonModule, ServiceSelectionServiceComponent, TranslocoPipe],
   templateUrl: './service-group.component.html',
   styleUrl: './service-group.component.scss',
 })

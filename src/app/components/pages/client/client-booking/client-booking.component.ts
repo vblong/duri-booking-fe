@@ -1,4 +1,5 @@
 import { animate, style, transition, trigger } from '@angular/animations';
+import { NgIf } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -8,11 +9,12 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { environment } from '../../../../../environments/environment';
-import { AppModule } from '../../../../app.module';
 import { BookingType } from '../../../../models/booking-type.model';
 import {
   ClientService,
@@ -27,12 +29,10 @@ import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
 import { BookingTypeService } from '../../../../services/booking-type.service';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
-import { LoadingService } from '../../../../services/loading.service';
 import { NotificationService } from '../../../../services/notification.service';
 import { ServiceService } from '../../../../services/service.service';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
-import { StudioService } from '../../../../services/studio.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
@@ -40,7 +40,7 @@ import { ConfirmBookingChangedComponent } from './components/confirm-booking-cha
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -53,7 +53,10 @@ export enum BOOKING_STATE {
   selector: 'app-client-booking',
   imports: [
     BasePageComponent,
-    AppModule,
+    TranslocoPipe,
+    MatIconModule,
+    NgIf,
+    MatButtonModule,
     ServiceSelectionComponent,
     TimeSelectionComponent,
     FillDetailsComponent,

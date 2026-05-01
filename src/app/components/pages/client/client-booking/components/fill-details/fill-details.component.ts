@@ -1,8 +1,16 @@
 import { Component, effect, EventEmitter, inject, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatCheckboxChange } from '@angular/material/checkbox';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MatCheckboxChange,
+  MatCheckboxModule,
+} from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../../../app.module';
 import { Constants } from '../../../../../../constants';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { getImageURLByFilename } from '../../../../../../helper/file.helper';
@@ -15,7 +23,13 @@ import {
 } from '../../../../../../services/client-booking.store';
 import { StudioSettingsStore } from '../../../../../../services/studio-settings.store';
 import { InformationDialogComponent } from '../../../../../ui/dialogs/information/information-dialog/information-dialog.component';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 export interface PaymentOption {
   name: string;
@@ -26,7 +40,19 @@ export interface PaymentOption {
 
 @Component({
   selector: 'app-fill-details',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    MatIconModule,
+    CommonModule,
+    TranslocoPipe,
+    FormsModule,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    TimeFormatPipePipe,
+  ],
   templateUrl: './fill-details.component.html',
   styleUrl: './fill-details.component.scss',
 })

@@ -1,17 +1,26 @@
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
-import { AppModule } from '../../../app.module';
-import { AuthService } from '../../../services/auth.service';
-import { Router } from '@angular/router';
-import { SystemStore } from '../../../services/system.store';
-import { User } from '../../../models/user.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslocoService } from '@jsverse/transloco';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ALL_LANGUAGES } from '../../../../../transloco.config';
+import { User } from '../../../models/user.model';
+import { AuthService } from '../../../services/auth.service';
+import { SystemStore } from '../../../services/system.store';
 import { UserService } from '../../../services/user.service';
 
 @Component({
   selector: 'app-header',
-  imports: [AppModule],
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatBadgeModule,
+    TranslocoPipe,
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })

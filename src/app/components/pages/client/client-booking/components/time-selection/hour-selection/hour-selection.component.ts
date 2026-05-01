@@ -1,12 +1,22 @@
-import { Component, effect, EventEmitter, inject, Input, Output } from '@angular/core';
-import { AppModule } from '../../../../../../../app.module';
-import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { SelectableTimeslot } from '../time-selection.component';
+import {
+  Component,
+  effect,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { JoinWaitListComponent } from '../join-wait-list/join-wait-list.component';
-import { Studio } from '../../../../../../../models/studio.model';
-import { StudioStore } from '../../../../../../../services/studio.store';
 import { WEEKDATES_LOWERCASE } from '../../../../../../../constants';
+import { Studio } from '../../../../../../../models/studio.model';
+import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { StudioStore } from '../../../../../../../services/studio.store';
+import { JoinWaitListComponent } from '../join-wait-list/join-wait-list.component';
+import { SelectableTimeslot } from '../time-selection.component';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
 
 export interface BookingHour {
   time: string;
@@ -18,7 +28,7 @@ export interface BookingHour {
 
 @Component({
   selector: 'app-hour-selection',
-  imports: [AppModule],
+  imports: [TranslocoPipe, MatIconModule, MatCheckboxModule, MatButtonModule],
   templateUrl: './hour-selection.component.html',
   styleUrl: './hour-selection.component.scss',
 })
@@ -48,15 +58,15 @@ export class HourSelectionComponent {
     const selectedDate = new Date(this.selectedDate);
     const now = new Date();
 
-    selectedDate.setHours(0, 0, 0, 0)
+    selectedDate.setHours(0, 0, 0, 0);
     now.setHours(0, 0, 0, 0);
     return selectedDate < now;
   }
 
   get isWorkingDay() {
     const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()];
-    const openingTime = this.studio[`${weekdate}OpeningTime` as keyof Studio]
-    const closingTime = this.studio[`${weekdate}ClosingTime` as keyof Studio]
+    const openingTime = this.studio[`${weekdate}OpeningTime` as keyof Studio];
+    const closingTime = this.studio[`${weekdate}ClosingTime` as keyof Studio];
     return openingTime !== '00:00:00' || closingTime !== '00:00:00';
   }
 
@@ -69,7 +79,7 @@ export class HourSelectionComponent {
     effect(() => {
       const as = this.studioStore.getActive();
       if (as) this.studio = as;
-    })
+    });
   }
 
   generateHours() {
@@ -134,7 +144,7 @@ export class HourSelectionComponent {
 
   onOpenWaitListDialog() {
     this.matDialog.open(JoinWaitListComponent, {
-      width: '80vw'
+      width: '80vw',
     });
   }
 }

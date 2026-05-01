@@ -260,6 +260,16 @@
         "PayOnSite": "Thanh toán trực tiếp",
         "PayOnsiteDescription": "Bạn trả trực tiếp tại cửa hàng sau khi dịch vụ hoàn tất."
       },
+      "Reschedule": {
+        "ConfirmChange": "Xác nhận các thay đổi",
+        "Hint": "Bạn sẽ được phục vụ bởi một thành viên nhóm khác, giá cả và thời lượng dịch vụ có thể thay đổi dựa trên nhiều yếu tố. Vui lòng xác nhận nếu bạn hài lòng với những thay đổi sau:",
+        "NewDuration": "Thời gian thực hiện mới",
+        "NewPrice": "Giá mới",
+        "NewTeamMember": "Người thực hiện mới",
+        "OldDuration": "Thời gian thực hiện cũ",
+        "OldPrice": "Giá mới",
+        "OldTeamMember": "Người thực hiện mới"
+      },
       "SelectTeamMember": "Chọn thành viên",
       "Service": {
         "NoServiceAvailable": "Không có dịch vụ nào khả dụng",
@@ -344,6 +354,7 @@
     "Login": "Đăng nhập",
     "Logout": "Đăng xuất",
     "Male": "Nam",
+    "More": "Thêm",
     "Name": "Tên",
     "Next": "Tiếp",
     "No": "Không",

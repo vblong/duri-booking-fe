@@ -3,7 +3,6 @@ import {
   MAT_BOTTOM_SHEET_DATA,
   MatBottomSheetRef,
 } from '@angular/material/bottom-sheet';
-import { AppModule } from '../../../../../../../app.module';
 import { SYMBOL } from '../../../../../../../enum/symbol.enum';
 import { getImageURLByFilename } from '../../../../../../../helper/file.helper';
 import {
@@ -13,10 +12,20 @@ import {
 } from '../../../../../../../models/client-service.model';
 import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-service-selection-service-extra',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    TranslocoPipe,
+    MatCheckboxModule,
+    MatIconModule,
+    MatButtonModule,
+    TimeFormatPipePipe,
+  ],
   templateUrl: './service-selection-service-extra.component.html',
   styleUrl: './service-selection-service-extra.component.scss',
 })

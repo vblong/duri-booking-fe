@@ -1,12 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppModule } from '../../../../app.module';
+import { ClientBookingService } from '../../../../services/client-booking.service';
 import { BasePageComponent } from '../../../ui/base-page/base-page.component';
 
 @Component({
   selector: 'app-client-booking-details',
-  imports: [AppModule, BasePageComponent],
+  imports: [BasePageComponent],
   templateUrl: './client-booking-details.component.html',
   styleUrl: './client-booking-details.component.scss',
 })

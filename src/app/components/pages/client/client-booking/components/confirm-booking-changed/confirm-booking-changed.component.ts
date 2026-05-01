@@ -1,12 +1,22 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AppModule } from '../../../../../../app.module';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-confirm-booking-changed',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    MatDialogModule,
+    TranslocoPipe,
+    MatButtonModule,
+    TimeFormatPipePipe,
+  ],
   templateUrl: './confirm-booking-changed.component.html',
   styleUrl: './confirm-booking-changed.component.scss',
 })

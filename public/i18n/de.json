@@ -260,6 +260,16 @@
         "PayOnSite": "Vor ort zahlen",
         "PayOnsiteDescription": "Du bezahlst vor Ort nach deiner Behandlung."
       },
+      "Reschedule": {
+        "ConfirmChange": "Änderungen bestätigen",
+        "Hint": "Sie werden von einem anderen Teammitglied bedient. Preis und Dauer der Dienstleistung können sich aufgrund verschiedener Faktoren ändern. Bitte bestätigen Sie, ob Sie mit den folgenden Änderungen einverstanden sind:",
+        "NewDuration": "Neuer Dauer",
+        "NewPrice": "Neuer Preis",
+        "NewTeamMember": "Neues Teammitglied",
+        "OldDuration": "Alter Dauer",
+        "OldPrice": "Alter Preis",
+        "OldTeamMember": "Altes Teammitglied"
+      },
       "SelectTeamMember": "Teamsmitglied auswählen",
       "Service": {
         "NoServiceAvailable": "Kein Service verfügbar",
@@ -349,6 +359,7 @@
     "Login": "Anmelden",
     "Logout": "Abmelden",
     "Male": "Männlich",
+    "More": "Mehr",
     "Name": "Name",
     "Next": "Näschte",
     "No": "Nein",

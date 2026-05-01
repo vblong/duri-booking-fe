@@ -260,6 +260,16 @@
         "PayOnSite": "Pay on site",
         "PayOnsiteDescription": "You pay on site after your treatment."
       },
+      "Reschedule": {
+        "ConfirmChange": "Confirm changes",
+        "Hint": "You will be served by a different team member, price and duration of services might changed based on various factors. Please confirm if you are satisfied with the following changes:",
+        "NewDuration": "New duration",
+        "NewPrice": "New price",
+        "NewTeamMember": "New team member",
+        "OldDuration": "Old duration",
+        "OldPrice": "Old price",
+        "OldTeamMember": "Old team member"
+      },
       "SelectTeamMember": "Select team member",
       "Service": {
         "NoServiceAvailable": "No service available",
@@ -349,6 +359,7 @@
     "Login": "Login",
     "Logout": "Logout",
     "Male": "Male",
+    "More": "More",
     "Name": "Name",
     "Next": "Next",
     "No": "No",

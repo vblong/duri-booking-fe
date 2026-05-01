@@ -1,14 +1,25 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../../app.module';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { User } from '../../../../../../../models/user.model';
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
-import { StudioEmployeeStore } from '../../../../../../../services/studio-employee.store';
 import { UserRelationship } from '../../../../../../../services/studio-employee.service';
-import { TranslocoService } from '@jsverse/transloco';
+import { StudioEmployeeStore } from '../../../../../../../services/studio-employee.store';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { NgIf } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-employee-selection',
-  imports: [AppModule],
+  imports: [
+    FormsModule,
+    MatFormFieldModule,
+    TranslocoPipe,
+    MatSelectModule,
+    NgIf,
+    MatIconModule,
+  ],
   templateUrl: './employee-selection.component.html',
   styleUrl: './employee-selection.component.scss',
 })
@@ -59,7 +70,7 @@ export class EmployeeSelectionComponent implements OnInit {
 
   get triggerLabel() {
     const employee = this.selectableEmployees.find(
-      (e) => e.id === this.assignedEmployee
+      (e) => e.id === this.assignedEmployee,
     );
     if (!employee) return 'Error';
     let label = this.getAlias(employee.id);
@@ -78,7 +89,7 @@ export class EmployeeSelectionComponent implements OnInit {
 
   onAssignEmployee() {
     const theEmployee = this.selectableEmployees.find(
-      (e) => e.id === this.assignedEmployee
+      (e) => e.id === this.assignedEmployee,
     );
     if (theEmployee) {
       this.clientBookingStore.selectEmployee(theEmployee);
@@ -88,7 +99,7 @@ export class EmployeeSelectionComponent implements OnInit {
 
   private updateTheSelectedServices() {
     const theEmployee = this.selectableEmployees.find(
-      (e) => e.id === this.assignedEmployee
+      (e) => e.id === this.assignedEmployee,
     );
     if (theEmployee) {
       this.clientBookingStore.updateSelectableServices(theEmployee);

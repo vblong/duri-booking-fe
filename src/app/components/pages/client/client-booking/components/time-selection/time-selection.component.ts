@@ -1,6 +1,6 @@
 import { Component, effect, inject } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { AppModule } from '../../../../../../app.module';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Studio } from '../../../../../../models/studio.model';
 import {
   AvailableTimeslotsResponseObject,
@@ -24,7 +24,7 @@ export interface SelectableTimeslot {
 }
 @Component({
   selector: 'app-time-selection',
-  imports: [AppModule, HourSelectionComponent, WeekCalendarComponent],
+  imports: [TranslocoPipe, HourSelectionComponent, WeekCalendarComponent],
   templateUrl: './time-selection.component.html',
   styleUrl: './time-selection.component.scss',
   providers: [provideNativeDateAdapter()],

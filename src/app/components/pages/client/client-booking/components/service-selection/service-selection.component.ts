@@ -1,6 +1,9 @@
+import { NgIf } from '@angular/common';
 import { Component, effect, inject, Input } from '@angular/core';
+import { MatBadgeModule } from '@angular/material/badge';
 import { MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../../../app.module';
+import { MatTabsModule } from '@angular/material/tabs';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   ClientServiceCatalog,
   ClientServiceGroup,
@@ -13,7 +16,10 @@ import { ServiceSelectionServiceCatalogComponent } from './service-selection-ser
 @Component({
   selector: 'app-service-selection',
   imports: [
-    AppModule,
+    MatTabsModule,
+    MatBadgeModule,
+    TranslocoPipe,
+    NgIf,
     ServiceSelectionServiceCatalogComponent,
     EmployeeSelectionComponent,
   ],

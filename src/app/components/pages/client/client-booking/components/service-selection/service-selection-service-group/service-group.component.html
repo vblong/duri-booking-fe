@@ -1,34 +1,26 @@
-@if(serviceGroup){ @if(serviceGroup.services.length) {
+@if (serviceGroup) {
+@if (serviceGroup.services.length) {
 <div class="service-group-container">
   <div class="header">
-    @if(serviceGroup.image){
-    <img
-      class="service-group-image"
-      [src]="serviceGroupImage"
-      alt="service-group-img"
-    />
+    @if (serviceGroup.image) {
+    <img class="service-group-image" [src]="serviceGroupImage" alt="service-group-img" />
     }
     <h2 (click)="onViewDescription()" (keypress)="onViewDescription()">
       {{ serviceGroup.name }}
     </h2>
-    <div
-      #excerptDescription
-      (click)="onViewDescription()"
-      (keypress)="onViewDescription()"
-      class="excrpt-description excerpt"
-    >
+    <div #excerptDescription (click)="onViewDescription()" (keypress)="onViewDescription()"
+      class="excrpt-description excerpt">
       {{ plainTextDescription }}
     </div>
-    @if(isDescriptionTruncated){
+    @if (isDescriptionTruncated) {
     <button mat-button #showDescriptionButton (click)="onViewDescription()">
-      Show more</button
-    >}
+      {{ "Common.More" | transloco }}
+    </button>
+    }
   </div>
-  @for(service of sortedServices; track $index) {
-  <app-service-selection-service
-    [service]="service"
-    [serviceGroup]="serviceGroup"
-  ></app-service-selection-service>
+  @for (service of sortedServices; track $index) {
+  <app-service-selection-service [service]="service" [serviceGroup]="serviceGroup"></app-service-selection-service>
   }
 </div>
-} }
+}
+}

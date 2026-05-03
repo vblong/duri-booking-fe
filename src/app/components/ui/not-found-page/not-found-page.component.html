@@ -1,0 +1,16 @@
+<app-base-page>
+    <div class="container">
+        <mat-card>
+            <h1>{{ "NotFoundPage.NotFound" | transloco }}</h1>
+            <p>{{ "NotFoundPage.NotFoundHint" | transloco }}</p>
+            <div class="action-buttons">
+                <button mat-stroked-button (click)="router.navigate(['/user-profile'])">
+                    <mat-icon>account_circle</mat-icon>{{ "Administration.Customer.Profile.Label" | transloco }}
+                </button>
+                <button mat-stroked-button (click)="router.navigate(['/admin'])">
+                    <mat-icon>storefront</mat-icon>{{ "Administration.MyStores" | transloco }}
+                </button>
+            </div>
+        </mat-card>
+    </div>
+</app-base-page>

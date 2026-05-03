@@ -121,6 +121,7 @@
       },
       "TodayIsBirthday": "🎂 Sinh nhật vào hôm nay"
     },
+    "MyStores": "Cửa hàng",
     "Resource": {
       "Delete": "Xóa {{name}}",
       "DeleteDescription": "Tài sản bị xóa sẽ không thể phục hồi",
@@ -310,6 +311,7 @@
       "EmailSentHint": "Email xác nhận đã được gửi về email của bạn. Lưu ý có thể nằm trong thùng thư rác.",
       "Headline": "Cám ơn! Lịch hẹn của bạn đã được xác nhận",
       "HeadlineCancelled": "Lịch hẹn đã bị hủy",
+      "HeadlinePast": "Lịch hẹn tại {{storeName}}",
       "RescheduleTooltip": "Chỉ có thể đặt lại lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
       "Services": "Dịch vụ"
     }
@@ -442,6 +444,10 @@
     "Send": "Gửi",
     "Team": "Quản lý nhân sự"
   },
+  "NotFoundPage": {
+    "NotFound": "Không tìm thấy",
+    "NotFoundHint": "Không tìm thấy trang mà bạn đang truy cập"
+  },
   "Profile": {
     "Billing": {
       "CancelDescription": "Bằng cách hủy đăng ký, các cửa hàng hiện có của bạn có thể không hoạt động nữa. Bạn có chắc chắn muốn hủy không?",
@@ -520,10 +526,18 @@
     "Auth": {
       "EmailVerificationFailed": "Xác thực email thất bại: {{message}}",
       "EmailVerificationSuccessful": "Xác thực email thành công.",
+      "ForgetPassword": "Quên mật khẩu?",
+      "Login": {
+        "EmailPlaceholder": "Nhập email của bạn",
+        "Label": "Đăng nhập",
+        "PasswordPlaceholder": "Nhập mật khẩu"
+      },
       "NewPassword": "Mật khẩu mới",
       "NewPasswordRequired": "Bắt buộc điền mật khẩu",
+      "Password": "Mật khẩu",
       "PasswordMinimumLength": "Mật khẩu phải ít nhất {{num}} kí tự",
       "PasswordMismatched": "Mật khẩu không khớp nhau",
+      "PasswordRequired": "Mật khẩu là bắt buộc",
       "PasswordReset": "Đặt lại mật khẩu",
       "PasswordResetEmailSent": "Một liên kết đặt lại sẽ được gửi đến tài khoản email của bạn",
       "PasswordResetHint": "Cung cấp địa chỉ email liên kết với tài khoản của bạn để khôi phục mật khẩu.",

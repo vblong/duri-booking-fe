@@ -121,6 +121,7 @@
       },
       "TodayIsBirthday": "🎂 Heute Geburtstag"
     },
+    "MyStores": "Meine Läden",
     "Resource": {
       "Delete": "{{name}} löschen?",
       "DeleteDescription": "Gelöscht Ressourcen könnte nicht wiederhergestellt werden.",
@@ -310,6 +311,7 @@
       "EmailSentHint": "Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet. Bitte beachten Sie, dass diese möglicherweise in Ihrem Spam-Ordner gelandet ist.",
       "Headline": "Vielen Dank! Ihre Buchung wurde bestätigt.",
       "HeadlineCancelled": "Die Buchung wurde storniert.",
+      "HeadlinePast": "Buchung bei {{storeName}}",
       "RescheduleTooltip": "Eine Terminverschiebung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
       "Services": "Leistungen"
     }
@@ -447,6 +449,10 @@
     "Send": "Schicken",
     "Team": "Team"
   },
+  "NotFoundPage": {
+    "NotFound": "Nicht gefunden",
+    "NotFoundHint": "Die Seite, die Sie besuchen möchten, wurde nicht gefunden."
+  },
   "Profile": {
     "Billing": {
       "CancelDescription": "Durch die Kündigung eines Abos funktionieren Ihre bestehenden Shops möglicherweise nicht mehr. Möchten Sie wirklich kündigen?",
@@ -525,10 +531,18 @@
     "Auth": {
       "EmailVerificationFailed": "Die E-Mail-Verifizierung ist fehlgeschlagen: {{message}}",
       "EmailVerificationSuccessful": "Ihre E-Mail-Adresse wurde erfolgreich verifiziert.",
+      "ForgetPassword": "Paswort vergessen?",
+      "Login": {
+        "EmailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+        "Label": "Einloggen",
+        "PasswordPlaceholder": "Geben Sie Ihre Passwort"
+      },
       "NewPassword": "Neues Passwort",
       "NewPasswordRequired": "Neues Passwort erforderlich",
+      "Password": "Passwort",
       "PasswordMinimumLength": "Mindestens {{num}} Zeichen.",
       "PasswordMismatched": "Passwort stimmt nicht überein",
+      "PasswordRequired": "Passwort erforderlich",
       "PasswordReset": "Passwort zurücksetzen",
       "PasswordResetEmailSent": "Ein Link zum Zurücksetzen wurde an Ihre E-Mail-Adresse gesendet",
       "PasswordResetHint": "Geben Sie die mit Ihrem Konto verknüpfte E-Mail-Adresse ein, um Ihr Passwort wiederherzustellen.",

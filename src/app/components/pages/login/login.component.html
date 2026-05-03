@@ -1,67 +1,42 @@
 <app-header></app-header>
 <mat-card class="login-card">
-  <h1>Login</h1>
+  <h1>{{ "User.Auth.Login.Label" | transloco }}</h1>
   <form [formGroup]="loginForm" (ngSubmit)="onAsyncSubmit()">
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Email</mat-label>
-      <input
-        matInput
-        formControlName="email"
-        type="email"
-        placeholder="Enter your email"
-      />
-      <mat-error
-        *ngIf="
-          loginForm.get('email')?.invalid && loginForm.get('email')?.touched
-        "
-      >
-        Please enter a valid email
-      </mat-error>
+      <mat-label>{{ "User.Email" | transloco }}</mat-label>
+      <input matInput formControlName="email" type="email"
+        [placeholder]="'User.Auth.Login.EmailPlaceholder' | transloco" />
+      @if (loginForm.get("email")?.invalid && loginForm.get("email")?.touched) {
+        <mat-error>
+          {{ "Client.Booking.FillDetails.EmailIsRequired" | transloco }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Password</mat-label>
-      <input
-        matInput
-        formControlName="password"
-        type="password"
-        placeholder="Enter your password"
-      />
-      <mat-error
-        *ngIf="
-          loginForm.get('password')?.invalid &&
-          loginForm.get('password')?.touched
-        "
-      >
-        Password is required
-      </mat-error>
+      <mat-label>{{ "User.Auth.Password" | transloco }}</mat-label>
+      <input matInput formControlName="password" type="password"
+        [placeholder]="'User.Auth.Login.PasswordPlaceholder' | transloco" />
+      @if (
+        loginForm.get("password")?.invalid && loginForm.get("password")?.touched
+      ) {
+        <mat-error>
+          {{ "User.Auth.PasswordRequired" | transloco }}
+        </mat-error>
+      }
     </mat-form-field>
 
-    <button
-      mat-flat-button
-      color="primary"
-      class="full-width"
-      [disabled]="!loginForm.dirty || loginForm.invalid"
-    >
-      Login
+    <button mat-flat-button color="primary" class="full-width" [disabled]="!loginForm.dirty || loginForm.invalid">
+      {{ "User.Auth.Login.Label" | transloco }}
     </button>
   </form>
   <div class="alternative">
-    <button
-      mat-raised-button
-      color="accent"
-      class="full-width register-button"
-      (click)="router.navigate(['register'])"
-    >
-      Sign up
-    </button>
-    <button
-      mat-button
-      color="accent"
-      class="full-width register-button"
-      (click)="router.navigate(['reset-password'])"
-    >
-      Forget password?
+    <!-- TODO -->
+    <!-- <button mat-raised-button color="accent" class="full-width register-button" (click)="router.navigate(['register'])">
+      {{ "User.Auth.Register" | transloco }}
+    </button> -->
+    <button mat-button color="accent" class="full-width register-button" (click)="router.navigate(['reset-password'])">
+      {{ "User.Auth.ForgetPassword" | transloco }}
     </button>
   </div>
 </mat-card>

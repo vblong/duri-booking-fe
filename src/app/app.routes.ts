@@ -340,4 +340,11 @@ export const routes: Routes = [
 
     children: [{ path: '', component: ConfirmComponent }],
   },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./components/ui/not-found-page/not-found-page.component').then(
+        (m) => m.NotFoundPageComponent,
+      ),
+  },
 ];

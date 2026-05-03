@@ -121,6 +121,7 @@
       },
       "TodayIsBirthday": "🎂 Birthday today"
     },
+    "MyStores": "My stores",
     "Resource": {
       "Delete": "Delete {{name}}?",
       "DeleteDescription": "This cannot be undone",
@@ -310,6 +311,7 @@
       "EmailSentHint": "A confirmation has been sent to your email, please note that it may be contained inside a spam folder",
       "Headline": "Thank! Your booking is confirmed",
       "HeadlineCancelled": "Booking has been cancelled",
+      "HeadlinePast": "Booking at {{storeName}}",
       "RescheduleTooltip": "Reschedule is only possible {{num}} hours before your appointment",
       "Services": "Services"
     }
@@ -447,6 +449,10 @@
     "Send": "Send",
     "Team": "Team"
   },
+  "NotFoundPage": {
+    "NotFound": "Not found",
+    "NotFoundHint": "The page you are trying to visit is not found"
+  },
   "Profile": {
     "Billing": {
       "CancelDescription": "By cancelling a subscription, your existing stores may not work anymore. Are you sure you want to cancel?",
@@ -527,10 +533,18 @@
     "Auth": {
       "EmailVerificationFailed": "Email verification failed: {{message}}",
       "EmailVerificationSuccessful": "Your email has been verified successfully",
+      "ForgetPassword": "Forget password?",
+      "Login": {
+        "EmailPlaceholder": "Enter your email",
+        "Label": "Login",
+        "PasswordPlaceholder": "Enter your password"
+      },
       "NewPassword": "New password",
       "NewPasswordRequired": "New password required",
+      "Password": "Password",
       "PasswordMinimumLength": "Minimum {{num}} characters.",
       "PasswordMismatched": "Repeat password mismatched",
+      "PasswordRequired": "Password is required",
       "PasswordReset": "Reset password",
       "PasswordResetEmailSent": "A reset link is sent to your email account",
       "PasswordResetHint": "Provide the email address associated with your account to recover your password.",

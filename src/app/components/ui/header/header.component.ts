@@ -27,10 +27,10 @@ import { UserService } from '../../../services/user.service';
 export class HeaderComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
-  private readonly router = inject(Router);
   private readonly systemStore = inject(SystemStore);
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
+  protected readonly router = inject(Router);
 
   loggedInUser: User | null = null;
   @Input() haveSidebarToggle: boolean = true;

@@ -10,6 +10,13 @@
               {{ "Client.ConfirmBooking.Headline" | transloco }}
             }
           </h2>
+        } @else {
+          <h2>
+            {{
+              "Client.ConfirmBooking.HeadlinePast"
+                | transloco: { storeName: studio.name }
+            }}
+          </h2>
         }
       </div>
       <mat-card>

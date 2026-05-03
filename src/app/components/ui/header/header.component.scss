@@ -30,15 +30,18 @@
       }
     }
   }
+
+  .right-buttons {
+    .button-icon,
+    .icon {
+      color: var(--duri-secondary);
+    }
+  }
 }
 
 .welcome-text {
   color: var(--duri-primary);
   padding: 0px 20px;
-}
-
-.icon {
-  color: var(--duri-secondary);
 }
 
 mat-form-field {

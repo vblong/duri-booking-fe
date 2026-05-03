@@ -17,6 +17,7 @@ import { User } from '../models/user.model';
 import { StudioEmployeeStore } from './studio-employee.store';
 import { UserRelationship } from './studio-employee.service';
 import { StudioSetting } from '../models/studio-settings.model';
+import { StudioStore } from './studio.store';
 
 export interface StudioCustomPolicy {
   id: number;
@@ -32,6 +33,8 @@ export type ClientBookingState = {
   selectableEmployee: User[];
   allServiceCatalogs: ClientServiceCatalog[];
   currentServiceCatalogs: ClientServiceCatalog[];
+  prepareCurrentServiceCatalogsDone: boolean;
+  displayServiceCatalogsChanged: boolean;
   servicesV2: ClientServiceV2[];
   date: Date;
   time: string;
@@ -51,13 +54,15 @@ const initialState: ClientBookingState = {
   autoAssignedEmployeeId: '',
   allServiceCatalogs: [],
   currentServiceCatalogs: [],
+  prepareCurrentServiceCatalogsDone: false,
+  displayServiceCatalogsChanged: false,
   servicesV2: [],
   time: '',
   backendBooking: null,
   bookingTypeId: '',
   selectableEmployee: [],
   isLoadingTimeslots: false,
-  customPolicies: []
+  customPolicies: [],
 };
 
 export const ClientBookingStore = signalStore(
@@ -91,7 +96,7 @@ export const ClientBookingStore = signalStore(
         let result: ClientServiceCatalog[] = [];
 
         const correctServicesV2 = servicesV2().find(
-          (e) => e.employee.id === autoAssignedEmployeeId()
+          (e) => e.employee.id === autoAssignedEmployeeId(),
         );
 
         if (correctServicesV2) {
@@ -112,7 +117,7 @@ export const ClientBookingStore = signalStore(
         }
         return result;
       }),
-    })
+    }),
   ),
   withComputed(
     ({
@@ -153,7 +158,7 @@ export const ClientBookingStore = signalStore(
 
         return result;
       }),
-    })
+    }),
   ),
   withComputed(({ correctedSelectedServiceCatalogs }) => ({
     totalPrice: computed(() => {
@@ -163,12 +168,12 @@ export const ClientBookingStore = signalStore(
           for (const s of sg.services) {
             if (s.selected) total += s.price;
             const selectedServiceExtras = s.serviceExtras?.filter(
-              (se) => se.selected
+              (se) => se.selected,
             );
             total +=
               selectedServiceExtras?.reduce(
                 (prev, curr) => prev + curr.price,
-                0
+                0,
               ) ?? 0;
           }
         }
@@ -182,12 +187,12 @@ export const ClientBookingStore = signalStore(
           for (const s of sg.services) {
             if (s.selected) total += s.durationInMinutes;
             const selectedServiceExtras = s.serviceExtras?.filter(
-              (se) => se.selected
+              (se) => se.selected,
             );
             total +=
               selectedServiceExtras?.reduce(
                 (prev, curr) => prev + curr.durationInMinutes,
-                0
+                0,
               ) ?? 0;
           }
         }
@@ -197,21 +202,26 @@ export const ClientBookingStore = signalStore(
   })),
   withComputed(({ customPolicies }) => ({
     allPoliciesComplied: computed(() => {
-      for (const p of customPolicies()) if (p.needConsent && !p.checked) return false;
+      for (const p of customPolicies())
+        if (p.needConsent && !p.checked) return false;
       return true;
-    })
+    }),
   })),
   withMethods((store) => {
     const studioEmployeeStore = inject(StudioEmployeeStore);
+    const studioStore = inject(StudioStore);
+
     return {
       reset() {
         patchState(store, () => initialState);
+        this.clearLocalStorageBookingSession();
       },
       toggleService(
         serviceGroupId: string,
         serviceId: string,
         serviceExtraIds: string[],
-        selected: boolean
+        selected: boolean,
+        saveLocalStorage: boolean = true,
       ) {
         patchState(store, (state) => {
           const currentServiceCatalogs = store
@@ -240,13 +250,13 @@ export const ClientBookingStore = signalStore(
                                     ? serviceExtraIds.includes(se.id)
                                     : false,
                                 };
-                              }
+                              },
                             ),
                           };
                         })
                         : sg.services,
                     };
-                  }
+                  },
                 ),
               };
             });
@@ -256,6 +266,9 @@ export const ClientBookingStore = signalStore(
           };
         });
         this.copySelectionStateToServicesV2();
+        if (saveLocalStorage) {
+          this.saveToLocalStorage(0);
+        }
       },
       updateSelectedServiceExtra(serviceId: string, serviceExtraIds: string[]) {
         patchState(store, (state) => {
@@ -274,7 +287,7 @@ export const ClientBookingStore = signalStore(
                         ...se,
                         selected: serviceExtraIds.includes(se.id),
                       };
-                    }
+                    },
                   ),
                 })),
               })),
@@ -285,6 +298,7 @@ export const ClientBookingStore = signalStore(
           };
         });
         this.copySelectionStateToServicesV2();
+        this.saveToLocalStorage(0);
       },
       copySelectionStateToServicesV2() {
         const employee = store.employee();
@@ -311,11 +325,97 @@ export const ClientBookingStore = signalStore(
         }
         this.resetTime();
       },
+      saveToLocalStorage(currentStep: number) {
+        const studio = studioStore.getActive();
+        if (!studio) return;
+
+        // Prepare service ids
+        const selectedIdOfSe = (
+          sgId: string,
+          sId: string,
+          input: ClientServiceExtra[],
+        ) => {
+          return input
+            .filter((se) => se.selected)
+            .map((se) => `${sgId}.${sId}.${se.id}`);
+        };
+        const selectedIdOfS = (sgId: string, input: ClientService[]) => {
+          const selectedInput = input.filter((s) => s.selected);
+          let ids = selectedInput.map((s) => `${sgId}.${s.id}`);
+          for (const s of selectedInput)
+            ids = ids.concat(
+              ids,
+              selectedIdOfSe(sgId, s.id, s?.serviceExtras ?? []),
+            );
+          return ids;
+        };
+        const selectedIdOfSg = (input: ClientServiceGroup[]) => {
+          let ids: string[] = [];
+          for (const sg of input)
+            ids = ids.concat(ids, selectedIdOfS(sg.id, sg.services));
+          return ids;
+        };
+        const selectedIdOfSC = (input: ClientServiceCatalog[]) => {
+          let ids: string[] = [];
+          for (const sc of input)
+            ids = ids.concat(ids, selectedIdOfSg(sc.serviceGroups));
+          return ids;
+        };
+        const storeServiceIds = new Set<string>(
+          selectedIdOfSC(store.currentServiceCatalogs()),
+        );
+
+        // Current selected employee is
+        const storeEmployee = store.employee();
+        const storeAutoAssignedEmployeeId = store.autoAssignedEmployeeId();
+
+        // Prepare date time
+        const storeDateTime = store.dateTime();
+
+        // Prepare contact info
+        const storeCustomerDetails = store.customerDetails();
+
+        const data = {
+          lastSaved: new Date(),
+          storeServiceIds: Array.from(storeServiceIds),
+          storeDateTime,
+          storeCustomerDetails,
+          currentStep,
+          storeEmployee,
+          storeAutoAssignedEmployeeId,
+        };
+
+        localStorage.setItem(
+          `clientBookingSession.${studio.id}`,
+          JSON.stringify(data),
+        );
+      },
+      getLatestClientBookingSession() {
+        const studio = studioStore.getActive();
+        if (!studio) return;
+        const str = localStorage.getItem(`clientBookingSession.${studio.id}`);
+        if (str) return JSON.parse(str);
+        return null;
+      },
+      clearLocalStorageBookingSession() {
+        const studio = studioStore.getActive();
+        if (!studio) return;
+        localStorage.removeItem(`clientBookingSession.${studio.id}`);
+      },
       updateCurrentServiceCatalogs(services: ClientServiceCatalog[]) {
         patchState(store, (state) => ({
           ...state,
           currentServiceCatalogs: services,
         }));
+
+        if (store.prepareCurrentServiceCatalogsDone() === false) {
+          patchState(store, (state) => ({
+            ...state,
+            prepareCurrentServiceCatalogsDone: true,
+          }));
+        }
+
+        this.updateDisplayServiceCatalogsChanged(true);
       },
       updateAllServiceCatalogs(services: ClientServiceCatalog[]) {
         patchState(store, (state) => ({
@@ -341,17 +441,22 @@ export const ClientBookingStore = signalStore(
           time: time,
         }));
       },
-      updateDateTime(date: Date | null) {
+      updateDateTime(date: Date | null, saveLocalStorage: boolean = true) {
         patchState(store, (state) => ({
           ...state,
           dateTime: date,
         }));
+        if (saveLocalStorage) this.saveToLocalStorage(1);
       },
-      updateCustomerDetails(customerDetails: {}) {
+      updateCustomerDetails(
+        customerDetails: {},
+        saveLocalStorage: boolean = true,
+      ) {
         patchState(store, (state) => ({
           ...state,
           customerDetails: customerDetails,
         }));
+        if (saveLocalStorage) this.saveToLocalStorage(2);
       },
       updateBackendBooking(backendObject: any) {
         patchState(store, (state) => ({
@@ -371,11 +476,15 @@ export const ClientBookingStore = signalStore(
           employee: employee,
         }));
       },
-      updateAutoAssignedEmployeeId(employeeId: string) {
+      updateAutoAssignedEmployeeId(
+        employeeId: string,
+        saveLocalStorage: boolean = true,
+      ) {
         patchState(store, (state) => ({
           ...state,
           autoAssignedEmployeeId: employeeId,
         }));
+        if (saveLocalStorage) this.saveToLocalStorage(1);
       },
       updateSelectableServices(employee: User) {
         let selectableServices: ClientServiceV2 | undefined;
@@ -416,26 +525,40 @@ export const ClientBookingStore = signalStore(
           isLoadingTimeslots: value,
         }));
       },
-      initCustomPoliciesFromStudioSetting(studioSetting: StudioSetting | null | undefined) {
+      initCustomPoliciesFromStudioSetting(
+        studioSetting: StudioSetting | null | undefined,
+      ) {
         if (!studioSetting) return;
         let parsedValue: any = JSON.parse(studioSetting.value);
         while (parsedValue && typeof parsedValue === 'string') {
           try {
             parsedValue = JSON.parse(parsedValue);
-          } catch { break }
+          } catch {
+            break;
+          }
         }
-        const customPolicies: StudioCustomPolicy[] = structuredClone(parsedValue);
+        const customPolicies: StudioCustomPolicy[] =
+          structuredClone(parsedValue);
         patchState(store, (state) => ({
           ...state,
-          customPolicies: customPolicies.map((v, i) => ({ ...v, id: i }))
+          customPolicies: customPolicies.map((v, i) => ({ ...v, id: i })),
         }));
       },
       checkCustomPolicy(id: number, value: boolean) {
         patchState(store, (state) => ({
           ...state,
-          customPolicies: state.customPolicies.map((e) => ({ ...e, checked: id === e.id ? value : e.checked }))
+          customPolicies: state.customPolicies.map((e) => ({
+            ...e,
+            checked: id === e.id ? value : e.checked,
+          })),
         }));
-      }
+      },
+      updateDisplayServiceCatalogsChanged(value: boolean) {
+        patchState(store, (state) => ({
+          ...state,
+          displayServiceCatalogsChanged: value,
+        }));
+      },
     };
-  })
+  }),
 );

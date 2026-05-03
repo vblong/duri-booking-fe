@@ -17,6 +17,7 @@ import { TableColumn } from '../../../../../../../../models/tableColumn.model';
 import { TimeFormatPipePipe } from '../../../../../../../../pipes/time-format-pipe.pipe';
 import { ClientBookingStore } from '../../../../../../../../services/client-booking.store';
 import { DeviceService } from '../../../../../../../../services/device.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-service-info-dialog',
@@ -24,6 +25,7 @@ import { DeviceService } from '../../../../../../../../services/device.service';
     MatDialogModule,
     TranslocoPipe,
     MatChipsModule,
+    MatButtonModule,
     FormsModule,
     MatIconModule,
     TimeFormatPipePipe,

@@ -134,6 +134,12 @@ export class ClientBookingComponent implements OnInit {
   studio: Studio | null = null;
   studioSettings: StudioSetting[] = [];
 
+  sessionRestored = false;
+  sessionEmployeeRestored = signal<boolean>(false);
+  sessionServicesRestored = signal<boolean>(false);
+  sessionDatetimeRestored = signal<boolean>(false);
+  sessionCustomerRestored = signal<boolean>(false);
+
   get unOperatedStudio() {
     return (
       !this.studio ||
@@ -223,7 +229,51 @@ export class ClientBookingComponent implements OnInit {
       if (this.editBookingMode && isBookingAnyone && isAllowAnyone) {
         // Select employee '0' for Anyone
         const anyoneUser = allEmployees.find((e) => e.id === '0');
-        if (anyoneUser) this.clientBookingStore.selectEmployee(anyoneUser);
+        if (anyoneUser) {
+          this.clientBookingStore.selectEmployee(anyoneUser);
+        }
+      }
+    });
+
+    // Try to start to restore booking session - Employee
+    effect(() => {
+      const readyToRestoreSession =
+        this.clientBookingStore.prepareCurrentServiceCatalogsDone();
+      if (readyToRestoreSession && !this.sessionRestored)
+        if (this.shouldRestoreSession()) this.restoreSelectedEmployee();
+    });
+
+    // Try to restore booking session - Services
+    effect(() => {
+      const displayedChanges =
+        this.clientBookingStore.displayServiceCatalogsChanged();
+      if (
+        displayedChanges &&
+        this.sessionEmployeeRestored() &&
+        !this.sessionServicesRestored()
+      ) {
+        this.restoreSelectedServices();
+      }
+    });
+
+    // Try to restore booking session - Datetime
+    effect(() => {
+      if (this.sessionServicesRestored()) {
+        this.restoreSelectedDatetime();
+      }
+    });
+
+    // Try to restore booking session - customer info
+    effect(() => {
+      if (this.sessionDatetimeRestored()) {
+        this.restoreCustomerDetails();
+      }
+    });
+
+    // Try to finilize restoring booking session
+    effect(() => {
+      if (this.sessionCustomerRestored()) {
+        this.restoreFinalStep();
       }
     });
   }
@@ -265,6 +315,7 @@ export class ClientBookingComponent implements OnInit {
   }
 
   private async init() {
+    // Check if there is a reschedule session
     this.route.queryParams.subscribe((params) => {
       if (params?.['action'] === 'edit') {
         if (
@@ -286,14 +337,116 @@ export class ClientBookingComponent implements OnInit {
           this.editBookingMode &&
           !this.backendServicesMapped
         ) {
+          this.clientBookingStore.clearLocalStorageBookingSession();
           this.toggleExistingBookingService();
         }
       });
 
-    this.loadServableServices();
-    this.loadBookingTypes();
-    this.loadStoreSettings();
-    this.loadEmployees();
+    await this.loadServableServices();
+    await this.loadBookingTypes();
+    await this.loadStoreSettings();
+    await this.loadEmployees();
+  }
+
+  private shouldRestoreSession() {
+    if (this.editBookingMode) {
+      this.clientBookingStore.clearLocalStorageBookingSession();
+      return false;
+    }
+
+    const currentSession =
+      this.clientBookingStore.getLatestClientBookingSession();
+
+    if (!currentSession) return false;
+
+    // if currentsession is too old then delete it and don't restore
+    if (currentSession?.lastSaved) {
+      const lastSaved = new Date(currentSession.lastSaved);
+      const now = new Date();
+      const diff = Math.abs(now.getTime() - lastSaved.getTime());
+      const diffMins = diff / 1000 / 60;
+
+      if (diffMins > 15) {
+        this.clientBookingStore.clearLocalStorageBookingSession();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private restoreSelectedEmployee() {
+    const session = this.clientBookingStore.getLatestClientBookingSession();
+
+    // Map employee
+    if (session?.storeEmployee) {
+      this.clientBookingStore.selectEmployee(session.storeEmployee);
+    }
+    if (session?.storeAutoAssignedEmployeeId)
+      this.clientBookingStore.updateAutoAssignedEmployeeId(
+        session.storeAutoAssignedEmployeeId,
+        false,
+      );
+
+    this.clientBookingStore.updateDisplayServiceCatalogsChanged(false);
+    this.sessionEmployeeRestored.set(true);
+  }
+
+  private restoreSelectedServices() {
+    const session = this.clientBookingStore.getLatestClientBookingSession();
+
+    const idMap: any = {};
+    for (const id of session?.storeServiceIds ?? []) {
+      const parts = id.split('.');
+      if (parts.length < 2) continue;
+      const sgId = parts[0];
+      const sId = parts[1];
+      const seId = parts.length === 3 ? parts[2] : null;
+
+      if (!(sgId in idMap)) idMap[sgId] = {};
+      if (!(sId in idMap[sgId])) idMap[sgId][sId] = [];
+      if (seId && !idMap[sgId][sId].includes(seId)) idMap[sgId][sId].push(seId);
+    }
+
+    for (const sgId of Object.keys(idMap)) {
+      for (const sId of Object.keys(idMap[sgId])) {
+        const seIds = idMap[sgId][sId];
+        this.clientBookingStore.toggleService(sgId, sId, seIds, true, false);
+      }
+    }
+
+    this.sessionServicesRestored.set(true);
+  }
+
+  private restoreSelectedDatetime() {
+    const session = this.clientBookingStore.getLatestClientBookingSession();
+    if (session?.storeDateTime) {
+      const date = new Date(session.storeDateTime);
+      this.clientBookingStore.updateDateTime(date, false);
+
+      this.clientBookingStore.updateTime(
+        `${date.getUTCHours().toString().padStart(2, '0')}:${date.getUTCMinutes().toString().padStart(2, '0')}`,
+      );
+    }
+
+    this.sessionDatetimeRestored.set(true);
+  }
+
+  private restoreCustomerDetails() {
+    const session = this.clientBookingStore.getLatestClientBookingSession();
+    if (session?.storeCustomerDetails)
+      this.clientBookingStore.updateCustomerDetails(
+        session.storeCustomerDetails,
+        false,
+      );
+    this.sessionCustomerRestored.set(true);
+  }
+
+  private restoreFinalStep() {
+    const session = this.clientBookingStore.getLatestClientBookingSession();
+    if (session?.currentStep)
+      this.currentBookingStateIndex = session.currentStep;
+
+    this.sessionRestored = true;
   }
 
   async loadServableServices() {
@@ -381,6 +534,7 @@ export class ClientBookingComponent implements OnInit {
         next: () => {
           this.notification.show('Booking updated');
           this.router.navigate([`/confirm/${backendBooking?.id}`]);
+          this.clientBookingStore.reset();
         },
         error: (err) => {
           console.error('error', err);
@@ -406,6 +560,7 @@ export class ClientBookingComponent implements OnInit {
             next: () => {
               this.notification.show('Booking updated');
               this.router.navigate([`/confirm/${backendBooking?.id}`]);
+              this.clientBookingStore.reset();
             },
             error: (err) => {
               console.error('error', err);
@@ -475,13 +630,13 @@ export class ClientBookingComponent implements OnInit {
         )
         .subscribe({
           next: (result: any) => {
+            this.clientBookingStore.reset();
             if (result?.id) this.router.navigate([`/confirm/${result?.id}`]);
             else {
               this.router.navigate(['/']);
               this.notification.show(
                 'Your booking has been confirmed! Please check your email',
               );
-              this.clientBookingStore.reset();
             }
           },
           error: (error) => {

@@ -47,6 +47,8 @@ export class EmployeeSelectionComponent implements OnInit {
         this.assignedEmployee = this.selectableEmployees[0].id;
         this.onAssignEmployee();
       }
+
+      this.clientBookingStore.updateDisplayServiceCatalogsChanged(false);
       this.updateTheSelectedServices();
     });
 

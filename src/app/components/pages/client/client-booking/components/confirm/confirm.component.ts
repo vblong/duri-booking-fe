@@ -1,4 +1,4 @@
-import { DatePipe, NgFor, NgIf } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, effect, inject, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -17,12 +17,12 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { StudioStore } from '../../../../../../services/studio.store';
 import { BasePageComponent } from '../../../../../ui/base-page/base-page.component';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { bookingTimeStringToZonedDateTime } from '../../../../../../helper/datetime.helper';
+import { environment } from '../../../../../../../environments/environment';
 
 @Component({
   selector: 'app-confirm',
   imports: [
-    NgIf,
-    NgFor,
     MatButtonModule,
     TranslocoPipe,
     MatCardModule,
@@ -57,6 +57,16 @@ export class ConfirmComponent implements OnInit {
   canEdit = true;
   cancelTooltip = '';
   editTooltip = '';
+
+  get isBookingOver() {
+    const bookingEndTime = bookingTimeStringToZonedDateTime(
+      this.booking?.bookingEndTime,
+      this.studio?.timezone ?? environment.default_timezone,
+    );
+    if (!bookingEndTime) return true;
+    const now = Temporal.Now.zonedDateTimeISO();
+    return Temporal.ZonedDateTime.compare(bookingEndTime, now) < 0;
+  }
 
   get teamMemberName() {
     const result = this.booking?.employee?.relationship?.alias ?? '';

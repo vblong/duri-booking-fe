@@ -1,14 +1,16 @@
 <app-base-page>
   <div class="confirm-container">
-    <ng-container *ngIf="booking">
+    @if (booking) {
       <div class="booking-details">
-        <h2>
-          @if (isCancelled) {
-          {{ "Client.ConfirmBooking.HeadlineCancelled" | transloco }}
-          } @else {
-          {{ "Client.ConfirmBooking.Headline" | transloco }}
-          }
-        </h2>
+        @if (isBookingOver === false) {
+          <h2>
+            @if (isCancelled) {
+              {{ "Client.ConfirmBooking.HeadlineCancelled" | transloco }}
+            } @else {
+              {{ "Client.ConfirmBooking.Headline" | transloco }}
+            }
+          </h2>
+        }
       </div>
       <mat-card>
         <mat-card-header>
@@ -58,99 +60,114 @@
             </div>
           </div>
         </div>
-        <div *ngIf="booking?.status === 'open'" class="booking-details">
-          <h4>
-            {{ "Client.ConfirmBooking.EmailSentHint" | transloco }}
-          </h4>
-        </div>
+        @if (booking?.status === "open" && isBookingOver === false) {
+          <div class="booking-details">
+            <h4>
+              {{ "Client.ConfirmBooking.EmailSentHint" | transloco }}
+            </h4>
+          </div>
+        }
       </mat-card>
 
       @if (selectedServiceCatalogs.length) {
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{
               "Client.ConfirmBooking.Services" | transloco
             }}</mat-card-title>
-        </mat-card-header>
-        <div class="details-container">
-          <div class="booking-service-details">
-            <ng-container *ngFor="let serviceCatalog of selectedServiceCatalogs">
-              <div class="service-catalog" *ngFor="let serviceGroup of serviceCatalog.serviceGroups">
-                <div class="service-catalog-icon">
-                  <mat-icon [svgIcon]="'nail'"></mat-icon>
-                </div>
-                <div class="service-catalog-details">
-                  <div class="service-detail-info">
-                    <h4>{{ serviceGroup.name }}</h4>
-                  </div>
+          </mat-card-header>
+          <div class="details-container">
+            <div class="booking-service-details">
+              @for (
+                serviceCatalog of selectedServiceCatalogs;
+                track serviceCatalog.id
+              ) {
+                @for (
+                  serviceGroup of serviceCatalog.serviceGroups;
+                  track serviceGroup.id
+                ) {
+                  <div class="service-catalog">
+                    <div class="service-catalog-icon">
+                      <mat-icon [svgIcon]="'nail'"></mat-icon>
+                    </div>
+                    <div class="service-catalog-details">
+                      <div class="service-detail-info">
+                        <h4>{{ serviceGroup.name }}</h4>
+                      </div>
 
-                  @for (service of serviceGroup.services; track $index) {
-                  <div class="service-detail-info">
-                    <h5>
-                      {{ service.name }} {{ SYMBOL.DOT }}
-                      {{ service.price }} {{ SYMBOL.EURO }} {{ SYMBOL.DOT }}
-                      {{ service.durationInMinutes | timeFormatPipe }}
-                    </h5>
+                      @for (service of serviceGroup.services; track $index) {
+                        <div class="service-detail-info">
+                          <h5>
+                            {{ service.name }} {{ SYMBOL.DOT }}
+                            {{ service.price }} {{ SYMBOL.EURO }}
+                            {{ SYMBOL.DOT }}
+                            {{ service.durationInMinutes | timeFormatPipe }}
+                          </h5>
+                        </div>
+                        @if (service.serviceExtras?.length) {
+                          @for (
+                            serviceExtra of service.serviceExtras;
+                            track $index
+                          ) {
+                            <div class="service-extra">
+                              <h5>
+                                {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+                                {{ serviceExtra.price }}{{ SYMBOL.EURO }}
+                                {{ SYMBOL.DOT }}
+                                {{
+                                  serviceExtra.durationInMinutes
+                                    | timeFormatPipe: true
+                                }}
+                              </h5>
+                            </div>
+                          }
+                        }
+                      }
+                    </div>
                   </div>
-                  @if (service.serviceExtras?.length) {
-                  @for (
-                  serviceExtra of service.serviceExtras;
-                  track $index
-                  ) {
-                  <div class="service-extra">
-                    <h5>
-                      {{ serviceExtra.name }} {{ SYMBOL.DOT }}
-                      {{ serviceExtra.price }}{{ SYMBOL.EURO }}
-                      {{ SYMBOL.DOT }}
-                      {{
-                                serviceExtra.durationInMinutes
-                                  | timeFormatPipe: true
-                              }}
-                    </h5>
-                  </div>
-                  }
-                  }
-                  }
-                </div>
-              </div>
-            </ng-container>
+                }
+              }
+            </div>
           </div>
-        </div>
-      </mat-card>
+        </mat-card>
       }
 
       @if (studio) {
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{ studio.name }}</mat-card-title>
-        </mat-card-header>
-        <div class="studio-info">
-          <div class="info-icon">
-            <mat-icon>home</mat-icon>
-          </div>
-          <div class="info-text">
-            <div *ngIf="studio.street || studio.street">
-              {{ studio.street }} {{ studio.streetNumber }}
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ studio.name }}</mat-card-title>
+          </mat-card-header>
+          <div class="studio-info">
+            <div class="info-icon">
+              <mat-icon>home</mat-icon>
             </div>
-            <div *ngIf="studio.postalCode || studio.city">
-              {{ studio.postalCode }} {{ studio.city }}
+            <div class="info-text">
+              @if (studio.street || studio.streetNumber) {
+                <div>{{ studio.street }} {{ studio.streetNumber }}</div>
+              }
+              @if (studio.postalCode || studio.city) {
+                <div>{{ studio.postalCode }} {{ studio.city }}</div>
+              }
             </div>
           </div>
-        </div>
 
-        <div *ngIf="studio.email" class="studio-info">
-          <mat-icon>email</mat-icon>
-          <div class="info-text">
-            <div class="text-p">{{ studio.email }}</div>
-          </div>
-        </div>
-        <div *ngIf="studio.phone" class="studio-info">
-          <mat-icon>phone</mat-icon>
-          <div class="info-text">
-            <div class="text-p">{{ studio.phone }}</div>
-          </div>
-        </div>
-      </mat-card>
+          @if (studio.email) {
+            <div class="studio-info">
+              <mat-icon>email</mat-icon>
+              <div class="info-text">
+                <div class="text-p">{{ studio.email }}</div>
+              </div>
+            </div>
+          }
+          @if (studio.phone) {
+            <div class="studio-info">
+              <mat-icon>phone</mat-icon>
+              <div class="info-text">
+                <div class="text-p">{{ studio.phone }}</div>
+              </div>
+            </div>
+          }
+        </mat-card>
       }
 
       <div class="booking-details">
@@ -158,18 +175,17 @@
           <mat-icon>storefront</mat-icon>
           {{ "Common.Store" | transloco }}
         </button>
-        @if (!isCancelled) {
-        <button [matTooltip]="editTooltip" mat-flat-button (click)="onEditBooking()">
-          <mat-icon>access_time</mat-icon>
-          {{ "Common.Reschedule" | transloco }}
-        </button>
-        <button [matTooltip]="cancelTooltip" mat-stroked-button (click)="onCancelBooking()">
-          <mat-icon>close</mat-icon> {{ "Common.Cancel" | transloco }}
-        </button>
+        @if (!isCancelled && !isBookingOver) {
+          <button [matTooltip]="editTooltip" mat-flat-button (click)="onEditBooking()">
+            <mat-icon>access_time</mat-icon>
+            {{ "Common.Reschedule" | transloco }}
+          </button>
+          <button [matTooltip]="cancelTooltip" mat-stroked-button (click)="onCancelBooking()">
+            <mat-icon>close</mat-icon> {{ "Common.Cancel" | transloco }}
+          </button>
         }
       </div>
-    </ng-container>
-    <ng-container *ngIf="!booking">
+    } @else {
       <div class="booking-not-found">
         <h3>{{ "Client.ConfirmBooking.BookingNotFound" | transloco }}</h3>
         <div class="booking-details">
@@ -178,6 +194,6 @@
           </button>
         </div>
       </div>
-    </ng-container>
+    }
   </div>
 </app-base-page>

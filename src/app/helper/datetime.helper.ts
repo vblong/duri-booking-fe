@@ -1,3 +1,5 @@
+import { environment } from '../../environments/environment';
+
 export function dateToBookingString(date: Date) {
   const pad = (n: number) => n.toString().padStart(2, '0');
 
@@ -71,4 +73,29 @@ export function dateParser(dateStr: string, format: string): Date | null {
     values.mm || 0,
     values.ss || 0,
   );
+}
+
+// Input example: 2026-05-15 16:15:00
+export function bookingTimeStringToZonedDateTime(
+  bookingTimeStr: string,
+  timezone: string = environment.default_timezone,
+): Temporal.ZonedDateTime | null {
+  const parts = bookingTimeStr.split(' ');
+  if (parts.length !== 2) return null;
+  const dateParts = parts[0].split('-');
+  const timeParts = parts[1].split(':');
+
+  if (dateParts.length !== 3 || timeParts.length !== 3) return null;
+  return Temporal.ZonedDateTime.from({
+    timeZone: timezone,
+    year: Number.parseInt(dateParts[0]),
+    month: Number.parseInt(dateParts[1]),
+    day: Number.parseInt(dateParts[2]),
+    hour: Number.parseInt(timeParts[0]),
+    minute: Number.parseInt(timeParts[1]),
+    second: Number.parseInt(timeParts[2]),
+    microsecond: 0,
+    millisecond: 0,
+    nanosecond: 0,
+  });
 }

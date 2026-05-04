@@ -52,6 +52,7 @@
         "MarkAsContacted": "Als kontaktiert markieren",
         "MarkAsConverted": "Als gebucht markieren",
         "PreferredTime": "Bevorzugte Zeit",
+        "ServiceSelection": "Dientsleitungen auswählen",
         "Status": {
           "booked": "Gebucht",
           "cancelled": "Storniert",
@@ -132,6 +133,7 @@
       "Quantity": "Menge"
     },
     "Service": {
+      "ChangeImage": "Foto ändern",
       "Delete": {
         "Resource": {
           "Title": "{{name}} löschen?"
@@ -166,12 +168,44 @@
       },
       "HideExtras": "Extra ausblenden",
       "NavLabel": "Dienstleistungen",
+      "ReorderHint": "Zum Nachbestellen klicken und gedrückt halten",
+      "Service": {
+        "Delete": "{{name}} löschen?",
+        "DeleteDescription": "Sind Sie sicher, dass Sie löschen möchten?",
+        "New": "Neuer Service"
+      },
+      "ServiceCatalog": {
+        "Create": "Servicekatalog erstellen",
+        "Delete": "{{name}} löschen?",
+        "DeleteDescription": "Sind Sie sicher, dass Sie löschen möchten?",
+        "Edit": "{{name}} bearbeiten?",
+        "Label": "Servicekatalog",
+        "New": "Neuer Servicekatalog"
+      },
       "ServiceExtra": {
+        "Delete": "{{name}} löschen?",
+        "DeleteDescription": "Sind Sie sicher, dass Sie löschen möchten?",
         "Edit": {
           "Employee": {
             "Title": "Extra-Diensleitung - Teamsmitglied bearbeiten"
           }
-        }
+        },
+        "Label": "Extras",
+        "New": "Neuer Serviceextras"
+      },
+      "ServiceGroup": {
+        "Create": "Servicegruppe erstellen",
+        "Delete": "{{name}} löschen?",
+        "DeleteDescription": "Sind Sie sicher, dass Sie löschen möchten?",
+        "Edit": "{{name}} bearbeiten?",
+        "EditDescription": "Beschreibung bearbeiten",
+        "HidePreview": "Vorschau ausblenden",
+        "Info": "Info",
+        "Label": "Servicegruppe",
+        "New": "Neue Servicegruppe",
+        "Preview": "Vorschau",
+        "Services": "Dientsleitungen",
+        "ShowPreview": "Vorschau anzeigen"
       },
       "ViewExtras": "Extra anzeigen"
     },
@@ -327,6 +361,7 @@
     "ByEmployee": "von {{name}}",
     "Calendar": "Kalendar",
     "Cancel": "Abbrechen",
+    "ChooseFile": "Datei auswählen",
     "Close": "Schließen",
     "Color": "Farbe",
     "Confirm": "Bestätigen",
@@ -356,6 +391,7 @@
     "Gender": "Geschlecht",
     "HelloName": "Hallo, {{name}}",
     "Home": "Home",
+    "Image": "Bild",
     "InStock": "Auf Lager",
     "Loading": "Laden...",
     "Login": "Anmelden",

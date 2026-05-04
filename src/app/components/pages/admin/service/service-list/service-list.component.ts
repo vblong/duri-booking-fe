@@ -2,32 +2,44 @@ import { moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, effect, inject, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { getImageURLByFilename } from '../../../../../helper/file.helper';
+import { ServiceEmployee } from '../../../../../models/service-employee.model';
 import { Service } from '../../../../../models/service.model';
+import { Studio } from '../../../../../models/studio.model';
 import { TableColumn } from '../../../../../models/tableColumn.model';
 import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { NotificationService } from '../../../../../services/notification.service';
-import { ServiceService } from '../../../../../services/service.service';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
-import { ServiceCreateComponent } from '../service-create/service-create.component';
-import { ServiceEditComponent } from '../service-edit/service-edit.component';
 import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
-import { StudioStore } from '../../../../../services/studio.store';
-import { Studio } from '../../../../../models/studio.model';
+import { ServiceService } from '../../../../../services/service.service';
 import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
-import { ServiceEmployee } from '../../../../../models/service-employee.model';
-import { ServiceEditResourceComponent } from '../service-edit/service-edit-resource/service-edit-resource.component';
+import { StudioStore } from '../../../../../services/studio.store';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
+import { ServiceCreateComponent } from '../service-create/service-create.component';
 import { ServiceEditEmployeeComponent } from '../service-edit/service-edit-employee/service-edit-employee.component';
+import { ServiceEditResourceComponent } from '../service-edit/service-edit-resource/service-edit-resource.component';
+import { ServiceEditComponent } from '../service-edit/service-edit.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { AppModule } from '../../../../../app.module';
 
 @Component({
   selector: 'app-admin-service-list',
-  imports: [AppModule, TimeFormatPipePipe, ServiceExtraListComponent],
+  imports: [
+    MatIconModule,
+    MatChipsModule,
+    MatMenuModule,
+    TranslocoPipe,
+    TimeFormatPipePipe,
+    ServiceExtraListComponent,
+    AppModule,
+  ],
   standalone: true,
   templateUrl: './service-list.component.html',
   styleUrl: './service-list.component.scss',
@@ -41,6 +53,7 @@ export class ServiceListComponent {
   private readonly router = inject(Router);
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
+  private readonly transloco = inject(TranslocoService);
 
   private _serviceGroupId: string = '';
   @Input() set serviceGroupId(param: string) {
@@ -61,15 +74,13 @@ export class ServiceListComponent {
   studio!: Studio;
   studioEmployees: UserRelationship[] = [];
   serviceEmployees: ServiceEmployee[] = [];
+  expandExtras = new Set<string>();
 
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 4 },
-    { property: 'image', columnLabel: 'Image', span: 3 },
-    { property: 'price', columnLabel: 'Price', span: 2 },
-    { property: 'durationInMinutes', columnLabel: 'Duration', span: 2 },
-    // { property: 'active', columnLabel: 'Enable', span: 1 },
-    // { property: 'internal', columnLabel: 'Internal', span: 1 },
-    // { property: 'employees', columnLabel: 'Employees', span: 2 },
+    { property: 'name', columnLabel: 'Common.Name', span: 4 },
+    { property: 'image', columnLabel: 'Common.Image', span: 3 },
+    { property: 'price', columnLabel: 'Common.Price', span: 2 },
+    { property: 'durationInMinutes', columnLabel: 'Common.Duration', span: 2 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 
@@ -85,16 +96,16 @@ export class ServiceListComponent {
 
   private async loadServiceEmployees() {
     this.serviceEmployees = await this.serviceEmployeeService.getByStudio(
-      this.studio.id
+      this.studio.id,
     );
     this.studioEmployees = await this.studioEmployeeService.getByStudioId(
-      this.studio.id
+      this.studio.id,
     );
   }
 
   public async loadServices(): Promise<void> {
     this.services = await this.serviceService.getByServiceGroupId(
-      this.serviceGroupId
+      this.serviceGroupId,
     );
   }
 
@@ -129,7 +140,7 @@ export class ServiceListComponent {
       return;
     }
     const editingServiceEmployees = this.serviceEmployees.filter(
-      (se: ServiceEmployee) => se.serviceId === editingService.id
+      (se: ServiceEmployee) => se.serviceId === editingService.id,
     );
     const dialog = this.matDialog.open(ServiceEditComponent, {
       data: {
@@ -149,19 +160,14 @@ export class ServiceListComponent {
 
   public onEditResource() {
     if (!this.selectedService) {
-      this.notification.show(
-        'An error has occured',
-        '',
-        2000,
-        'vui-notification-error'
-      );
+      this.notification.showGeneralError();
       return;
     }
     const d = this.matDialog.open(ServiceEditResourceComponent, {
       data: {
-        service: this.selectedService
+        service: this.selectedService,
       },
-      width: '80vw'
+      width: '80vw',
     });
     d.afterClosed().subscribe((result) => {
       if (result) {
@@ -179,9 +185,9 @@ export class ServiceListComponent {
     const d = this.matDialog.open(ServiceEditEmployeeComponent, {
       data: {
         service: this.selectedService,
-        employees: this.studioEmployees
+        employees: this.studioEmployees,
       },
-      width: '80vw'
+      width: '80vw',
     });
     d.afterClosed().subscribe((result) => {
       if (result) {
@@ -192,10 +198,18 @@ export class ServiceListComponent {
   }
 
   public onDelete(id: string) {
+    const s = this.services.find((e) => e.id === id);
+    if (!s) {
+      this.notification.showGeneralError();
+      return;
+    }
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Delete service',
-        description: 'Are you sure you want to delete? ',
+        title: this.transloco.translate(
+          'Administration.Service.Service.Delete',
+          { name: s.name },
+        ),
+        description: 'Administration.Service.Service.DeleteDescription',
       },
     });
     d.afterClosed().subscribe(async (result) => {
@@ -221,7 +235,7 @@ export class ServiceListComponent {
           'Service must be provided',
           '',
           2000,
-          'vui-notification-warning'
+          'vui-notification-warning',
         );
         return;
       }
@@ -254,7 +268,7 @@ export class ServiceListComponent {
         sortOrder: index,
       }));
       await Promise.all(
-        this.services.map((s) => this.serviceService.update(s))
+        this.services.map((s) => this.serviceService.update(s)),
       );
       this.notification.showSaved();
       this.loadServices();
@@ -264,9 +278,11 @@ export class ServiceListComponent {
   }
 
   public getServiceResponsibleEmployees(serviceId: string): UserRelationship[] {
-    const employeeIds = new Set(this.serviceEmployees
-      .filter((e) => e.serviceId === serviceId)
-      .map((e) => e.employeeId));
+    const employeeIds = new Set(
+      this.serviceEmployees
+        .filter((e) => e.serviceId === serviceId)
+        .map((e) => e.employeeId),
+    );
     return this.studioEmployees.filter((se) => employeeIds.has(se.id));
   }
 

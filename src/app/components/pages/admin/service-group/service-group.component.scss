@@ -82,6 +82,10 @@
         flex: 3;
       }
     }
+
+    &.mobile {
+      flex-direction: column;
+    }
   }
 }
 

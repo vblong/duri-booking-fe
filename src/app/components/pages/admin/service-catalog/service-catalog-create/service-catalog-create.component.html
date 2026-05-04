@@ -1,15 +1,22 @@
 <h2 mat-dialog-title>
-  {{ serviceCatalog ? "Edit service catalog" : "Create service catalog" }}
+  @if (serviceCatalog) {
+    {{
+      "Administration.Service.ServiceCatalog.Edit"
+        | transloco: { name: serviceCatalog.name }
+    }}
+  } @else {
+    {{ "Administration.Service.ServiceCatalog.Create" | transloco }}
+  }
 </h2>
 <mat-dialog-content>
   <mat-form-field appearance="outline" class="max-width">
-    <mat-label>Name</mat-label>
+    <mat-label>{{ "Common.Name" | transloco }}</mat-label>
     <input matInput [(ngModel)]="name" />
   </mat-form-field>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close>Close</button>
-  <button mat-button (click)="onClose()" cdkFocusInitial>
-    {{ serviceCatalog ? "Save" : "Create" }}
+  <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+  <button mat-flat-button (click)="onClose()" cdkFocusInitial>
+    {{ (serviceCatalog ? "Common.Save" : "Common.Create") | transloco }}
   </button>
 </mat-dialog-actions>

@@ -132,6 +132,7 @@
       "Quantity": "Số lượng"
     },
     "Service": {
+      "ChangeImage": "Đổi ảnh",
       "Delete": {
         "Resource": {
           "Title": "Xóa {{name}}?"
@@ -166,12 +167,44 @@
       },
       "HideExtras": "Ẩn dịch vụ extra",
       "NavLabel": "Dịch vụ",
+      "ReorderHint": "Nhấn và giữ để sắp xếp",
+      "Service": {
+        "Delete": "Xóa {{name}}?",
+        "DeleteDescription": "Bạn có chắc muốn xóa không?",
+        "New": "Dịch vụ mới"
+      },
+      "ServiceCatalog": {
+        "Create": "Tạo danh mục dịch vụ",
+        "Delete": "Xóa {{name}}?",
+        "DeleteDescription": "Bạn có chắc muốn xóa danh mục này không?",
+        "Edit": "Chỉnh sửa {{name}}",
+        "Label": "Danh mục dịch vụ",
+        "New": "Danh mục dịch vụ mới"
+      },
       "ServiceExtra": {
+        "Delete": "Xóa {{name}}?",
+        "DeleteDescription": "Bạn có chắc muốn xóa không?",
         "Edit": {
           "Employee": {
             "Title": "Quản lý dịch vụ extra - nhân viên"
           }
-        }
+        },
+        "Label": "Extras",
+        "New": "Dịch vụ extra mới"
+      },
+      "ServiceGroup": {
+        "Create": "Tạo nhóm dịch vụ",
+        "Delete": "Xóa {{name}}?",
+        "DeleteDescription": "Bạn có chắc muốn xóa nhóm này không?",
+        "Edit": "Chỉnh sửa {{name}}",
+        "EditDescription": "Sửa mô tả",
+        "HidePreview": "Ẩn xem trước",
+        "Info": "Thông tin",
+        "Label": "Nhóm dịch vụ",
+        "New": "Nhóm dịch vụ mới",
+        "Preview": "Xem trước",
+        "Services": "Dịch vụ",
+        "ShowPreview": "Hiện xem trước"
       },
       "ViewExtras": "Xem dịch vụ extra"
     },
@@ -294,6 +327,7 @@
           "PhoneRequiredError": "Bắt buộc điền số điện thoại",
           "PreferredTime": "Giờ thích hợp",
           "Services": "Dịch vụ ({{num}})",
+          "ServiceSelection": "Chọn dịch vụ",
           "Title": "Tham gia danh sách chờ",
           "WaitListSentBackToStore": "Trở về trang chính",
           "WaitListSentDescription": "Cửa hàng sẽ liên hệ với bạn khi có chỗ trống.",
@@ -327,6 +361,7 @@
     "ByEmployee": "thực hiện bởi {{name}}",
     "Calendar": "Lịch",
     "Cancel": "Hủy",
+    "ChooseFile": "Chọn file",
     "Close": "Đóng",
     "Color": "Màu sắc",
     "Confirm": "Xác nhận",
@@ -351,6 +386,7 @@
     "Gender": "Giới tính",
     "HelloName": "Chào {{name}}",
     "Home": "Trang chủ",
+    "Image": "Ảnh",
     "InStock": "Trong Kho",
     "Loading": "Đang tải...",
     "Login": "Đăng nhập",

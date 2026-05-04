@@ -1,18 +1,42 @@
-import { DialogRef } from '@angular/cdk/dialog';
-import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
-import { NotificationService } from '../../../../../services/notification.service';
-import { ServiceService } from '../../../../../services/service.service';
 import { Location } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { readFileAsDataURL } from '../../../../../helper/file.helper';
 import { objectToFormData } from '../../../../../helper/form.helper';
+import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceService } from '../../../../../services/service.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-service-create',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    TranslocoModule,
+    MatButtonModule,
+    MatSlideToggleModule,
+    MatInputModule,
+    MatCheckboxModule,
+  ],
   templateUrl: './service-create.component.html',
   styleUrl: './service-create.component.scss',
 })
@@ -22,6 +46,7 @@ export class ServiceCreateComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly notification = inject(NotificationService);
   public readonly location = inject(Location);
+  private readonly transloco = inject(TranslocoService);
 
   SYMBOL = SYMBOL;
 
@@ -38,7 +63,7 @@ export class ServiceCreateComponent implements OnInit {
         'Service group must be provided',
         '',
         2000,
-        'vui-notification-warning'
+        'vui-notification-warning',
       );
       this.dialogRef.close();
     }
@@ -70,7 +95,7 @@ export class ServiceCreateComponent implements OnInit {
           "Can't load image",
           '',
           10000,
-          'vui-notification-error'
+          'vui-notification-error',
         );
         return Promise.reject(new Error(err as any));
       }

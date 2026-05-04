@@ -1,30 +1,50 @@
+import { DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Location } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppModule } from '../../../../app.module';
+import { ServiceCatalog } from '../../../../models/service-catalog.model';
 import { ServiceGroup } from '../../../../models/service-group.model';
 import { NotificationService } from '../../../../services/notification.service';
 import { ServiceGroupService } from '../../../../services/service-group.service';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceListComponent } from '../service/service-list/service-list.component';
 import { ServiceGroupInfoComponent } from './service-group-info/service-group-info.component';
-import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { ServiceCatalog } from '../../../../models/service-catalog.model';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { AppModule } from '../../../../app.module';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { DeviceService } from '../../../../services/device.service';
 
 @Component({
   selector: 'app-service-group',
-  imports: [AppModule, ServiceListComponent, ServiceGroupInfoComponent],
+  imports: [
+    MatIconModule,
+    ServiceListComponent,
+    ServiceGroupInfoComponent,
+    MatTabsModule,
+    MatButtonModule,
+    DragDropModule,
+    TranslocoPipe,
+    MatExpansionModule,
+    AppModule,
+  ],
   templateUrl: './service-group.component.html',
   styleUrl: './service-group.component.scss',
 })
 export class ServiceGroupComponent implements OnInit {
-  serviceGroupService = inject(ServiceGroupService);
-  route = inject(ActivatedRoute);
-  router = inject(Router);
-  location = inject(Location);
-  notification = inject(NotificationService);
-  matDialog = inject(MatDialog);
+  private readonly serviceGroupService = inject(ServiceGroupService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  protected readonly location = inject(Location);
+  private readonly notification = inject(NotificationService);
+  private readonly matDialog = inject(MatDialog);
+  private readonly deviceService = inject(DeviceService);
+  private readonly transloco = inject(TranslocoService);
+
+  mobile$ = this.deviceService.isMobile$;
 
   serviceCatalog!: ServiceCatalog;
   serviceCatalogId: string = '';
@@ -54,7 +74,7 @@ export class ServiceGroupComponent implements OnInit {
     if (!this.serviceCatalogId) return;
     try {
       this.serviceGroups = await this.serviceGroupService.getByServiceCatalogId(
-        this.serviceCatalogId
+        this.serviceCatalogId,
       );
       if (this.serviceGroups.length)
         this.selectedServiceGroupId = this.serviceGroups[0].id;
@@ -65,7 +85,7 @@ export class ServiceGroupComponent implements OnInit {
 
   onCreate() {
     this.router.navigateByUrl(
-      `/admin/service-group-create?serviceCatalogId=${this.serviceCatalogId}`
+      `/admin/service-group-create?serviceCatalogId=${this.serviceCatalogId}`,
     );
   }
 
@@ -73,7 +93,7 @@ export class ServiceGroupComponent implements OnInit {
     moveItemInArray(
       this.serviceGroups,
       event.previousIndex,
-      event.currentIndex
+      event.currentIndex,
     );
     this.serviceGroups = this.serviceGroups.map((sc, index: number) => ({
       ...sc,
@@ -86,11 +106,18 @@ export class ServiceGroupComponent implements OnInit {
   }
 
   onDelete(id: string) {
+    const sg = this.serviceGroups.find((e) => e.id === id);
+    if (!sg) {
+      this.notification.showGeneralError();
+      return;
+    }
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Delete service group',
-        description:
-          'All services will be deleted, this action cannot be undone. Are you sure you want to delete? ',
+        title: this.transloco.translate(
+          'Administration.Service.ServiceGroup.Delete',
+          { name: sg.name },
+        ),
+        description: 'Administration.Service.ServiceGroup.DeleteDescription',
       },
     });
     d.afterClosed().subscribe(async (result) => {

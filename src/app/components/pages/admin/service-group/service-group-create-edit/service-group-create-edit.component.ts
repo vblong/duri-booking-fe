@@ -1,26 +1,44 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
 import { Location } from '@angular/common';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ServiceGroupService } from '../../../../../services/service-group.service';
+import { Component, inject, OnInit } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { readFileAsDataURL } from '../../../../../helper/file.helper';
-import { NotificationService } from '../../../../../services/notification.service';
-import { ServiceGroup } from '../../../../../models/service-group.model';
 import { environment } from '../../../../../../environments/environment';
+import { readFileAsDataURL } from '../../../../../helper/file.helper';
+import { ServiceGroup } from '../../../../../models/service-group.model';
+import { NotificationService } from '../../../../../services/notification.service';
+import { ServiceGroupService } from '../../../../../services/service-group.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoModule } from '@jsverse/transloco';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-service-group-create-edit',
-  imports: [AppModule],
+  imports: [
+    MatIconModule,
+    MatButtonModule,
+    TranslocoModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   templateUrl: './service-group-create-edit.component.html',
   styleUrl: './service-group-create-edit.component.scss',
 })
 export class ServiceGroupCreateEditComponent implements OnInit {
-  serviceGroupService = inject(ServiceGroupService);
-  location = inject(Location);
-  route = inject(ActivatedRoute);
-  router = inject(Router);
-  notification = inject(NotificationService);
+  private readonly serviceGroupService = inject(ServiceGroupService);
+  protected readonly location = inject(Location);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly notification = inject(NotificationService);
 
   form!: FormGroup;
   imageForm!: FormControl;

@@ -1,7 +1,6 @@
-import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, effect, inject, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../app.module';
 import { SYMBOL } from '../../../../enum/symbol.enum';
 import { ServiceExtraEmployee } from '../../../../models/service-extra-employee.model';
 import { ServiceExtra } from '../../../../models/service-extra.model';
@@ -21,10 +20,23 @@ import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/co
 import { ServiceExtraCreateComponent } from './service-extra-create/service-extra-create.component';
 import { ServiceExtraEditEmployeeComponent } from './service-extra-edit/service-extra-edit-employee/service-extra-edit-employee.component';
 import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-edit.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-admin-service-extra-list',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    TimeFormatPipePipe,
+    MatIconModule,
+    MatChipsModule,
+    MatMenuModule,
+    DragDropModule,
+    TranslocoModule,
+    MatButtonModule,
+  ],
   standalone: true,
   templateUrl: './service-extra-list.component.html',
   styleUrl: './service-extra-list.component.scss',
@@ -32,12 +44,13 @@ import { ServiceExtraEditComponent } from './service-extra-edit/service-extra-ed
 export class ServiceExtraListComponent {
   private readonly serviceExtraService = inject(ServiceExtraService);
   private readonly serviceExtraEmployeeService = inject(
-    ServiceExtraEmployeeService
+    ServiceExtraEmployeeService,
   );
   private readonly matDialog = inject(MatDialog);
   private readonly notification = inject(NotificationService);
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
+  private readonly transloco = inject(TranslocoService);
 
   SYMBOL = SYMBOL;
 
@@ -51,16 +64,15 @@ export class ServiceExtraListComponent {
   }
 
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 4 },
-    { property: 'price', columnLabel: 'Price', span: 4 },
-    { property: 'durationInMinutes', columnLabel: 'Duration', span: 3 },
-    // { property: 'active', columnLabel: 'Enable', span: 1 },
-    // { property: 'internal', columnLabel: 'Internal', span: 1 },
-    // { property: 'employees', columnLabel: 'Employees', span: 3 },
+    { property: 'name', columnLabel: 'Common.Name', span: 4 },
+    { property: 'price', columnLabel: 'Common.Price', span: 4 },
+    { property: 'durationInMinutes', columnLabel: 'Common.Duration', span: 3 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 
-  get selectedServiceExtra() { return this.serviceExtras.find(e => e.id === this.selectedServiceExtraId) }
+  get selectedServiceExtra() {
+    return this.serviceExtras.find((e) => e.id === this.selectedServiceExtraId);
+  }
 
   studio!: Studio;
   serviceExtras: ServiceExtra[] = [];
@@ -82,14 +94,14 @@ export class ServiceExtraListComponent {
     this.serviceExtraEployees =
       await this.serviceExtraEmployeeService.getByStudio(this.studio.id);
     this.studioEmployees = await this.studioEmployeeService.getByStudioId(
-      this.studio.id
+      this.studio.id,
     );
   }
 
   private async loadServiceExtras() {
     this.serviceExtras =
       await this.serviceExtraService.getServiceExtraByServiceId(
-        this.service.id
+        this.service.id,
       );
   }
 
@@ -116,7 +128,7 @@ export class ServiceExtraListComponent {
       return;
     }
     const editingServiceExtraEmployees = this.serviceExtraEployees.filter(
-      (see: ServiceExtraEmployee) => see.serviceExtraId === serviceExtra.id
+      (see: ServiceExtraEmployee) => see.serviceExtraId === serviceExtra.id,
     );
     const dialog = this.matDialog.open(ServiceExtraEditComponent, {
       data: {
@@ -135,10 +147,18 @@ export class ServiceExtraListComponent {
   }
 
   public onDelete(id: string) {
+    const se = this.serviceExtras.find((e) => e.id === id);
+    if (!se) {
+      this.notification.showGeneralError();
+      return;
+    }
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Delete service extra',
-        description: 'Are you sure you want to delete? ',
+        title: this.transloco.translate(
+          'Administration.Service.ServiceExtra.Delete',
+          { name: se.name },
+        ),
+        description: 'Administration.Service.ServiceExtra.DeleteDescription',
       },
     });
     d.afterClosed().subscribe(async (result) => {
@@ -159,14 +179,14 @@ export class ServiceExtraListComponent {
       moveItemInArray(
         this.serviceExtras,
         event.previousIndex,
-        event.currentIndex
+        event.currentIndex,
       );
       this.serviceExtras = this.serviceExtras.map((sc, index: number) => ({
         ...sc,
         sortOrder: index,
       }));
       await Promise.all(
-        this.serviceExtras.map((s) => this.serviceExtraService.update(s))
+        this.serviceExtras.map((s) => this.serviceExtraService.update(s)),
       );
       this.notification.showSaved();
       this.loadServiceExtras();
@@ -176,11 +196,13 @@ export class ServiceExtraListComponent {
   }
 
   public getServiceResponsibleEmployees(
-    serviceExtraId: string
+    serviceExtraId: string,
   ): UserRelationship[] {
-    const employeeIds = new Set(this.serviceExtraEployees
-      .filter((e) => e.serviceExtraId === serviceExtraId)
-      .map((e) => e.employeeId));
+    const employeeIds = new Set(
+      this.serviceExtraEployees
+        .filter((e) => e.serviceExtraId === serviceExtraId)
+        .map((e) => e.employeeId),
+    );
     return this.studioEmployees.filter((se) => employeeIds.has(se.id));
   }
 
@@ -192,15 +214,15 @@ export class ServiceExtraListComponent {
     const d = this.matDialog.open(ServiceExtraEditEmployeeComponent, {
       data: {
         serviceExtra: this.selectedServiceExtra,
-        employees: this.studioEmployees
+        employees: this.studioEmployees,
       },
-      width: '80vw'
+      width: '80vw',
     });
     d.afterClosed().subscribe((result) => {
       if (result) {
         this.notification.showSaved();
         this.loadServiceExtras();
       }
-    })
+    });
   }
 }

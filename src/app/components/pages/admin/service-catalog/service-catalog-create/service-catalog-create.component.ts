@@ -1,13 +1,31 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { ServiceCatalog } from '../../../../../models/service-catalog.model';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { ServiceCatalog } from '../../../../../models/service-catalog.model';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-service-catalog-create',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    CommonModule,
+    FormsModule,
+    MatButtonModule,
+    TranslocoPipe,
+  ],
   templateUrl: './service-catalog-create.component.html',
   styleUrl: './service-catalog-create.component.scss',
 })

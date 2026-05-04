@@ -1,26 +1,29 @@
+import { DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, inject, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../app.module';
+import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
+import { ServiceCatalog } from '../../../../models/service-catalog.model';
+import { NotificationService } from '../../../../services/notification.service';
 import { ServiceCatalogService } from '../../../../services/service-catalog.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceCatalogCreateComponent } from './service-catalog-create/service-catalog-create.component';
-import { NotificationService } from '../../../../services/notification.service';
-import { Router } from '@angular/router';
-import { ServiceCatalog } from '../../../../models/service-catalog.model';
-import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-admin-service-catalog',
-  imports: [AppModule],
+  imports: [MatIconModule, MatButtonModule, DragDropModule, TranslocoPipe],
   templateUrl: './service-catalog.component.html',
   styleUrl: './service-catalog.component.scss',
 })
 export class ServiceCatalogComponent implements OnInit {
-  serviceCatalogService = inject(ServiceCatalogService);
-  studioStore = inject(StudioStore);
-  matDialog = inject(MatDialog);
-  notification = inject(NotificationService);
-  router = inject(Router);
+  private readonly serviceCatalogService = inject(ServiceCatalogService);
+  private readonly studioStore = inject(StudioStore);
+  private readonly matDialog = inject(MatDialog);
+  private readonly notification = inject(NotificationService);
+  private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   serviceCatalogs: ServiceCatalog[] = [];
   public ngOnInit(): void {
@@ -32,7 +35,7 @@ export class ServiceCatalogComponent implements OnInit {
     if (!activeStudio) return;
     try {
       this.serviceCatalogs = await this.serviceCatalogService.getAll(
-        activeStudio.id
+        activeStudio.id,
       );
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
@@ -50,10 +53,18 @@ export class ServiceCatalogComponent implements OnInit {
 
   onDelete(id: string, event: any) {
     event.stopPropagation();
+    const sc = this.serviceCatalogs.find((e) => e.id === id);
+    if (!sc) {
+      this.notification.showGeneralError();
+      return;
+    }
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Delete dialog',
-        description: 'Are you sure you want to delete?',
+        title: this.transloco.translate(
+          'Administration.Service.ServiceCatalog.Delete',
+          { name: sc.name },
+        ),
+        description: 'Administration.Service.ServiceCatalog.DeleteDescription',
       },
     });
     d.afterClosed().subscribe(async (result) => {
@@ -107,14 +118,14 @@ export class ServiceCatalogComponent implements OnInit {
     moveItemInArray(
       this.serviceCatalogs,
       event.previousIndex,
-      event.currentIndex
+      event.currentIndex,
     );
     this.serviceCatalogs = this.serviceCatalogs.map((sc, index: number) => ({
       ...sc,
       sortOrder: index,
     }));
     await Promise.all(
-      this.serviceCatalogs.map((sc) => this.serviceCatalogService.update(sc))
+      this.serviceCatalogs.map((sc) => this.serviceCatalogService.update(sc)),
     );
     this.notification.showSaved();
   }

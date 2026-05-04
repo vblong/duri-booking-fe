@@ -1,45 +1,50 @@
-<p mat-dialog-title>{{'ServiceSelection.' | transloco}}</p>
+<p mat-dialog-title>
+    {{ "Administration.Booking.WaitList.ServiceSelection" | transloco }}
+</p>
 <mat-dialog-content>
     <div class="container">
         <mat-accordion>
-            @for(sc of serviceCatalogs; track sc.id) {
-            <mat-expansion-panel>
-                <mat-expansion-panel-header>
-                    {{sc.name}} ({{getNumSelected(sc.id)}})
-                </mat-expansion-panel-header>
-                <div class="list">
-                    @for(sg of sc.serviceGroups; track sg.id) {
-                    <div class="list-item">{{sg.name}}</div>
+            @for (sc of serviceCatalogs; track sc.id) {
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        {{ sc.name }} ({{ getNumSelected(sc.id) }})
+                    </mat-expansion-panel-header>
                     <div class="list">
-                        @for(s of sg.services; track s.id) {
-                        <div class="list-item">
-                            <mat-checkbox [(ngModel)]="s.selected" onKeyPress (click)="onClickCheckBox($event)"
-                                (change)="onCheckService(s.id, $event)">
-                                {{s.name}}
-                            </mat-checkbox>
-
+                        @for (sg of sc.serviceGroups; track sg.id) {
+                            <div class="list-item">{{ sg.name }}</div>
                             <div class="list">
-                                @for(se of s.serviceExtras; track se.id) {
-                                <div class="list-item">
-                                    <mat-checkbox [(ngModel)]="se.selected" onKeyPress (click)="onClickCheckBox($event)"
-                                        (change)="onCheckServiceExtra(s.id, $event)">
-                                        + {{se.name}}
-                                    </mat-checkbox>
-                                </div>
+                                @for (s of sg.services; track s.id) {
+                                    <div class="list-item">
+                                        <mat-checkbox [(ngModel)]="s.selected" onKeyPress
+                                            (click)="onClickCheckBox($event)" (change)="onCheckService(s.id, $event)">
+                                            {{ s.name }}
+                                        </mat-checkbox>
+
+                                        <div class="list">
+                                            @for (se of s.serviceExtras; track se.id) {
+                                                <div class="list-item">
+                                                    <mat-checkbox [(ngModel)]="se.selected" onKeyPress
+                                                        (click)="onClickCheckBox($event)"
+                                                        (change)="onCheckServiceExtra(s.id, $event)">
+                                                        + {{ se.name }}
+                                                    </mat-checkbox>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
                                 }
                             </div>
-                        </div>
+                            <div class="horizontal-divider"></div>
                         }
                     </div>
-                    <div class="horizontal-divider"></div>
-                    }
-                </div>
-            </mat-expansion-panel>
+                </mat-expansion-panel>
             }
         </mat-accordion>
     </div>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-button mat-dialog-close>{{'Common.Close' | transloco}}</button>
-    <button mat-flat-button (click)="onSave()">{{'Common.Confirm' | transloco}}</button>
+    <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+    <button mat-flat-button (click)="onSave()">
+        {{ "Common.Confirm" | transloco }}
+    </button>
 </mat-dialog-actions>

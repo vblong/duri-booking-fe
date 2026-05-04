@@ -1,15 +1,42 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { readFileAsDataURL } from '../../../../../helper/file.helper';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceExtraService } from '../../../../../services/service-extra.service';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoModule } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-service-extra-create',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    CommonModule,
+    MatSlideToggleModule,
+    MatCheckboxModule,
+    TranslocoModule,
+  ],
   templateUrl: './service-extra-create.component.html',
   styleUrl: './service-extra-create.component.scss',
 })
@@ -34,7 +61,7 @@ export class ServiceExtraCreateComponent implements OnInit {
         'Service must be provided',
         '',
         2000,
-        'vui-notification-warning'
+        'vui-notification-warning',
       );
       this.dialogRef.close();
     }
@@ -66,9 +93,9 @@ export class ServiceExtraCreateComponent implements OnInit {
           "Can't load image",
           '',
           10000,
-          'vui-notification-error'
+          'vui-notification-error',
         );
-        return Promise.reject(new Error(err as any));
+        throw new Error(err as any);
       }
     }
   }

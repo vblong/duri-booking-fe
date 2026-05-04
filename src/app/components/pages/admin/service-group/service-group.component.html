@@ -2,58 +2,55 @@
   <div class="tools">
     <div class="left">
       <button mat-stroked-button (click)="location.back()">
-        <mat-icon>arrow_back</mat-icon>Back
+        <mat-icon>arrow_back</mat-icon>{{ "Common.Back" | transloco }}
       </button>
-      @if(serviceCatalog){
-      <h3>{{ serviceCatalog.name }}</h3>
+      @if (serviceCatalog) {
+        <h3>{{ serviceCatalog.name }}</h3>
       }
     </div>
     <div class="right"></div>
   </div>
-  <div class="content">
-    <div
-      class="service-group-list"
-      cdkDropList
-      (cdkDropListDropped)="drop($event)"
-    >
-      @for(sg of serviceGroups; track sg.id) {
-      <div
-        cdkDrag
-        class="service-group-name excerpt"
-        [class.active]="selectedServiceGroupId === sg.id"
-        (click)="selectedServiceGroupId = sg.id"
-        (keypress)="selectedServiceGroupId = sg.id"
-      >
-        <div class="name">{{ sg.name }}</div>
-        <div class="delete-button">
-          <button mat-icon-button (click)="onDelete(sg.id)">
-            <mat-icon>delete</mat-icon>
+  <div class="content" [class.mobile]="mobile$ | async">
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        <p class="excerpt">
+          {{ "Administration.Service.ServiceGroup.Label" | transloco }} -
+          {{ selectedServiceGroup?.name }}
+        </p>
+      </mat-expansion-panel-header>
+      <mat-accordion>
+        <div class="service-group-list" cdkDropList (cdkDropListDropped)="drop($event)">
+          @for (sg of serviceGroups; track sg.id) {
+            <div cdkDrag class="service-group-name excerpt" [class.active]="selectedServiceGroupId === sg.id"
+              (click)="selectedServiceGroupId = sg.id" (keypress)="selectedServiceGroupId = sg.id">
+              <div class="name">{{ sg.name }}</div>
+              <div class="delete-button">
+                <button mat-icon-button (click)="onDelete(sg.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+          <h4>{{ "Administration.Service.ReorderHint" | transloco }}</h4>
+          <button mat-stroked-button (click)="onCreate()">
+            <mat-icon>add</mat-icon>
+            {{ "Administration.Service.ServiceGroup.New" | transloco }}
           </button>
         </div>
+      </mat-accordion>
+    </mat-expansion-panel>
+    @if (selectedServiceGroup) {
+      <div class="service-group">
+        <mat-tab-group mat-align-tabs="center">
+          <mat-tab [label]="'Administration.Service.ServiceGroup.Services' | transloco">
+            <app-admin-service-list [serviceGroupId]="selectedServiceGroupId"></app-admin-service-list>
+          </mat-tab>
+          <mat-tab [label]="'Administration.Service.ServiceGroup.Info' | transloco">
+            <app-service-group-info [serviceGroupId]="selectedServiceGroupId" [serviceGroup]="selectedServiceGroup"
+              [serviceCatalogId]="serviceCatalogId"></app-service-group-info>
+          </mat-tab>
+        </mat-tab-group>
       </div>
-      }
-      <h4>Click and hold to reorder</h4>
-      <button mat-stroked-button (click)="onCreate()">
-        <mat-icon>add</mat-icon> New service group
-      </button>
-    </div>
-    @if(selectedServiceGroup) {
-    <div class="service-group">
-      <mat-tab-group mat-align-tabs="center">
-        <mat-tab label="Info">
-          <app-service-group-info
-            [serviceGroupId]="selectedServiceGroupId"
-            [serviceGroup]="selectedServiceGroup"
-            [serviceCatalogId]="serviceCatalogId"
-          ></app-service-group-info>
-        </mat-tab>
-        <mat-tab label="Services">
-          <app-admin-service-list
-            [serviceGroupId]="selectedServiceGroupId"
-          ></app-admin-service-list>
-        </mat-tab>
-      </mat-tab-group>
-    </div>
     }
   </div>
 </div>

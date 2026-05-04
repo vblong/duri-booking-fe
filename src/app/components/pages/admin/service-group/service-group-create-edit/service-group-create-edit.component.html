@@ -1,42 +1,44 @@
 <button mat-button (click)="location.back()">
   <mat-icon>arrow_back</mat-icon>
-  Back
+  {{ "Common.Back" | transloco }}
 </button>
 
 @if (editMode) {
-<h2>Edit service group</h2>
+  <h2>{{ "Administration.Service.ServiceGroup.Edit" | transloco }}</h2>
 } @else {
-<h2>Create new service group</h2>
+  <h2>{{ "Administration.Service.ServiceGroup.New" | transloco }}</h2>
 }
 @if (form) {
-<form [formGroup]="form" class="form-grid form">
-  <div class="form-group col-12">
-    <mat-form-field class="max-width" appearance="outline">
-      <mat-label>Name</mat-label>
-      <input formControlName="name" matInput />
-    </mat-form-field>
-  </div>
+  <form [formGroup]="form" class="form-grid form">
+    <div class="form-group col-12">
+      <mat-form-field class="max-width" appearance="outline">
+        <mat-label>{{ "Common.Name" | transloco }}</mat-label>
+        <input formControlName="name" matInput />
+      </mat-form-field>
+    </div>
 
-  <div class="form-group col-12">
-    <mat-form-field class="max-width" appearance="outline">
-      <mat-label>Description</mat-label>
-      <textarea [rows]="20" formControlName="description" matInput></textarea>
-    </mat-form-field>
-  </div>
+    <div class="form-group col-12">
+      <mat-form-field class="max-width" appearance="outline">
+        <mat-label>{{ "Common.Description" | transloco }}</mat-label>
+        <textarea [rows]="20" formControlName="description" matInput></textarea>
+      </mat-form-field>
+    </div>
 
-  @if (!editMode) {
-  <div class="form-group col-12">
-    <mat-label>Image</mat-label>
-    <button mat-button (click)="fileInput.click()">Choose file</button>
-    <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
-    <mat-label>{{ imageForm.value?.name }}</mat-label>
+    @if (!editMode) {
+      <div class="form-group col-12">
+        <mat-label>{{ "Common.Image" | transloco }}</mat-label>
+        <button mat-button (click)="fileInput.click()">Choose file</button>
+        <input hidden #fileInput type="file" (change)="onFileSelected($event)" />
+        <mat-label>{{ imageForm.value?.name }}</mat-label>
+      </div>
+      @if (imagePreviewUrl) {
+        <img [src]="imagePreviewUrl" width="200" alt="preview" />
+      }
+    }
+  </form>
+  <div class="action-buttons">
+    <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
+      {{ (editMode ? "Common.Save" : "Common.Create") | transloco }}
+    </button>
   </div>
-  <img *ngIf="imagePreviewUrl" [src]="imagePreviewUrl" width="200" alt="preview" />
-  }
-</form>
-<div class="action-buttons">
-  <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
-    {{ editMode ? "Save" : "Create" }}
-  </button>
-</div>
 }

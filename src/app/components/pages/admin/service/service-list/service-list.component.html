@@ -1,86 +1,115 @@
 <ng-container *transloco="let t">
   <div class="container">
     <div class="heading">
-      <button mat-stroked-button (click)="onCreate()">+ New service</button>
+      <button mat-stroked-button (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ "Administration.Service.Service.New" | transloco }}
+      </button>
     </div>
 
     <div class="form-grid form row-header">
-      @for(col of displayedColumns; track $index) {
-      <div class="form-group label" [class]="'col-' + col.span">
-        {{ col.columnLabel }}
-      </div>
+      @for (col of displayedColumns; track $index) {
+        <div class="form-group label" [class]="'col-' + col.span">
+          {{ t(col.columnLabel) }}
+        </div>
       }
     </div>
 
     <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
-      @for(s of services; track s.id) {
-      <div class="form-grid form row drag-item" cdkDrag>
-        @for(col of displayedColumns; track $index) {
+      @for (s of services; track s.id) {
+        <div class="form-grid form row drag-item" cdkDrag>
+          @for (col of displayedColumns; track $index) {
+            <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+              @switch (col.property) {
+                @case ("name") {
+                  {{ s.name }}
+                }
+                @case ("image") {
+                  <div class="service-image-uploader">
+                    @if (s.image) {
+                      <img class="service-image" [src]="getImageUrl(s.image)" alt="service avatar" />
+                    } @else {
+                      <img class="service-image" src="/assets/images/placeholder.jpg" alt="service-img" />
+                    }
+                    <input hidden #fileInput type="file" (change)="onFileSelected($event, s.id)" />
+                    <button mat-icon-button (click)="fileInput.click()">
+                      <mat-icon>upload</mat-icon>
+                    </button>
+                  </div>
+                }
+                @case ("price") {
+                  {{ s.price }} {{ SYMBOL.EURO }}
+                }
+                @case ("durationInMinutes") {
+                  {{ s.durationInMinutes | timeFormatPipe: true }}
+                }
+                @case ("active") {
+                  @if (s.enabled) {
+                    <mat-icon>check</mat-icon>
+                  }
+                }
+                @case ("internal") {
+                  @if (s.internal) {
+                    <mat-icon>check</mat-icon>
+                  }
+                }
+                @case ("employees") {
+                  @for (
+                    employee of getServiceResponsibleEmployees(s.id);
+                    track $index
+                  ) {
+                    <mat-chip class="employee">{{ employee.name }}</mat-chip>
+                  }
+                }
+                @case ("actions") {
+                  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+                    (click)="onSelectService(s.id)">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
 
-        <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
-          @switch (col.property) { @case('name') {
-          {{ s.name }}
-          } @case('image') {
-
-          <div class="service-image-uploader">
-            @if(s.image) {
-            <img class="service-image" [src]="getImageUrl(s.image)" alt="service avatar" />
-            } @else {<img class="service-image" src="/assets/images/placeholder.jpg" alt="service-img" />}
-            <input hidden #fileInput type="file" (change)="onFileSelected($event, s.id)" />
-            <button mat-icon-button (click)="fileInput.click()">
-              <mat-icon>upload</mat-icon>
-            </button>
-          </div>
-          } @case('price') {
-          {{ s.price }} {{ SYMBOL.EURO }}
-          } @case('durationInMinutes') {
-          {{ s.durationInMinutes | timeFormatPipe : true }}
-          } @case('active') { @if(s.enabled) {
-          <mat-icon>check</mat-icon>
-          } } @case('internal') { @if(s.internal) {
-          <mat-icon>check</mat-icon>
-          } } @case('employees') { @for(employee of
-          getServiceResponsibleEmployees(s.id); track $index) {
-          <mat-chip class="employee">{{ employee.name }}</mat-chip>
-          } } @case('actions') {
-          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-            (click)="onSelectService(s.id)">
-            <mat-icon>more_horiz</mat-icon>
-          </button>
-          } }
+                  @if (expandExtras.has(s.id)) {
+                    <button mat-icon-button (click)="expandExtras.delete(s.id)">
+                      <mat-icon>expand_less</mat-icon>
+                    </button>
+                  } @else {
+                    <button mat-icon-button (click)="expandExtras.add(s.id)">
+                      <mat-icon>expand_more</mat-icon>
+                    </button>
+                  }
+                }
+              }
+            </div>
+          }
         </div>
-        }
-      </div>
 
-      @if(selectedServiceId === s.id && selectedExtras){
-      <div class="service-extra-list">
-        <app-admin-service-extra-list [service]="s"></app-admin-service-extra-list>
-      </div>
-      } }
+        <mat-expansion-panel [expanded]="expandExtras.has(s.id)">
+          <mat-accordion>
+            <div class="service-extra-list">
+              <app-admin-service-extra-list [service]="s"></app-admin-service-extra-list>
+            </div>
+          </mat-accordion>
+        </mat-expansion-panel>
+      }
     </div>
   </div>
-  <h4>Click and hold to reorder</h4>
+  <h4>{{ "Administration.Service.ReorderHint" | transloco }}</h4>
 
   <mat-menu #menu="matMenu">
     <button mat-menu-item (click)="onEdit(selectedServiceId)">
       <mat-icon>edit</mat-icon>
-      <span>{{t('Common.Edit')}}</span>
+      <span>{{ t("Common.Edit") }}</span>
     </button>
     <button mat-menu-item (click)="onEditResource()">
       <mat-icon>inventory_2</mat-icon>
-      <span>{{t('Administration.Service.Edit.Resource.Edit')}}</span>
+      <span>{{ t("Administration.Service.Edit.Resource.Edit") }}</span>
     </button>
     <button mat-menu-item (click)="onEditTeammember()">
       <mat-icon>groups</mat-icon>
-      <span>{{t('Administration.Service.Edit.Employee.ButtonLabel')}}</span>
+      <span>{{ t("Administration.Service.Edit.Employee.ButtonLabel") }}</span>
     </button>
     <button mat-menu-item (click)="onDelete(selectedServiceId)">
       <mat-icon>delete</mat-icon>
-      <span>{{t('Common.Delete')}}</span>
-    </button>
-    <button mat-menu-item (click)="selectedExtras = !selectedExtras">
-      <mat-icon>{{ selectedExtras ? "expand_less" : "expand_more" }}</mat-icon>
-      <span>{{ (selectedExtras ? "Administration.Service.HideExtras" : "Administration.Service.ViewExtras") | transloco}}</span>
+      <span>{{ t("Common.Delete") }}</span>
     </button>
   </mat-menu>
 </ng-container>

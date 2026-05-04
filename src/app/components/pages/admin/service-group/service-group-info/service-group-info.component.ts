@@ -1,16 +1,37 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { QuillModule } from 'ngx-quill';
 import { environment } from '../../../../../../environments/environment';
-import { AppModule } from '../../../../../app.module';
 import { ServiceGroup } from '../../../../../models/service-group.model';
 import { ImageService } from '../../../../../services/image.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceGroupService } from '../../../../../services/service-group.service';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-service-group-info',
-  imports: [AppModule, QuillModule],
+  imports: [
+    QuillModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatButtonModule,
+    TranslocoPipe,
+  ],
   templateUrl: './service-group-info.component.html',
   styleUrl: './service-group-info.component.scss',
 })

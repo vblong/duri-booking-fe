@@ -52,6 +52,7 @@
         "MarkAsContacted": "Mark as contacted",
         "MarkAsConverted": "Mark as booked",
         "PreferredTime": "Preferred time",
+        "ServiceSelection": "Select services",
         "Status": {
           "booked": "Booked",
           "cancelled": "Cancelled",
@@ -132,6 +133,7 @@
       "Quantity": "Quantity"
     },
     "Service": {
+      "ChangeImage": "Change image",
       "Delete": {
         "Resource": {
           "Title": "Delete {{name}}?"
@@ -166,12 +168,44 @@
       },
       "HideExtras": "Hide extras",
       "NavLabel": "Services",
+      "ReorderHint": "Click and hold to reorder",
+      "Service": {
+        "Delete": "Delete {{name}}?",
+        "DeleteDescription": "Are your sure you want to delete?",
+        "New": "New service"
+      },
+      "ServiceCatalog": {
+        "Create": "Create service catalog",
+        "Delete": "Delete {{name}}?",
+        "DeleteDescription": "Are your sure you want to delete?",
+        "Edit": "Edit {{name}}?",
+        "Label": "Service catalog",
+        "New": "New service catalog"
+      },
       "ServiceExtra": {
+        "Delete": "Delete {{name}}?",
+        "DeleteDescription": "Are your sure you want to delete?",
         "Edit": {
           "Employee": {
             "Title": "Service extra - Employee management"
           }
-        }
+        },
+        "Label": "Extras",
+        "New": "New service extra"
+      },
+      "ServiceGroup": {
+        "Create": "Create service group",
+        "Delete": "Delete {{name}}?",
+        "DeleteDescription": "Are your sure you want to delete?",
+        "Edit": "Edit {{name}}?",
+        "EditDescription": "Edit description",
+        "HidePreview": "Hide preview",
+        "Info": "Info",
+        "Label": "Service group",
+        "New": "New service group",
+        "Preview": "Preview",
+        "Services": "Services",
+        "ShowPreview": "Show preview"
       },
       "ViewExtras": "View extras"
     },
@@ -327,6 +361,7 @@
     "ByEmployee": "by {{name}}",
     "Calendar": "Calendar",
     "Cancel": "Cancel",
+    "ChooseFile": "Choose file",
     "Close": "Close",
     "Color": "Color",
     "Confirm": "Confirm",
@@ -356,6 +391,7 @@
     "Gender": "gGender",
     "HelloName": "Hi, {{name}}",
     "Home": "Home",
+    "Image": "Image",
     "InStock": "In Stock",
     "Loading": "Loading",
     "Login": "Login",

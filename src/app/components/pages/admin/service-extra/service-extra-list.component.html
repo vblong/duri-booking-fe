@@ -1,45 +1,64 @@
 <ng-container *transloco="let t">
   <div class="container">
     <div class="heading">
-      <h4>Extras</h4>
-      <button mat-stroked-button (click)="onCreate()">+ New service extra</button>
+      <h4>{{ "Administration.Service.ServiceExtra.Label" | transloco }}</h4>
+      <button mat-stroked-button (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ "Administration.Service.ServiceExtra.New" | transloco }}
+      </button>
     </div>
 
     <div class="form-grid form row-header">
-      @for(col of displayedColumns; track $index) {
-      <div class="form-group label" [class]="'col-' + col.span">
-        {{ col.columnLabel }}
-      </div>
+      @for (col of displayedColumns; track $index) {
+        <div class="form-group label" [class]="'col-' + col.span">
+          {{ col.columnLabel | transloco }}
+        </div>
       }
     </div>
 
     <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
-      @for(se of serviceExtras; track se.id) {
-      <div class="form-grid form row drag-item" cdkDrag>
-        @for(col of displayedColumns; track $index) {
-        <div class="form-group" [class]="'col-' + col.span">
-          @switch (col.property) { @case('name') {
-          {{ se.name }}
-          } @case('price') {
-          {{ se.price }} {{ SYMBOL.EURO }}
-          } @case('durationInMinutes') {
-          {{ se.durationInMinutes | timeFormatPipe : true }}
-          } @case('active') { @if(se.enabled) {
-          <mat-icon>check</mat-icon>
-          } } @case('internal') { @if(se.internal) {
-          <mat-icon>check</mat-icon>
-          } } @case('employees') { @for(employee of
-          getServiceResponsibleEmployees(se.id); track $index) {
-          <mat-chip class="employee">{{ employee.name }}</mat-chip>
-          } } @case('actions') {
-          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-            (click)="selectedServiceExtraId = se.id">
-            <mat-icon>more_horiz</mat-icon>
-          </button>
-          } }
+      @for (se of serviceExtras; track se.id) {
+        <div class="form-grid form row drag-item" cdkDrag>
+          @for (col of displayedColumns; track $index) {
+            <div class="form-group" [class]="'col-' + col.span">
+              @switch (col.property) {
+                @case ("name") {
+                  {{ se.name }}
+                }
+                @case ("price") {
+                  {{ se.price }} {{ SYMBOL.EURO }}
+                }
+                @case ("durationInMinutes") {
+                  {{ se.durationInMinutes | timeFormatPipe: true }}
+                }
+                @case ("active") {
+                  @if (se.enabled) {
+                    <mat-icon>check</mat-icon>
+                  }
+                }
+                @case ("internal") {
+                  @if (se.internal) {
+                    <mat-icon>check</mat-icon>
+                  }
+                }
+                @case ("employees") {
+                  @for (
+                    employee of getServiceResponsibleEmployees(se.id);
+                    track $index
+                  ) {
+                    <mat-chip class="employee">{{ employee.name }}</mat-chip>
+                  }
+                }
+                @case ("actions") {
+                  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+                    (click)="selectedServiceExtraId = se.id">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
+                }
+              }
+            </div>
+          }
         </div>
-        }
-      </div>
       }
     </div>
   </div>
@@ -47,15 +66,15 @@
   <mat-menu #menu="matMenu">
     <button mat-menu-item (click)="onEdit(selectedServiceExtraId)">
       <mat-icon>edit</mat-icon>
-      <span>{{t('Common.Edit')}}</span>
+      <span>{{ t("Common.Edit") }}</span>
     </button>
     <button mat-menu-item (click)="onEditTeammember()">
       <mat-icon>groups</mat-icon>
-      <span>{{t('Administration.Service.Edit.Employee.ButtonLabel')}}</span>
+      <span>{{ t("Administration.Service.Edit.Employee.ButtonLabel") }}</span>
     </button>
     <button mat-menu-item (click)="onDelete(selectedServiceExtraId)">
       <mat-icon>delete</mat-icon>
-      <span>{{t('Common.Delete')}}</span>
+      <span>{{ t("Common.Delete") }}</span>
     </button>
   </mat-menu>
 </ng-container>

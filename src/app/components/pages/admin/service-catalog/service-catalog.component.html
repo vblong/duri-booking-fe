@@ -1,23 +1,20 @@
 <div class="container" cdkDropList (cdkDropListDropped)="drop($event)">
-  <button mat-stroked-button (click)="onCreate()">+ New service catalog</button>
-  @for(sc of serviceCatalogs; track sc.id) {
-  <div
-    class="service-catalog"
-    (click)="onDetails(sc.id)"
-    (keypress)="onDetails(sc.id)"
-    cdkDrag
-  >
-    <div class="info">
-      {{ sc.name }}
+  <button mat-stroked-button (click)="onCreate()">
+    <mat-icon>add</mat-icon>{{ "Administration.Service.ServiceCatalog.New" | transloco }}
+  </button>
+  @for (sc of serviceCatalogs; track sc.id) {
+    <div class="service-catalog" (click)="onDetails(sc.id)" (keypress)="onDetails(sc.id)" cdkDrag>
+      <div class="info">
+        {{ sc.name }}
+      </div>
+      <div class="actions">
+        <button mat-icon-button (click)="onEdit(sc.id, $event)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button (click)="onDelete(sc.id, $event)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
     </div>
-    <div class="actions">
-      <button mat-icon-button (click)="onEdit(sc.id, $event)">
-        <mat-icon>edit</mat-icon>
-      </button>
-      <button mat-icon-button (click)="onDelete(sc.id, $event)">
-        <mat-icon>delete</mat-icon>
-      </button>
-    </div>
-  </div>
   }
 </div>

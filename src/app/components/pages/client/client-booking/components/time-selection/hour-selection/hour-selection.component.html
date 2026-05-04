@@ -1,21 +1,22 @@
 <div class="time-container">
-  @if(hours.length === 0) {
-  <h3>{{ 'Client.Booking.TimeSelection.NoAvailableSlots' | transloco }}</h3>
-  @if(!isPast && isWorkingDay) {
-  <div class="horizontal-divider"></div>
-  <p>{{'Client.Booking.TimeSelection.WaitList.Hint' | transloco}}</p>
-  <button mat-stroked-button
-    (click)="onOpenWaitListDialog()"><mat-icon>group_add</mat-icon>{{ 'Client.Booking.TimeSelection.WaitList.Ask' | transloco }}</button>
-  }
+  @if (hours.length === 0) {
+    <h3>{{ "Client.Booking.TimeSelection.NoAvailableSlots" | transloco }}</h3>
+    @if (!isPast && isWorkingDay) {
+      <div class="horizontal-divider"></div>
+      <p>{{ "Client.Booking.TimeSelection.WaitList.Hint" | transloco }}</p>
+      <button mat-stroked-button (click)="onOpenWaitListDialog()">
+        <mat-icon>group_add</mat-icon>{{ "Client.Booking.TimeSelection.WaitList.Ask" | transloco }}
+      </button>
+    }
   }
 
   @if (hint?.length) {
-  <h4>{{ hint }}</h4>
+    <h4>{{ hint }}</h4>
   }
   @if (hours.length) {
-  @for (option of hours; track $index) {
-  <mat-checkbox class="item" [checked]="option.selected" (click)="onTimeSelected(option)"
-    (keypress)="onTimeSelected(option)">{{ option.time }}</mat-checkbox>
-  }
+    @for (option of hours; track $index) {
+      <mat-checkbox class="item" [checked]="option.selected" (click)="onTimeSelected(option)"
+        (keypress)="onTimeSelected(option)">{{ option.time }}</mat-checkbox>
+    }
   }
 </div>

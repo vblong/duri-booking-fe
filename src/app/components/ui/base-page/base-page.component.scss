@@ -23,6 +23,7 @@
 ::ng-deep {
   .mat-drawer-container {
     min-height: 90vh;
+    overflow: initial !important;
   }
   .mat-drawer-content {
     padding: 10px;

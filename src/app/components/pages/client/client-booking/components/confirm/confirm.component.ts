@@ -19,6 +19,7 @@ import { BasePageComponent } from '../../../../../ui/base-page/base-page.compone
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { bookingTimeStringToZonedDateTime } from '../../../../../../helper/datetime.helper';
 import { environment } from '../../../../../../../environments/environment';
+import { Temporal } from '@js-temporal/polyfill';
 
 @Component({
   selector: 'app-confirm',

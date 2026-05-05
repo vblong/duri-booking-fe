@@ -1,3 +1,4 @@
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -11,6 +12,8 @@ import {
   AbstractControl,
   FormControl,
   FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
   Validators,
@@ -19,8 +22,16 @@ import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { sortArray } from '../../../../../helper/array.helper';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
@@ -35,13 +46,18 @@ import { User } from '../../../../../models/user.model';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { CustomerService } from '../../../../../services/customer.service';
+import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceService } from '../../../../../services/service.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
 import { StudioService } from '../../../../../services/studio.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { DeviceService } from '../../../../../services/device.service';
+import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatInputModule } from '@angular/material/input';
 
 type SortableServiceTypes =
   | ServiceCatalog[]
@@ -51,7 +67,22 @@ type SortableServiceTypes =
 
 @Component({
   selector: 'app-booking-add',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    TranslocoPipe,
+    AsyncPipe,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatTimepickerModule,
+    MatTabsModule,
+    MatIconModule,
+    MatButtonModule,
+    MatTooltipModule,
+    MatInputModule,
+  ],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },

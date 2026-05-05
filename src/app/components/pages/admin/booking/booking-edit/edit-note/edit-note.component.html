@@ -1,23 +1,28 @@
-@if(editMode) {
-<mat-form-field class="max-width" appearance="outline">
-  <mat-label>Notes</mat-label>
-  <textarea matInput [rows]="5" [(ngModel)]="content" (ngModelChange)="change()">{{ booking?.customerNotes }}</textarea>
-</mat-form-field>
-<div class="action-buttons">
-  <button mat-button (click)="editMode = false">
-    <mat-icon>close</mat-icon>Cancel
-  </button>
-  <button [disabled]="!dirty" mat-flat-button (click)="onSave()">
-    <mat-icon>save</mat-icon>Save
-  </button>
-</div>
-} @else { @if(booking.customerNotes?.length) {
-<div>{{ booking.customerNotes }}</div>
-<button mat-button class="edit-button" (click)="editMode = true">
-  <mat-icon>edit</mat-icon>Edit notes
-</button>
+@if (editMode) {
+  <mat-form-field class="max-width" appearance="outline">
+    <mat-label>{{
+      "Administration.Customer.Note.Label" | transloco
+    }}</mat-label>
+    <textarea matInput [rows]="5" [(ngModel)]="content"
+      (ngModelChange)="change()">{{ booking?.customerNotes }}</textarea>
+  </mat-form-field>
+  <div class="action-buttons">
+    <button mat-button (click)="editMode = false">
+      <mat-icon>close</mat-icon>{{ "Common.Cancel" | transloco }}
+    </button>
+    <button [disabled]="!dirty" mat-flat-button (click)="onSave()">
+      <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+    </button>
+  </div>
 } @else {
-<button mat-stroked-button (click)="editMode = true">
-  <mat-icon>edit</mat-icon>Write notes
-</button>
-} }
+  @if (booking.customerNotes?.length) {
+    <div>{{ booking.customerNotes }}</div>
+    <button mat-button class="edit-button" (click)="editMode = true">
+      <mat-icon>edit</mat-icon>{{ "Administration.Customer.Note.EditNote" | transloco }}
+    </button>
+  } @else {
+    <button mat-stroked-button (click)="editMode = true">
+      <mat-icon>edit</mat-icon>{{ "Administration.Customer.Note.WriteNote" | transloco }}
+    </button>
+  }
+}

@@ -1,4 +1,10 @@
-import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { AppModule } from '../../../../../app.module';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -23,7 +29,7 @@ export class ServiceExtraEditComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly serviceExtraService = inject(ServiceExtraService);
   private readonly serviceExtraEmployeeService = inject(
-    ServiceExtraEmployeeService
+    ServiceExtraEmployeeService,
   );
   private readonly dialogRef = inject(MatDialogRef);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
@@ -66,7 +72,7 @@ export class ServiceExtraEditComponent implements OnInit {
       image: new FormControl(null),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
-      applyToEmployees: new FormControl(false)
+      applyToEmployees: new FormControl(false),
     });
     this.employeeForm = new FormGroup({
       employees: new FormControl([...this.serviceExtraEmployees]),
@@ -74,12 +80,20 @@ export class ServiceExtraEditComponent implements OnInit {
     this.form.get('applyToEmployees')?.disable();
     const obs = {
       priceChanges: this.form.get('price')?.valueChanges as Observable<number>,
-      durationChanges: this.form.get('durationInMinutes')?.valueChanges as Observable<number>
-    }
-    combineLatest(obs).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      if (this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty)
-        this.form.get('applyToEmployees')?.enable();
-    });
+      durationChanges: this.form.get('durationInMinutes')
+        ?.valueChanges as Observable<number>,
+    };
+    combineLatest(obs)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (
+          this.form.get('price')?.dirty ||
+          this.form.get('durationInMinutes')?.dirty
+        ) {
+          this.form.get('applyToEmployees')?.enable();
+          this.form.get('applyToEmployees')?.setValue(true);
+        }
+      });
   }
 
   private fillForm() {
@@ -92,7 +106,7 @@ export class ServiceExtraEditComponent implements OnInit {
     return this.serviceExtraEmployees.find(
       (see) =>
         see.employeeId === employeeId &&
-        see.serviceExtraId === this.serviceExtra.id
+        see.serviceExtraId === this.serviceExtra.id,
     );
   }
 
@@ -102,7 +116,7 @@ export class ServiceExtraEditComponent implements OnInit {
       .get('employees')
       ?.getRawValue();
     const existed = employeeControlValue.find(
-      (e) => e.employeeId === employeeId
+      (e) => e.employeeId === employeeId,
     );
     if (add && !existed) {
       employeeControlValue.push({
@@ -116,7 +130,7 @@ export class ServiceExtraEditComponent implements OnInit {
     }
     if (!add && existed) {
       employeeControlValue = employeeControlValue.filter(
-        (e) => e.employeeId !== employeeId
+        (e) => e.employeeId !== employeeId,
       );
     }
     this.employeeForm.get('employees')?.patchValue(employeeControlValue);
@@ -125,32 +139,36 @@ export class ServiceExtraEditComponent implements OnInit {
 
   public async onSave() {
     try {
-      const priceOrDurationChanged = this.form.get('price')?.dirty || this.form.get('durationInMinutes')?.dirty;
-      const applyToEmployees = this.form.get('applyToEmployees')?.enabled && this.form.get('applyToEmployees')?.value;
+      const priceOrDurationChanged =
+        this.form.get('price')?.dirty ||
+        this.form.get('durationInMinutes')?.dirty;
+      const applyToEmployees =
+        this.form.get('applyToEmployees')?.enabled &&
+        this.form.get('applyToEmployees')?.value;
 
       if (this.form.dirty && !this.form.invalid) {
         await this.serviceExtraService.update(this.form.value);
       }
       if (this.employeeForm.dirty && !this.employeeForm.invalid) {
-        const originalEmployeeIds = new Set(this.serviceExtraEmployees.map(
-          (se) => se.employeeId
-        ));
+        const originalEmployeeIds = new Set(
+          this.serviceExtraEmployees.map((se) => se.employeeId),
+        );
         const updatedEmployees: ServiceExtraEmployee[] =
           this.employeeForm.get('employees')?.value;
         const updatedEmployeesId = updatedEmployees.map((ue) => ue.employeeId);
         const employeeToRemove = this.serviceExtraEmployees.filter(
-          (se) => !updatedEmployeesId.includes(se.employeeId)
+          (se) => !updatedEmployeesId.includes(se.employeeId),
         );
         const employeeToAdd = updatedEmployeesId.filter(
-          (id) => !originalEmployeeIds.has(id)
+          (id) => !originalEmployeeIds.has(id),
         );
         await Promise.all(
           employeeToRemove.map((e) =>
             this.serviceExtraEmployeeService.delete(
               this.serviceExtra.id,
-              e.employeeId
-            )
-          )
+              e.employeeId,
+            ),
+          ),
         );
         await Promise.all(
           employeeToAdd.map((employeeId) =>
@@ -159,8 +177,8 @@ export class ServiceExtraEditComponent implements OnInit {
               employeeId: employeeId,
               price: this.serviceExtra.price,
               durationInMinutes: this.serviceExtra.durationInMinutes,
-            })
-          )
+            }),
+          ),
         );
       }
 
@@ -179,12 +197,16 @@ export class ServiceExtraEditComponent implements OnInit {
     try {
       const price = this.form.get('price')?.value;
       const durationInMinutes = this.form.get('durationInMinutes')?.value;
-      const changedServices: ServiceExtraEmployee[] = this.serviceExtraEmployees.map((v: ServiceExtraEmployee) => ({
-        ...v,
-        price: price,
-        durationInMinutes: durationInMinutes
-      }))
-      await this.serviceExtraEmployeeService.multiUpdate(this.studio.id, changedServices);
+      const changedServices: ServiceExtraEmployee[] =
+        this.serviceExtraEmployees.map((v: ServiceExtraEmployee) => ({
+          ...v,
+          price: price,
+          durationInMinutes: durationInMinutes,
+        }));
+      await this.serviceExtraEmployeeService.multiUpdate(
+        this.studio.id,
+        changedServices,
+      );
       this.notification.showSaved();
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);

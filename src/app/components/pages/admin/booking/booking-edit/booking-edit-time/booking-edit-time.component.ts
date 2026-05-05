@@ -6,21 +6,46 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { DeviceService } from '../../../../../../services/device.service';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { NotificationService } from '../../../../../../services/notification.service';
-import { ClientBookingService } from '../../../../../../services/client-booking.service';
-import { formatDate } from '../../../../../../helper/datetime.helper';
-import { BookingType } from '../../../../../../models/booking-type.model';
+import {
+  FormBuilder,
+  FormControl,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { formatDate } from '../../../../../../helper/datetime.helper';
+import { BookingType } from '../../../../../../models/booking-type.model';
+import { ClientBookingService } from '../../../../../../services/client-booking.service';
+import { DeviceService } from '../../../../../../services/device.service';
+import { NotificationService } from '../../../../../../services/notification.service';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-booking-edit-time',
-  imports: [AppModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatTimepickerModule,
+    MatIconModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    TranslocoPipe,
+  ],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },

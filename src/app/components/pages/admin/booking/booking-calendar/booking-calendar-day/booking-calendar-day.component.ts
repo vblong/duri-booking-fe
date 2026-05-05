@@ -17,50 +17,77 @@ import {
 } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppModule } from '../../../../../../app.module';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Constants, WEEKDATES_LOWERCASE } from '../../../../../../constants';
 import { BookingType } from '../../../../../../models/booking-type.model';
-import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
-import { Studio } from '../../../../../../models/studio.model';
-import { User } from '../../../../../../models/user.model';
-import { AuthService } from '../../../../../../services/auth.service';
-import { BookingTypeStore } from '../../../../../../services/booking-type.store';
-import { BookingService } from '../../../../../../services/booking.service';
-import { NotificationService } from '../../../../../../services/notification.service';
-import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
-import { StudioStore } from '../../../../../../services/studio.store';
-import {
-  DayViewComponent,
-  Event,
-  GroupEvents,
-} from '../../../../../ui/calendar/day-view/day-view.component';
-import { BookingAddComponent } from '../../booking-add/booking-add.component';
-import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
-import { createCalendarColors, EVENT_COLOR } from '../calendar-booking-colors';
-import { AvailableViews, CalendarView } from '../calendar-views';
-import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
-import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
-import { TranslocoService } from '@jsverse/transloco';
-import { WaitListService } from '../../../../../../services/wait-list.service';
-import {
-  WaitList,
-  WaitListStatus,
-} from '../../../../../../models/wait-list.model';
-import { WaitListViewComponent } from '../wait-list-view/wait-list-view.component';
-import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
-import { CalendarSettingComponent } from './calendar-setting/calendar-setting.component';
-import { DeviceService } from '../../../../../../services/device.service';
 import {
   Customer,
   CustomerTag,
   CustomerTagType,
 } from '../../../../../../models/customer.model';
+import { StudioEmployeeWorkingTime } from '../../../../../../models/studio-employee-working-time.model';
+import { StudioEmployeeRole } from '../../../../../../models/studio-employee.model';
+import { Studio } from '../../../../../../models/studio.model';
+import { User } from '../../../../../../models/user.model';
+import {
+  WaitList,
+  WaitListStatus,
+} from '../../../../../../models/wait-list.model';
+import { AuthService } from '../../../../../../services/auth.service';
+import { BookingTypeStore } from '../../../../../../services/booking-type.store';
+import { BookingService } from '../../../../../../services/booking.service';
 import { CustomerTagStore } from '../../../../../../services/customer-tag.stores';
 import { CustomerService } from '../../../../../../services/customer.service';
+import { DeviceService } from '../../../../../../services/device.service';
+import { NotificationService } from '../../../../../../services/notification.service';
+import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
+import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { WaitListService } from '../../../../../../services/wait-list.service';
+import {
+  DayViewComponent,
+  Event,
+  GroupEvents,
+} from '../../../../../ui/calendar/day-view/day-view.component';
+import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
+import { BookingAddComponent } from '../../booking-add/booking-add.component';
+import { BookingEditComponent } from '../../booking-edit/booking-edit.component';
+import { createCalendarColors, EVENT_COLOR } from '../calendar-booking-colors';
+import { AvailableViews, CalendarView } from '../calendar-views';
+import { WaitListViewComponent } from '../wait-list-view/wait-list-view.component';
+import { CalendarSettingComponent } from './calendar-setting/calendar-setting.component';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-booking-calendar-day',
-  imports: [AppModule, DayViewComponent, CalendarSettingComponent],
+  imports: [
+    DayViewComponent,
+    CalendarSettingComponent,
+    AsyncPipe,
+    MatMenuModule,
+    MatIconModule,
+    TranslocoPipe,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatDatepickerModule,
+    MatBadgeModule,
+    MatExpansionModule,
+    MatButtonModule,
+  ],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },

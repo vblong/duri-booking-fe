@@ -1,6 +1,7 @@
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
   effect,
   EventEmitter,
   inject,
@@ -14,10 +15,16 @@ import { createCalendar, createViewWeek } from '@schedule-x/calendar';
 import { createCalendarControlsPlugin } from '@schedule-x/calendar-controls';
 import { createEventsServicePlugin } from '@schedule-x/events-service';
 
-import { NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Subject, takeUntil } from 'rxjs';
-import { AppModule } from '../../../../../app.module';
+import 'temporal-polyfill/global';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
@@ -35,7 +42,6 @@ import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
 import { createCalendarColors, EVENT_COLOR } from './calendar-booking-colors';
 import { AvailableViews, CalendarView } from './calendar-views';
-import 'temporal-polyfill/global';
 
 export interface ScheduleXEvent {
   id: any;
@@ -50,7 +56,17 @@ export interface ScheduleXEvent {
 
 @Component({
   selector: 'app-booking-calendar',
-  imports: [AppModule, CalendarComponent, BookingCalendarDayComponent, NgIf],
+  imports: [
+    CalendarComponent,
+    BookingCalendarDayComponent,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    TranslocoPipe,
+  ],
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
@@ -70,9 +86,11 @@ export class BookingCalendarComponent
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly transloco = inject(TranslocoService);
+  private readonly destroyRef = inject(DestroyRef);
 
   selectedView: CalendarView = CalendarView.DAY;
-
+  translationsLoaded: boolean = false;
   employeeId: string = '';
   calendarApp: any;
   calendarColors: { [key: string]: EVENT_COLOR } = {};
@@ -115,6 +133,11 @@ export class BookingCalendarComponent
     this.employeeId = this.route?.snapshot?.queryParams?.['employeeId'] ?? '';
     this.selectedView =
       this.route?.snapshot?.queryParams?.['view'] ?? CalendarView.DAY;
+
+    this.transloco
+      .selectTranslation()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => (this.translationsLoaded = true));
   }
 
   public ngAfterViewInit(): void {

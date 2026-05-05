@@ -26,21 +26,39 @@
       "TopServiceValue": "Booked {{num}} times"
     },
     "Booking": {
+      "BookedAt": "Booked at {{date}}",
+      "BookedBy": "by {{name}}",
+      "BookingNotFoundOrCancelled": "Booking not found or already cancelled",
       "Calendar": {
         "CalendarContainerHeight": "Calendar height",
         "CalendarSetting": "Calendar setting",
         "CurrentTimeLineColor": "Current time line color"
       },
+      "CopyId": "Copy id",
       "Customer": {
-        "FoundFromPhone": "Existing customer found"
+        "FoundFromPhone": "Existing customer found",
+        "Label": "Customer"
       },
+      "EndDateInvalid": "End date invalid",
+      "EndTimeInvalid": "End time invalid",
       "NavLabel": "Bookings",
+      "NewBooking": "New booking",
+      "Payment": {
+        "Label": "Payment",
+        "PaymentType": "Payment type"
+      },
       "SelectTeamMember": "Select team member",
       "SelectView": "Select view",
       "Service": {
         "NoServiceAvailable": "No service available",
         "SelectService": "Select service",
         "SelectServiceHint": "Select at least 1 service"
+      },
+      "StartDateInvalid": "Start date invalid",
+      "StartTimeInvalid": "Start time invalid",
+      "TeamMember": {
+        "DynamicHint": "👥 Customer chose anyone",
+        "Label": "Team member"
       },
       "WaitList": {
         "CustomerInfo": "Customer info",
@@ -64,6 +82,7 @@
       }
     },
     "BookingLink": "Booking link",
+    "CancelBookingDescription": "Are you sure you want to cancel this booking?",
     "Customer": {
       "BasicInfo": "Basic info",
       "BookingHistory": {
@@ -77,7 +96,9 @@
       "NavLabel": "Customers",
       "NewCustomer": "New customer",
       "Note": {
-        "Label": "Note"
+        "EditNote": "Edit note",
+        "Label": "Note",
+        "WriteNote": "Write note"
       },
       "NumBooking": "Total visits",
       "Profile": {
@@ -361,6 +382,7 @@
     "ByEmployee": "by {{name}}",
     "Calendar": "Calendar",
     "Cancel": "Cancel",
+    "ChooseADate": "Choose a date",
     "ChooseFile": "Choose file",
     "Close": "Close",
     "Color": "Color",
@@ -413,6 +435,7 @@
       "PreviousPage": "Previous page"
     },
     "PhoneNumber": "Phone number",
+    "PickATime": "Pick a time",
     "Previous": "Previous",
     "Price": "Price",
     "ReadMore": "Read more",
@@ -425,9 +448,11 @@
     "SearchPlaceholder": "Search...",
     "Select": "Select",
     "Selected": "Selected",
+    "SendEmailNotification": "Send email notification",
     "Setting": "Setting",
     "Store": "Store",
     "Time": {
+      "Label": "Time",
       "Long": {
         "Day": "Day",
         "Days": "Days",

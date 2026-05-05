@@ -6,16 +6,35 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
 import { BookingType } from '../../../../../../models/booking-type.model';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-booking-edit-employee',
-  imports: [AppModule],
+  imports: [
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    MatCheckboxModule,
+    TranslocoPipe,
+    MatButtonModule,
+  ],
   templateUrl: './booking-edit-employee.component.html',
   styleUrl: './booking-edit-employee.component.scss',
 })
@@ -51,7 +70,7 @@ export class BookingEditEmployeeComponent {
         await this.clientBookingService.changeTeamMember(
           this.booking.id,
           this.employeeId,
-          this.sendEmailNotification
+          this.sendEmailNotification,
         );
         this.notification.showSaved();
         this.cancelled.emit();

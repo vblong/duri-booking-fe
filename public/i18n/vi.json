@@ -26,21 +26,40 @@
       "TopServiceValue": "Đặt {{num}} lần"
     },
     "Booking": {
+      "BookedAt": "Đặt lúc {{date}}",
+      "BookedBy": "bởi {{name}}",
+      "BookingNotFoundOrCancelled": "Không tìm thấy lịch hẹn hoặc lịch hẹn đã bị hủy",
       "Calendar": {
         "CalendarContainerHeight": "Chiều cao lịch",
         "CalendarSetting": "Cài đặt lịch",
         "CurrentTimeLineColor": "Màu thanh hiển thị giờ hiện tại"
       },
+      "CancelBookingDescription": "Bạn có chắc chắn muốn hủy lịch hẹn này không?",
+      "CopyId": "Sao chép id",
       "Customer": {
-        "FoundFromPhone": "Tìm thấy khách hàng qua số điện thoại"
+        "FoundFromPhone": "Tìm thấy khách hàng qua số điện thoại",
+        "Label": "Khách hàng"
       },
+      "EndDateInvalid": "Ngày kết thúc không hợp lệ",
+      "EndTimeInvalid": "Thời gian kết thúc không hợp lệ",
       "NavLabel": "Lịch hẹn",
+      "NewBooking": "Lịch hẹn mới",
+      "Payment": {
+        "Label": "Thanh toán",
+        "PaymentType": "Phương thức thanh toán"
+      },
       "SelectTeamMember": "Chọn thành viên",
       "SelectView": "Chọn chế độ",
       "Service": {
         "NoServiceAvailable": "Không có dịch vụ nào khả dụng",
         "SelectService": "Chọn dịch vụ",
         "SelectServiceHint": "Chọn ít nhất 1 dịch vụ"
+      },
+      "StartDateInvalid": "Ngày bắt đầu không hợp lệ",
+      "StartTimeInvalid": "Thời gian bắt đầu không hợp lệ",
+      "TeamMember": {
+        "DynamicHint": "👥 Khách hàng chọn ai cũng được",
+        "Label": "Thành viên"
       },
       "WaitList": {
         "CustomerInfo": "Thông tin khách hàng",
@@ -76,7 +95,9 @@
       "NavLabel": "Khách hàng",
       "NewCustomer": "Khách hàng mới",
       "Note": {
-        "Label": "Ghi chú"
+        "EditNote": "Sửa ghi chú",
+        "Label": "Ghi chú",
+        "WriteNote": "Viết ghi chú"
       },
       "NumBooking": "Đã đặt",
       "Profile": {
@@ -361,6 +382,7 @@
     "ByEmployee": "thực hiện bởi {{name}}",
     "Calendar": "Lịch",
     "Cancel": "Hủy",
+    "ChooseADate": "Chọn ngày",
     "ChooseFile": "Chọn file",
     "Close": "Đóng",
     "Color": "Màu sắc",
@@ -408,6 +430,7 @@
       "PreviousPage": "Trang trước đó"
     },
     "PhoneNumber": "Số điện thoại",
+    "PickATime": "Chọn giờ",
     "Previous": "Trước",
     "Price": "Giá",
     "ReadMore": "Xem thêm",
@@ -420,9 +443,11 @@
     "SearchPlaceholder": "Tìm kiếm...",
     "Select": " Chọn",
     "Selected": "Đã chọn",
+    "SendEmailNotification": "Gửi thông báo qua email",
     "Setting": "Cài đặt",
     "Store": "Cửa hàng",
     "Time": {
+      "Label": "Thời gian",
       "Long": {
         "Day": "Ngày",
         "Days": "Ngày",

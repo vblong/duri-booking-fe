@@ -26,21 +26,40 @@
       "TopServiceValue": "{{num}} mal gebucht"
     },
     "Booking": {
+      "BookedAt": "Am {{date}} gebucht",
+      "BookedBy": "von {{name}}",
+      "BookingNotFoundOrCancelled": "Buchung nicht gefunde order wurde stoniert",
       "Calendar": {
         "CalendarContainerHeight": "Kalenderhöhe",
         "CalendarSetting": "Kalendareinstellungen",
         "CurrentTimeLineColor": "Aktuelle Zeitlinienfarbe"
       },
+      "CancelBookingDescription": "Sind Sie sicher, dass Sie diese Buchung stornieren möchten?",
+      "CopyId": "Kopier-ID",
       "Customer": {
-        "FoundFromPhone": "Bestehender Kunde gefunden"
+        "FoundFromPhone": "Bestehender Kunde gefunden",
+        "Label": "Kunden"
       },
+      "EndDateInvalid": "Ungültiges Enddatum",
+      "EndTimeInvalid": "Ungültige Endzeit",
       "NavLabel": "Buchungen",
+      "NewBooking": "Neue Buchung",
+      "Payment": {
+        "Label": "Zahlung",
+        "PaymentType": "Zahlungsart"
+      },
       "SelectTeamMember": "Teamsmitglied auswählen",
       "SelectView": "Ansicht auswählen",
       "Service": {
         "NoServiceAvailable": "Kein Service verfügbar",
         "SelectService": "Service auswählen",
         "SelectServiceHint": "Wählen Sie mindestens 1 Service aus"
+      },
+      "StartDateInvalid": "Ungültiges Startdatum",
+      "StartTimeInvalid": "Ungültige Startzeit",
+      "TeamMember": {
+        "DynamicHint": "👥 Kunden hat Beliebiger Mitarbeiter gewählt.",
+        "Label": "Thành viên"
       },
       "WaitList": {
         "CustomerInfo": "Kundeninformationen",
@@ -77,7 +96,9 @@
       "NavLabel": "Kunden",
       "NewCustomer": "Neu Kunden",
       "Note": {
-        "Label": "Notiz"
+        "EditNote": "Notiz bearbeiten",
+        "Label": "Notiz",
+        "WriteNote": "Notiz schreiben"
       },
       "NumBooking": "Gesamtbesuche",
       "Profile": {
@@ -361,6 +382,7 @@
     "ByEmployee": "von {{name}}",
     "Calendar": "Kalendar",
     "Cancel": "Abbrechen",
+    "ChooseADate": "Datum auswählen",
     "ChooseFile": "Datei auswählen",
     "Close": "Schließen",
     "Color": "Farbe",
@@ -413,6 +435,7 @@
       "PreviousPage": "Vorherige Seite"
     },
     "PhoneNumber": "Telefonnummer",
+    "PickATime": "Zeit auswählen",
     "Previous": "Vorheriger",
     "Price": "Preis",
     "ReadMore": "Mehr anzeigen",
@@ -425,9 +448,11 @@
     "SearchPlaceholder": "Suche...",
     "Select": "Auswählen",
     "Selected": "Ausgewählt",
+    "SendEmailNotification": "E-Mail-Benachrichtigung senden",
     "Setting": "Einstellung",
     "Store": "Geschäft",
     "Time": {
+      "Label": "Zeit",
       "Long": {
         "Day": "Tag",
         "Days": "Tage",

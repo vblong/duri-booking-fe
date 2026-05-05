@@ -1,19 +1,21 @@
 <mat-form-field appearance="outline" class="max-width">
-  <mat-label>Select member</mat-label>
+  <mat-label>{{
+    "Administration.Booking.SelectTeamMember" | transloco
+  }}</mat-label>
   <mat-select [(ngModel)]="employeeId">
-    @for(e of employees; track e.id) {
-    <mat-option [value]="e.id">{{ e.name }}</mat-option>
+    @for (e of employees; track e.id) {
+      <mat-option [value]="e.id">{{ e.name }}</mat-option>
     }
   </mat-select>
 </mat-form-field>
 <div class="form-group col-12">
   <mat-checkbox [(ngModel)]="sendEmailNotification">
-    Send email notification
+    {{ "Common.SendEmailNotification" | transloco }}
   </mat-checkbox>
 </div>
 
 <div class="action-buttons">
   <button [disabled]="!employeeId.length" mat-flat-button (click)="onSave()">
-    <mat-icon>save</mat-icon>Save
+    <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
   </button>
 </div>

@@ -1,42 +1,51 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
+  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { firstValueFrom, Subject } from 'rxjs';
-import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
+import { Customer, CustomerTag } from '../../../../../models/customer.model';
 import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
 import { BookingService } from '../../../../../services/booking.service';
 import { ClientBookingService } from '../../../../../services/client-booking.service';
-import { DeviceService } from '../../../../../services/device.service';
+import { CustomerTagStore } from '../../../../../services/customer-tag.stores';
 import { NotificationService } from '../../../../../services/notification.service';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { CustomersCreateEditComponent } from '../../customers/customers-create-edit/customers-create-edit.component';
 import { BookingCancelConfirmationComponent } from './booking-cancel-confirmation/booking-cancel-confirmation.component';
 import { BookingEditEmployeeComponent } from './booking-edit-employee/booking-edit-employee.component';
 import { BookingEditTimeComponent } from './booking-edit-time/booking-edit-time.component';
 import { EditNoteComponent } from './edit-note/edit-note.component';
-import { CustomerTagStore } from '../../../../../services/customer-tag.stores';
-import { Customer, CustomerTag } from '../../../../../models/customer.model';
-import { CustomersCreateEditComponent } from '../../customers/customers-create-edit/customers-create-edit.component';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIconModule } from '@angular/material/icon';
+import { MatHint } from '@angular/material/form-field';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-booking-edit',
   imports: [
-    AppModule,
     TimeFormatPipePipe,
     ClipboardModule,
     EditNoteComponent,
     BookingEditTimeComponent,
     BookingEditEmployeeComponent,
+    MatIconModule,
+    MatDialogModule,
+    MatHint,
+    TranslocoPipe,
+    MatChipsModule,
+    MatButtonModule,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './booking-edit.component.html',
@@ -50,11 +59,11 @@ export class BookingEditComponent {
   private readonly clientBookingService = inject(ClientBookingService);
   private readonly bookingTypeService = inject(BookingTypeService);
   private readonly notification = inject(NotificationService);
-  private readonly deviceService = inject(DeviceService);
   private readonly dialogRef = inject(MatDialogRef);
   private readonly dialog = inject(MatDialog);
   private readonly customerTagStore = inject(CustomerTagStore);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly transloco = inject(TranslocoService);
 
   booking: any;
   bookingType!: BookingType;
@@ -156,14 +165,16 @@ export class BookingEditComponent {
   onCancelBooking() {
     if (!this.booking || this.isCancelled) {
       this.notification.showWarnResponse(
-        'Booking not found or already cancelled',
+        'Administration.Booking.BookingNotFoundOrCancelled',
       );
       return;
     }
     const dialog = this.dialog.open(BookingCancelConfirmationComponent, {
       data: {
-        title: 'Cancel booking',
-        description: 'Are you sure you want to cancel this booking?',
+        title: this.transloco.translate('Client.CancelBooking'),
+        description: this.transloco.translate(
+          'Administration.Booking.CancelBookingDescription',
+        ),
       },
     });
     dialog.afterClosed().subscribe((res: any) => {
@@ -181,7 +192,7 @@ export class BookingEditComponent {
   }
 
   public onCopyId() {
-    this.notification.show('Copied');
+    this.notification.show('Common.Copied');
   }
 
   onTimeChanged() {

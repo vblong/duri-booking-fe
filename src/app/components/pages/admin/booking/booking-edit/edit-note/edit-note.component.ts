@@ -1,12 +1,27 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
 import { formatDate } from '../../../../../../helper/datetime.helper';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-edit-note',
-  imports: [AppModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    TranslocoPipe,
+  ],
   templateUrl: './edit-note.component.html',
   styleUrl: './edit-note.component.scss',
 })

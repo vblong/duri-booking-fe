@@ -37,6 +37,7 @@ import {
   provideNativeDateAdapter,
 } from '@angular/material/core';
 import { Router } from '@angular/router';
+import { ALL_LANGUAGES } from '../../../../../../transloco.config';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;
@@ -242,8 +243,13 @@ export class AnalyticsComponent implements OnInit {
           data: [],
         };
     }
+    const lang = this.transloco.getActiveLang();
     while (current <= this.to) {
-      const xDay = formatDate(current, 'dd.MM.yyyy');
+      const locale = ALL_LANGUAGES.find((e) => e.key === lang);
+      const weekdate = current.toLocaleDateString(locale?.locale ?? 'de-DE', {
+        weekday: 'short',
+      });
+      const xDay = `${weekdate} ${formatDate(current, 'dd.MM.yyyy')}`;
       this.chartCategories.push(xDay);
       const rev = this.overview.revenueSeries.find(
         (e) => e.date === formatDate(current, 'yyyy-MM-dd'),

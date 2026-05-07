@@ -167,7 +167,7 @@
           "Delete": "Xóa {{name}}?",
           "DeleteDescription": "Bạn có chắc muốn xóa không?",
           "EditProperty": {
-            "Duration": "Thời gian làm (minutes)",
+            "Duration": "Thời gian làm (phút)",
             "Price": "Giá",
             "ResetHint": "Trở về giá và thời gian gốc",
             "Title": "Sửa thuộc tính"
@@ -267,23 +267,53 @@
       }
     },
     "Team": {
+      "ChangeRole": "Đổi chức danh",
+      "CreateEdit": {
+        "AssignServices": "Gán tất cả dịch vụ",
+        "AssignServicesHint": "Tự động gán tất cả các dịch vụ (bao gồm cả các dịch vụ bổ sung) theo bảng giá hiện hành.",
+        "CreateShifts": "Tạo ca làm việc",
+        "CreateShiftsHint": "Tự động tạo các khung giờ làm việc dựa trên giờ mở cửa của studio.",
+        "Description": "Hãy viết một đoạn mô tả chi tiết để làm nổi bật những giá trị và ưu điểm tốt nhất của thành viên này đối với khách hàng.",
+        "EmailOptional": "Email (tùy chọn)",
+        "EmptyEmailHint": "Một tài khoản thành viên tạm thời mới sẽ được tạo với tên đã cung cấp và có thể bắt đầu nhận đặt lịch ngay. Bạn có thể liên kết tài khoản này với một địa chỉ email cụ thể sau.",
+        "ExistedEmailHint": "Địa chỉ email này đã được liên kết với một tài khoản hiện có. Một lời mời sẽ được gửi đến email này; việc đặt lịch chỉ có thể thực hiện sau khi lời mời được chấp nhận.",
+        "NickNameHint": "Biệt danh sẽ được hiển thị thay cho tên tài khoản nếu bạn nhập thông tin này.",
+        "NonExistedEmailHint": "Thành viên của bạn sẽ nhận được lời mời qua email và cần chấp nhận lời mời đó trước khi có thể đăng nhập để xem các lịch đặt. Trong thời gian chờ đợi, khách hàng vẫn có thể đặt lịch với thành viên này như bình thường.",
+        "Title": "Thêm thành viên mới"
+      },
+      "CurrentNumMember": "Số thành viên hiện tại / số thành viên tối đa: ({{num}}/{{maxNum}})",
       "Details": {
         "Title": "Thông tin"
       },
+      "EditServicesFor": "Sửa dịch vụ cho {{name}}",
+      "EmailExisted": "Email hợp lệ. Thành viên trong nhóm của bạn sẽ nhận được thư mời qua email; họ cần chấp nhận lời mời này trước khi có thể đăng nhập và xem các đặt chỗ.",
+      "EmailInvalid": "Email không hợp lệ",
+      "EmailNotExisted": "Email này đã được liên kết với một tài khoản hiện có.",
+      "InvitationSent": "Email mời đã được gửi",
       "LinkEmail": {
+        "Headline": "Liên kết tài khoản với email",
         "Title": "Liên kết email"
       },
+      "MaximumMemberExceededLink": "Nâng cấp gói",
+      "MaximumMemberExceededPrefix": "Đã đạt số lượng thành viên tối đa ({{num}}/{{maxNum}}).",
+      "MaximumMemberExceededSuffix": "để thêm thành viên",
       "NavLabel": "Thành viên",
+      "NewTeamMember": "Thành viên mới",
       "Notifications": {
         "DialogDescription": "Bạn có thể bật/tắt thông báo cho từng thành viên",
         "DialogTitle": "Quản lý thông báo",
         "Title": "Thông báo"
       },
+      "Remove": "Bạn có thực sự muốn xóa thành viên nhóm này không?",
+      "RemoveDescription": "Tất cả các thiết lập liên quan đến thành viên này sẽ bị xóa bỏ.<br/><strong>Lưu ý:</strong> Các lượt đặt lịch đang mở vẫn được giữ lại, nhưng người quản lý và chủ sở hữu sẽ không thể xem và quản lý chúng.",
       "Services": {
         "Title": "Dịch vụ"
       },
       "TeamMemberName": "Tên thành viên",
       "WorkingTimes": {
+        "Delete": "Xóa giờ làm việc",
+        "DeleteDescription": "Bạn có chắn muốn xóa không?",
+        "New": "Thêm giờ làm việc",
         "Title": "Giờ làm việc"
       }
     }
@@ -340,7 +370,7 @@
           "Afternoon": "Buổi chiều",
           "Ask": "Đăng kí danh sách chờ?",
           "ContactHeadline": "Thông tin liên hệ",
-          "Hint": "✅ Khi đã đăng ký vào danh sách chờchờ, cửa hàng sẽ liên hệ với bạn nếu có lịch trống.",
+          "Hint": "✅ Khi đã đăng ký vào danh sách chờ, cửa hàng sẽ liên hệ với bạn nếu có lịch trống.",
           "Morning": "Buổi sáng",
           "NameRequiredError": "Bắt buộc điền tên",
           "NotesHint": "Lời nhắn của bạn tới cửa hàng",
@@ -398,10 +428,12 @@
     "Deleted": "Đã xóa",
     "Description": "Mô tả",
     "Deselect": "Bỏ chọn",
+    "DeselectAll": "Bỏ chọn tất cả",
     "Disabled": "Tắt",
     "Duration": "Thời gian làm",
     "Edit": "Chỉnh sửa",
     "Enabled": "Bật",
+    "End": "Kết thúc",
     "Female": "Nữ",
     "Filter": "Lọc",
     "From": "Từ",
@@ -417,6 +449,7 @@
     "More": "Thêm",
     "Name": "Tên",
     "Next": "Tiếp",
+    "Nickname": "Biệt danh",
     "No": "Không",
     "OClock": "{{hour}} giờ",
     "Other": "Khác",
@@ -442,9 +475,11 @@
     "Search": "Tìm kiếm",
     "SearchPlaceholder": "Tìm kiếm...",
     "Select": " Chọn",
+    "SelectAll": "Chọn tất cả",
     "Selected": "Đã chọn",
     "SendEmailNotification": "Gửi thông báo qua email",
     "Setting": "Cài đặt",
+    "Start": "Bắt đầu",
     "Store": "Cửa hàng",
     "Time": {
       "Label": "Thời gian",

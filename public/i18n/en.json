@@ -268,23 +268,53 @@
       }
     },
     "Team": {
+      "ChangeRole": "Change role",
+      "CreateEdit": {
+        "AssignServices": "Assign all services",
+        "AssignServicesHint": "Automatically assign all services (including extras) with the pricing list.",
+        "CreateShifts": "Create shifts",
+        "CreateShiftsHint": "Automatically create working times according to the studio's opening times.",
+        "Description": "Write descriptive text to show customer your team member's best values",
+        "EmailOptional": "Email (optional)",
+        "EmptyEmailHint": "A new temporary team member account will be created with the provided name and can start accepting bookings. You can link it with a new email address later.",
+        "ExistedEmailHint": "This email is already associated with an account. An invitation will be sent to this email, bookings can be made after invitation is accepted.",
+        "NickNameHint": "Nickname will be displayed instead of account's name if provided",
+        "NonExistedEmailHint": "Your team member will receive an invitation by email which needs to be accepted before they can login and view bookings. Clients can still book with this team member in the mean time.",
+        "Title": "Add a new team member"
+      },
+      "CurrentNumMember": "Current number of members / maximum members: ({{num}}/{{maxNum}})",
       "Details": {
         "Title": "Details"
       },
+      "EditServicesFor": "Edit services for {{name}}",
+      "EmailExisted": "Email is valid. Your team member will receive an invitation by email which needs to be accepted before they can login and view bookings.",
+      "EmailInvalid": "Email is invalid",
+      "EmailNotExisted": "Email is already associated with an existing account.",
+      "InvitationSent": "Invitation email has been sent",
       "LinkEmail": {
+        "Headline": "Link account with email",
         "Title": "Link email"
       },
+      "MaximumMemberExceededLink": "Upgrade your plan",
+      "MaximumMemberExceededPrefix": "Maximum member exceeded ({{num}}/{{maxNum}}).  to have more",
+      "MaximumMemberExceededSuffix": " to have more",
       "NavLabel": "Team",
+      "NewTeamMember": "New member",
       "Notifications": {
         "DialogDescription": "You can turn on/off notifications for your teammates",
         "DialogTitle": "Notification management",
         "Title": "Notifications"
       },
+      "Remove": "Do you really want to remove this team member?",
+      "RemoveDescription": "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
       "Services": {
         "Title": "Services"
       },
       "TeamMemberName": "Member name",
       "WorkingTimes": {
+        "Delete": "Delete working time",
+        "DeleteDescription": "Are you sure?",
+        "New": "Add working time",
         "Title": "Working times"
       }
     }
@@ -398,10 +428,12 @@
     "Deleted": "Deleted",
     "Description": "Description",
     "Deselect": "Deselect",
+    "DeselectAll": "Deselect all",
     "Disabled": "Disabled",
     "Duration": "Duration",
     "Edit": "Edit",
     "Enabled": "Enabled",
+    "End": "End",
     "Error": {
       "Forbidden": "Forbidden action",
       "General": "An error has occured",
@@ -422,6 +454,7 @@
     "More": "More",
     "Name": "Name",
     "Next": "Next",
+    "Nickname": "Nickname",
     "No": "No",
     "OClock": "{{hour}} O'clock",
     "Other": "Other",
@@ -447,9 +480,11 @@
     "Search": "Search",
     "SearchPlaceholder": "Search...",
     "Select": "Select",
+    "SelectAll": "Select all",
     "Selected": "Selected",
     "SendEmailNotification": "Send email notification",
     "Setting": "Setting",
+    "Start": "Start",
     "Store": "Store",
     "Time": {
       "Label": "Time",

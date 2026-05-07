@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
 import { SubscriptionUser } from '../../../../../models/subscription-user.model';
@@ -20,12 +20,22 @@ import { EmployeeEditServicesComponent } from '../employee-edit-services/employe
 import { EmployeeEditWorkingTimeComponent } from '../employee-edit-working-time/employee-edit-working-time.component';
 import { EmployeeEditComponent } from '../employee-edit/employee-edit.component';
 import { EmployeeLinkEmailComponent } from '../employee-link-email/employee-link-email.component';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EmployeeEditNotificationsComponent } from './employee-edit-notifications/employee-edit-notifications.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-employee-list',
-  imports: [AppModule],
+  imports: [
+    MatIconModule,
+    MatButtonModule,
+    MatMenuModule,
+    TranslocoPipe,
+    RouterModule,
+  ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
 })
@@ -46,9 +56,9 @@ export class EmployeeListComponent implements OnInit {
   currentPlan!: SubscriptionUser;
 
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 4 },
-    { property: 'alias', columnLabel: 'Nickname', span: 4 },
-    { property: 'role', columnLabel: 'Role', span: 3 },
+    { property: 'name', columnLabel: 'Common.Name', span: 4 },
+    { property: 'alias', columnLabel: 'Common.Nickname', span: 4 },
+    { property: 'role', columnLabel: 'Sysadmin.Role.NavLabel', span: 3 },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 
@@ -171,9 +181,8 @@ export class EmployeeListComponent implements OnInit {
   public onRemoveEmployee(employeeId: string) {
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Do you really want to remove this team member?',
-        description:
-          "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
+        title: 'Administration.Team.Remove',
+        description: 'Administration.Team.RemoveDescription',
       },
     });
     const employeeInEdit = this.employees.find((e) => e.id === employeeId);
@@ -218,9 +227,9 @@ export class EmployeeListComponent implements OnInit {
   protected onManageNotifications() {
     this.matDialog.open(EmployeeEditNotificationsComponent, {
       data: {
-        employee: this.selectedEmployee
+        employee: this.selectedEmployee,
       },
-      width: '80vw'
-    })
+      width: '80vw',
+    });
   }
 }

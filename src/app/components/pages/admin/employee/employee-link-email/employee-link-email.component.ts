@@ -1,17 +1,40 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { NotificationService } from '../../../../../services/notification.service';
 import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'app-employee-link-email',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatButtonModule,
+    TranslocoPipe,
+  ],
   templateUrl: './employee-link-email.component.html',
   styleUrl: './employee-link-email.component.scss',
 })
@@ -35,7 +58,7 @@ export class EmployeeLinkEmailComponent implements OnInit {
   }
 
   get employeeName() {
-    return this.employee?.relationShip?.alias ?? this.employee?.name;
+    return this.employee?.relationShip?.alias || this.employee?.name;
   }
 
   public ngOnInit(): void {

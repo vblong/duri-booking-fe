@@ -268,23 +268,53 @@
       }
     },
     "Team": {
+      "ChangeRole": "Rolle ändern",
+      "CreateEdit": {
+        "AssignServices": "Alle Dienstleistungen zuweisen",
+        "AssignServicesHint": "Alle Dienstleistungen (einschließlich Zusatzleistungen) der Preisliste werden automatisch zugewiesen.",
+        "CreateShifts": "Schichten erstellen",
+        "CreateShiftsHint": "Arbeitszeiten werden automatisch entsprechend den Öffnungszeiten des Studios erstellt.",
+        "Description": "Verfassen Sie einen beschreibenden Text, um Kunden die besonderen Stärken Ihres Teammitglieds zu präsentieren.",
+        "EmailOptional": "E-Mail (optional)",
+        "EmptyEmailHint": "Es wird ein neues, temporäres Konto für das Teammitglied mit dem angegebenen Namen erstellt; dieses kann sofort Buchungen entgegennehmen. Sie können das Konto später mit einer E-Mail-Adresse verknüpfen.",
+        "ExistedEmailHint": "Diese E-Mail-Adresse ist bereits mit einem Konto verknüpft. Es wird eine Einladung an diese Adresse gesendet; Buchungen sind erst möglich, nachdem die Einladung angenommen wurde.",
+        "NickNameHint": "Sofern angegeben, wird der Spitzname anstelle des Kontonamens angezeigt.",
+        "NonExistedEmailHint": "Ihr Teammitglied erhält eine Einladung per E-Mail, die angenommen werden muss, bevor es sich anmelden und Buchungen einsehen kann. Kunden können in der Zwischenzeit dennoch Buchungen bei diesem Teammitglied vornehmen.",
+        "Title": "Neues Teammitglied hinzufügen"
+      },
+      "CurrentNumMember": "Aktuelle Mitgliederzahl / maximale Mitgliederzahl: ({{num}}/{{maxNum}})",
       "Details": {
         "Title": "Details"
       },
+      "EditServicesFor": "Services ändern für {{name}}",
+      "EmailExisted": "Die E-Mail-Adresse ist gültig. Ihr Teammitglied erhält eine Einladung per E-Mail, die angenommen werden muss, bevor es sich anmelden und Buchungen einsehen kann.",
+      "EmailInvalid": "Ungültiger Email",
+      "EmailNotExisted": "Die E-Mail-Adresse ist bereits mit einem bestehenden Konto verknüpft.",
+      "InvitationSent": "Die Einladungs-E-Mail wurde versendet.",
       "LinkEmail": {
+        "Headline": "Konto mit E-Mail verknüpfen",
         "Title": "Email verknüpfen"
       },
+      "MaximumMemberExceededLink": "Upgraden Sie Ihren Plan,",
+      "MaximumMemberExceededPrefix": "Maximale Mitgliederanzahl überschritten ({{num}}/{{maxNum}}).",
+      "MaximumMemberExceededSuffix": "um mehr zu erhalten",
       "NavLabel": "Team",
+      "NewTeamMember": "Thành viên mới",
       "Notifications": {
         "DialogDescription": "Sie können Benachrichtigungen für Ihre Teammitglieder ein- und ausschalten.",
         "DialogTitle": "Benachrichtigungsverwaltung",
         "Title": "Benachrichtigungen"
       },
+      "Remove": "Möchten Sie dieses Teammitglied wirklich entfernen?",
+      "RemoveDescription": "Alle Einstellungen, die sich auf dieses Mitglied beziehen, werden entfernt.<br/><strong>Hinweis:</strong> Offene Buchungen bleiben erhalten; Manager und der Inhaber können diese jedoch weder einsehen noch verwalten.",
       "Services": {
         "Title": "Dientsleistungen"
       },
       "TeamMemberName": "Name des Teammitglieds",
       "WorkingTimes": {
+        "Delete": "Arbeiszeit löschen",
+        "DeleteDescription": "Sind sie sicher?",
+        "New": "Arbeitszeit hinzufügen",
         "Title": "Arbeitszeiten"
       }
     }
@@ -398,10 +428,12 @@
     "Deleted": "Glöscht",
     "Description": "Beschreibung",
     "Deselect": "Auswahl aufhaben",
+    "DeselectAll": "Alles abwählen",
     "Disabled": "Deaktiviert",
     "Duration": "Dauer",
     "Edit": "Bearbeiten",
     "Enabled": "Aktiviert",
+    "End": "Ende",
     "Error": {
       "Forbidden": "Verbotene Aktion",
       "General": "Es ist ein Fehler aufgetreten",
@@ -422,6 +454,7 @@
     "More": "Mehr",
     "Name": "Name",
     "Next": "Näschte",
+    "Nickname": "Spitzname",
     "No": "Nein",
     "OClock": "{{hour}} Uhr",
     "Other": "Andere",
@@ -447,9 +480,11 @@
     "Search": "Suche",
     "SearchPlaceholder": "Suche...",
     "Select": "Auswählen",
+    "SelectAll": "Alles auswählen",
     "Selected": "Ausgewählt",
     "SendEmailNotification": "E-Mail-Benachrichtigung senden",
     "Setting": "Einstellung",
+    "Start": "Anfang",
     "Store": "Geschäft",
     "Time": {
       "Label": "Zeit",

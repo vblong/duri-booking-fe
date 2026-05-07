@@ -1,8 +1,17 @@
 import { Component, inject, LOCALE_ID, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from '@angular/material/dialog';
 import {
   DayOfWeek,
   StudioEmployeeWorkingTime,
@@ -11,10 +20,28 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { StudioEmployeeWorkingTimeService } from '../../../../../services/studio-employee-working-time.service';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-employee-edit-working-time',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule,
+    MatIconModule,
+    TranslocoPipe,
+  ],
   templateUrl: './employee-edit-working-time.component.html',
   styleUrl: './employee-edit-working-time.component.scss',
   providers: [
@@ -39,6 +66,16 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     'saturday',
     'sunday',
   ];
+
+  WeekdateTranslation = {
+    monday: 'Common.Weekdate.Monday',
+    tuesday: 'Common.Weekdate.Tuesday',
+    wednesday: 'Common.Weekdate.Wednesday',
+    thursday: 'Common.Weekdate.Thursday',
+    friday: 'Common.Weekdate.Friday',
+    saturday: 'Common.Weekdate.Saturday',
+    sunday: 'Common.Weekdate.Sunday',
+  };
 
   addNew = false;
   employee!: UserRelationship;
@@ -120,8 +157,8 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   public onRemoveWorkingTime(id: string) {
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: 'Delete working time',
-        description: 'Are you sure?',
+        title: 'Administration.Team.WorkingTimes.Delete',
+        description: 'Administration.Team.WorkingTimes.DeleteDescription',
       },
     });
     d.afterClosed().subscribe(async (result) => {

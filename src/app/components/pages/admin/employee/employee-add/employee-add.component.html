@@ -1,50 +1,54 @@
-<h1 mat-dialog-title>Add a new team member</h1>
+<h1 mat-dialog-title>
+  {{ "Administration.Team.CreateEdit.Title" | transloco }}
+</h1>
 <mat-dialog-content>
   <div class="container">
     <form [formGroup]="placeholderForm" class="form-grid form">
       <div class="form-group col-12">
         <mat-form-field appearance="outline" class="max-width">
-          <mat-label>Name</mat-label>
+          <mat-label>{{ "Common.Name" | transloco }}</mat-label>
           <input matInput formControlName="name" [disabled]="emailExisted" />
-          <mat-error *ngIf="placeholderForm.get('name')?.hasError('required')">
-            Name is required
-          </mat-error>
+          @if (placeholderForm.get("name")?.hasError("required")) {
+            <mat-error>{{
+              "Client.Booking.TimeSelection.WaitList.NameRequiredError"
+                | transloco
+            }}</mat-error>
+          }
         </mat-form-field>
       </div>
 
       <div class="form-group col-12">
         <mat-form-field appearance="outline" class="max-width">
-          <mat-label>Email (optional)</mat-label>
+          <mat-label>{{
+            "Administration.Team.CreateEdit.EmailOptional" | transloco
+          }}</mat-label>
           <input matInput formControlName="email" />
-          <mat-hint *ngIf="emptyEmail">
-            A new temporary team member account will be created with the
-            provided name and can start accepting bookings. You can link it with
-            a new email address later.
-          </mat-hint>
-          <mat-hint
-            *ngIf="!emptyEmail"
-            [class.red-hint]="emailExisted"
-            [class.green-hint]="!emailExisted"
-          >
-            <ng-container *ngIf="emailExisted">
-              This email is already associated with an account. An invitation
-              will be sent to this email, bookings can be made after invitation
-              is accepted.
-            </ng-container>
-            <ng-container *ngIf="!emailExisted">
-              Your team member will receive an invitation by email which needs
-              to be accepted before they can login and view bookings. Clients
-              can still book with this team member in the mean time.
-            </ng-container>
-          </mat-hint>
+          @if (emptyEmail) {
+            <mat-hint>
+              {{ "Administration.Team.CreateEdit.EmptyEmailHint" | transloco }}
+            </mat-hint>
+          } @else {
+            <mat-hint [class.red-hint]="emailExisted" [class.green-hint]="!emailExisted">
+              @if (emailExisted) {
+                {{
+                  "Administration.Team.CreateEdit.ExistedEmailHint" | transloco
+                }}
+              } @else {
+                {{
+                  "Administration.Team.CreateEdit.NonExistedEmailHint"
+                    | transloco
+                }}
+              }
+            </mat-hint>
+          }
         </mat-form-field>
       </div>
 
       <div class="form-group col-12">
         <mat-form-field appearance="outline" class="max-width">
-          <mat-label>Nickname</mat-label>
+          <mat-label>{{ "Common.Nickname" | transloco }}</mat-label>
           <mat-hint>
-            Nickname will be displayed instead of account's name if provided
+            {{ "Administration.Team.CreateEdit.NickNameHint" | transloco }}
           </mat-hint>
           <input matInput formControlName="alias" />
         </mat-form-field>
@@ -52,10 +56,11 @@
 
       <div class="form-group col-12">
         <mat-form-field appearance="outline" class="max-width">
-          <mat-label> Description </mat-label>
+          <mat-label>
+            {{ "Common.Description" | transloco }}
+          </mat-label>
           <mat-hint>
-            Write descriptive text to show customer your team member's best
-            values
+            {{ "Administration.Team.CreateEdit.Description" | transloco }}
           </mat-hint>
           <textarea matInput formControlName="alias" [rows]="3"></textarea>
         </mat-form-field>
@@ -63,72 +68,29 @@
 
       <div class="form-group col-12">
         <mat-checkbox formControlName="assignAllWorkingTimes">
-          Create shifts
+          {{ "Administration.Team.CreateEdit.CreateShifts" | transloco }}
         </mat-checkbox>
         <mat-hint>
-          Automatically create working times according to the studio's opening
-          times.
+          {{ "Administration.Team.CreateEdit.CreateShiftsHint" | transloco }}
         </mat-hint>
       </div>
 
       <div class="form-group col-12">
         <mat-checkbox formControlName="assignAllServices">
-          Assign all services
+          {{ "Administration.Team.CreateEdit.AssignServices" | transloco }}
         </mat-checkbox>
         <mat-hint>
-          Automatically assign all services (including extras) with the pricing
-          list.
+          {{ "Administration.Team.CreateEdit.AssignServicesHint" | transloco }}
         </mat-hint>
       </div>
     </form>
   </div>
-  <!-- <mat-form-field class="max-width" appearance="outline">
-    <mat-label>Search user</mat-label>
-    <mat-icon matPrefix>search</mat-icon>
-    <input matInput [(ngModel)]="searchString" />
-  </mat-form-field>
-
-  <div class="form-grid form row-header">
-    @for(col of displayedColumns; track $index) {
-    <div class="form-group label" [class]="'col-' + col.span">
-      {{ col.columnLabel }}
-    </div>
-    }
-  </div>
-
-  <div class="drag-list">
-    @for(e of users; track e.id) {
-    <div class="form-grid form row">
-      @for(col of displayedColumns; track $index) {
-
-      <div
-        class="form-group"
-        [class]="'col-' + col.span"
-        [class.action-cell]="col.property === 'actions'"
-      >
-        @switch (col.property) { @case('name') {
-        {{ e.name }}
-        } @case('email') {
-        {{ e.email }}
-        } @case('actions') {
-        <button mat-button (click)="onAdd(e.id)">
-          <mat-icon>person_add</mat-icon>
-          Add
-        </button>
-        } }
-      </div>
-      }
-    </div>
-    }
-  </div> -->
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close><mat-icon>close</mat-icon>Close</button>
-  <button
-    [disabled]="!placeholderForm.dirty || placeholderForm.invalid"
-    mat-flat-button
-    (click)="onAddPlaceholder()"
-  >
-    <mat-icon>person_add</mat-icon>Add
+  <button mat-button mat-dialog-close>
+    <mat-icon>close</mat-icon>{{ "Common.Close" | transloco }}
+  </button>
+  <button [disabled]="!placeholderForm.dirty || placeholderForm.invalid" mat-flat-button (click)="onAddPlaceholder()">
+    <mat-icon>person_add</mat-icon>{{ "Common.Add" | transloco }}
   </button>
 </mat-dialog-actions>

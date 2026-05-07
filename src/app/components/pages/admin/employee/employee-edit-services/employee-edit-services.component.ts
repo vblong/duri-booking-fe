@@ -1,7 +1,16 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { MatCheckboxChange } from '@angular/material/checkbox';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MatCheckboxChange,
+  MatCheckboxModule,
+} from '@angular/material/checkbox';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { ClientServiceCatalog } from '../../../../../models/client-service.model';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
@@ -18,7 +27,14 @@ import { EditPropertyComponent } from './edit-property/edit-property.component';
 
 @Component({
   selector: 'app-employee-edit-services',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    TranslocoPipe,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatIconModule,
+    MatButtonModule,
+    TimeFormatPipePipe,
+  ],
   templateUrl: './employee-edit-services.component.html',
   styleUrl: './employee-edit-services.component.scss',
 })
@@ -28,7 +44,7 @@ export class EmployeeEditServicesComponent implements OnInit {
   private readonly matDialog = inject(MatDialog);
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly serviceExtraEmployeeService = inject(
-    ServiceExtraEmployeeService
+    ServiceExtraEmployeeService,
   );
   private readonly serviceService = inject(ServiceService);
   private readonly notification = inject(NotificationService);
@@ -78,7 +94,7 @@ export class EmployeeEditServicesComponent implements OnInit {
     this.serviceEmployees =
       await this.serviceEmployeeService.getByStudioEmployee(
         this.studio.id,
-        this.employee.id
+        this.employee.id,
       );
     this.serviceEmployeesOriginal = [...this.serviceEmployees];
   }
@@ -88,7 +104,7 @@ export class EmployeeEditServicesComponent implements OnInit {
     this.serviceExtraEmployees =
       await this.serviceExtraEmployeeService.getByStudioEmployee(
         this.studio.id,
-        this.employee.id
+        this.employee.id,
       );
     this.serviceExtraEmployeesOriginal = [...this.serviceExtraEmployees];
   }
@@ -97,7 +113,7 @@ export class EmployeeEditServicesComponent implements OnInit {
     serviceId: string,
     scId: string,
     sgId: string,
-    fully: boolean
+    fully: boolean,
   ) {
     const sc = this.serviceCatalogs.find((e) => e.id === scId);
     if (!sc) return false;
@@ -106,10 +122,10 @@ export class EmployeeEditServicesComponent implements OnInit {
     const s = sg.services.find((e) => e.id === serviceId);
     if (!s) return false;
     const currentServiceEmployeeIds = new Set(
-      this.serviceEmployees.map((e) => e.serviceId)
+      this.serviceEmployees.map((e) => e.serviceId),
     );
     const currentServiceExtraEmployeeIds = new Set(
-      s.serviceExtras?.map((e) => e.id)
+      s.serviceExtras?.map((e) => e.id),
     );
     if (fully)
       return (
@@ -129,10 +145,10 @@ export class EmployeeEditServicesComponent implements OnInit {
   }
 
   public assignedServiceExtra(
-    serviceExtraId: string
+    serviceExtraId: string,
   ): ServiceExtraEmployee | undefined {
     return this.serviceExtraEmployees.find(
-      (e) => e.serviceExtraId === serviceExtraId
+      (e) => e.serviceExtraId === serviceExtraId,
     );
   }
 
@@ -141,7 +157,7 @@ export class EmployeeEditServicesComponent implements OnInit {
     scId: string,
     sgId: string,
     sId: string,
-    triggerRelative: boolean
+    triggerRelative: boolean,
   ) {
     this.dirty = true;
     const checked = event.checked;
@@ -154,10 +170,10 @@ export class EmployeeEditServicesComponent implements OnInit {
     const seIds = new Set(s?.serviceExtras?.map((e) => e.id));
     if (checked === false) {
       this.serviceEmployees = this.serviceEmployees.filter(
-        (e) => e.serviceId !== sId
+        (e) => e.serviceId !== sId,
       );
       this.serviceExtraEmployees = this.serviceExtraEmployees.filter(
-        (e) => !seIds.has(e.serviceExtraId)
+        (e) => !seIds.has(e.serviceExtraId),
       );
     } else {
       this.serviceEmployees.push({
@@ -178,7 +194,7 @@ export class EmployeeEditServicesComponent implements OnInit {
             sgId,
             sId,
             id,
-            false
+            false,
           );
         }
     }
@@ -190,7 +206,7 @@ export class EmployeeEditServicesComponent implements OnInit {
     sgId: string,
     sId: string,
     seId: string,
-    triggerRelative: boolean
+    triggerRelative: boolean,
   ) {
     this.dirty = true;
     const checked = event.checked;
@@ -222,12 +238,12 @@ export class EmployeeEditServicesComponent implements OnInit {
           scId,
           sgId,
           sId,
-          false
+          false,
         );
       }
     } else {
       this.serviceExtraEmployees = this.serviceExtraEmployees.filter(
-        (e) => e.serviceExtraId !== seId
+        (e) => e.serviceExtraId !== seId,
       );
     }
   }
@@ -242,11 +258,11 @@ export class EmployeeEditServicesComponent implements OnInit {
 
       await this.serviceEmployeeService.multiUpdate(
         this.studio?.id,
-        changedServices
+        changedServices,
       );
       await this.serviceExtraEmployeeService.multiUpdate(
         this.studio?.id,
-        changedServiceExtras
+        changedServiceExtras,
       );
 
       this.notification.showSaved();
@@ -274,7 +290,7 @@ export class EmployeeEditServicesComponent implements OnInit {
         if (
           theServiceEmployee.price !== theOriginalServiceEmployee.price ||
           theServiceEmployee.durationInMinutes !==
-            theOriginalServiceEmployee.durationInMinutes
+          theOriginalServiceEmployee.durationInMinutes
         ) {
           changedServices.push(theServiceEmployee);
         }
@@ -316,9 +332,9 @@ export class EmployeeEditServicesComponent implements OnInit {
         const theOriginalServiceExtraEmployee = originalMap[id];
         if (
           theServiceExtraEmployee.price !==
-            theOriginalServiceExtraEmployee.price ||
+          theOriginalServiceExtraEmployee.price ||
           theServiceExtraEmployee.durationInMinutes !==
-            theOriginalServiceExtraEmployee.durationInMinutes
+          theOriginalServiceExtraEmployee.durationInMinutes
         ) {
           changedServices.push(theServiceExtraEmployee);
         }
@@ -385,7 +401,7 @@ export class EmployeeEditServicesComponent implements OnInit {
                   e.serviceExtraId === seId
                     ? result.durationInMinutes
                     : e.durationInMinutes,
-              })
+              }),
             );
           } else {
             this.serviceEmployees = this.serviceEmployees.map((e) => ({
@@ -399,7 +415,7 @@ export class EmployeeEditServicesComponent implements OnInit {
           }
           this.dirty = true;
         }
-      }
+      },
     );
   }
 
@@ -415,7 +431,7 @@ export class EmployeeEditServicesComponent implements OnInit {
           scId,
           sgId,
           s.id,
-          true
+          true,
         );
       }
     } else {
@@ -426,7 +442,7 @@ export class EmployeeEditServicesComponent implements OnInit {
             scId,
             sg.id,
             s.id,
-            true
+            true,
           );
         }
       }
@@ -457,7 +473,7 @@ export class EmployeeEditServicesComponent implements OnInit {
           for (const se of s.serviceExtras ?? []) {
             if (
               !this.serviceExtraEmployees.some(
-                (e) => e.serviceExtraId === se.id
+                (e) => e.serviceExtraId === se.id,
               )
             )
               return false;

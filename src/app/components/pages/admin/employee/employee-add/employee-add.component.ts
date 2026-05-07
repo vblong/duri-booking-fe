@@ -1,18 +1,42 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { UserService } from '../../../../../services/user.service';
-import { User } from '../../../../../models/user.model';
-import { TableColumn } from '../../../../../models/tableColumn.model';
-import { StudioEmployeeService } from '../../../../../services/studio-employee.service';
-import { NotificationService } from '../../../../../services/notification.service';
-import { StudioStore } from '../../../../../services/studio.store';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogRef } from '@angular/cdk/dialog';
+import { Component, inject, OnInit } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { TableColumn } from '../../../../../models/tableColumn.model';
+import { User } from '../../../../../models/user.model';
+import { NotificationService } from '../../../../../services/notification.service';
+import { StudioEmployeeService } from '../../../../../services/studio-employee.service';
+import { StudioStore } from '../../../../../services/studio.store';
+import { UserService } from '../../../../../services/user.service';
+import { MatDialogModule } from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-employee-add',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    TranslocoPipe,
+  ],
   templateUrl: './employee-add.component.html',
   styleUrl: './employee-add.component.scss',
 })
@@ -27,8 +51,8 @@ export class EmployeeAddComponent implements OnInit {
   emailExisted: boolean = false;
   users: User[] = [];
   displayedColumns: TableColumn[] = [
-    { property: 'name', columnLabel: 'Name', span: 4 },
-    { property: 'email', columnLabel: 'Email', span: 5 },
+    { property: 'name', columnLabel: 'Common.Name', span: 4 },
+    { property: 'email', columnLabel: 'User.Email', span: 5 },
     { property: 'actions', columnLabel: '', span: 3 },
   ];
   searchString = '';
@@ -95,7 +119,7 @@ export class EmployeeAddComponent implements OnInit {
     this.users = await this.userService.getUsers(
       { name: this.searchString },
       this.pageSize,
-      this.pageIndex
+      this.pageIndex,
     );
   }
 
@@ -103,7 +127,7 @@ export class EmployeeAddComponent implements OnInit {
     try {
       const studio = this.studioStore.getActive();
       if (!studio) {
-        this.notification.showWarnResponse('Studio not found');
+        this.notification.showNotFoundError();
         return;
       }
       await this.studioEmployeeService.addEmployee(studio.id, userId, '', '');
@@ -116,7 +140,7 @@ export class EmployeeAddComponent implements OnInit {
   public async onAddPlaceholder() {
     try {
       await this.studioEmployeeService.addPlaceholderEmployee(
-        this.placeholderForm.value
+        this.placeholderForm.value,
       );
       this.notification.showSaved();
       this.dialogRef.close();

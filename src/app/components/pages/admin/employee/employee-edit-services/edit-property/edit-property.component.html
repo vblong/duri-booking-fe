@@ -1,17 +1,24 @@
 <ng-container *transloco="let t">
-  <h1 mat-dialog-title>{{t('Administration.Service.Edit.Employee.EditProperty.Title')}}</h1>
+  <h1 mat-dialog-title>
+    {{ t("Administration.Service.Edit.Employee.EditProperty.Title") }}
+  </h1>
   <mat-dialog-content>
     <div class="container">
       <form [formGroup]="form" class="form-grid form">
         <div class="form-group col-6">
           <mat-form-field appearance="outline">
-            <mat-label>{{t('Administration.Service.Edit.Employee.EditProperty.Price')}} ({{ SYMBOL.EURO }})</mat-label>
+            <mat-label>{{
+                t("Administration.Service.Edit.Employee.EditProperty.Price")
+              }}
+              ({{ SYMBOL.EURO }})</mat-label>
             <input matInput formControlName="price" />
           </mat-form-field>
         </div>
         <div class="form-group col-6">
           <mat-form-field appearance="outline">
-            <mat-label>{{t('Administration.Service.Edit.Employee.EditProperty.Duration')}}</mat-label>
+            <mat-label>{{
+              t("Administration.Service.Edit.Employee.EditProperty.Duration")
+            }}</mat-label>
             <input matInput type="number" formControlName="durationInMinutes" />
           </mat-form-field>
         </div>
@@ -20,16 +27,18 @@
       <div class="helper">
         <div class="tool">
           <button mat-stroked-button (click)="onResetBaseValue()">
-            <mat-icon>cached</mat-icon>{{t('Common.Reset')}}
+            <mat-icon>cached</mat-icon>{{ t("Common.Reset") }}
           </button>
-          <span class="description">{{t('Administration.Service.Edit.Employee.EditProperty.ResetHint')}}</span>
+          <span class="description">{{
+            t("Administration.Service.Edit.Employee.EditProperty.ResetHint")
+          }}</span>
         </div>
       </div>
     </div>
   </mat-dialog-content>
   <mat-dialog-actions>
     <button mat-flat-button mat-dialog-close [disabled]="!form.dirty || form.invalid" (click)="onConfirm()">
-      <mat-icon>save</mat-icon>Confirm
+      <mat-icon>save</mat-icon>{{ "Common.Confirm" | transloco }}
     </button>
   </mat-dialog-actions>
 </ng-container>

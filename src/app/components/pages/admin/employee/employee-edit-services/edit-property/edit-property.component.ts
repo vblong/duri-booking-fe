@@ -1,12 +1,35 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoModule } from '@jsverse/transloco';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-edit-property',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatButtonModule,
+    TranslocoModule,
+    MatInputModule,
+  ],
   templateUrl: './edit-property.component.html',
   styleUrl: './edit-property.component.scss',
 })
@@ -25,7 +48,7 @@ export class EditPropertyComponent implements OnInit {
       ]),
       durationInMinutes: new FormControl(
         this.dialogData?.durationInMinutes ?? 0,
-        [Validators.required, Validators.min(0)]
+        [Validators.required, Validators.min(0)],
       ),
     });
   }

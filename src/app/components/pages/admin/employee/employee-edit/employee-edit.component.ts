@@ -1,20 +1,41 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
+import { AuthService } from '../../../../../services/auth.service';
+import { NotificationService } from '../../../../../services/notification.service';
 import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { NotificationService } from '../../../../../services/notification.service';
-import { AuthService } from '../../../../../services/auth.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-employee-edit',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatRadioModule,
+    MatIconModule,
+    MatButtonModule,
+    MatInputModule,
+    TranslocoPipe,
+  ],
   templateUrl: './employee-edit.component.html',
   styleUrl: './employee-edit.component.scss',
 })

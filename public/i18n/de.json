@@ -533,15 +533,124 @@
   },
   "LandingPage": {
     "BookingScheduling": "Buchungen & Terminplanung",
-    "ContactUs": "Kontaktieren Sie uns",
-    "Description": "Unsere Plattform hilft Salons, Termine, Dienstleistungen und Kunden in einem einfachen System zu verwalten. Reduzieren Sie Vermittlungsgebühren, vereinfachen Sie Buchungen und behalten Sie die volle Kontrolle über Ihr Geschäft. Entwickelt für moderne Salons, macht sie die Terminplanung für Mitarbeiter und Kunden mühelos. Starten Sie in wenigen Minuten und konzentrieren Sie sich auf das, was wirklich zählt — hervorragenden Service zu bieten.",
-    "EmailPhone": "E-Mail oder Telefon",
-    "GrowthMarketing": "Wachstum & Marketing",
-    "Heading": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen zu verwalten – ganz ohne hohe Vermittlungsgebühren.",
+    "Contact": {
+      "ContactUs": "Kontaktieren Sie uns",
+      "Description": "Werden Sie Partner von Duri Booking und bringen Sie Ihr Unternehmen noch heute voran",
+      "EmailPhone": "E-Mail oder Telefon",
+      "ExploreFeatures": "Funktionen entdecken",
+      "Opening": "Bereit für den Start?",
+      "Send": "Senden",
+      "Title": "Worauf warten Sie noch?",
+      "WhatsappCTA": "Kontaktieren Sie uns via WhatsApp"
+    },
+    "FAQ": {
+      "Opening": "Häufig gestellte Fragen",
+      "Q1": {
+        "A": "Nein. Duri Booking nutzt ein Pauschalmodell; Ihrem Salon werden also keine Gebühren pro Termin berechnet. Selbst wenn Ihr Buchungsaufkommen steigt, erhöhen sich Ihre Provisionskosten dadurch nicht.",
+        "Q": "Berechnen Sie eine Provision für jede Buchung?"
+      },
+      "Q2": {
+        "A": "Das tun Sie. Die Kunden buchen direkt bei Ihrem Salon – basierend auf der Erfahrung, die sie bei Ihnen gemacht haben – und bleiben fester Bestandteil Ihres Kundenstamms, anstatt in einem allgemeinen Marketplace-Funnel aufzugehen.",
+        "Q": "Wem gehört die Kundenbeziehung?"
+      },
+      "Q3": {
+        "A": "Ja. Der gesamte Ablauf ist speziell auf die Bedürfnisse von Salons zugeschnitten: auf die angebotenen Dienstleistungen, Folgetermine, die Verfügbarkeit der Mitarbeiter sowie auf die Art der Kundenbindung, die Saloninhaber benötigen, um ihre Stammkunden langfristig zu halten.",
+        "Q": "Wurde das System speziell für Nagelstudios entwickelt?"
+      },
+      "Q4": {
+        "A": "Die meisten Salons können ihre Dienstleistungen, Terminregeln und den gesamten Buchungsablauf innerhalb eines halben Tages schnell und unkompliziert einrichten. Der Einrichtungsprozess ist bewusst einfach gehalten, damit Sie ohne technische Hürden sofort Direktbuchungen entgegennehmen können.",
+        "Q": "Wie lange dauert die Einrichtung?"
+      },
+      "Title": "Fragen, die sich Saloninhaber vor einem Wechsel stellen"
+    },
+    "Features": {
+      "FeaturesTech": {
+        "Description": "Vom ersten Termin bis zum treuen Stammkunden – Duri Booking hilft Salons dabei, ein reibungsloses Erlebnis zu schaffen, das markengerecht, persönlich und profitabel ist.",
+        "Opening": "Alles, was Ihr Nagelstudio für direkte Buchungen benötigt",
+        "Tech1Description": "Bieten Sie Ihren Kunden eine einfache Möglichkeit, Gel-Maniküren, Pediküren, Nail Art und Auffülltermine von jedem Gerät aus zu buchen – ganz ohne Anruf an der Rezeption.",
+        "Tech1Title": "Attraktive mobile Buchung",
+        "Tech2Description": "Reduzieren Sie Nichterscheinen durch rechtzeitige Terminerinnerungen und Bestätigungen, die für einen reibungslosen Tagesablauf sorgen.",
+        "Tech2Title": "Automatische Erinnerungen",
+        "Tech3Description": "Speichern Sie Behandlungsverläufe, Notizen zu Besuchen und individuelle Vorlieben, damit sich jeder Folgetermin persönlich und perfekt abgestimmt anfühlt.",
+        "Tech3Title": "Kundenprofile, die zählen",
+        "Tech4Description": "Ermutigen Sie Kunden dazu, ihren nächsten Termin bereits zu reservieren, bevor sie auf den Angebotsseiten der Konkurrenz verschwinden.",
+        "Tech4Title": "Impulse für Folgebuchungen",
+        "Tech5Description": "Führen Sie unkomplizierte Werbeaktionen durch – für umsatzschwächere Tage, besondere saisonale Designs oder kundenbindende „Comeback“-Kampagnen.",
+        "Tech5Title": "Angebote, die Kunden zurückbringen",
+        "Tech6Description": "Konfigurieren Sie Mitarbeiterverfügbarkeiten, Behandlungsdauern, Preise und Buchungsregeln – ganz ohne komplizierten Einrichtungsprozess.",
+        "Tech6Title": "Einfache Saloneinrichtung",
+        "Tech7Description": "Keine Provisionen bedeuten: Jedes Acryl-Set, jede Pediküre und jedes Nail-Art-Upgrade fließt direkt in den Umsatz Ihres Salons ein.",
+        "Tech7Title": "Mehr Gewinn pro Behandlung",
+        "Tech8Description": "Ihre Buchungsseite, Ihre Salonmarke, Ihre Kundendaten und Ihr Kundenbindungssystem – alles vereint an einem zentralen Ort, über den Sie die volle Kontrolle haben.",
+        "Tech8Title": "Sichern Sie sich Ihre Kundenbeziehungen",
+        "Tech9Description": "Erleichtern Sie Bestandskunden das regelmäßige Wiederbuchen, anstatt jeden Monat aufs Neue nach neuen Kunden suchen zu müssen.",
+        "Tech9Title": "Steigern Sie direkte Folgebuchungen",
+        "Title": "Ein Buchungssystem, das auf Kundenbindung setzt – nicht auf Provisionen."
+      },
+      "Problems": {
+        "Opening": "Was Salons leid sind",
+        "Problem1Description": "Sie arbeiten hart für jede Maniküre, Pediküre, Auffüllung und jedes Nail-Art-Design – doch eine Provision schmälert den Ertrag jeder einzelnen Buchung.",
+        "Problem1Title": "Jeder Termin nagt an Ihrer Marge",
+        "Problem2Description": "Der Marktplatz wird zum eigentlichen Anlaufpunkt – anstelle Ihrer eigenen Salon-Marke. Das macht es schwieriger, Kundenloyalität aufzubauen.",
+        "Problem2Title": "Kundenbeziehungen verwässern",
+        "Problem3Description": "Je voller Ihr Terminkalender ist, desto mehr verlieren Sie – selbst dann, wenn Ihr Salon eigentlich alles richtig macht.",
+        "Problem3Title": "Umsatzwachstum bedeutet noch höhere Kosten",
+        "Title": "Provisionsbasierte Plattformen nehmen sich stillschweigend mehr als nur eine Gebühr."
+      },
+      "Solutions": {
+        "BottomLine": "Das Fazit",
+        "BottomLineDescription": "Sie behalten die volle Kontrolle über den Buchungsprozess, die Kundenbeziehung und die daraus resultierenden Umsätze.",
+        "Opening": "Was Duri Booking anders macht",
+        "Solution1Description": "Dank transparenter, planbarer Preise wird die Budgetplanung zum Kinderspiel – und Sie behalten den vollen Erlös jeder Dienstleistung.",
+        "Solution1Title": "Eine feste Pauschale – keine Provisionen",
+        "Solution2Description": "Nutzen Sie automatische Erinnerungen, Kundennotizen und Rebooking-Hinweise, um Einmalkunden in treue Stammkunden zu verwandeln.",
+        "Solution2Title": "Integrierte Tools zur Kundenbindung",
+        "Solution3Description": "Legen Sie Ihre Verfügbarkeiten fest, steuern Sie die Zeitplanung Ihrer Dienstleistungen und verwalten Sie alle Termine über ein einziges, übersichtliches Dashboard.",
+        "Solution3Title": "Einfache Verwaltung für vielbeschäftigte Salon-Teams",
+        "Title": "Direktbuchung, die Ihren Umsatz schützt und dafür sorgt, dass Kunden wiederkommen."
+      }
+    },
+    "Header": {
+      "Description": "Unsere Plattform hilft Salons dabei, Termine, Dienstleistungen und Kunden in einem einzigen, einfachen System zu verwalten. Senken Sie Provisionsgebühren, optimieren Sie Buchungsabläufe und behalten Sie stets die volle Kontrolle über Ihr Geschäft. Entwickelt für moderne Salons, macht sie die Terminplanung sowohl für Mitarbeiter als auch für Kunden mühelos.",
+      "Feature1Description": "Keine Überraschungen, keine Gebühren pro Buchung, keine Strafen für Ihr Wachstum.",
+      "Feature1Title": "Feste monatliche Preise",
+      "Feature2Description": "Behalten Sie die Kundenbeziehung, die Kundenhistorie und den Prozess für Folgebuchungen fest in Ihrer Hand.",
+      "Feature2Title": "Ihre Kunden bleiben Ihre Kunden",
+      "Feature3Description": "Entwickelt, um Nagelstudios dabei zu unterstützen, ihre Plätze optimal auszulasten, Ausfälle zu reduzieren und Kunden langfristig zu binden.",
+      "Feature3Title": "In erster Linie für Salons entwickelt",
+      "GetStarted": "Kontaktieren Sie uns für den Start",
+      "NoCommission": "0 % Provision auf Buchungen",
+      "SeePricing": "So funktioniert unsere Preisgestaltung",
+      "SimpleFlatRate": "Einfache monatliche Flatrate",
+      "StartFreeDemo": "Kostenlose Demo starten",
+      "Title": "Eine All-in-One-Buchungsplattform, die Salons dabei unterstützt, Termine, Kunden und Dienstleistungen ohne hohe Provisionsgebühren zu verwalten."
+    },
     "Message": "Nachricht",
     "MessageSent": "Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen.",
     "Name": "Name",
     "Payment": "Zahlung",
+    "Review": {
+      "Opening": "Gemacht für Saloninhaber, die die Kontrolle behalten wollen",
+      "Reviewer1": {
+        "Content": "Wir hatten es satt, bei jedem Termin einen prozentualen Anteil abgeben zu müssen. Das Flatrate-Modell ergab für unsere Margen endlich Sinn, und unsere Kunden buchen jetzt direkt bei uns.",
+        "Name": "Hanna",
+        "NameShort": "HN",
+        "Role": "Inhaberin, Boutique-Nagelstudio"
+      },
+      "Reviewer2": {
+        "Content": "Allein die automatischen Erinnerungen haben uns geholfen, unseren Terminplan zu optimieren – aber das Beste daran ist, dass unsere Stammkunden nun in unserem eigenen System verbleiben, anstatt auf einer externen Marketplace-Plattform.",
+        "Name": "Phuong Vu",
+        "NameShort": "PV",
+        "Role": "Managerin, Multi-Tech-Salon"
+      },
+      "Reviewer3": {
+        "Content": "Die Einrichtung war denkbar einfach, die Buchungsseite wirkt sehr hochwertig, und ich habe nicht mehr das Gefühl, jedes Mal extra zahlen zu müssen, wenn im Salon mehr los ist.",
+        "Name": "Rhea S.",
+        "NameShort": "RS",
+        "Role": "Freiberufliche Nageldesignerin"
+      },
+      "Title": "Warum Nagelstudios das Flatrate-Modell lieben"
+    },
     "Send": "Schicken",
     "Team": "Team"
   },

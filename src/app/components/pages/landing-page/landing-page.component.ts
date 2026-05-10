@@ -1,14 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../app.module';
-import { BasePageComponent } from '../../ui/base-page/base-page.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { TranslocoModule } from '@jsverse/transloco';
 import { GeneralOperationService } from '../../../services/general-operation.service';
 import { NotificationService } from '../../../services/notification.service';
-import { TranslocoModule, TranslocoPipe } from '@jsverse/transloco';
+import { BasePageComponent } from '../../ui/base-page/base-page.component';
 
 @Component({
   selector: 'app-landing-page',
-  imports: [AppModule, BasePageComponent, TranslocoModule],
+  imports: [BasePageComponent, TranslocoModule],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',
 })

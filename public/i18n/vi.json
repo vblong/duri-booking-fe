@@ -528,15 +528,124 @@
   },
   "LandingPage": {
     "BookingScheduling": "Quản lý lịch hẹn",
-    "ContactUs": "Liên hệ",
-    "Description": "Nền tảng của chúng tôi giúp các salon quản lý cuộc hẹn, dịch vụ và khách hàng trong một hệ thống đơn giản. Giảm phí hoa hồng, tối ưu hóa việc đặt lịch và giữ quyền kiểm soát toàn bộ hoạt động kinh doanh của bạn. Được thiết kế cho các salon hiện đại, giúp việc lập lịch trở nên dễ dàng cho cả nhân viên và khách hàng. Bắt đầu trong vài phút và tập trung vào điều quan trọng nhất — mang đến dịch vụ tuyệt vời.",
-    "EmailPhone": "Email hoặc số điện thoại",
-    "GrowthMarketing": "Marketing",
-    "Heading": "Giải pháp đặt lịch giúp các salon quản lý cuộc hẹn, khách hàng và dịch vụ mà không tốn phí hoa hồng cao.",
+    "Contact": {
+      "ContactUs": "Liên hệ với chúng tôi",
+      "Description": "Hợp tác cùng Duri Booking và bắt đầu phát triển doanh nghiệp của bạn ngay hôm nay",
+      "EmailPhone": "Email hoặc số điện thoại",
+      "ExploreFeatures": "Khám phá các tính năng",
+      "Opening": "Bạn đã sẵn sàng bắt đầu chưa?",
+      "Send": "Gửi",
+      "Title": "Bạn còn chờ gì nữa?",
+      "WhatsappCTA": "Liên hệ qua WhatsApp"
+    },
+    "FAQ": {
+      "Opening": "Các câu hỏi thường gặp",
+      "Q1": {
+        "A": "Không. Duri Booking áp dụng mô hình tính phí cố định, vì vậy salon của bạn sẽ không bị tính phí trên từng lượt đặt hẹn.",
+        "Q": "App có thu phí hoa hồng trên mỗi lịch hẹn không?"
+      },
+      "Q2": {
+        "A": "Chính là bạn. Khách hàng đặt hẹn với tiệm của bạn, thông qua trải nghiệm do bạn tạo dựng, và họ vẫn thuộc về tệp khách hàng của riêng salon bạn chứ không bị chuyển hướng hay hòa lẫn vào một hệ thống chung nào khác.",
+        "Q": "Ai là người nắm giữ mối quan hệ với khách hàng?"
+      },
+      "Q3": {
+        "A": "Có. Quy trình được thiết kế tối ưu cho tiệm nail, việc đặt hẹn định kỳ, lịch làm việc của nhân viên, cũng như các yếu tố giữ chân khách hàng mà các chủ salon cần để duy trì lượng khách quen ghé thăm thường xuyên.",
+        "Q": "Hệ thống này có được xây dựng dành riêng cho các tiệm nail không?"
+      },
+      "Q4": {
+        "A": "Hầu hết các tiệm đều có thể thiết lập xong danh sách dịch vụ, bảng giá và nhân viên một cách nhanh chóng chỉ trong vòng nửa ngày. Quy trình cài đặt được thiết kế đơn giản một cách chủ đích, giúp bạn có thể bắt đầu nhận đặt hẹn trực tiếp mà không gặp bất kỳ rắc rối kỹ thuật nào.",
+        "Q": "Việc cài đặt mất bao lâu?"
+      },
+      "Title": "Những câu hỏi mà các chủ tiệm thường đặt ra trước khi chuyển đổi"
+    },
+    "Features": {
+      "FeaturesTech": {
+        "Description": "Từ lịch đầu tiên cho đến khi trở thành khách hàng trung thành, Duri Booking giúp các tiệm nail tạo nên một trải nghiệm liền mạch—mang đậm dấu ấn thương hiệu, đầy tính cá nhân hóa và mang lại lợi nhuận cao.",
+        "Opening": "Có tất cả mọi thứ mà tiệm của bạn cần",
+        "Tech1Description": "Mang đến cho khách hàng phương thức đặt lịch làm móng gel, chăm sóc chân, vẽ móng nghệ thuật và dặm lại móng một cách dễ dàng từ bất kỳ thiết bị nào, mà không cần phải gọi điện đến quầy lễ tân.",
+        "Tech1Title": "Giao diện đẹp mắt",
+        "Tech2Description": "Giảm thiểu tình trạng khách bỏ lỡ lịch hẹn nhờ các thông báo nhắc nhở và xác nhận kịp thời, giúp lịch trình làm việc trong ngày của bạn luôn diễn ra suôn sẻ.",
+        "Tech2Title": "Nhắc lịch tự động",
+        "Tech3Description": "Lưu trữ lịch sử dịch vụ, ghi chú về các lần ghé thăm và sở thích của khách hàng, giúp mỗi lần họ quay lại đều cảm thấy được quan tâm chu đáo và chuyên nghiệp.",
+        "Tech3Title": "Hồ sơ khách hàng mang lại giá trị thực",
+        "Tech4Description": "Khuyến khích khách hàng đặt lịch hẹn tiếp theo ngay tại tiệm, trước khi họ kịp rời đi và tìm kiếm dịch vụ ở các đối thủ cạnh tranh khác.",
+        "Tech4Title": "Gợi ý đặt lịch tái hẹn",
+        "Tech5Description": "Dễ dàng triển khai các chương trình khuyến mãi đơn giản cho những ngày vắng khách, các bộ móng theo chủ đề mùa lễ hội, hoặc các chiến dịch thu hút khách cũ quay lại nhằm gia tăng lòng trung thành.",
+        "Tech5Title": "Các ưu đãi giúp thu hút khách hàng quay lại",
+        "Tech6Description": "Dễ dàng thiết lập lịch làm việc của nhân viên, thời lượng dịch vụ, bảng giá và các quy tắc đặt lịch mà không cần trải qua quy trình cài đặt phức tạp.",
+        "Tech6Title": "Dễ cài đặt",
+        "Tech7Description": "Dễ dàng thêm lịch, đổi lịch hoặc xóa lịch khi khách không đến",
+        "Tech7Title": "Giảm khách không đến",
+        "Tech8Description": "Trang đặt lịch, thương hiệu tiệm, dữ liệu khách hàng và hệ thống giữ chân khách hàng của bạn—tất cả đều được tập trung tại một nơi duy nhất mà bạn hoàn toàn nắm quyền kiểm soát.",
+        "Tech8Title": "Duy trì mối quan hệ với khách hàng",
+        "Tech9Description": "Giúp khách hàng hiện tại dễ dàng đặt lại lịch hẹn thường xuyên, thay vì phải bắt đầu lại từ đầu mỗi tháng để tìm kiếm và thu hút khách hàng mới.",
+        "Tech9Title": "Gia tăng lượng đặt lịch tái hẹn trực tiếp",
+        "Title": "Hệ thống đặt lịch tập trung vào việc giữ chân khách hàng, không phải thu phí hoa hồng."
+      },
+      "Problems": {
+        "Opening": "Trăn trở của các tiệm nail",
+        "Problem1Description": "Bạn làm việc vất vả nhưng, khoản hoa hồng này lại âm thầm bào mòn lợi nhuận từ mỗi lượt khách.",
+        "Problem1Title": "Mỗi lịch hẹn đều làm hao hụt biên lợi nhuận của bạn",
+        "Problem2Description": "Khách hàng chú ý đến các tiệm khác trên sàn thay vì trở thành khách quen của bạn.",
+        "Problem2Title": "Mối quan hệ với khách hàng bị phai nhạt",
+        "Problem3Description": "Bạn càng bận rộn, bạn càng chịu nhiều thiệt hại—ngay cả khi tiệm của bạn đang vận hành một cách hoàn hảo.",
+        "Problem3Title": "Doanh thu tăng đồng nghĩa với việc phải chi trả nhiều hơn",
+        "Title": "Các nền tảng lấy phí hoa hồng đang âm thầm lấy đi nhiều hơn bạn nghĩ."
+      },
+      "Solutions": {
+        "BottomLine": "Tóm lại",
+        "BottomLineDescription": "Bạn nắm quyền kiểm soát toàn bộ trải nghiệm đặt lịch, mối quan hệ với khách hàng, và cả nguồn doanh thu thu được từ đó.",
+        "Opening": "Cách Duri Booking tạo nên sự khác biệt",
+        "Solution1Description": "Mức phí cố định, dễ dự đoán giúp việc lập ngân sách trở nên đơn giản, đồng thời cho phép bạn giữ trọn vẹn giá trị từ mỗi dịch vụ mà mình cung cấp.",
+        "Solution1Title": "Một mức phí cố định duy nhất, không thu hoa hồng",
+        "Solution2Description": "Tận dụng các tính năng nhắc hẹn, ghi chú khách hàng và gợi ý đặt lịch lại để biến những khách hàng vãng lai thành khách hàng thân thiết.",
+        "Solution2Title": "Tích hợp sẵn các công cụ giữ chân khách hàng",
+        "Solution3Description": "Thiết lập lịch trống, kiểm soát thời lượng dịch vụ và quản lý mọi lịch hẹn ngay trên một bảng điều khiển trực quan, chuyên nghiệp.",
+        "Solution3Title": "Quản lý đơn giản dành cho đội ngũ tiệm làm đẹp bận rộn",
+        "Title": "Giải pháp đặt lịch trực tiếp giúp bảo vệ doanh thu và khuyến khích khách hàng quay trở lại."
+      }
+    },
+    "Header": {
+      "Description": "Nền tảng của chúng tôi giúp các salon quản lý lịch hẹn, dịch vụ và khách hàng trên cùng một hệ thống đơn giản. Giảm thiểu phí hoa hồng, tối ưu hóa quy trình đặt lịch và nắm quyền kiểm soát toàn diện hoạt động kinh doanh của bạn. Được thiết kế dành cho các tiệm nail hiện đại, nền tảng này giúp việc sắp xếp lịch hẹn trở nên dễ dàng hơn bao giờ hết đối với cả nhân viên lẫn khách hàng. Hãy bắt đầu ngay chỉ trong vài phút và tập trung vào điều thực sự quan trọng — mang đến những dịch vụ tuyệt vời.",
+      "Feature1Description": "Không phát sinh phụ phí, không phí hoa hồng trên mỗi lịch hẹn.",
+      "Feature1Title": "Một phí duy nhất",
+      "Feature2Description": "Chủ động xây dựng quan hệ khách hàng, dễ dàng đặt lịch cho khách quen.",
+      "Feature2Title": "Khách hàng là của bạn",
+      "Feature3Description": "Giảm tình trạng khách không đến và giữ khách hiệu quả.",
+      "Feature3Title": "Tối ưu cho tiệm nail",
+      "GetStarted": "Liên hệ qua Whatsapp",
+      "NoCommission": "0% hoa hồng trên mỗi lượt đặt lịch",
+      "SeePricing": "Xem cách tính phí",
+      "SimpleFlatRate": "Mức phí cố định hàng tháng đơn giản",
+      "StartFreeDemo": "Dùng thử miễn phí",
+      "Title": "Nền tảng đặt lịch giúp tiệm nail quản lý lịch hẹn, khách hàng và dịch vụ mà không mất hoa hồng."
+    },
     "Message": "Nội dung",
     "MessageSent": "Cám ơn bạn đã gửi. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.",
     "Name": "Tên",
     "Payment": "Thanh toán dễ dàng",
+    "Review": {
+      "Opening": "Dành cho các chủ salon mong muốn nắm quyền kiểm soát",
+      "Reviewer1": {
+        "Content": "Mình rất chán với việc phải trả phần trăm doanh thu từ mỗi lịch. Việc trả phí cố định mang lại lợi nhuận tối ưu hơn nhiều, 80% khách quen của mình bây giờ chỉ đặt qua app này.",
+        "Name": "Hanna",
+        "NameShort": "HN",
+        "Role": "Chủ tiệm nail tại München"
+      },
+      "Reviewer2": {
+        "Content": "Chỉ riêng tính năng nhắc lịch tự động thôi cũng đã giúp mình sắp xếp lại lịch trình một cách gọn gàng; nhưng điều tuyệt vời nhất là các khách hàng thân thiết của chúng tôi giờ đây được lưu trữ ngay trong hệ thống nội bộ, thay vì nằm trên hệ thống của một nền tảng trung gian nào khác.",
+        "Name": "Phuong Vu",
+        "NameShort": "PV",
+        "Role": "Quản lý chuỗi salon"
+      },
+      "Reviewer3": {
+        "Content": "Rất bất ngờ là cài đặt app khá đơn giản, trang đặt lịch trông vô cùng chuyên nghiệp và đẳng cấp; quan trọng là tôi không còn cảm giác mình đang phải trả thêm phí mỗi khi tiệm đông khách nữa.",
+        "Name": "Rhea S.",
+        "NameShort": "RS",
+        "Role": "Chuyên viên thiết kế móng tự do"
+      },
+      "Title": "Tại sao các salon làm móng lại yêu thích mô hình tính phí cố định?"
+    },
     "Send": "Gửi",
     "Team": "Quản lý nhân sự"
   },

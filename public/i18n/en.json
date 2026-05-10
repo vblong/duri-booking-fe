@@ -533,16 +533,124 @@
   },
   "LandingPage": {
     "BookingScheduling": "Booking & Scheduling",
-    "ContactUs": "Contact Us",
-    "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
-    "EmailPhone": "Email or phone",
-    "GrowthMarketing": "Growth & Marketing",
-    "Heading": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees.",
+    "Contact": {
+      "ContactUs": "Contact Us",
+      "Description": "Partner with Duri Booking and start growing your business today",
+      "EmailPhone": "Email or phone",
+      "ExploreFeatures": "Explore features",
+      "Opening": "Ready to get started?",
+      "Send": "Send",
+      "Title": "What are you waiting for?",
+      "WhatsappCTA": "Contact us on Whatsapp"
+    },
+    "FAQ": {
+      "Opening": "Common questions",
+      "Q1": {
+        "A": "No. Duri Booking uses a flat-rate model, so your salon is not charged per appointment. As your booking volume grows, your commission bill does not grow with it.",
+        "Q": "Do you take a commission from each booking?"
+      },
+      "Q2": {
+        "A": "You do. Clients book with your salon, through your experience, and remain part of your salon's customer base rather than being absorbed into a marketplace funnel.",
+        "Q": "Who owns the customer relationship?"
+      },
+      "Q3": {
+        "A": "Yes. The flow is designed around salon services, repeat appointments, staff availability, and the kind of retention salon owners need to keep regulars coming back.",
+        "Q": "Is it built specifically for nail salons?"
+      },
+      "Q4": {
+        "A": "Most salons can get their services, scheduling rules, and booking flow organized quickly within half a day. The setup is intentionally simple so you can start taking direct bookings without a technical headache.",
+        "Q": "How long does setup take?"
+      },
+      "Title": "Questions salon owners ask before switching"
+    },
+    "Features": {
+      "FeaturesTech": {
+        "Description": "From first appointment to loyal repeat client, Duri Booking helps salons create a smooth experience that feels branded, personal, and profitable.",
+        "Opening": "Everything your nail salon needs to book directly",
+        "Tech1Description": "Give clients an easy way to book gel manicures, pedicures, nail art, and fills from any device without calling the front desk.",
+        "Tech1Title": "Beautiful mobile booking",
+        "Tech2Description": "Reduce no-shows with timely appointment reminders and confirmations that keep your day running smoothly.",
+        "Tech2Title": "Automatic reminders",
+        "Tech3Description": "Keep service history, visit notes, and preferences so each return appointment feels personal and polished.",
+        "Tech3Title": "Client profiles that matter",
+        "Tech4Description": "Encourage clients to reserve their next appointment before they disappear into a competitor's listing page.",
+        "Tech4Title": "Repeat booking prompts",
+        "Tech5Description": "Run simple promotions for slower days, special seasonal sets, or loyalty-driven comeback campaigns.",
+        "Tech5Title": "Offers that bring clients back",
+        "Tech6Description": "Configure staff availability, service lengths, pricing, and booking rules without a complicated onboarding process.",
+        "Tech6Title": "Easy salon setup",
+        "Tech7Description": "No commission means each acrylic set, pedicure, or nail art upgrade contributes directly to your salon's revenue.",
+        "Tech7Title": "Save more of each service",
+        "Tech8Description": "Your booking page, your salon brand, your customer data, and your retention system all live in one place you control.",
+        "Tech8Title": "Keep your customer relationships",
+        "Tech9Description": "Make it easy for existing clients to rebook regularly instead of starting over every month chasing new demand.",
+        "Tech9Title": "Grow direct repeat bookings",
+        "Title": "A booking system focused on retention, not commissions."
+      },
+      "Problems": {
+        "Opening": "What salons are tired of",
+        "Problem1Description": "You work hard for each manicure, pedicure, fill, and nail art session, yet a commission can chip away at every booking.",
+        "Problem1Title": "Every appointment cuts into your margin",
+        "Problem2Description": "The marketplace becomes the destination instead of your salon brand, making loyalty harder to build.",
+        "Problem2Title": "Client relationships get diluted",
+        "Problem3Description": "The busier you get, the more you lose, even when your salon is doing everything right.",
+        "Problem3Title": "Growing revenue means paying even more",
+        "Title": "Commission-based platforms quietly take more than just a fee."
+      },
+      "Solutions": {
+        "BottomLine": "Bottom line",
+        "BottomLineDescription": "You control the booking experience, the client relationship, and the revenue that follows.",
+        "Opening": "What Duri Booking does differently",
+        "Solution1Description": "Predictable pricing makes budgeting simple and lets you keep the full value of every service.",
+        "Solution1Title": "One flat rate, no commission",
+        "Solution2Description": "Use reminders, client notes, and rebooking prompts to turn one-time visitors into regulars.",
+        "Solution2Title": "Retention tools built in",
+        "Solution3Description": "Set availability, control service timing, and manage appointments from one polished dashboard.",
+        "Solution3Title": "Simple management for busy salon teams",
+        "Title": "Direct booking that protects your revenue and helps clients come back."
+      }
+    },
+    "Header": {
+      "Description": "Our platform helps salons manage appointments, services, and clients in one simple system. Reduce commission fees, streamline bookings, and stay in full control of your business. Designed for modern salons, it makes scheduling effortless for both staff and customers. Get started in minutes and focus on what really matters — delivering great service.",
+      "Feature1Description": "No surprises, no per-booking fees.",
+      "Feature1Title": "Flat monthly pricing",
+      "Feature2Description": "Own the relationship, client history, and repeat booking flow.",
+      "Feature2Title": "Your clients stay yours",
+      "Feature3Description": "Made to help nail salons fill chairs, reduce no-shows, and retain guests",
+      "Feature3Title": "Built for salons first",
+      "GetStarted": "Contact us to get started",
+      "NoCommission": "0% commission on bookings",
+      "SeePricing": "See how pricing works",
+      "SimpleFlatRate": "Simple flat monthly rate",
+      "StartFreeDemo": "Start Free Demo",
+      "Title": "An all-in-one booking platform that helps salons manage appointments, clients, and services without high commission fees."
+    },
     "Message": "Message",
     "MessageSent": "Your message has been sent. We will contact you soon.",
     "Name": "Name",
     "Payment": "Payment",
-    "Send": "Send",
+    "Review": {
+      "Opening": "Made for salon owners who want control",
+      "Reviewer1": {
+        "Content": "We were tired of losing a percentage of every appointment. The flat-rate model finally made sense for our margins, and clients now book directly with us.",
+        "Name": "Hanna",
+        "NameShort": "HN",
+        "Role": "Owner, boutique nail studio"
+      },
+      "Reviewer2": {
+        "Content": "Automated reminders alone helped us clean up our schedule, but the best part is that our regulars stay in our system instead of a marketplace's.",
+        "Name": "Phuong Vu",
+        "NameShort": "PV",
+        "Role": "Manager, multi-tech salon"
+      },
+      "Reviewer3": {
+        "Content": "The setup felt simple, the booking page looked premium, and I no longer feel like I am paying extra every time the salon gets busier.",
+        "Name": "Rhea S.",
+        "NameShort": "RS",
+        "Role": "Freelancer nail designer"
+      },
+      "Title": "Why nail salons love a flat-rate model"
+    },
     "Team": "Team"
   },
   "NotFoundPage": {

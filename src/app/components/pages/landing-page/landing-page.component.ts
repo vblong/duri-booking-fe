@@ -12,7 +12,7 @@ import { TestimonialsComponent } from './testimonials/testimonials.component';
 import { FaqComponent } from './faq/faq.component';
 import { FinalCTAComponent } from './final-cta/final-cta.component';
 import { HeroComponent } from './hero/hero.component';
-import { FooterComponent } from './footer/footer.component';
+import { LandingPageFooterComponent } from './landing-page-footer/landing-page-footer.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -27,7 +27,7 @@ import { FooterComponent } from './footer/footer.component';
     FaqComponent,
     FinalCTAComponent,
     HeroComponent,
-    FooterComponent,
+    LandingPageFooterComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.scss',

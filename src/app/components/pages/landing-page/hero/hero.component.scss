@@ -113,6 +113,9 @@
   width: 1rem;
   filter: grayscale(1) brightness(0) !important;
 }
+.button-icon:hover {
+  color: #000000;
+}
 .primary-button .button-icon {
   filter: grayscale(1) brightness(10) !important;
 }

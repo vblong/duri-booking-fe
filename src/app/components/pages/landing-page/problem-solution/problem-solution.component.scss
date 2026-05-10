@@ -1,0 +1,209 @@
+.solution-highlight .highlight-eyebrow,
+.solution-highlight .highlight-text {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.problem-solution-section {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+.problem-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.problem-card {
+  border-radius: 32px;
+  border-width: 1px;
+  background-color: rgb(255 255 255 / 1);
+  padding: 2rem;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+.problem-badge {
+  margin-bottom: 1.25rem;
+  display: inline-flex;
+  border-radius: 9999px;
+  border-width: 1px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: #000000 !important;
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  border-style: solid;
+}
+.problem-title {
+  font-weight: 600;
+  color: #000000 !important;
+}
+.problem-list {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.problem-item {
+  display: flex;
+  gap: 1rem;
+  border-radius: 1rem;
+  border-width: 1px;
+  background-color: rgb(255 249 250 / 1);
+  padding: 1rem;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  outline: 1px solid rgba(0, 0, 0, 0.02);
+}
+.problem-icon {
+  margin-top: 0.25rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  filter: grayscale(1) brightness(0) !important;
+}
+.problem-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.problem-item-title {
+  font-weight: 600;
+  color: #000000 !important;
+}
+.problem-item-description {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #000000 !important;
+  opacity: 1;
+}
+.solution-card {
+  border-radius: 32px;
+  border-width: 1px;
+  background-image: none !important;
+  padding: 2rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+.solution-badge {
+  margin-bottom: 1.25rem;
+  display: inline-flex;
+  border-radius: 9999px;
+  border-width: 1px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: #000000 !important;
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  border-style: solid;
+}
+.solution-title {
+  font-weight: 600;
+  color: #000000 !important;
+}
+.solution-list {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.solution-item {
+  display: flex;
+  gap: 1rem;
+  border-radius: 1rem;
+  border-width: 1px;
+  background-color: rgb(255 255 255 / 1);
+  padding: 1rem;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+.solution-icon {
+  margin-top: 0.25rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  filter: grayscale(1) brightness(0) !important;
+}
+.solution-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.solution-item-title {
+  font-weight: 600;
+  color: #000000 !important;
+}
+.solution-item-description {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #000000 !important;
+  opacity: 1;
+}
+.solution-highlight {
+  margin-top: 1.5rem;
+  border-radius: 1.5rem;
+  border-width: 1px;
+  background-image: none !important;
+  padding: 1.5rem;
+  color: #ffffff !important;
+  background: #000000 !important;
+  border-color: #000000 !important;
+}
+.highlight-eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #000000 !important;
+  opacity: 1;
+}
+.highlight-text {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  color: #000000 !important;
+}
+
+@media (max-width: 992px) {
+  .problem-solution-section {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .problem-solution-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .problem-solution-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .problem-card {
+    padding: 1.25rem;
+  }
+  .solution-card {
+    padding: 1.25rem;
+  }
+}

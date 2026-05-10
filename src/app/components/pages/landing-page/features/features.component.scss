@@ -1,0 +1,123 @@
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.features-section {
+  background-color: rgb(255 250 251 / 1);
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+.features-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.section-header {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 3.5rem;
+  max-width: 48rem;
+  text-align: center;
+}
+.section-badge {
+  display: inline-flex;
+  border-radius: 9999px;
+  border-width: 1px;
+  background-color: rgb(255 255 255 / 1);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: #000000 !important;
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  border-style: solid;
+}
+.section-title {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: #000000 !important;
+}
+.section-description {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: #000000 !important;
+  opacity: 1;
+}
+.features-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+.feature-card {
+  border-radius: 28px;
+  border-width: 1px;
+  background-color: rgb(255 255 255 / 1);
+  padding: 1.5rem;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  outline: 1px solid rgba(0, 0, 0, 0.02);
+}
+.feature-icon-wrap {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+.feature-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  filter: grayscale(1) brightness(0) !important;
+}
+.feature-title {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: #000000 !important;
+}
+.feature-description {
+  margin-top: 0.75rem;
+  color: #000000 !important;
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .features-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .section-description {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .features-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

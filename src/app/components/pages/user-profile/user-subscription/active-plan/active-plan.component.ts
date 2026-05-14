@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import {
   SubscriptionUser,
@@ -10,10 +9,23 @@ import {
 import { NotificationService } from '../../../../../services/notification.service';
 import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { MatCardModule } from '@angular/material/card';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { DatePipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { InvoicesComponent } from '../invoices/invoices.component';
 
 @Component({
   selector: 'app-active-plan',
-  imports: [AppModule],
+  imports: [
+    MatCardModule,
+    TranslocoPipe,
+    DatePipe,
+    MatIconModule,
+    MatButtonModule,
+    InvoicesComponent,
+  ],
   templateUrl: './active-plan.component.html',
   styleUrl: './active-plan.component.scss',
 })

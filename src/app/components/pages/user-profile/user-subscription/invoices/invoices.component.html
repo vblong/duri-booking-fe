@@ -1,0 +1,47 @@
+<div class="horizontal-divider"></div>
+<h3>{{ "User.Invoice.PastInvoices" | transloco }}</h3>
+
+<div class="form-grid form row-header">
+    @for (col of displayedColumns; track $index) {
+        @if (col.span) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ col.columnLabel | transloco }}
+            </div>
+        }
+    }
+</div>
+
+@for (iv of invoices; track iv.id) {
+    <div class="form-grid form row row-button hover-effect">
+        @for (col of displayedColumns; track $index) {
+            @if (col.span) {
+                <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+                    @switch (col.property) {
+                        @case ("period_end") {
+                            {{ iv.createdAt | date: "dd.MM.yyyy HH:mm" }}
+                        }
+                        @case ("id") {
+                            {{ iv.invoice_number }}
+                        }
+                        @case ("view") {
+                            <button mat-icon-button (click)="onOpenLink(iv.hosted_invoice_url)">
+                                <mat-icon>link</mat-icon>
+                            </button>
+                        }
+                        @case ("download") {
+                            <button mat-icon-button (click)="onOpenLink(iv.invoice_pdf_url)">
+                                <mat-icon>picture_as_pdf</mat-icon>
+                            </button>
+                        }
+                    }
+                </div>
+            }
+        }
+    </div>
+}
+
+@if (canLoadMore) {
+    <button mat-stroked-button (click)="onLoadMore()">
+        {{ "Common.More" | transloco }}
+    </button>
+}

@@ -232,7 +232,23 @@
     },
     "Store": {
       "NavLabel": "Geschäft",
-      "NewStore": "Neue Geschäft",
+      "NewStore": {
+        "BackToStores": "Zurück zu den Geschäften",
+        "City": "Ort",
+        "Create": "Geschäft erstellen",
+        "Description": "Beschreibung",
+        "Header": "Neues Geschäft erstellen",
+        "LackSubscriptionLink": "Plan upgraden",
+        "LackSubscriptionPrefix": "Maximale Anzahl an Geschäften überschritten ({{num}}/{{maxNum}}).",
+        "LackSubscriptionSuffix": ", um weitere hinzuzufügen.",
+        "PLZ": "PLZ",
+        "StoreName": "Name des Geschäfts",
+        "StreetName": "Adresse (Straße)",
+        "StreetNumber": "Hausnummer",
+        "Subtitle": "Geben Sie die Basisinformationen Ihres Geschäfts ein",
+        "Title": "Neues Geschäft"
+      },
+      "NoStore": "Sie haben noch kein Geschäft, den Sie verwalten können.<br>Klicken Sie auf die Schaltfläche <strong>Neue Geschäft</strong> in der linken Symbolleiste, um zu beginnen.",
       "SelectStoreHint": "Wählen Sie einen Shop aus oder erstellen Sie einen neuen.",
       "Settings": {
         "BasicSettings": {
@@ -430,6 +446,7 @@
     "Deselect": "Auswahl aufhaben",
     "DeselectAll": "Alles abwählen",
     "Disabled": "Deaktiviert",
+    "Download": "Herunterladen",
     "Duration": "Dauer",
     "Edit": "Bearbeiten",
     "Enabled": "Aktiviert",
@@ -448,6 +465,7 @@
     "Image": "Bild",
     "InStock": "Auf Lager",
     "Loading": "Laden...",
+    "LoadMore": "Mehr laden",
     "Login": "Anmelden",
     "Logout": "Abmelden",
     "Male": "Männlich",
@@ -768,6 +786,11 @@
       "LogoutRequired": "Sie müssen sich abmelden, um diese Einladung zu sehen.",
       "NotBelongToYou": "Nur die Eingeladenen werden diese Einladung sehen.",
       "UserHasBeenInvited": "{{inviter}} hat Sie eingeladen, Mitglied des {{studioName}} zu werden."
+    },
+    "Invoice": {
+      "CreatedAt": "Erstellt am",
+      "Id": "Rechnung ID",
+      "PastInvoices": "Vergangene Rechnungen"
     },
     "Password": "Passwort",
     "User": "Nutzer"

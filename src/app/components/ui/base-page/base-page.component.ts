@@ -31,6 +31,7 @@ export class BasePageComponent implements OnInit, AfterViewInit {
   @ViewChild('drawer', { static: true }) drawer!: MatDrawer;
 
   @Input() navigations: NavigationItem[] = [];
+  @Input() limitWidth: boolean = false;
 
   isMobile = this.deviceService.isMobile$;
 

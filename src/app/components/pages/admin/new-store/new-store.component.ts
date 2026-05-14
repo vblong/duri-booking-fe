@@ -1,19 +1,43 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../app.module';
-import { BasePageComponent } from '../../../ui/base-page/base-page.component';
-import { StudioService } from '../../../../services/studio.service';
-import { Router } from '@angular/router';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { NotificationService } from '../../../../services/notification.service';
-import { SubscriptionUserService } from '../../../../services/subscription-user.service';
-import { SubscriptionUser } from '../../../../models/subscription-user.model';
-import { Studio } from '../../../../models/studio.model';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
+import { Studio } from '../../../../models/studio.model';
+import { SubscriptionUser } from '../../../../models/subscription-user.model';
+import { NotificationService } from '../../../../services/notification.service';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
+import { StudioService } from '../../../../services/studio.service';
+import { SubscriptionUserService } from '../../../../services/subscription-user.service';
+import { BasePageComponent } from '../../../ui/base-page/base-page.component';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-new-store',
-  imports: [AppModule, BasePageComponent],
+  imports: [
+    BasePageComponent,
+    MatCardModule,
+    RouterModule,
+    MatIconModule,
+    MatButtonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    TranslocoPipe,
+  ],
   templateUrl: './new-store.component.html',
   styleUrl: './new-store.component.scss',
 })

@@ -52,7 +52,6 @@ export class WaitListViewComponent implements OnInit {
 
   public ngOnInit(): void {
     this.waitList = this.dialogData?.waitList;
-    console.log('waitlist is provided from DialogData', this.waitList);
     this.date = this.dialogData?.date;
     const sorted = this.waitList.slice();
     sorted.sort((a, b) => (a.preferredTimeFrom > b.preferredTimeFrom ? 1 : -1));

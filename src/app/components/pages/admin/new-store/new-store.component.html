@@ -1,19 +1,27 @@
-<app-base-page>
-  <h1>Create new store</h1>
+<app-base-page [limitWidth]="true">
+  <h1>{{ "Administration.Store.NewStore.Header" | transloco }}</h1>
   @if (lackSubscription) {
     <mat-card>
       <div class="notice">
         <h4>
-          Maximum number of stores exceeded ({{ allStudios.length }}/{{
-            maxStudio
-          }}).
+          {{
+            "Administration.Store.NewStore.LackSubscriptionPrefix"
+              | transloco: { num: allStudios.length, maxNum: maxStudio }
+          }}
         </h4>
         <h4>
-          <a [routerLink]="'/user-profile/subscription'">Upgrade your plan</a>
-          to have more.
+          <a [routerLink]="'/user-profile/subscription'">
+            {{
+              "Administration.Store.NewStore.LackSubscriptionLink" | transloco
+            }}
+          </a>
+          {{
+            "Administration.Store.NewStore.LackSubscriptionSuffix" | transloco
+          }}
         </h4>
         <button mat-flat-button (click)="router.navigate(['/admin'])">
-          <mat-icon>storefront</mat-icon>Back to stores
+          <mat-icon>storefront</mat-icon>
+          {{ "Administration.Store.NewStore.BackToStores" | transloco }}
         </button>
       </div>
     </mat-card>
@@ -21,76 +29,84 @@
     <mat-card>
       <form [formGroup]="form" class="form-grid form">
         <h3 class="form-group col-12">
-          Fill in your store's basic information
+          {{ "Administration.Store.NewStore.Subtitle" | transloco }}
         </h3>
         <!-- Name -->
         <div class="form-group col-12">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Store name</mat-label>
+            <mat-label>
+              {{ "Administration.Store.NewStore.StoreName" | transloco }}
+            </mat-label>
             <input matInput required formControlName="name" />
           </mat-form-field>
         </div>
         <!-- Description -->
         <div class="form-group col-12">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Description</mat-label>
-            <textarea
-              matInput
-              formControlName="description"
-              [rows]="3"
-            ></textarea>
+            <mat-label>
+              {{ "Administration.Store.NewStore.Description" | transloco }}
+            </mat-label>
+            <textarea matInput formControlName="description" [rows]="3"></textarea>
           </mat-form-field>
         </div>
         <!-- street -->
         <div class="form-group col-9">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Address (Street name)</mat-label>
+            <mat-label>
+              {{ "Administration.Store.NewStore.StreetName" | transloco }}
+            </mat-label>
             <input matInput formControlName="street" />
           </mat-form-field>
         </div>
         <!-- streetNumber -->
         <div class="form-group col-3">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Street number</mat-label>
+            <mat-label>
+              {{ "Administration.Store.NewStore.StreetNumber" | transloco }}
+            </mat-label>
             <input matInput formControlName="streetNumber" />
           </mat-form-field>
         </div>
         <!-- Postal code -->
         <div class="form-group col-6">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Postal code</mat-label>
+            <mat-label>
+              {{ "Administration.Store.NewStore.PLZ" | transloco }}
+            </mat-label>
             <input matInput formControlName="postalCode" />
           </mat-form-field>
         </div>
         <!-- City -->
         <div class="form-group col-6">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>City</mat-label>
+            <mat-label>
+              {{ "Administration.Store.NewStore.City" | transloco }}
+            </mat-label>
             <input matInput formControlName="city" />
           </mat-form-field>
         </div>
         <!-- Email -->
         <div class="form-group col-6">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Email</mat-label>
+            <mat-label>
+              {{ "User.Email" | transloco }}
+            </mat-label>
             <input matInput formControlName="email" type="email" />
           </mat-form-field>
         </div>
         <!-- Phone -->
         <div class="form-group col-6">
           <mat-form-field appearance="outline" class="max-width">
-            <mat-label>Phone</mat-label>
+            <mat-label>
+              {{ "Common.PhoneNumber" | transloco }}
+            </mat-label>
             <input matInput formControlName="phone" />
           </mat-form-field>
         </div>
       </form>
-      <button
-        [disabled]="!form.dirty || form.invalid"
-        mat-flat-button
-        (click)="onSave()"
-      >
+      <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
         <mat-icon>storefront</mat-icon>
-        Create store
+        {{ "Administration.Store.NewStore.Create" | transloco }}
       </button>
     </mat-card>
   }

@@ -231,7 +231,23 @@
     },
     "Store": {
       "NavLabel": "Cài đặt cửa hàng",
-      "NewStore": "Thêm cửa hàng",
+      "NewStore": {
+        "BackToStores": "Quay lại cửa hàng",
+        "City": "Thành phố",
+        "Create": "Tạo cửa hàng",
+        "Description": "Mô tả",
+        "Header": "Tạo cửa hàng mới",
+        "LackSubscriptionLink": "Nâng cấp gói",
+        "LackSubscriptionPrefix": "Đã vượt quá số lượng cửa hàng tối đa ({{num}}/{{maxNum}}).",
+        "LackSubscriptionSuffix": "để tạo thêm.",
+        "PLZ": "Mã bưu chính",
+        "StoreName": "Tên cửa hàng",
+        "StreetName": "Địa chỉ (tên đường)",
+        "StreetNumber": "Số nhà",
+        "Subtitle": "Điền thông tin cơ bản về cửa hàng của bạn",
+        "Title": "Cửa hàng mới"
+      },
+      "NoStore": "Bạn chưa có cửa hàng nào để quản lý.<br>Hãy nhấp vào nút <strong>Thêm cửa hàng</strong> trên thanh công cụ bên trái để bắt đầu.",
       "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới",
       "Settings": {
         "BasicSettings": {
@@ -430,6 +446,7 @@
     "Deselect": "Bỏ chọn",
     "DeselectAll": "Bỏ chọn tất cả",
     "Disabled": "Tắt",
+    "Download": "Tải xuống",
     "Duration": "Thời gian làm",
     "Edit": "Chỉnh sửa",
     "Enabled": "Bật",
@@ -443,6 +460,7 @@
     "Image": "Ảnh",
     "InStock": "Trong Kho",
     "Loading": "Đang tải...",
+    "LoadMore": "Tải thêm",
     "Login": "Đăng nhập",
     "Logout": "Đăng xuất",
     "Male": "Nam",
@@ -762,6 +780,11 @@
       "LoginRequired": "Bạn cần phải đăng nhập để xem được lời mời này",
       "NotBelongToYou": "Chỉ có người được mời mới xem được lời mời này",
       "UserHasBeenInvited": "{{inviter}} đã mời bạn tham gia {{studioName}}"
+    },
+    "Invoice": {
+      "CreatedAt": "Được tạo lúc",
+      "Id": "Id hóa đơn",
+      "PastInvoices": "Biên lai"
     },
     "Password": "Mật khẩu",
     "User": "Người dùng"

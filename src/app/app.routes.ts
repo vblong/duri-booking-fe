@@ -337,7 +337,6 @@ export const routes: Routes = [
   },
   {
     path: 'confirm/:id',
-
     children: [{ path: '', component: ConfirmComponent }],
   },
   {

@@ -1,25 +1,25 @@
 <ng-container *transloco="let t">
   @if (isStudioManagementRoute) {
-  <div class="studio-selector">
-    <mat-form-field class="max-width" appearance="outline">
-      <mat-label>{{t('Common.Store')}}</mat-label>
-      <mat-select [formControl]="studioControl">
-        @for (studio of studios; track studio.id) {
-        <mat-option [value]="studio.id">{{ studio.name }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-    <button mat-flat-button (click)="onNewStudio()">
-      <mat-icon>storefront</mat-icon>{{t('Administration.Store.NewStore')}}
-    </button>
-  </div>
-  @if (!studio) {
-  <div class="no-studio-wrapper">
-    <h5>{{ t('Administration.Store.SelectStoreHint')}}</h5>
-  </div>
-  }
+    <div class="studio-selector">
+      <mat-form-field class="max-width" appearance="outline">
+        <mat-label>{{ t("Common.Store") }}</mat-label>
+        <mat-select [formControl]="studioControl">
+          @for (studio of studios; track studio.id) {
+            <mat-option [value]="studio.id">{{ studio.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-flat-button (click)="onNewStudio()">
+        <mat-icon>storefront</mat-icon>{{ t("Administration.Store.NewStore.Title") }}
+      </button>
+    </div>
+    @if (!studio) {
+      <div class="no-studio-wrapper">
+        <h5>{{ t("Administration.Store.SelectStoreHint") }}</h5>
+      </div>
+    }
   }
   @if (navItems.length) {
-  <app-vertical-navigation [navItems]="navItems"></app-vertical-navigation>
+    <app-vertical-navigation [navItems]="navItems"></app-vertical-navigation>
   }
 </ng-container>

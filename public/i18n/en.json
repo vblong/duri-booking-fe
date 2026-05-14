@@ -232,7 +232,23 @@
     },
     "Store": {
       "NavLabel": "Store setting",
-      "NewStore": "New store",
+      "NewStore": {
+        "BackToStores": "Back to stores",
+        "City": "City",
+        "Create": "Create store",
+        "Description": "Description",
+        "Header": "Create new store",
+        "LackSubscriptionLink": "Upgrade your plan",
+        "LackSubscriptionPrefix": "Maximum number of stores exceeded ({{num}}/{{maxNum}}).",
+        "LackSubscriptionSuffix": "to have more.",
+        "PLZ": "PLZ",
+        "StoreName": "Store name",
+        "StreetName": "Address (street name)",
+        "StreetNumber": "Street number",
+        "Subtitle": "Fill in your store's basic information",
+        "Title": "New store"
+      },
+      "NoStore": "You don't have any store/salon to manage yet.<br>Click on the <strong>New store</strong> button on the left toolbar to start.",
       "SelectStoreHint": "Choose a store or create a new one",
       "Settings": {
         "BasicSettings": {
@@ -430,6 +446,7 @@
     "Deselect": "Deselect",
     "DeselectAll": "Deselect all",
     "Disabled": "Disabled",
+    "Download": "Download",
     "Duration": "Duration",
     "Edit": "Edit",
     "Enabled": "Enabled",
@@ -448,6 +465,7 @@
     "Image": "Image",
     "InStock": "In Stock",
     "Loading": "Loading",
+    "LoadMore": "Load more",
     "Login": "Login",
     "Logout": "Logout",
     "Male": "Male",
@@ -768,6 +786,11 @@
       "LoginRequired": "You need to login first to view this invitation",
       "NotBelongToYou": "Only the invitee can view this invitation.",
       "UserHasBeenInvited": "{{inviter}} has invited you to become a member of {{studioName}}"
+    },
+    "Invoice": {
+      "CreatedAt": "Created at",
+      "Id": "Invoice id",
+      "PastInvoices": "Past invoices"
     },
     "Password": "Password",
     "User": "User"

@@ -40,10 +40,6 @@ export class CalendarSettingComponent implements OnInit {
 
     val = localStorage.getItem('calendarContainerHeight');
     if (val) this.form.get('calendarContainerHeight')?.patchValue(val);
-
-    this.form
-      .get('calendarContainerHeight')
-      ?.valueChanges.subscribe((val) => console.log(val));
   }
 
   protected onSave() {

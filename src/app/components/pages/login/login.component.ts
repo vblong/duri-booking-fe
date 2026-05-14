@@ -52,12 +52,6 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(
-      'hehe',
-      this.route.snapshot.params,
-      this.route.snapshot.queryParams,
-    );
-
     if (this.route.snapshot.queryParams?.['redirect'])
       this.redirectUrl = this.route.snapshot.queryParams?.['redirect'];
 

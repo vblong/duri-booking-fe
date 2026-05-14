@@ -1,10 +1,10 @@
 <div class="container">
   <app-header [haveSidebarToggle]="navigations.length > 0"></app-header>
   <div class="body">
-    <mat-drawer-container class="drawer-container" autosize>
+    <mat-drawer-container class="drawer-container" autosize [class.limit-width]="limitWidth">
       <mat-drawer #drawer class="drawer-sidenav" mode="side">
-        @if(navigations.length) {
-        <app-toolbar [navItems]="navigations"></app-toolbar>
+        @if (navigations.length) {
+          <app-toolbar [navItems]="navigations"></app-toolbar>
         }
       </mat-drawer>
 

@@ -1,42 +1,44 @@
 @for (p of allSubs; track p.id) {
-<mat-card>
-  <h3>
-    {{ "Profile.Billing.YourPlan" | transloco: { name: p.plan?.name } }} ({{
+  <mat-card>
+    <h3>
+      {{ "Profile.Billing.YourPlan" | transloco: { name: p.plan?.name } }} ({{
         `Profile.Billing.Status.${p.status}` | transloco
       }})
-  </h3>
-  <div class="price-renew">
-    <p>
-      {{ p.plan?.price ?? 0 }}{{ SYMBOL.EURO }} /
-      {{ p.plan?.interval }}
-    </p>
-    @if (p.status === "active" || p.status === "trialing") {
-    <h4 id="period-end">
-      {{
+    </h3>
+    <div class="price-renew">
+      <p>
+        {{ p.plan?.price ?? 0 }}{{ SYMBOL.EURO }} /
+        {{ p.plan?.interval }}
+      </p>
+      @if (p.status === "active" || p.status === "trialing") {
+        <h4 id="period-end">
+          {{
             "Profile.Billing.RenewAt"
               | transloco
                 : { date: (p.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm") }
           }}
-    </h4>
-    } @else if (p.status === "past_due" || p.status === "cancelled") {
-    <h4 id="period-end">
-      {{
+        </h4>
+      } @else if (p.status === "past_due" || p.status === "cancelled") {
+        <h4 id="period-end">
+          {{
             "Profile.Billing.EndsAt"
               | transloco
                 : { date: (p.currentPeriodEnd | date: "dd.MM.yyyy, HH:mm") }
           }}
-    </h4>
+        </h4>
+      }
+    </div>
+    @if (["trialing", "active"].includes(p.status)) {
+      <div class="actions">
+        <button mat-stroked-button id="cancel" (click)="onCancel(p.id)">
+          {{ "Common.Cancel" | transloco }}
+        </button>
+      </div>
     }
-  </div>
-  @if (["trialing", "active"].includes(p.status)) {
-  <div class="actions">
-    <button mat-stroked-button id="cancel" (click)="onCancel(p.id)">
-      {{ "Common.Cancel" | transloco }}
-    </button>
-  </div>
-  }
-</mat-card>
+  </mat-card>
 }
 <button mat-stroked-button (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])">
   <mat-icon>sync</mat-icon>{{ "Profile.Billing.ChoosePlan" | transloco }}
 </button>
+
+<app-invoices></app-invoices>

@@ -10,11 +10,11 @@
   .body {
     width: 100%;
 
-    .drawer-container {
-      .drawer-sidenav {
-      }
-
+    .drawer-container.limit-width {
+      display: flex;
+      justify-content: center;
       .drawer-sidenav-content {
+        max-width: 1024px;
       }
     }
   }

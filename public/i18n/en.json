@@ -252,9 +252,34 @@
       "SelectStoreHint": "Choose a store or create a new one",
       "Settings": {
         "BasicSettings": {
-          "NavLabel": "Basic settings"
+          "City": "City",
+          "Description": "Description",
+          "Header": "Basic info",
+          "Locale": "Locale",
+          "Name": "Name",
+          "NavLabel": "Basic settings",
+          "PLZ": "Postal code",
+          "Slug": "Slug",
+          "SlugExisted": "Slug is already existed",
+          "Street": "Street",
+          "StreetNumber": "Street number"
         },
         "BookingSettings": {
+          "BookingType": {
+            "BackgroundColor": "Background color",
+            "BorderColor": "Border color",
+            "DefaultDescription": "This is the default type when customers book your services, hence some properties can't be modified or deleted.",
+            "Edit": "Edit {{name}}",
+            "FlexibleTime": "Flexible time",
+            "FlexibleTimeDescription": "This type can't link with any service.",
+            "FontColor": "Font color",
+            "InternalOnly": "Internal only",
+            "InternalOnlyDescription": "This type can't link with any customer.",
+            "MultipleDays": "Multiple days",
+            "MultipleDaysDescription": "This type allows booking to span multiple days. This can only works when \"Flexible time\" is active.",
+            "New": "New booking type",
+            "Title": "Booking types"
+          },
           "ClientSettings": {
             "AllowAnyone": "Allow \"Anyone\" selection",
             "AllowAnyoneHint": "Display \"Anyone\" option for client when booking services",
@@ -440,6 +465,7 @@
     "Date": "Date",
     "Day": "Day",
     "Decline": "Decline",
+    "Default": "Default",
     "Delete": "Delete",
     "Deleted": "Deleted",
     "Description": "Description",
@@ -794,5 +820,9 @@
     },
     "Password": "Password",
     "User": "User"
+  },
+  "Validation": {
+    "MaximumNCharacters": "Maximum {{num}} characters",
+    "MinimumNCharacters": "Minimum {{num}} characters"
   }
 }

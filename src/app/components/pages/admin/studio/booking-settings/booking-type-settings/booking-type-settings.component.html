@@ -1,11 +1,24 @@
 <div class="container">
   <div class="heading">
-    <h4>Booking types</h4>
-    <button mat-stroked-button (click)="onCreate()">+ New booking type</button>
+    <h4>
+      {{
+        "Administration.Store.Settings.BookingSettings.BookingType.Title"
+          | transloco
+      }}
+    </h4>
+    <button mat-stroked-button (click)="onCreate()">
+      <mat-icon>add</mat-icon>
+      {{
+        "Administration.Store.Settings.BookingSettings.BookingType.New"
+          | transloco
+      }}
+    </button>
   </div>
   <table mat-table [dataSource]="bookingTypes" class="max-width">
     <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "Common.Name" | transloco }}
+      </th>
       <td mat-cell *matCellDef="let element">
         <div class="name-container">
           <p class="name">{{ element.name }}</p>
@@ -19,47 +32,62 @@
     </ng-container>
 
     <ng-container matColumnDef="flexibleTime">
-      <th mat-header-cell *matHeaderCellDef>Flexible time</th>
+      <th mat-header-cell *matHeaderCellDef>
+        {{
+          "Administration.Store.Settings.BookingSettings.BookingType.FlexibleTime"
+            | transloco
+        }}
+      </th>
       <td mat-cell *matCellDef="let element">
-        @if(element.flexibleTime) {
-        <mat-icon>check</mat-icon>
+        @if (element.flexibleTime) {
+          <mat-icon>check</mat-icon>
         }
       </td>
     </ng-container>
 
     <ng-container matColumnDef="internal">
-      <th mat-header-cell *matHeaderCellDef>Internal only</th>
+      <th mat-header-cell *matHeaderCellDef>
+        {{
+          "Administration.Store.Settings.BookingSettings.BookingType.InternalOnly"
+            | transloco
+        }}
+      </th>
       <td mat-cell *matCellDef="let element">
-        @if(element.internal) {
-        <mat-icon>check</mat-icon>
+        @if (element.internal) {
+          <mat-icon>check</mat-icon>
         }
       </td>
     </ng-container>
 
     <ng-container matColumnDef="multi_days">
-      <th mat-header-cell *matHeaderCellDef>Multiple days</th>
+      <th mat-header-cell *matHeaderCellDef>
+        {{
+          "Administration.Store.Settings.BookingSettings.BookingType.MultipleDays"
+            | transloco
+        }}
+      </th>
       <td mat-cell *matCellDef="let element">
-        @if(element.multi_days) {
-        <mat-icon>check</mat-icon>
+        @if (element.multi_days) {
+          <mat-icon>check</mat-icon>
         }
       </td>
     </ng-container>
 
     <ng-container matColumnDef="default">
-      <th mat-header-cell *matHeaderCellDef>Default</th>
+      <th mat-header-cell *matHeaderCellDef>
+        {{ "Common.Default" | transloco }}
+      </th>
       <td mat-cell *matCellDef="let element">
-        <mat-icon *ngIf="element.default">check</mat-icon>
+        @if (element.default) {
+          <mat-icon>check</mat-icon>
+        }
       </td>
     </ng-container>
 
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef></th>
       <td mat-cell *matCellDef="let element">
-        <button
-          mat-icon-button
-          [matMenuTriggerFor]="menu"
-          (click)="selectedBookingTypeId = element.id"
-        >
+        <button mat-icon-button [matMenuTriggerFor]="menu" (click)="selectedBookingTypeId = element.id">
           <mat-icon>more_horiz</mat-icon>
         </button>
       </td>
@@ -72,14 +100,12 @@
 
 <mat-menu #menu="matMenu">
   <button mat-menu-item (click)="onEdit()">
-    <mat-icon>edit</mat-icon>Edit
+    <mat-icon>edit</mat-icon>{{ "Common.Edit" | transloco }}
   </button>
-  <button
-    *ngIf="!selectedBookingType?.default"
-    mat-menu-item
-    (click)="onDelete()"
-  >
-    <mat-icon>delete</mat-icon>
-    Delete
-  </button>
+  @if (!selectedBookingType?.default) {
+    <button mat-menu-item (click)="onDelete()">
+      <mat-icon>delete</mat-icon>
+      {{ "Common.Delete" | transloco }}
+    </button>
+  }
 </mat-menu>

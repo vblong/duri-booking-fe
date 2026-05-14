@@ -1,19 +1,41 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
+  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { BookingTypeService } from '../../../../../../services/booking-type.service';
-import { AppModule } from '../../../../../../app.module';
-import { Studio } from '../../../../../../models/studio.model';
 import { BookingType } from '../../../../../../models/booking-type.model';
+import { Studio } from '../../../../../../models/studio.model';
+import { BookingTypeService } from '../../../../../../services/booking-type.service';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-booking-type-create',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    TranslocoPipe,
+  ],
   templateUrl: './booking-type-create.component.html',
   styleUrl: './booking-type-create.component.scss',
 })
@@ -53,7 +75,7 @@ export class BookingTypeCreateComponent implements OnInit {
       this.form.patchValue(this.bookingType);
       this.form.addControl(
         'id',
-        new FormControl(this.bookingType.id, [Validators.required])
+        new FormControl(this.bookingType.id, [Validators.required]),
       );
     }
   }

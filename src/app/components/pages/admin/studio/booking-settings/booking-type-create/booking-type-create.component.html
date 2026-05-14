@@ -1,77 +1,129 @@
 <h2 mat-dialog-title>
-  @if(editMode) { Edit {{ bookingType.name }} } @else { Create new booking type
+  @if (editMode) {
+    {{
+      "Administration.Store.Settings.BookingSettings.BookingType.Edit"
+        | transloco: { name: bookingType.name }
+    }}
+  } @else {
+    {{
+      "Administration.Store.Settings.BookingSettings.BookingType.New"
+        | transloco
+    }}
   }
 </h2>
 <mat-dialog-content>
-  @if(form) {
-  <div class="container">
-    <form [formGroup]="form" class="form-grid form">
-      <div class="form-group col-12">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>Name</mat-label>
-          <input formControlName="name" matInput />
-        </mat-form-field>
-      </div>
+  @if (form) {
+    <div class="container">
+      <form [formGroup]="form" class="form-grid form">
+        <div class="form-group col-12">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>
+              {{ "Common.Name" | transloco }}
+            </mat-label>
+            <input formControlName="name" matInput />
+          </mat-form-field>
+        </div>
 
-      <ng-container *ngIf="!bookingType?.default">
-        <div class="form-group col-12">
-          <mat-checkbox formControlName="flexibleTime">
-            Flexible time
-          </mat-checkbox>
-          <mat-hint class="tip">
-            As a store owner/manager, you can create an appointment and set your
-            own time range, and can't select services.
-          </mat-hint>
+        @if (!bookingType?.default) {
+          <div class="form-group col-12">
+            <mat-checkbox formControlName="flexibleTime">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.FlexibleTime"
+                  | transloco
+              }}
+            </mat-checkbox>
+            <mat-hint class="tip">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.FlexibleTimeDescription"
+                  | transloco
+              }}
+            </mat-hint>
+          </div>
+          <div class="form-group col-12">
+            <mat-checkbox formControlName="internal">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.InternalOnly"
+                  | transloco
+              }}
+            </mat-checkbox>
+            <mat-hint class="tip">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.InternalOnlyDescription"
+                  | transloco
+              }}
+            </mat-hint>
+          </div>
+          <div class="form-group col-12">
+            <mat-checkbox formControlName="multi_days">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.MultipleDays"
+                  | transloco
+              }}
+            </mat-checkbox>
+            <mat-hint class="tip">
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.MultipleDaysDescription"
+                  | transloco
+              }}
+            </mat-hint>
+          </div>
+        }
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.BorderColor"
+                  | transloco
+              }}
+            </mat-label>
+            <input type="color" matInput formControlName="borderColor" />
+          </mat-form-field>
         </div>
-        <div class="form-group col-12">
-          <mat-checkbox formControlName="internal">Internal only</mat-checkbox>
-          <mat-hint class="tip">
-            Customer can't book services with this booking type
-          </mat-hint>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.BackgroundColor"
+                  | transloco
+              }}
+            </mat-label>
+            <input type="color" matInput formControlName="backgroundColor" />
+          </mat-form-field>
         </div>
-        <div class="form-group col-12">
-          <mat-checkbox formControlName="multi_days">Multi days</mat-checkbox>
-          <mat-hint class="tip">
-            As a team member, you can create an appointment that span multiple
-            days. This only works when "Flexible time" is active.
-          </mat-hint>
+        <div class="form-group col-4">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>
+              {{
+                "Administration.Store.Settings.BookingSettings.BookingType.FontColor"
+                  | transloco
+              }}
+            </mat-label>
+            <input type="color" matInput formControlName="fontColor" />
+          </mat-form-field>
         </div>
-      </ng-container>
-      <div class="form-group col-4">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>Border color</mat-label>
-          <input type="color" matInput formControlName="borderColor" />
-        </mat-form-field>
-      </div>
-      <div class="form-group col-4">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>Background color</mat-label>
-          <input type="color" matInput formControlName="backgroundColor" />
-        </mat-form-field>
-      </div>
-      <div class="form-group col-4">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>Font color</mat-label>
-          <input type="color" matInput formControlName="fontColor" />
-        </mat-form-field>
-      </div>
-    </form>
-    <mat-hint *ngIf="bookingType?.default ?? false">
-      This is the default type when customers book your services, hence some
-      properties can't be modified or deleted.</mat-hint
-    >
-  </div>
+      </form>
+      @if (bookingType?.default ?? false) {
+        <mat-hint>
+          {{
+            "Administration.Store.Settings.BookingSettings.BookingType.DefaultDescription"
+              | transloco
+          }}
+        </mat-hint>
+      }
+    </div>
   }
 </mat-dialog-content>
 <mat-dialog-actions>
   <div class="action-buttons">
-    <button mat-button mat-dialog-close>Close</button>
-    <button
-      [disabled]="!form.dirty || form.invalid"
-      mat-flat-button
-      (click)="onSave()"
-    >
-      @if(editMode) { Save } @else { Create }
+    <button mat-button mat-dialog-close>
+      {{ "Common.Close" | transloco }}
+    </button>
+    <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
+      @if (editMode) {
+        {{ "Common.Save" | transloco }}
+      } @else {
+        {{ "Common.Create" | transloco }}
+      }
     </button>
   </div>
 </mat-dialog-actions>

@@ -251,9 +251,34 @@
       "SelectStoreHint": "Chọn cửa hàng hoặc tạo mới",
       "Settings": {
         "BasicSettings": {
-          "NavLabel": "Thông tin cơ bản"
+          "City": "Thành phố",
+          "Description": "Mô tả",
+          "Header": "Thông tin cơ bản",
+          "Locale": "Ngôn ngữ/Khu vực",
+          "Name": "Tên",
+          "NavLabel": "Thông tin cơ bản",
+          "PLZ": "Mã bưu chính",
+          "Slug": "Định danh",
+          "SlugExisted": "Định danh đã tồn tại",
+          "Street": "Đường",
+          "StreetNumber": "Số nhà"
         },
         "BookingSettings": {
+          "BookingType": {
+            "BackgroundColor": "Màu nền",
+            "BorderColor": "Màu viền",
+            "DefaultDescription": "Đây là loại mặc định khi khách hàng đặt dịch vụ của bạn; do đó, một số thuộc tính không thể sửa đổi hoặc xóa bỏ.",
+            "Edit": "Chỉnh sửa {{name}}",
+            "FlexibleTime": "Thời gian linh hoạt",
+            "FlexibleTimeDescription": "Loại này không thể liên kết với dịch vụ nào.",
+            "FontColor": "Màu chữ",
+            "InternalOnly": "Chỉ dành cho nội bộ",
+            "InternalOnlyDescription": "Loại này không thể liên kết với khách hàng nào.",
+            "MultipleDays": "Nhiều ngày",
+            "MultipleDaysDescription": "Loại này cho phép đặt lịch kéo dài qua nhiều ngày. Tính năng này chỉ hoạt động khi tùy chọn \"Thời gian linh hoạt\" được kích hoạt.",
+            "New": "Loại lịch hẹn mới",
+            "Title": "Các loại lịch hẹn"
+          },
           "ClientSettings": {
             "AllowAnyone": "Cho phép lựa chọn \"Bất kỳ ai\"",
             "AllowAnyoneHint": "Hiển thị tùy chọn \"Bất kỳ ai\" cho khách hàng khi đặt dịch vụ",
@@ -440,6 +465,7 @@
     "Date": "Ngày",
     "Day": "Ngày",
     "Decline": "Từ chối",
+    "Default": "Mặc định",
     "Delete": "Xóa",
     "Deleted": "Đã xóa",
     "Description": "Mô tả",
@@ -788,5 +814,9 @@
     },
     "Password": "Mật khẩu",
     "User": "Người dùng"
+  },
+  "Validation": {
+    "MaximumNCharacters": "Tối đa {{num}} ký tự",
+    "MinimumNCharacters": "Tối thiểu {{num}} ký tự"
   }
 }

@@ -1,6 +1,12 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import {
   debounceTime,
   distinctUntilChanged,
@@ -13,11 +19,31 @@ import { Studio } from '../../../../../models/studio.model';
 import { StudioService } from '../../../../../services/studio.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { CapitalizeFirstPipe } from '../../../../../pipes/capitalize-first.pipe';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-basic-settings',
-  imports: [AppModule, CapitalizeFirstPipe, AsyncPipe],
+  imports: [
+    CapitalizeFirstPipe,
+    AsyncPipe,
+    MatCardModule,
+    TranslocoPipe,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatAutocompleteModule,
+    MatIconModule,
+  ],
   templateUrl: './basic-settings.component.html',
   styleUrl: './basic-settings.component.scss',
 })
@@ -66,7 +92,7 @@ export class BasicSettingsComponent implements OnInit {
     if (tzControl) {
       this.filteredTimezones = tzControl.valueChanges.pipe(
         startWith(''),
-        map((value) => this._filter(value || ''))
+        map((value) => this._filter(value || '')),
       );
     }
 
@@ -128,7 +154,7 @@ export class BasicSettingsComponent implements OnInit {
     const filterValue = value.toLowerCase();
 
     return this.TIMEZONES.filter((tz) =>
-      tz.toLowerCase().includes(filterValue)
+      tz.toLowerCase().includes(filterValue),
     );
   }
 

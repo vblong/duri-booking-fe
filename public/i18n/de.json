@@ -252,9 +252,34 @@
       "SelectStoreHint": "Wählen Sie einen Shop aus oder erstellen Sie einen neuen.",
       "Settings": {
         "BasicSettings": {
-          "NavLabel": "Grundeinstellungen"
+          "City": "Stadt",
+          "Description": "Beschreibung",
+          "Header": "Basisinformationen",
+          "Locale": "Sprachraum",
+          "Name": "Name",
+          "NavLabel": "Grundeinstellungen",
+          "PLZ": "Postleitzahl",
+          "Slug": "Slug",
+          "SlugExisted": "Der Slug existiert bereits.",
+          "Street": "Straße",
+          "StreetNumber": "Hausnummer"
         },
         "BookingSettings": {
+          "BookingType": {
+            "BackgroundColor": "Hintergrundfarbe",
+            "BorderColor": "Rahmenfarbe",
+            "DefaultDescription": "Dies ist der Standardtyp, wenn Kunden Ihre Dienstleistungen buchen; daher können einige Eigenschaften weder geändert noch gelöscht werden.",
+            "Edit": "{{name}} bearbeiten",
+            "FlexibleTime": "Flexible Zeit",
+            "FlexibleTimeDescription": "Dieser Typ kann mit keiner Dienstleistung verknüpft werden.",
+            "FontColor": "Schriftfarbe",
+            "InternalOnly": "Nur intern",
+            "InternalOnlyDescription": "Dieser Typ kann mit keinem Kunden verknüpft werden.",
+            "MultipleDays": "Mehrere Tage",
+            "MultipleDaysDescription": "Dieser Typ ermöglicht Buchungen, die sich über mehrere Tage erstrecken. Dies funktioniert nur, wenn „Flexible Zeit“ aktiviert ist.",
+            "New": "Neuer Buchungstyp",
+            "Title": "Buchungstypen"
+          },
           "ClientSettings": {
             "AllowAnyone": "Auswahl von \"Beliebigen Mitarbeiter\" zulassen",
             "AllowAnyoneHint": "Option \"Beliebige Mitarbeiter\" für Kunden bei der Buchung von Dienstleistungen anzeigen",
@@ -440,6 +465,7 @@
     "Date": "Datum",
     "Day": "Tag",
     "Decline": "Ablehnen",
+    "Default": "Standard",
     "Delete": "Löschen",
     "Deleted": "Glöscht",
     "Description": "Beschreibung",
@@ -794,5 +820,9 @@
     },
     "Password": "Passwort",
     "User": "Nutzer"
+  },
+  "Validation": {
+    "MaximumNCharacters": "Maximal {{num}} Zeichen",
+    "MinimumNCharacters": "Mindestens {{num}} Zeichen"
   }
 }

@@ -1,6 +1,5 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../../app.module';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { BookingType } from '../../../../../../models/booking-type.model';
 import { Studio } from '../../../../../../models/studio.model';
@@ -9,10 +8,21 @@ import { DeviceService } from '../../../../../../services/device.service';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { BookingTypeCreateComponent } from '../booking-type-create/booking-type-create.component';
+import { MatTableModule } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-booking-type-settings',
-  imports: [AppModule],
+  imports: [
+    MatTableModule,
+    TranslocoPipe,
+    MatIconModule,
+    MatMenuModule,
+    MatButtonModule,
+  ],
   templateUrl: './booking-type-settings.component.html',
   styleUrl: './booking-type-settings.component.scss',
 })

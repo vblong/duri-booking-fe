@@ -1,14 +1,49 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { SubscriptionPlan } from '../../../../../models/subscription-plan.model';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NotificationService } from '../../../../../services/notification.service';
 import { SubscriptionPlanService } from '../../../../../services/subscription-plan.service';
+import { MatCardModule } from '@angular/material/card';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatOptionModule } from '@angular/material/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { DeviceService } from '../../../../../services/device.service';
 
 @Component({
   selector: 'app-subscription-plan-edit',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    MatCardModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatOptionModule,
+    TranslocoPipe,
+    MatIconModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatSelectModule,
+    AsyncPipe,
+  ],
   templateUrl: './subscription-plan-edit.component.html',
   styleUrl: './subscription-plan-edit.component.scss',
 })
@@ -17,6 +52,9 @@ export class SubscriptionPlanEditComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly notification = inject(NotificationService);
   private readonly subscriptionPlanService = inject(SubscriptionPlanService);
+  private readonly deviceService = inject(DeviceService);
+
+  mobile$ = this.deviceService.isMobile$;
 
   plan!: SubscriptionPlan;
   form!: FormGroup;
@@ -64,7 +102,7 @@ export class SubscriptionPlanEditComponent implements OnInit {
       maxLocation: new FormControl(savedFeatures?.maxLocation ?? 1),
       maxStudio: new FormControl(savedFeatures?.maxStudio ?? 1),
       maxEmployees: new FormControl(savedFeatures?.maxEmployees ?? 1),
-      maxCustomTags: new FormControl(savedFeatures?.maxCustomTags ?? 10),
+      maxCustomTags: new FormControl(savedFeatures?.maxCustomTags ?? 0),
     });
   }
 

@@ -1,17 +1,28 @@
+import { AsyncPipe, CommonModule, Location } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { SubscriptionPlan } from '../../../../../models/subscription-plan.model';
-import { SubscriptionPlanService } from '../../../../../services/subscription-plan.service';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
+import { SubscriptionPlan } from '../../../../../models/subscription-plan.model';
 import { BillingService } from '../../../../../services/billing.service';
-import { NotificationService } from '../../../../../services/notification.service';
 import { DeviceService } from '../../../../../services/device.service';
+import { NotificationService } from '../../../../../services/notification.service';
+import { SubscriptionPlanService } from '../../../../../services/subscription-plan.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-change-plan',
-  imports: [AppModule],
+  imports: [
+    MatIconModule,
+    MatButtonModule,
+    TranslocoPipe,
+    AsyncPipe,
+    MatSlideToggleModule,
+    FormsModule,
+  ],
   templateUrl: './change-plan.component.html',
   styleUrl: './change-plan.component.scss',
 })
@@ -24,9 +35,18 @@ export class ChangePlanComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly deviceService = inject(DeviceService);
 
+  showYearPlan: boolean = false;
   mobile$ = this.deviceService.isMobile$;
 
   availablePlans: SubscriptionPlan[] = [];
+
+  get displayedPlans(): SubscriptionPlan[] {
+    const sorted = this.availablePlans.filter(
+      (e) => e.interval === (this.showYearPlan ? 'year' : 'month'),
+    );
+    sorted.sort((a, b) => a.price - b.price);
+    return sorted;
+  }
 
   public ngOnInit(): void {
     this.loadPlans();

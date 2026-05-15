@@ -1,27 +1,38 @@
 import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../../app.module';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   CustomerTag,
   CustomerTagType,
 } from '../../../../../models/customer.model';
 import { Paginable } from '../../../../../models/Pagination.model';
 import { Studio } from '../../../../../models/studio.model';
+import { SubscriptionUser } from '../../../../../models/subscription-user.model';
 import { TableColumn } from '../../../../../models/tableColumn.model';
 import { CustomerTagService } from '../../../../../services/customer-tag.service';
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { StudioStore } from '../../../../../services/studio.store';
+import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { CustomerTagCreateEditComponent } from '../customer-tag-create-edit/customer-tag-create-edit.component';
-import { SubscriptionUser } from '../../../../../models/subscription-user.model';
-import { SubscriptionUserService } from '../../../../../services/subscription-user.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-customer-tag-list',
-  imports: [AppModule],
+  imports: [
+    MatIconModule,
+    TranslocoPipe,
+    MatChipsModule,
+    MatTooltipModule,
+    MatMenuModule,
+    MatButtonModule,
+  ],
   templateUrl: './customer-tag-list.component.html',
   styleUrl: './customer-tag-list.component.scss',
 })

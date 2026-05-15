@@ -16,9 +16,10 @@
       }
     </div>
 
-    <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
+    <div class="drag-list" cdkDropList [cdkDropListDisabled]="reorderMode === false"
+      (cdkDropListDropped)="drop($event)">
       @for (se of serviceExtras; track se.id) {
-        <div class="form-grid form row drag-item" cdkDrag>
+        <div class="form-grid form row" [class.drag-item]="reorderMode" cdkDrag>
           @for (col of displayedColumns; track $index) {
             <div class="form-group" [class]="'col-' + col.span">
               @switch (col.property) {
@@ -61,6 +62,20 @@
         </div>
       }
     </div>
+    @if (serviceExtras.length > 1) {
+      @if (reorderMode === false) {
+        <button mat-stroked-button (click)="reorderMode = !reorderMode">
+          <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
+        </button>
+      } @else {
+        <button mat-stroked-button (click)="reorderMode = !reorderMode">
+          <mat-icon>check</mat-icon>{{ "Common.Done" | transloco }}
+        </button>
+      }
+    }
+    @if (reorderMode) {
+      <h4>{{ "Common.ArrangeHint" | transloco }}</h4>
+    }
   </div>
 
   <mat-menu #menu="matMenu">

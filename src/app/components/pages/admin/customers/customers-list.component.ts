@@ -13,7 +13,7 @@ import { TableColumn } from '../../../../models/tableColumn.model';
 import { CustomerTagService } from '../../../../services/customer-tag.service';
 import { DeviceService } from '../../../../services/device.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
 import { CustomersCreateEditComponent } from './customers-create-edit/customers-create-edit.component';
 import { SYMBOL } from '../../../../enum/symbol.enum';
@@ -22,13 +22,54 @@ import {
   MatPaginatorModule,
 } from '@angular/material/paginator';
 import { PaginatorI18n } from '../../../../services/paginator-i18n';
-import { FormControl, FormGroup } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { StudioEmployeeStore } from '../../../../services/studio-employee.store';
 import { UserRelationship } from '../../../../services/studio-employee.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatExpansionModule } from '@angular/material/expansion';
+import {
+  AsyncPipe,
+  CommonModule,
+  DatePipe,
+  DecimalPipe,
+} from '@angular/common';
+import { MatOptionModule } from '@angular/material/core';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-customers-list',
-  imports: [AppModule, MatPaginatorModule],
+  imports: [
+    MatPaginatorModule,
+    MatFormFieldModule,
+    MatInputModule,
+    TranslocoPipe,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    MatExpansionModule,
+    AsyncPipe,
+    MatOptionModule,
+    MatChipsModule,
+    MatTooltipModule,
+    DecimalPipe,
+    DatePipe,
+    MatInputModule,
+    CommonModule,
+    MatCheckboxModule,
+    MatSelectModule,
+    MatButtonModule,
+  ],
   templateUrl: './customers-list.component.html',
   styleUrl: './customers-list.component.scss',
   providers: [{ provide: MatPaginatorIntl, useClass: PaginatorI18n }],

@@ -12,4 +12,8 @@
   .max-employees-tip {
     font-size: small;
   }
+
+  &.mobile {
+    flex-direction: column;
+  }
 }

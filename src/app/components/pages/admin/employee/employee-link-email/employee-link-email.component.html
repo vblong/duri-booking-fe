@@ -28,16 +28,16 @@
             {{ "Client.Booking.FillDetails.EmailIsRequired" | transloco }}
           </mat-error>
         }
-        @if (!emptyEmail && form.valid) {
-          <mat-hint [class.red-hint]="emailExisted" [class.green-hint]="!emailExisted">
-            @if (emailExisted) {
-              {{ "Administration.Team.EmailNotExisted" | transloco }}
-            } @else {
-              {{ "Administration.Team.EmailExisted" | transloco }}
-            }
-          </mat-hint>
-        }
       </mat-form-field>
+      @if (!emptyEmail && form.valid) {
+        <mat-hint [class.red-hint]="emailExisted" [class.green-hint]="!emailExisted">
+          @if (emailExisted) {
+            {{ "Administration.Team.EmailNotExisted" | transloco }}
+          } @else {
+            {{ "Administration.Team.EmailExisted" | transloco }}
+          }
+        </mat-hint>
+      }
     </div>
   </form>
 </mat-dialog-content>

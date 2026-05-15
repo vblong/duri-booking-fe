@@ -1,15 +1,38 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../../app.module';
-import { CustomerTagService } from '../../../../../services/customer-tag.service';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { CustomerTag } from '../../../../../models/customer.model';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Studio } from '../../../../../models/studio.model';
+import { CustomerTagService } from '../../../../../services/customer-tag.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-customer-tag-create-edit',
-  imports: [AppModule],
+  imports: [
+    TranslocoPipe,
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatButtonModule,
+  ],
   templateUrl: './customer-tag-create-edit.component.html',
   styleUrl: './customer-tag-create-edit.component.scss',
 })

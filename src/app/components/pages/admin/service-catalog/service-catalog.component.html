@@ -1,7 +1,21 @@
-<div class="container" cdkDropList (cdkDropListDropped)="drop($event)">
+<div class="container" cdkDropList [cdkDropListDisabled]="reorderMode === false" (cdkDropListDropped)="drop($event)">
   <button mat-stroked-button (click)="onCreate()">
     <mat-icon>add</mat-icon>{{ "Administration.Service.ServiceCatalog.New" | transloco }}
   </button>
+  @if (serviceCatalogs.length > 1) {
+    @if (reorderMode === false) {
+      <button mat-stroked-button (click)="reorderMode = !reorderMode">
+        <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
+      </button>
+    } @else {
+      <button mat-stroked-button (click)="reorderMode = !reorderMode">
+        <mat-icon>check</mat-icon>{{ "Common.Done" | transloco }}
+      </button>
+    }
+  }
+  @if (reorderMode) {
+    <h4>{{ "Common.ArrangeHint" | transloco }}</h4>
+  }
   @for (sc of serviceCatalogs; track sc.id) {
     <div class="service-catalog" (click)="onDetails(sc.id)" (keypress)="onDetails(sc.id)" cdkDrag>
       <div class="info">

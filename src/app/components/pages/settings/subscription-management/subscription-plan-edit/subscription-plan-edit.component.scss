@@ -1,3 +1,7 @@
 .container {
   padding: 5px 0px;
+
+  &.mobile {
+    padding: 6px;
+  }
 }

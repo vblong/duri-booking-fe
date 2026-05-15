@@ -13,6 +13,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-employee-edit-notifications',
@@ -23,6 +24,7 @@ import { TranslocoModule } from '@jsverse/transloco';
     ReactiveFormsModule,
     CommonModule,
     TranslocoModule,
+    MatButtonModule,
   ],
   templateUrl: './employee-edit-notifications.component.html',
   styleUrl: './employee-edit-notifications.component.scss',

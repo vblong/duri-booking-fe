@@ -26,6 +26,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { RouterModule } from '@angular/router';
+import { DeviceService } from '../../../../../services/device.service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-employee-list',
@@ -35,6 +37,7 @@ import { RouterModule } from '@angular/router';
     MatMenuModule,
     TranslocoPipe,
     RouterModule,
+    AsyncPipe,
   ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
@@ -48,7 +51,9 @@ export class EmployeeListComponent implements OnInit {
   private readonly subscriptionUserService = inject(SubscriptionUserService);
   private readonly authService = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly deviceService = inject(DeviceService);
 
+  mobile$ = this.deviceService.isMobile$;
   loggedInId: string = '';
   studio!: Studio;
   selectedEmployeeId = '';

@@ -14,12 +14,15 @@
         </button>
     </div>
     <div class="new-customer">
-        <button *ngIf="!(mobile$ | async)" mat-stroked-button (click)="onNewCustomer()">
-            <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
-        </button>
-        <button *ngIf="mobile$ | async" mat-icon-button (click)="onNewCustomer()">
-            <mat-icon>add</mat-icon>
-        </button>
+        @if (!(mobile$ | async)) {
+            <button mat-stroked-button (click)="onNewCustomer()">
+                <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
+            </button>
+        } @else {
+            <button mat-icon-button (click)="onNewCustomer()">
+                <mat-icon>add</mat-icon>
+            </button>
+        }
     </div>
 </div>
 
@@ -37,9 +40,9 @@
                 </mat-label>
                 <mat-select multiple formControlName="tagIds">
                     @for (t of customerTags; track t.id) {
-                    <mat-option [value]="t.id">
-                        {{ getTagName(t.id) }}
-                    </mat-option>
+                        <mat-option [value]="t.id">
+                            {{ getTagName(t.id) }}
+                        </mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -55,9 +58,9 @@
                 </mat-label>
                 <mat-select multiple formControlName="favEmployeeIds">
                     @for (e of employees; track e.id) {
-                    <mat-option [value]="e.id">
-                        {{ e.relationShip?.alias || e.name }}
-                    </mat-option>
+                        <mat-option [value]="e.id">
+                            {{ e.relationShip?.alias || e.name }}
+                        </mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -70,45 +73,45 @@
 
 <div class="form-grid form row-header">
     @for (col of displayedColumns; track $index) {
-    @if (col.span) {
-    <div class="form-group label" [class]="'col-' + col.span">
-        {{ col.columnLabel | transloco }}
-    </div>
-    }
+        @if (col.span) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ col.columnLabel | transloco }}
+            </div>
+        }
     }
 </div>
 
 @for (c of customers; track c.id) {
-<div class="form-grid form row row-button hover-effect" onKeyPress (click)="onEdit(c.id)">
-    @for (col of displayedColumns; track $index) {
-    @if (col.span) {
-    <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
-        @switch (col.property) {
-        @case ("name") {
-        {{ isBirthdayToday(c.id) ? SYMBOL.CAKE : "" }} {{ c.name }}
-        }
-        @case ("phone") {
-        {{ c.phone }}
-        }
-        @case ("tags") {
-        @for (t of c?.tags; track $index) {
-        <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)" onKeyPress #toolTip="matTooltip"
-            (click)="toolTip.show()">
-            {{ getTagName(t.tagId) }}
-        </mat-chip>
-        }
-        }
-        @case ("totalVisits") {
-        {{ c.profile?.totalVisits | number }}
-        }
-        @case ("lastVisitAt") {
-        {{ c.profile?.lastVisitAt | date: "dd.MM.yyyy HH:mm" }}
-        }
+    <div class="form-grid form row row-button hover-effect" onKeyPress (click)="onEdit(c.id)">
+        @for (col of displayedColumns; track $index) {
+            @if (col.span) {
+                <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+                    @switch (col.property) {
+                        @case ("name") {
+                            {{ isBirthdayToday(c.id) ? SYMBOL.CAKE : "" }} {{ c.name }}
+                        }
+                        @case ("phone") {
+                            {{ c.phone }}
+                        }
+                        @case ("tags") {
+                            @for (t of c?.tags; track $index) {
+                                <mat-chip class="excerpt" [matTooltip]="getTagTooltip(t.tagId)" onKeyPress
+                                    #toolTip="matTooltip" (click)="toolTip.show()">
+                                    {{ getTagName(t.tagId) }}
+                                </mat-chip>
+                            }
+                        }
+                        @case ("totalVisits") {
+                            {{ c.profile?.totalVisits | number }}
+                        }
+                        @case ("lastVisitAt") {
+                            {{ c.profile?.lastVisitAt | date: "dd.MM.yyyy HH:mm" }}
+                        }
+                    }
+                </div>
+            }
         }
     </div>
-    }
-    }
-</div>
 }
 <mat-paginator [length]="paginable.totalItems" [pageSize]="paginable.pageSize" [pageSizeOptions]="[5, 10, 25, 100]"
     [showFirstLastButtons]="true" (page)="handlePageEvent($event)">

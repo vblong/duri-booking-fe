@@ -25,6 +25,7 @@ export class ServiceCatalogComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
 
+  reorderMode: boolean = false;
   serviceCatalogs: ServiceCatalog[] = [];
   public ngOnInit(): void {
     this.loadServiceCatalogs();
@@ -106,7 +107,7 @@ export class ServiceCatalogComponent implements OnInit {
       if (!result) return;
       try {
         await this.serviceCatalogService.create(result);
-        this.notification.show('Service catalog created');
+        this.notification.showSaved();
         this.loadServiceCatalogs();
       } catch (err) {
         this.notification.showHttpErrorResponse(err);

@@ -1,4 +1,4 @@
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { AsyncPipe, CommonModule, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -67,6 +67,7 @@ export enum Range {
     FormsModule,
     MatDatepickerModule,
     CommonModule,
+    DecimalPipe,
   ],
   providers: [
     provideNativeDateAdapter(),
@@ -135,19 +136,19 @@ export class AnalyticsComponent implements OnInit {
         };
       }
     }
-    return { name: '', revenue: `0${SYMBOL.EURO}` };
+    return { name: '', revenue: `0` };
   });
 
   get topService() {
     if (this.overview) {
       return {
         name: this.overview?.topService?.['Service.name'],
-        revenue: `${this.overview.topService?.['count']}`,
+        revenue: `${this.overview.topService?.['count'] ?? 0}`,
       };
     }
     return {
       name: '',
-      revenue: `0${SYMBOL.EURO}`,
+      revenue: `0`,
     };
   }
 

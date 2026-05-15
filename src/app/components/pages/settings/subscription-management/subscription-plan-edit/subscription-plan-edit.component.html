@@ -1,21 +1,23 @@
 <h1 mat-dialog-title>
   @if (createMode) {
-  New subscription plan
+    New subscription plan
   } @else {
-  Edit plan {{ plan?.name }}
+    Edit plan {{ plan?.name }}
   }
 </h1>
 <mat-dialog-content>
-  <div class="container">
+  <div class="container" [class.mobile]="mobile$ | async">
     <mat-card>
       <form [formGroup]="form" class="form-grid form" (ngSubmit)="onSave()">
         <!-- Name -->
-        <mat-form-field appearance="outline" class="form-group col-6">
-          <mat-label>Name</mat-label>
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
+          <mat-label>{{ "Common.Name" | transloco }}</mat-label>
           <input matInput type="text" formControlName="name" />
         </mat-form-field>
         <!-- Slug -->
-        <mat-form-field appearance="outline" class="form-group col-6">
+        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
           <mat-label>code</mat-label>
           <input matInput type="text" formControlName="code" />
         </mat-form-field>
@@ -25,27 +27,25 @@
           <input matInput [min]="0" type="number" formControlName="price" />
         </mat-form-field>
         <!-- Currency -->
-        <div class="form-group col-6">
-          <mat-form-field appearance="outline">
-            <mat-label>Currency</mat-label>
-            <mat-select formControlName="currency">
-              <mat-option [value]="'EUR'">EUR</mat-option>
-              <mat-option [value]="'USD'">USD</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
+        <mat-form-field class="form-group col-6" appearance="outline">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="currency">
+            <mat-option [value]="'EUR'">EUR</mat-option>
+            <mat-option [value]="'USD'">USD</mat-option>
+          </mat-select>
+        </mat-form-field>
         <!-- Interval -->
+        <mat-form-field class="form-group col-6" appearance="outline">
+          <mat-label>Interval</mat-label>
+          <mat-select formControlName="interval">
+            <mat-option [value]="'month'">Monthly</mat-option>
+            <mat-option [value]="'year'">Annual</mat-option>
+          </mat-select>
+        </mat-form-field>
         <div class="form-group col-6">
-          <mat-form-field appearance="outline">
-            <mat-label>Interval</mat-label>
-            <mat-select formControlName="interval">
-              <mat-option [value]="'month'">Monthly</mat-option>
-              <mat-option [value]="'year'">Annual</mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="form-group col-6">
-          <mat-checkbox formControlName="isActive">Active</mat-checkbox>
+          <mat-checkbox formControlName="isActive">
+            {{ "Common.Enabled" | transloco }}
+          </mat-checkbox>
         </div>
         <button type="submit" hidden></button>
       </form>
@@ -53,26 +53,36 @@
     <mat-card>
       <form [formGroup]="featureForm" class="form-grid form">
         <!-- Num employees -->
-        <mat-form-field appearance="outline" class="form-group col-6">
-          <mat-label>Max employees</mat-label>
+        <mat-form-field appearance="outline" class="form-group max-width" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
+          <mat-label>
+            {{ "Profile.Billing.Feature.MaxEmployee" | transloco }}
+          </mat-label>
           <input matInput type="number" formControlName="maxEmployees" [min]="1" />
         </mat-form-field>
         <!-- Max studio -->
-        <mat-form-field appearance="outline" class="form-group col-6">
-          <mat-label>Max studio</mat-label>
+        <mat-form-field appearance="outline" class="form-group max-width" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
+          <mat-label>
+            {{ "Profile.Billing.Feature.MaxStore" | transloco }}
+          </mat-label>
           <input matInput type="number" formControlName="maxStudio" [min]="1" />
         </mat-form-field>
         <!-- Num location -->
-        <mat-form-field appearance="outline" class="form-group col-6">
-          <mat-label>Max location</mat-label>
+        <mat-form-field appearance="outline" class="form-group max-width" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
+          <mat-label>
+            {{ "Profile.Billing.Feature.MaxLocation" | transloco }}
+          </mat-label>
           <input matInput type="number" formControlName="maxLocation" [min]="1" />
         </mat-form-field>
         <!-- Num location -->
-        <mat-form-field appearance="outline" class="form-group col-6">
-          <mat-label>{{
-            "Sysadmin.Subscription.Feature.MaxCustomTags" | transloco
-          }}</mat-label>
-          <input matInput type="number" formControlName="maxCustomTags" [min]="1" />
+        <mat-form-field appearance="outline" class="form-group max-width" [class.col-6]="!(mobile$ | async)"
+          [class.col-12]="mobile$ | async">
+          <mat-label>
+            {{ "Profile.Billing.Feature.MaxCustomTags" | transloco }}
+          </mat-label>
+          <input matInput type="number" formControlName="maxCustomTags" [min]="0" />
         </mat-form-field>
       </form>
     </mat-card>

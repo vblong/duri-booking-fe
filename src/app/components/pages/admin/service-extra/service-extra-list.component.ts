@@ -74,6 +74,7 @@ export class ServiceExtraListComponent {
     return this.serviceExtras.find((e) => e.id === this.selectedServiceExtraId);
   }
 
+  reorderMode: boolean = false;
   studio!: Studio;
   serviceExtras: ServiceExtra[] = [];
   studioEmployees: UserRelationship[] = [];

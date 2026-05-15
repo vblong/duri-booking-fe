@@ -19,7 +19,22 @@
         </p>
       </mat-expansion-panel-header>
       <mat-accordion>
-        <div class="service-group-list" cdkDropList (cdkDropListDropped)="drop($event)">
+        <div class="service-group-list" cdkDropList [cdkDropListDisabled]="reorderMode === false"
+          (cdkDropListDropped)="drop($event)">
+          @if (serviceGroups.length > 1) {
+            @if (reorderMode === false) {
+              <button mat-stroked-button (click)="reorderMode = !reorderMode">
+                <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
+              </button>
+            } @else {
+              <button mat-stroked-button (click)="reorderMode = !reorderMode">
+                <mat-icon>check</mat-icon>{{ "Common.Done" | transloco }}
+              </button>
+            }
+          }
+          @if (reorderMode) {
+            <h4>{{ "Common.ArrangeHint" | transloco }}</h4>
+          }
           @for (sg of serviceGroups; track sg.id) {
             <div cdkDrag class="service-group-name excerpt" [class.active]="selectedServiceGroupId === sg.id"
               (click)="selectedServiceGroupId = sg.id" (keypress)="selectedServiceGroupId = sg.id">
@@ -31,7 +46,6 @@
               </div>
             </div>
           }
-          <h4>{{ "Administration.Service.ReorderHint" | transloco }}</h4>
           <button mat-stroked-button (click)="onCreate()">
             <mat-icon>add</mat-icon>
             {{ "Administration.Service.ServiceGroup.New" | transloco }}

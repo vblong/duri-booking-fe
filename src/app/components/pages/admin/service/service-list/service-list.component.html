@@ -15,9 +15,10 @@
       }
     </div>
 
-    <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
+    <div class="drag-list" cdkDropList [cdkDropListDisabled]="reorderMode === false"
+      (cdkDropListDropped)="drop($event)">
       @for (s of services; track s.id) {
-        <div class="form-grid form row drag-item" cdkDrag>
+        <div class="form-grid form row" [class.drag-item]="reorderMode" cdkDrag>
           @for (col of displayedColumns; track $index) {
             <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
               @switch (col.property) {
@@ -92,7 +93,21 @@
       }
     </div>
   </div>
-  <h4>{{ "Administration.Service.ReorderHint" | transloco }}</h4>
+
+  @if (services.length > 1) {
+    @if (reorderMode === false) {
+      <button mat-stroked-button (click)="reorderMode = !reorderMode">
+        <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
+      </button>
+    } @else {
+      <button mat-stroked-button (click)="reorderMode = !reorderMode">
+        <mat-icon>check</mat-icon>{{ "Common.Done" | transloco }}
+      </button>
+    }
+  }
+  @if (reorderMode) {
+    <h4>{{ "Common.ArrangeHint" | transloco }}</h4>
+  }
 
   <mat-menu #menu="matMenu">
     <button mat-menu-item (click)="onEdit(selectedServiceId)">

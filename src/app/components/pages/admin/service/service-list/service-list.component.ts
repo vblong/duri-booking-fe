@@ -68,6 +68,7 @@ export class ServiceListComponent {
     return this.services.find((e) => e.id === this.selectedServiceId);
   }
 
+  reorderMode: boolean = false;
   services: Service[] = [];
   selectedExtras: boolean = false;
   selectedServiceId: string = '';

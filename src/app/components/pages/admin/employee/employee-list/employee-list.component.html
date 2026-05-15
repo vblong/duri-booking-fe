@@ -1,5 +1,5 @@
 @if (studioEmployeeStore.canManageBooking()) {
-  <div class="heading">
+  <div class="heading" [class.mobile]="mobile$ | async">
     <button mat-stroked-button (click)="onAdd()" [disabled]="maxEmployeeExceeded">
       <mat-icon>people</mat-icon>{{ "Administration.Team.NewTeamMember" | transloco }}
     </button>

@@ -4,49 +4,65 @@
 <div class="container">
   <h1>{{ "Profile.Billing.ChoosePlan" | transloco }}</h1>
   {{ "Profile.Billing.ChoosePlanDescription" | transloco }}
+
+  <mat-slide-toggle [(ngModel)]="showYearPlan">
+    @if (showYearPlan) {
+      {{ "Profile.Billing.PriceAnnualy" | transloco }} (-16%)
+    } @else {
+      {{ "Profile.Billing.PriceMonthly" | transloco }}
+    }
+  </mat-slide-toggle>
   <div class="plan-container" [class.mobile]="mobile$ | async">
-    @for (plan of availablePlans; track plan.id) {
-    <div class="plan">
-      <div class="heading">
-        <p class="name">{{ plan.name }}</p>
-        <p class="interval">
-          {{
-              "Profile.Billing.PricePerMonth" | transloco: { price: plan.price }
-            }}
-        </p>
+    @for (plan of displayedPlans; track plan.id) {
+      <div class="plan">
+        <div class="heading">
+          <p class="name">{{ plan.name }}</p>
+          <p class="interval">
+            @if (showYearPlan) {
+              {{
+                "Profile.Billing.PricePerYear"
+                  | transloco: { price: plan.price }
+              }}
+            } @else {
+              {{
+                "Profile.Billing.PricePerMonth"
+                  | transloco: { price: plan.price }
+              }}
+            }
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature">
+            <p class="feature-name">
+              {{ "Profile.Billing.Feature.MaxLocation" | transloco }}
+            </p>
+            <p class="feature-value">
+              {{ getFeature(plan.id, "maxLocation") }}
+            </p>
+          </div>
+
+          <div class="feature">
+            <p class="feature-name">
+              {{ "Profile.Billing.Feature.MaxStore" | transloco }}
+            </p>
+            <p class="feature-value">{{ getFeature(plan.id, "maxStudio") }}</p>
+          </div>
+
+          <div class="feature">
+            <p class="feature-name">
+              {{ "Profile.Billing.Feature.MaxEmployee" | transloco }}
+            </p>
+            <p class="feature-value">
+              {{ getFeature(plan.id, "maxEmployees") }}
+            </p>
+          </div>
+        </div>
+
+        <button mat-flat-button (click)="onCheckout(plan.id)">
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>{{ "Common.Select" | transloco }}
+        </button>
       </div>
-
-      <div class="feature-list">
-        <div class="feature">
-          <p class="feature-name">
-            {{ "Profile.Billing.Feature.MaxLocation" | transloco }}
-          </p>
-          <p class="feature-value">
-            {{ getFeature(plan.id, "maxLocation") }}
-          </p>
-        </div>
-
-        <div class="feature">
-          <p class="feature-name">
-            {{ "Profile.Billing.Feature.MaxStore" | transloco }}
-          </p>
-          <p class="feature-value">{{ getFeature(plan.id, "maxStudio") }}</p>
-        </div>
-
-        <div class="feature">
-          <p class="feature-name">
-            {{ "Profile.Billing.Feature.MaxEmployee" | transloco }}
-          </p>
-          <p class="feature-value">
-            {{ getFeature(plan.id, "maxEmployees") }}
-          </p>
-        </div>
-      </div>
-
-      <button mat-flat-button (click)="onCheckout(plan.id)">
-        <mat-icon iconPositionEnd>arrow_forward</mat-icon>{{ "Common.Select" | transloco }}
-      </button>
-    </div>
     }
   </div>
 </div>

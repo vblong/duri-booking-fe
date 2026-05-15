@@ -46,7 +46,9 @@ export class SubscriptionManagementComponent implements OnInit {
   }
 
   public async onAdd() {
-    const dialog = this.matDialog.open(SubscriptionPlanEditComponent);
+    const dialog = this.matDialog.open(SubscriptionPlanEditComponent, {
+      width: '80vw',
+    });
     dialog.afterClosed().subscribe(() => this.loadPlans());
   }
 

@@ -45,7 +45,7 @@ export class ServiceGroupComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
 
   mobile$ = this.deviceService.isMobile$;
-
+  reorderMode: boolean = false;
   serviceCatalog!: ServiceCatalog;
   serviceCatalogId: string = '';
   serviceGroups: ServiceGroup[] = [];

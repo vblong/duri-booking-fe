@@ -1,37 +1,50 @@
 <div class="calendar-day-view-container" [style.height]="calendarContainerHeight">
   <div class="toolbar">
-    <button *ngIf="mobile" mat-icon-button (click)="onShiftDay(-1)">
-      <mat-icon>keyboard_arrow_left</mat-icon>
-    </button>
-    <button *ngIf="!mobile" mat-button (click)="onShiftDay(-1)">
-      <mat-icon>keyboard_arrow_left</mat-icon>{{ "Common.Back" | transloco }}
-    </button>
+    @if (mobile) {
+      <button mat-icon-button (click)="onShiftDay(-1)">
+        <mat-icon>keyboard_arrow_left</mat-icon>
+      </button>
+    } @else {
+      <button mat-button (click)="onShiftDay(-1)">
+        <mat-icon>keyboard_arrow_left</mat-icon>{{ "Common.Back" | transloco }}
+      </button>
+    }
     <div class="current-date">
       <p>{{ dateStr }}</p>
-      <button *ngIf="shift !== 0" mat-icon-button (click)="shift = 0; dayResetted.emit()">
-        <mat-icon>autorenew</mat-icon>
+      @if (shift !== 0) {
+        <button mat-icon-button (click)="shift = 0; dayResetted.emit()">
+          <mat-icon>autorenew</mat-icon>
+        </button>
+      }
+    </div>
+    @if (mobile) {
+      <button mat-icon-button class="button-icon-suffix" (click)="onShiftDay(1)">
+        <mat-icon>keyboard_arrow_right</mat-icon>
       </button>
-    </div>
-    <button *ngIf="mobile" mat-icon-button class="button-icon-suffix" (click)="onShiftDay(1)">
-      <mat-icon>keyboard_arrow_right</mat-icon>
-    </button>
-    <button *ngIf="!mobile" mat-button class="button-icon-suffix" (click)="onShiftDay(1)">
-      <mat-icon>keyboard_arrow_right</mat-icon>{{ "Common.Next" | transloco }}
-    </button>
-  </div>
-  <div class="list-header">
-    @for (ee of groupEvents; track $index) {
-    <div class="header excerpt">
-      {{ ee.header }}
-    </div>
+    } @else {
+      <button mat-button class="button-icon-suffix" (click)="onShiftDay(1)">
+        <mat-icon>keyboard_arrow_right</mat-icon>{{ "Common.Next" | transloco }}
+      </button>
     }
   </div>
-  @for (time of ticks; track $index) {
-  <div class="block" [class.top-tick]="$index <= 1" [class.bottom-tick]="$index > 0" [id]="'block-' + time.value"
-    (click)="onBlockClicked($event, time.from, time.label)" onKeyPress #block>
-    <div class="ticks">
-      <span>{{ time.label }}</span>
+
+  <div class="block-wrapper carousel" [class.scrollable]="blockWrapperScrollEnabled" [style.height]="blockWrapperHeight"
+    (mousedown)="onMouseDown($event)" (mousemove)="onMouseMove($event)" (mouseup)="onMouseUp()"
+    (mouseleave)="onMouseUp()">
+    <div class="list-header">
+      @for (ee of groupEvents; track $index) {
+        <div class="header excerpt">
+          {{ ee.header }}
+        </div>
+      }
     </div>
+    @for (time of ticks; track $index) {
+      <div class="block" [class.top-tick]="$index <= 1" [class.bottom-tick]="$index > 0" [id]="'block-' + time.value"
+        (click)="onBlockClicked($event, time.from, time.label)" onKeyPress #block>
+        <div class="ticks">
+          <span>{{ time.label }}</span>
+        </div>
+      </div>
+    }
   </div>
-  }
 </div>

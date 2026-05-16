@@ -15,11 +15,12 @@ import {
   ViewChildren,
   ViewEncapsulation,
 } from '@angular/core';
-import { AppModule } from '../../../../app.module';
-import { TranslocoService } from '@jsverse/transloco';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ALL_LANGUAGES } from '../../../../../../transloco.config';
 import { DeviceService } from '../../../../services/device.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 export interface GroupEvents {
   groupId: string;
@@ -54,7 +55,7 @@ export interface Event {
 }
 @Component({
   selector: 'app-day-view',
-  imports: [AppModule],
+  imports: [MatIconModule, TranslocoPipe, MatButtonModule],
   templateUrl: './day-view.component.html',
   styleUrl: './day-view.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -109,6 +110,12 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   currentTimeElements: HTMLElement[] = [];
 
   calendarContainerHeight = '90vh';
+  blockWrapperHeight = '75vh';
+  blockWrapperScrollEnabled: boolean = false;
+  isDragging = false;
+  startX = 0;
+  scrollLeft = 0;
+  moved = false;
 
   get dateStr(): string {
     if (!this.currentDate) return '';
@@ -137,6 +144,11 @@ export class DayViewComponent implements OnInit, AfterViewInit {
 
   public setGroupEvent(ge: GroupEvents[]) {
     this.groupEvents = ge;
+    if (this.mobile) {
+      this.blockWrapperScrollEnabled = this.groupEvents.length > 5;
+    } else {
+      this.blockWrapperScrollEnabled = this.groupEvents.length > 10;
+    }
     this.loadCalendarSettings();
     this.preprocess();
     this.processEvents();
@@ -377,6 +389,8 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   }
 
   public onBlockClicked(event: MouseEvent, time: number, timeLabel: string) {
+    if (this.moved) return;
+
     const nGroups = this.groupEvents.length;
     const el = event.currentTarget as HTMLElement;
     const rect = el.getBoundingClientRect();
@@ -397,6 +411,41 @@ export class DayViewComponent implements OnInit, AfterViewInit {
 
   private loadCalendarSettings() {
     const calendarHeight = localStorage.getItem('calendarContainerHeight');
-    if (calendarHeight) this.calendarContainerHeight = `${calendarHeight}vh`;
+    if (calendarHeight) {
+      this.calendarContainerHeight = `${calendarHeight}vh`;
+      this.blockWrapperHeight = `${Number.parseInt(calendarHeight) - 5}vh`;
+    }
+  }
+
+  onMouseDown(event: MouseEvent) {
+    const target = event.currentTarget as HTMLElement;
+
+    this.isDragging = true;
+    this.moved = false;
+
+    this.startX = event.pageX - target.offsetLeft;
+    this.scrollLeft = target.scrollLeft;
+  }
+
+  onMouseMove(event: MouseEvent) {
+    if (!this.isDragging) return;
+
+    const target = event.currentTarget as HTMLElement;
+
+    event.preventDefault();
+
+    const x = event.pageX - target.offsetLeft;
+    const walk = x - this.startX;
+
+    // detect real drag
+    if (Math.abs(walk) > 5) {
+      this.moved = true;
+    }
+
+    target.scrollLeft = this.scrollLeft - walk;
+  }
+
+  onMouseUp() {
+    this.isDragging = false;
   }
 }

@@ -27,7 +27,7 @@ jobs:
             npm cache clean --force
 
             git pull origin main            
-            npm install
+            npm ci
 
             echo "🧹 Cleaning old build artifacts..."
             rm -rf /root/duri-booking-fe/dist/duri-booking-fe/browser/*

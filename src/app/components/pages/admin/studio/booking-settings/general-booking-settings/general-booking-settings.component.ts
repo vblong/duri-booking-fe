@@ -119,7 +119,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
       for (const key of Object.keys(this.form.controls)) {
         settings.push({
           key,
-          value: this.form.get(key)?.value,
+          value: JSON.stringify(this.form.get(key)?.value),
           isPrivate: false,
         });
       }

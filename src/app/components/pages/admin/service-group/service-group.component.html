@@ -37,7 +37,7 @@
           }
           @for (sg of serviceGroups; track sg.id) {
             <div cdkDrag class="service-group-name excerpt" [class.active]="selectedServiceGroupId === sg.id"
-              (click)="selectedServiceGroupId = sg.id" (keypress)="selectedServiceGroupId = sg.id">
+              (click)="selectServiceGroup(sg.id)" (keypress)="selectServiceGroup(sg.id)">
               <div class="name">{{ sg.name }}</div>
               <div class="delete-button">
                 <button mat-icon-button (click)="onDelete(sg.id)">

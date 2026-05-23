@@ -62,6 +62,9 @@ export class ServiceGroupComponent implements OnInit {
 
   public ngOnInit(): void {
     this.serviceCatalog = history?.state?.serviceCatalog ?? null;
+    if (this.route.snapshot.queryParams?.['sgId']?.length) {
+      this.selectedServiceGroupId = this.route.snapshot.queryParams?.['sgId'];
+    }
     this.route.params.subscribe((params: any) => {
       if (params?.id) {
         this.serviceCatalogId = params?.id;
@@ -76,8 +79,15 @@ export class ServiceGroupComponent implements OnInit {
       this.serviceGroups = await this.serviceGroupService.getByServiceCatalogId(
         this.serviceCatalogId,
       );
-      if (this.serviceGroups.length)
-        this.selectedServiceGroupId = this.serviceGroups[0].id;
+      if (this.serviceGroups.length) {
+        const foundInitial =
+          this.selectedServiceGroupId?.length &&
+          this.serviceGroups.some((e) => e.id === this.selectedServiceGroupId);
+        if (!foundInitial) {
+          this.selectedServiceGroupId = this.serviceGroups[0].id;
+          this.updateSelectedSGIdToRoute();
+        }
+      }
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
@@ -130,6 +140,17 @@ export class ServiceGroupComponent implements OnInit {
           this.notification.showHttpErrorResponse(err);
         }
       }
+    });
+  }
+
+  protected selectServiceGroup(id: string) {
+    this.selectedServiceGroupId = id;
+    this.updateSelectedSGIdToRoute();
+  }
+
+  private async updateSelectedSGIdToRoute() {
+    return this.router.navigate([], {
+      queryParams: { sgId: this.selectedServiceGroupId },
     });
   }
 }

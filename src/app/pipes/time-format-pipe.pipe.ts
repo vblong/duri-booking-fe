@@ -34,7 +34,8 @@ export class TimeFormatPipePipe implements PipeTransform {
   };
 
   transform(minutes: number, short = false, showError = true): unknown {
-    if (!minutes || minutes < 0) return showError ? 'Invalid time' : '';
+    if (minutes === undefined || minutes === null || minutes < 0)
+      return showError ? 'Invalid time' : '';
     const years = Math.floor(minutes / (60 * 24 * 30 * 12));
     minutes %= 60 * 24 * 30 * 12;
 

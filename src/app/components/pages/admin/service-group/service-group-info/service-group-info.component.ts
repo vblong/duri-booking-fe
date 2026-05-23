@@ -61,7 +61,7 @@ export class ServiceGroupInfoComponent implements OnInit {
   private createForm() {
     this.form = new FormGroup({
       name: new FormControl('', [Validators.required]),
-      description: new FormControl('', [Validators.required]),
+      description: new FormControl(''),
       sortOrder: new FormControl(0),
       serviceCatalogId: new FormControl(this.serviceCatalogId),
     });

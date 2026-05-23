@@ -124,8 +124,14 @@ export class ServiceGroupCreateEditComponent implements OnInit {
           payload,
         );
       } else {
-        this.location.back();
         result = await this.serviceGroupService.create(formData);
+        if (result?.id) {
+          const sgId = result?.id;
+          const scId = result?.serviceCatalogId;
+          this.router.navigateByUrl(
+            `/admin/service-group/${scId}?sgId=${sgId}`,
+          );
+        } else this.location.back();
       }
       if (result) {
         this.notification.showSaved();

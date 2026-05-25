@@ -356,7 +356,8 @@
         "Delete": "Delete working time",
         "DeleteDescription": "Are you sure?",
         "New": "Add working time",
-        "Title": "Working times"
+        "Title": "Working times",
+        "UseStoreTime": "Use store time"
       }
     }
   },

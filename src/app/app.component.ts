@@ -1,8 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter } from 'rxjs';
 import { Constants } from './constants';
@@ -15,10 +15,13 @@ import { LoadingComponent } from './components/ui/loading/loading.component';
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
-  iconRegistry = inject(MatIconRegistry);
-  sanitizer = inject(DomSanitizer);
-  lastReload: number = 0;
+  private readonly iconRegistry = inject(MatIconRegistry);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly swUpdate = inject(SwUpdate);
+
+  lastReload: number = 0;
 
   constructor() {
     if (this.swUpdate.isEnabled) {
@@ -49,6 +52,9 @@ export class AppComponent implements OnInit {
         }
       }
     });
+
+    this.saveCurrentRoute();
+    this.loadLastSavedRoute();
   }
 
   ngOnInit(): void {
@@ -64,5 +70,23 @@ export class AppComponent implements OnInit {
         '/assets/images/subscription_plan_icon.svg',
       ),
     );
+  }
+
+  private saveCurrentRoute() {
+    this.router.events
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        filter((event) => event instanceof NavigationEnd),
+      )
+      .subscribe((event: any) => {
+        localStorage.setItem('lastUrl', event.urlAfterRedirects);
+      });
+  }
+
+  private loadLastSavedRoute() {
+    const lastUrl = localStorage.getItem('lastUrl');
+    if (globalThis.location.pathname === '/' && lastUrl && lastUrl !== '/') {
+      this.router.navigateByUrl(lastUrl);
+    }
   }
 }

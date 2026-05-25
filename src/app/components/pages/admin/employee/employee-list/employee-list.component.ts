@@ -167,6 +167,7 @@ export class EmployeeListComponent implements OnInit {
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },
+      width: '80vw',
       height: '80vh',
     });
     d.afterClosed().subscribe(() => this.loadEmployees());

@@ -355,7 +355,8 @@
         "Delete": "Xóa giờ làm việc",
         "DeleteDescription": "Bạn có chắn muốn xóa không?",
         "New": "Thêm giờ làm việc",
-        "Title": "Giờ làm việc"
+        "Title": "Giờ làm việc",
+        "UseStoreTime": "Dùng giờ của cửa hàng"
       }
     }
   },

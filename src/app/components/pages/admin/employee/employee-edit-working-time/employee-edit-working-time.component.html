@@ -47,7 +47,7 @@
             <mat-form-field class="max-width" appearance="outline">
               <mat-label>{{ "Common.Weekdate.Title" | transloco }}</mat-label>
               <mat-select formControlName="dayOfWeek">
-                @for (weekday of WEEK_DATES; track $index) {
+                @for (weekday of addableWeekdate; track $index) {
                   <mat-option [value]="weekday">{{ weekday }}</mat-option>
                 }
               </mat-select>
@@ -74,9 +74,15 @@
         </button>
       </div>
     }
-    <button mat-stroked-button (click)="addNew = true">
-      {{ "Administration.Team.WorkingTimes.New" | transloco }}
-      <mat-icon>add</mat-icon>
+    @if (addableWeekdate.length) {
+      <button mat-stroked-button (click)="addNew = true">
+        {{ "Administration.Team.WorkingTimes.New" | transloco }}
+        <mat-icon>add</mat-icon>
+      </button>
+    }
+    <button mat-stroked-button (click)="onCreateByDefault()">
+      {{ "Administration.Team.WorkingTimes.UseStoreTime" | transloco }}
+      <mat-icon>storefront</mat-icon>
     </button>
   </div>
 </mat-dialog-content>

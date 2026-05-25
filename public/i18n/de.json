@@ -356,7 +356,8 @@
         "Delete": "Arbeiszeit löschen",
         "DeleteDescription": "Sind sie sicher?",
         "New": "Arbeitszeit hinzufügen",
-        "Title": "Arbeitszeiten"
+        "Title": "Arbeitszeiten",
+        "UseStoreTime": "Ladenzeit verwenden"
       }
     }
   },

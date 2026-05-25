@@ -1,4 +1,4 @@
-import { Component, inject, LOCALE_ID, OnInit } from '@angular/core';
+import { Component, effect, inject, LOCALE_ID, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -27,6 +27,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
 
 @Component({
   selector: 'app-employee-edit-working-time',
@@ -56,6 +58,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     StudioEmployeeWorkingTimeService,
   );
   private readonly notification = inject(NotificationService);
+  private readonly studioStore = inject(StudioStore);
 
   WEEK_DATES: DayOfWeek[] = [
     'monday',
@@ -77,14 +80,28 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     sunday: 'Common.Weekdate.Sunday',
   };
 
+  studio!: Studio;
   addNew = false;
   employee!: UserRelationship;
   shifts: StudioEmployeeWorkingTime[] = [];
   form: FormGroup[] = [];
   addForm!: FormGroup;
 
+  get addableWeekdate(): DayOfWeek[] {
+    const openedWeekDates = new Set(this.shifts.map((e) => e.dayOfWeek));
+
+    return this.WEEK_DATES.filter((e) => openedWeekDates.has(e) === false);
+  }
+
   get employeeName() {
     return this.employee?.name ?? '';
+  }
+
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
   }
 
   public ngOnInit(): void {
@@ -172,5 +189,54 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
         this.notification.showHttpErrorResponse(err);
       }
     });
+  }
+
+  public async onCreateByDefault() {
+    const openedWeekDates = this.WEEK_DATES.filter((value: DayOfWeek) => {
+      const start = this.studio[`${value}OpeningTime`];
+      const end = this.studio[`${value}OpeningTime`];
+      return start !== '00:00:00' && end !== '00:00:00';
+    });
+    const nonOpenedWeekDates = new Set(
+      this.WEEK_DATES.filter((e) => openedWeekDates.includes(e) === false),
+    );
+    try {
+      await Promise.all(
+        openedWeekDates.map((value: DayOfWeek) => {
+          const start = this.studio[`${value}OpeningTime`].slice(0, 5);
+          const end = this.studio[`${value}ClosingTime`].slice(0, 5);
+          const existed = this.shifts.find((e) => e.dayOfWeek === value);
+
+          // Existed => Update
+          if (existed) {
+            return this.seWorkingTimeService.update({
+              ...existed,
+              startTime: start,
+              endTime: end,
+            });
+          }
+          // Not existed => Add new
+          return this.seWorkingTimeService.create({
+            dayOfWeek: value,
+            startTime: start,
+            endTime: end,
+            studioEmployeeId: this.employee.relationShip.id,
+          });
+        }),
+      );
+
+      const shiftsToBeRemoved = this.shifts.filter((e) =>
+        nonOpenedWeekDates.has(e.dayOfWeek),
+      );
+      await Promise.all(
+        shiftsToBeRemoved.map((shift: StudioEmployeeWorkingTime) =>
+          this.seWorkingTimeService.delete(shift.id),
+        ),
+      );
+      this.loadWorkingTimes();
+      this.notification.showSaved();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 }

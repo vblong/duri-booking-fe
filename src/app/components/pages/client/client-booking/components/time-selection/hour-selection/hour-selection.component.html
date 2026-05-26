@@ -1,5 +1,5 @@
 <div class="time-container">
-  @if (hours.length === 0) {
+  @if (hours.length === 0 && hint?.length === 0) {
     <h3>{{ "Client.Booking.TimeSelection.NoAvailableSlots" | transloco }}</h3>
     @if (!isPast && isWorkingDay) {
       <div class="horizontal-divider"></div>

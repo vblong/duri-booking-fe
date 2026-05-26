@@ -36,6 +36,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatButtonModule,
     MatInputModule,
     MatCheckboxModule,
+    CommonModule,
   ],
   templateUrl: './general-booking-settings.component.html',
   styleUrl: './general-booking-settings.component.scss',
@@ -55,10 +56,8 @@ export class GeneralBookingSettingsComponent implements OnInit {
 
   get maxBookableDate(): Date {
     const date = new Date();
-    date.setDate(
-      date.getDate() +
-      Number.parseInt(this.form?.get('maxBookableDate')?.value ?? 90),
-    );
+    const shiftDays = Number.parseInt(this.form?.get('maxBookableDate')?.value);
+    date.setDate(date.getDate() + (shiftDays || 90));
     return date;
   }
 
@@ -108,7 +107,8 @@ export class GeneralBookingSettingsComponent implements OnInit {
 
       // Ignore settings that are not supported
       if (!control) continue;
-      control.patchValue(structuredClone(setting.value));
+      control.patchValue(JSON.parse(setting.value));
+      // control.patchValue(structuredClone(setting.value));
     }
   }
 

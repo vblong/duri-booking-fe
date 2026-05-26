@@ -93,7 +93,9 @@ export class FillDetailsComponent {
   get employeeName() {
     if (this.clientBookingStore.employee()?.id !== '0') {
       const employee = this.clientBookingStore?.employee() as any;
-      return employee?.relationShip?.alias ?? employee?.name ?? '';
+      let result = employee?.relationShip?.alias;
+      if (result?.length) return result;
+      return employee?.name ?? '';
     }
     const autoAssignedEmployee = this.clientBookingStore
       .selectableEmployee()

@@ -462,7 +462,10 @@ export class ClientBookingComponent implements OnInit {
       this.studioSettings.find((e) => e.key === 'allowAnyoneBooking')?.value ??
       true;
     const allowAnyoneUser: boolean =
-      allowAnyoneRawSetting === true || allowAnyoneRawSetting === 'true';
+      allowAnyoneRawSetting === true ||
+      allowAnyoneRawSetting === 'true' ||
+      allowAnyoneRawSetting === '"true"' ||
+      JSON.parse(allowAnyoneRawSetting) === true;
     this.employees = await this.studioEmployeeService.getByStudioId(
       this.studioId,
       allowAnyoneUser,

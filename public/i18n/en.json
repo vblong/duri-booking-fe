@@ -407,6 +407,7 @@
         "NotFound": "Unoperated studio or studio is not found"
       },
       "TimeSelection": {
+        "BookingNotOpen": "Bookings are not yet opened",
         "Headline": "Choose date and time",
         "NoAvailableSlots": "No available slots",
         "WaitList": {
@@ -749,9 +750,12 @@
       "Description": "You can turn on/off specific notifications by checking the boxes below.",
       "Event": {
         "booking.cancelled": "Booking cancelled",
+        "booking.cancelled.owner": "Booking cancelled of team members",
         "booking.changed": "Booking changed",
         "booking.new": "New booking",
+        "booking.new.owner": "New booking of team members",
         "booking.rescheduled": "Booking rescheduled",
+        "booking.rescheduled.owner": "Booking rescheduled of team members",
         "Name": "Event"
       },
       "NavLabel": "Notifications"

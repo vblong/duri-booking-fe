@@ -103,8 +103,9 @@ export class FillDetailsComponent {
         (e) => e.id === this.clientBookingStore.autoAssignedEmployeeId(),
       ) as any;
     if (autoAssignedEmployee) {
-      return `${autoAssignedEmployee?.relationShip?.alias ?? autoAssignedEmployee?.name
-        } ${this.transloco.translate('Client.Booking.FillDetails.AutoAssigned')}`;
+      let name = autoAssignedEmployee?.relationShip?.alias;
+      if (!name?.length) name = autoAssignedEmployee?.name ?? '';
+      return `${name} ${this.transloco.translate('Client.Booking.FillDetails.AutoAssigned')}`;
     }
     return '';
   }

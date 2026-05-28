@@ -407,6 +407,7 @@
         "NotFound": "Nicht betriebenes Studio oder Studio nicht gefunden"
       },
       "TimeSelection": {
+        "BookingNotOpen": "Buchungen sind noch nicht geöffnet",
         "Headline": "Datum und Uhrzeit für den Termin auswählen",
         "NoAvailableSlots": "Keine verfügbaren Plätze",
         "WaitList": {
@@ -750,9 +751,12 @@
       "Description": "Sie können bestimmte Benachrichtigungen aktivieren/deaktivieren, indem Sie die untenstehenden Kästchen ankreuzen.",
       "Event": {
         "booking.cancelled": "Buchung stoniert",
+        "booking.cancelled.owner": "Buchung stoniert von Teamsmitglieder",
         "booking.changed": "Buchung verändert",
         "booking.new": "Neue Buchung",
+        "booking.new.owner": "Neue Buchung von Teamsmitglieder",
         "booking.rescheduled": "Buchung verschoben",
+        "booking.rescheduled.owner": "Buchung verschoben von Teamsmitglieder",
         "Name": "Event"
       },
       "NavLabel": "Benachrichtigungen"

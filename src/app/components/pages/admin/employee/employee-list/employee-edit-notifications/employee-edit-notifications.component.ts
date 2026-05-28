@@ -8,7 +8,10 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { NotificationChannel } from '../../../../user-profile/user-notifications/notification-channels';
-import { NotificationEvent } from '../../../../user-profile/user-notifications/notification-events';
+import {
+  NotificationEvent,
+  NotificationEventOwner,
+} from '../../../../user-profile/user-notifications/notification-events';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -44,6 +47,7 @@ export class EmployeeEditNotificationsComponent {
   displayedColumns: TableColumn[] = [];
   notis: NotificationPreferences[] = [];
   rows: { [key: string]: any }[] = [];
+  rowsOwner: { [key: string]: any }[] = [];
 
   constructor() {
     effect(() => {
@@ -70,7 +74,7 @@ export class EmployeeEditNotificationsComponent {
 
   private initTable() {
     const eventTypes = Object.values(NotificationEvent);
-    const channels = Object.values(NotificationChannel);
+    const channels = [NotificationChannel.EMAIL];
     const nameSpan =
       this.GRID_SPAN - channels.length * this.CHANNEL_COLUMN_SPAN;
     this.displayedColumns.push({
@@ -95,6 +99,20 @@ export class EmployeeEditNotificationsComponent {
         r[c] = value;
       }
       this.rows.push(r);
+    }
+
+    if (this.employee.relationShip.role === 'owner') {
+      const ownerEventTypes = Object.values(NotificationEventOwner);
+      for (let e of ownerEventTypes) {
+        let r: { [key: string]: any } = { eventName: e };
+        for (let c of channels) {
+          const value =
+            this.notis.find((np) => np.channel === c && np.event === e)
+              ?.enabled ?? true;
+          r[c] = value;
+        }
+        this.rowsOwner.push(r);
+      }
     }
   }
 

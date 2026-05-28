@@ -406,6 +406,7 @@
         "NotFound": "Cửa hàng không hoạt động hoặc không tồn tại"
       },
       "TimeSelection": {
+        "BookingNotOpen": "Chưa mở lịch",
         "Headline": "Chọn ngày và giờ",
         "NoAvailableSlots": "Không còn giờ nào trống",
         "WaitList": {
@@ -746,9 +747,12 @@
       "Description": "Bạn có thể bật hoặc tắt thông báo về các sự kiện thông qua các kênh cụ thể bằng cách nhấp vào ô bên dưới.",
       "Event": {
         "booking.cancelled": "Lịch hẹn bị hủy",
+        "booking.cancelled.owner": "Lịch hẹn bị hủy của nhân viên khác",
         "booking.changed": "Lịch hẹn thay đổi",
         "booking.new": "Có lịch hẹn mới",
+        "booking.new.owner": "Có lịch hẹn mới của nhân viên khác",
         "booking.rescheduled": "Lịch hẹn đổi giờ",
+        "booking.rescheduled.owner": "Lịch hẹn đổi giờ của nhân viên khác",
         "Name": "Sự kiện"
       },
       "NavLabel": "Thông báo"

@@ -153,4 +153,8 @@ export class ServiceGroupComponent implements OnInit {
       queryParams: { sgId: this.selectedServiceGroupId },
     });
   }
+
+  protected goBack() {
+    this.router.navigate(['/admin/service-catalog']);
+  }
 }

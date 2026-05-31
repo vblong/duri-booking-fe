@@ -688,6 +688,7 @@ export class ClientBookingComponent implements OnInit {
   }
 
   public onBackToStore() {
+    this.clientBookingStore.reset();
     if (this.studio?.handle) {
       const link = `/place/${this.studio?.handle}`;
       this.router.navigateByUrl(link);

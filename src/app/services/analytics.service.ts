@@ -18,4 +18,21 @@ export class AnalyticsService {
             }),
         );
     }
+
+    public download(
+        storeId: string,
+        from: Date,
+        to: Date,
+        type: 'csv' | 'pdf',
+        language: string = 'de',
+    ) {
+        const params = new HttpParams()
+            .set('from', formatDate(from, 'yyyy-MM-dd'))
+            .set('to', formatDate(to, 'yyyy-MM-dd'))
+            .set('language', language);
+        return this.http.get(`analytics/store/${storeId}/${type}`, {
+            params: params,
+            responseType: 'blob',
+        });
+    }
 }

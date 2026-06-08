@@ -120,10 +120,22 @@ export const routes: Routes = [
       },
       {
         path: 'analytics',
-        loadComponent: () =>
-          import('./components/pages/admin/analytics/analytics.component').then(
-            (m) => m.AnalyticsComponent,
-          ),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./components/pages/admin/analytics/analytics.component').then(
+                (m) => m.AnalyticsComponent,
+              ),
+          },
+          {
+            path: 'export',
+            loadComponent: () =>
+              import('./components/pages/admin/analytics/export-revenue/export-revenue.component').then(
+                (m) => m.ExportRevenueComponent,
+              ),
+          },
+        ],
       },
     ],
     canActivate: [AuthGuard],

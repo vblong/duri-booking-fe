@@ -7,7 +7,10 @@
         "Revenue": "Revenue",
         "TotalRevenue": "Total revenue"
       },
-      "Report": "Report",
+      "Report": {
+        "Export": "Export",
+        "Title": "Report"
+      },
       "Series": {
         "ChooseTimeRange": "Choose time range",
         "Custom": "Custom",

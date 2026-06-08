@@ -7,7 +7,10 @@
         "Revenue": "Umsatz",
         "TotalRevenue": "Gesamtumsatz"
       },
-      "Report": "Bericht",
+      "Report": {
+        "Export": "Export",
+        "Title": "Bericht"
+      },
       "Series": {
         "ChooseTimeRange": "Zeittraum auswählen",
         "Custom": "Benutzerdefiniert",

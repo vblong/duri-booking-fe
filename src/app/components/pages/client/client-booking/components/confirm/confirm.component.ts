@@ -20,6 +20,8 @@ import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmat
 import { bookingTimeStringToZonedDateTime } from '../../../../../../helper/datetime.helper';
 import { environment } from '../../../../../../../environments/environment';
 import { Temporal } from '@js-temporal/polyfill';
+import { StudioSettingsService } from '../../../../../../services/studio-settings.service';
+import { StudioSetting } from '../../../../../../models/studio-settings.model';
 
 @Component({
   selector: 'app-confirm',
@@ -47,9 +49,11 @@ export class ConfirmComponent implements OnInit {
   private readonly clientBookingService = inject(ClientBookingService);
   private readonly clientBookingStore = inject(ClientBookingStore);
   private readonly studioStore = inject(StudioStore);
+  private readonly studioSettingsService = inject(StudioSettingsService);
   private readonly dialog = inject(MatDialog);
 
   studio!: Studio;
+  studioSettings: StudioSetting[] = [];
   bookingId: string = '';
   booking: any = null;
   selectedServiceCatalogs: ClientServiceCatalog[] = [];
@@ -111,26 +115,56 @@ export class ConfirmComponent implements OnInit {
       );
       this.clientBookingStore.selectEmployee(this.booking.employee);
       this.clientBookingStore.updateBackendBooking(this.booking);
-      this.canCancel =
-        this.booking.status === 'open' &&
-        this.isGreaterThanEditHours(this.booking.bookingTime);
-      this.cancelTooltip = this.canCancel
-        ? ''
-        : this.transloco.translate(
-          'Client.ConfirmBooking.CancellationTooltip',
-          { num: this.HOURS_BEFORE_EDIT },
-        );
-      this.canEdit =
-        this.isGreaterThanEditHours(this.booking.bookingTime) &&
-        this.booking.status === 'open';
-      this.editTooltip = this.canEdit
-        ? ''
-        : this.transloco.translate('Client.ConfirmBooking.RescheduleTooltip', {
-          num: this.HOURS_BEFORE_EDIT,
-        });
+
+      this.loadStudioSettings();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  async loadStudioSettings() {
+    try {
+      if (!this.studio) return;
+
+      this.studioSettings = await this.studioSettingsService.getAllPublic(
+        this.studio.id,
+      );
+
+      this.applyBookingEditLimitPolicy();
+    } catch (err) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
+  private applyBookingEditLimitPolicy() {
+    try {
+      const cancellationBeforePolicy = this.studioSettings.find(
+        (e) => e.key === 'cancellationBefore',
+      );
+      if (cancellationBeforePolicy)
+        this.HOURS_BEFORE_EDIT = Number.parseInt(
+          cancellationBeforePolicy.value,
+        );
+    } catch (err) {
+      console.error(`Error setting cancellation policy ${err}`);
+    }
+
+    this.canCancel =
+      this.booking.status === 'open' &&
+      this.isGreaterThanEditHours(this.booking.bookingTime);
+    this.cancelTooltip = this.canCancel
+      ? ''
+      : this.transloco.translate('Client.ConfirmBooking.CancellationTooltip', {
+        num: this.HOURS_BEFORE_EDIT,
+      });
+    this.canEdit =
+      this.isGreaterThanEditHours(this.booking.bookingTime) &&
+      this.booking.status === 'open';
+    this.editTooltip = this.canEdit
+      ? ''
+      : this.transloco.translate('Client.ConfirmBooking.RescheduleTooltip', {
+        num: this.HOURS_BEFORE_EDIT,
+      });
   }
 
   private isGreaterThanEditHours(givenTimeStr: string) {

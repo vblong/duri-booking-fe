@@ -120,7 +120,7 @@ export class BookingAddComponent implements OnInit {
   selectedDate!: Date;
   servableServices: ClientServiceV2[] = [];
   foundCustomer: boolean = false;
-
+  endPickerTimePossibleStart = '00:00';
   expandedServiceGroup = '';
 
   public get selectedBookingType() {
@@ -177,6 +177,7 @@ export class BookingAddComponent implements OnInit {
     this.selectedDate = this.dialogData.date;
     this.selectedDate.setMinutes(0);
     this.selectedEmployeeId = this.dialogData.employeeId;
+
     this.createForm();
     this.reValidateForm();
   }
@@ -347,6 +348,16 @@ export class BookingAddComponent implements OnInit {
         dateControl?.setValidators(null);
         timeControl?.setValidators(null);
         serviceIdsControl?.setValidators([this.minSetSizeValidator(1)]);
+      }
+
+      // Set endtime possible value from the start of start time only when it's not multiple date
+      if (
+        this.selectedBookingType?.flexibleTime &&
+        this.selectedBookingType?.multi_days === false
+      ) {
+        this.endPickerTimePossibleStart = `${this.selectedDate.getHours()}:${this.selectedDate.getMinutes()}`;
+      } else {
+        this.endPickerTimePossibleStart = '00:00';
       }
 
       // Auto check `Send email` when booking type is normal (NOT flexible && NOT internal)

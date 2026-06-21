@@ -285,6 +285,8 @@
           "ClientSettings": {
             "AllowAnyone": "Cho phép lựa chọn \"Bất kỳ ai\"",
             "AllowAnyoneHint": "Hiển thị tùy chọn \"Bất kỳ ai\" cho khách hàng khi đặt dịch vụ",
+            "CancellableBefore": "Giới hạn hủy lịch",
+            "CancellableBeforeHint": "Số giờ trước lịch hẹn mà khách hàng có thể hủy (1 - 24)",
             "CustomPolicies": "Chính sách tùy chỉnh",
             "CustomPoliciesHint": "Các chính sách tùy chỉnh được thiết kế riêng cho cửa hàng của bạn và hiển thị cho khách hàng trong quá trình đặt dịch vụ",
             "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?",
@@ -378,10 +380,11 @@
         "CancellationConditions": "Hủy lịch",
         "CancellationConditionsHint": "Nếu bạn muốn hủy lịch, hãy thông báo cho cửa hàng càng sớm càng tốt.",
         "EmailIsRequired": "Email hợp lệ là bắt buộc",
+        "LoginHint": "để đặt lịch nhanh hơn",
         "NameIsRequired": "Tên là bắt buộc",
         "PhoneIsRequired": "Số điện thoại là bắt buộc",
         "RebookingConditions": "Điều kiện đổi giờ",
-        "RebookingConditionsHint": "Nếu kế hoạch của bạn thay đổi, bạn có thể đặt lại lịch 1 giờ trước khi lịch của bạn bắt đầu",
+        "RebookingConditionsHint": "Nếu kế hoạch của bạn thay đổi, bạn có thể đặt lại lịch {{num}} giờ trước khi lịch của bạn bắt đầu",
         "SalonsGuidelines": "Chính sách cửa hàng",
         "StorePolicies": "Chính sách cửa hàng"
       },
@@ -451,6 +454,7 @@
     "Accept": "Chấp nhận",
     "Actions": "Hoạt động",
     "Add": "Thêm",
+    "Address": "Địa chỉ",
     "Annualy": "Hàng năm",
     "Apply": "Áp dụng",
     "Arrange": "Sắp xếp",
@@ -487,6 +491,14 @@
     "Edit": "Chỉnh sửa",
     "Enabled": "Bật",
     "End": "Kết thúc",
+    "Error": {
+      "AccountRegistrationFailed": "Đăng kí thất bại",
+      "EmailExisted": "Email đã được sử dụng, vui lòng chọn email khác",
+      "Forbidden": "Hành động không được phép",
+      "General": "Có lỗi xảy ra",
+      "NotFound": "Không tìm thấy",
+      "PasswordTooShort": "Mật khẩu quá ngắn"
+    },
     "Female": "Nữ",
     "Filter": "Lọc",
     "From": "Từ",
@@ -507,6 +519,7 @@
     "Nickname": "Biệt danh",
     "No": "Không",
     "OClock": "{{hour}} giờ",
+    "Or": "Hoặc",
     "Other": "Khác",
     "Paginator": {
       "FirstPage": "Trang đầu tiên",
@@ -791,6 +804,7 @@
   },
   "User": {
     "Auth": {
+      "EmailRequired": "Yêu cầu email hợp lệ",
       "EmailVerificationFailed": "Xác thực email thất bại: {{message}}",
       "EmailVerificationSuccessful": "Xác thực email thành công.",
       "ForgetPassword": "Quên mật khẩu?",
@@ -799,6 +813,7 @@
         "Label": "Đăng nhập",
         "PasswordPlaceholder": "Nhập mật khẩu"
       },
+      "NameRequired": "Tên là bắt buộc",
       "NewPassword": "Mật khẩu mới",
       "NewPasswordRequired": "Bắt buộc điền mật khẩu",
       "Password": "Mật khẩu",

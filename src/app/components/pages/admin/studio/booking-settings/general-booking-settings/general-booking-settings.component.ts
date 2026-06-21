@@ -96,6 +96,11 @@ export class GeneralBookingSettingsComponent implements OnInit {
         Validators.min(1),
         Validators.max(180),
       ]),
+      cancellationBefore: new FormControl(6, [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(24),
+      ]),
       customPolicies: new FormControl([]),
     });
   }

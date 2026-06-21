@@ -1,4 +1,12 @@
-import { Component, effect, EventEmitter, inject, Output } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  EventEmitter,
+  inject,
+  OnInit,
+  Output,
+} from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -30,6 +38,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { AuthService } from '../../../../../../services/auth.service';
+import { User } from '../../../../../../models/user.model';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 export interface PaymentOption {
   name: string;
@@ -56,14 +68,18 @@ export interface PaymentOption {
   templateUrl: './fill-details.component.html',
   styleUrl: './fill-details.component.scss',
 })
-export class FillDetailsComponent {
+export class FillDetailsComponent implements OnInit {
   SYMBOL = SYMBOL;
   private readonly formBuilder = inject(FormBuilder);
   protected readonly clientBookingStore = inject(ClientBookingStore);
   private readonly studioSettingsStore = inject(StudioSettingsStore);
+  private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
   private readonly transloco = inject(TranslocoService);
+  private readonly authService = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
+  user!: User;
   attention = false;
   studioSettings: StudioSetting[] = [];
   studioCustomPolicies: StudioCustomPolicy[] = [];
@@ -71,6 +87,9 @@ export class FillDetailsComponent {
   selectedDate: Date | null = null;
   selectedTime: string = '';
   selectedPaymenOption: PaymentOption | null = null;
+  rebookingBefore: number = 6;
+  showLoginHint: boolean = true;
+
   paymentOptions: PaymentOption[] = [
     {
       name: 'Client.Booking.Payment.PayOnSite',
@@ -86,9 +105,17 @@ export class FillDetailsComponent {
     // },
   ];
 
-  userForm: FormGroup;
+  userForm!: FormGroup;
 
   @Output() back: EventEmitter<void> = new EventEmitter();
+
+  get loginRedirect(): string {
+    return `/login?redirect=${globalThis.location.pathname}`;
+  }
+
+  get registerRedirect(): string {
+    return `/register?redirect=${globalThis.location.pathname}`;
+  }
 
   get employeeName() {
     if (this.clientBookingStore.employee()?.id !== '0') {
@@ -111,20 +138,6 @@ export class FillDetailsComponent {
   }
 
   constructor() {
-    this.userForm = this.formBuilder.group({
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phone: ['', Validators.required],
-      notes: [''],
-    });
-
-    this.userForm.valueChanges.subscribe((value) => {
-      if (
-        JSON.stringify(value) !==
-        JSON.stringify(this.clientBookingStore.customerDetails())
-      )
-        this.clientBookingStore.updateCustomerDetails(value);
-    });
     effect(() => {
       const pad = (n: number) => n.toString().padStart(2, '0');
       this.selectedServiceCatalogs =
@@ -145,6 +158,61 @@ export class FillDetailsComponent {
       const policies = this.clientBookingStore.customPolicies();
       this.loadCustomPolicies(policies);
     });
+
+    effect(() => {
+      const settings = this.studioSettingsStore.settings();
+      const studio = this.studioStore.getActive();
+      if (studio && settings?.length) {
+        const rebookingBefore = settings.find(
+          (e) => e.studioId === studio.id && e.key === 'cancellationBefore',
+        );
+        if (rebookingBefore)
+          this.rebookingBefore = Number.parseInt(rebookingBefore.value);
+      }
+    });
+  }
+
+  public ngOnInit(): void {
+    this.userForm = this.formBuilder.group({
+      name: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      phone: ['', Validators.required],
+      notes: [''],
+    });
+
+    this.userForm.valueChanges.subscribe((value) => {
+      if (
+        JSON.stringify(value) !==
+        JSON.stringify(this.clientBookingStore.customerDetails())
+      )
+        this.clientBookingStore.updateCustomerDetails(value);
+    });
+
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((user) => {
+        if (user) {
+          this.user = user;
+          this.userForm.patchValue({
+            name: user.name,
+            email: user.email,
+            phone: user.phoneNumber ?? '',
+          });
+          this.showLoginHint = false;
+        } else {
+          const localSavedUser = JSON.parse(
+            localStorage.getItem('user') ?? '{}',
+          );
+          if (Object.keys(localSavedUser).length) {
+            this.userForm.patchValue({
+              name: localSavedUser?.name ?? '',
+              email: localSavedUser?.email ?? '',
+              phone: localSavedUser?.phoneNumber ?? '',
+            });
+            this.showLoginHint = false;
+          }
+        }
+      });
   }
 
   public getImageUrl(filename: string): string {

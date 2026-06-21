@@ -3,7 +3,7 @@
 
   .booking-info {
     border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
-    padding: 10px 0px;
+    padding: 15px 0px;
 
     span {
       display: block;
@@ -48,6 +48,15 @@
     padding: 10px;
     border-radius: 10px;
   }
+  .service-extra-list {
+    padding-left: 10px;
+  }
+}
+.service-group-title {
+  font-size: medium;
+  border-bottom: 1px solid var(--mat-sys-inverse-on-surface);
+  font-weight: 500;
+  margin-bottom: 10px;
 }
 .info-data.note {
   padding: 10px;

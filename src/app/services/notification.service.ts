@@ -70,7 +70,8 @@ export class NotificationService {
         message += msg + '\n';
       }
     }
-    message = message || 'Common.Error.General';
+    message = message || 'Common.ErrorMessage.General';
+    message = message.trim();
     this.snackBar.open(
       this.transloco.translate(message),
       undefined,
@@ -96,15 +97,15 @@ export class NotificationService {
   }
 
   showGeneralError() {
-    this.showError('Common.Error.General');
+    this.showError('Common.ErrorMessage.General');
   }
 
   showForbiddenError() {
-    this.showError('Common.Error.Forbidden');
+    this.showError('Common.ErrorMessage.Forbidden');
   }
 
   showNotFoundError() {
-    this.showError('Common.Error.NotFound');
+    this.showError('Common.ErrorMessage.NotFound');
   }
 
   showSaved() {

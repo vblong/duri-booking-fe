@@ -33,46 +33,46 @@
     </div>
     <div class="horizontal-divider"></div>
     @for (serviceCatalog of selectedServiceCatalogs; track serviceCatalog.id) {
-    @for (
-    serviceGroup of serviceCatalog.serviceGroups;
-    track serviceGroup.id
-    ) {
-    <div class="service-group">
-      <h4>{{ serviceGroup.name }}</h4>
-    </div>
-    @for (service of serviceGroup.services; track service.id) {
-    <div class="service-details">
-      <div class="avatar">
-        <img [src]="getImageUrl(service.image)" alt="avatar" />
-      </div>
-      <div class="details">
-        <div class="details-row">
-          <h5>
-            {{ service.name }} {{ SYMBOL.DOT }}
-            {{ service.durationInMinutes | timeFormatPipe: true }}
-          </h5>
-          <h5>{{ service.price }}{{ SYMBOL.EURO }}</h5>
+      @for (
+        serviceGroup of serviceCatalog.serviceGroups;
+        track serviceGroup.id
+      ) {
+        <div class="service-group">
+          <h4>{{ serviceGroup.name }}</h4>
         </div>
-        @if (service.serviceExtras?.length) {
-        @for (
-        serviceExtra of service.serviceExtras;
-        track serviceExtra.id
-        ) {
-        <div class="details-row service-extra">
-          <h5>
-            + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
-            {{
+        @for (service of serviceGroup.services; track service.id) {
+          <div class="service-details">
+            <div class="avatar">
+              <img [src]="getImageUrl(service.image)" alt="avatar" />
+            </div>
+            <div class="details">
+              <div class="details-row">
+                <h5>
+                  {{ service.name }} {{ SYMBOL.DOT }}
+                  {{ service.durationInMinutes | timeFormatPipe: true }}
+                </h5>
+                <h5>{{ service.price }}{{ SYMBOL.EURO }}</h5>
+              </div>
+              @if (service.serviceExtras?.length) {
+                @for (
+                  serviceExtra of service.serviceExtras;
+                  track serviceExtra.id
+                ) {
+                  <div class="details-row service-extra">
+                    <h5>
+                      + {{ serviceExtra.name }} {{ SYMBOL.DOT }}
+                      {{
                         serviceExtra.durationInMinutes | timeFormatPipe: true
                       }}
-          </h5>
-          <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
-        </div>
+                    </h5>
+                    <h5>{{ serviceExtra.price }}{{ SYMBOL.EURO }}</h5>
+                  </div>
+                }
+              }
+            </div>
+          </div>
         }
-        }
-      </div>
-    </div>
-    }
-    }
+      }
     }
     <div class="subtotal">
       <h4>
@@ -86,37 +86,50 @@
 <!-- CUSTOMER's DETAILS -->
 <div class="details-container">
   <h3>{{ "Client.Booking.ContactInfo" | transloco }}</h3>
+  @if (showLoginHint) {
+    <div class="login-hint">
+      <a [href]="loginRedirect">{{ "Common.Login" | transloco }}</a>
+      {{ "Common.Or" | transloco }}
+      <a [href]="registerRedirect">{{ "User.Auth.Register" | transloco }}</a>
+      {{ "Client.Booking.FillDetails.LoginHint" | transloco }}
+    </div>
+  }
   <div class="customer-details">
     <form [formGroup]="userForm">
       <mat-form-field appearance="outline">
         <mat-label>{{ "Common.Name" | transloco }}</mat-label>
         <input matInput formControlName="name" required />
-        <mat-error *ngIf="
-            userForm.controls['name'].invalid &&
-            userForm.controls['name'].touched
-          ">
-          {{ "Client.Booking.FillDetails.NameIsRequired" | transloco }}
-        </mat-error>
+        @if (
+          userForm.controls["name"].invalid && userForm.controls["name"].touched
+        ) {
+          <mat-error>
+            {{ "Client.Booking.FillDetails.NameIsRequired" | transloco }}
+          </mat-error>
+        }
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>{{ "User.Email" | transloco }}</mat-label>
         <input matInput type="email" formControlName="email" required />
-        <mat-error *ngIf="
-            userForm.controls['email'].invalid &&
-            userForm.controls['email'].touched
-          ">
-          {{ "Client.Booking.FillDetails.EmailIsRequired" | transloco }}
-        </mat-error>
+        @if (
+          userForm.controls["email"].invalid &&
+          userForm.controls["email"].touched
+        ) {
+          <mat-error>
+            {{ "Client.Booking.FillDetails.EmailIsRequired" | transloco }}
+          </mat-error>
+        }
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
         <input matInput formControlName="phone" required />
-        <mat-error *ngIf="
-            userForm.controls['phone'].invalid &&
-            userForm.controls['phone'].touched
-          ">
-          {{ "Client.Booking.FillDetails.PhoneIsRequired" | transloco }}
-        </mat-error>
+        @if (
+          userForm.controls["phone"].invalid &&
+          userForm.controls["phone"].touched
+        ) {
+          <mat-error>
+            {{ "Client.Booking.FillDetails.PhoneIsRequired" | transloco }}
+          </mat-error>
+        }
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>
@@ -134,7 +147,10 @@
   <p></p>
   <h4>{{ "Client.Booking.FillDetails.RebookingConditions" | transloco }}</h4>
   <p>
-    {{ "Client.Booking.FillDetails.RebookingConditionsHint" | transloco }}
+    {{
+      "Client.Booking.FillDetails.RebookingConditionsHint"
+        | transloco: { num: rebookingBefore }
+    }}
   </p>
   <h4>{{ "Client.Booking.FillDetails.CancellationConditions" | transloco }}</h4>
   <p>
@@ -142,29 +158,29 @@
   </p>
 
   @if (studioCustomPolicies.length) {
-  <h4 id="terms-section">
-    {{ "Client.Booking.FillDetails.StorePolicies" | transloco }}
-  </h4>
+    <h4 id="terms-section">
+      {{ "Client.Booking.FillDetails.StorePolicies" | transloco }}
+    </h4>
   }
   @for (p of studioCustomPolicies; track $index) {
-  <div class="custom-policy">
-    <div class="policy-title">
-      <p>{{ p.title }}</p>
-      @if (p.content?.length) {
-      <button mat-raised-button class="policy-content" (click)="onOpenPolicy(p.id)">
-        {{ "Common.ReadMore" | transloco }}
-      </button>
-      }
-    </div>
+    <div class="custom-policy">
+      <div class="policy-title">
+        <p>{{ p.title }}</p>
+        @if (p.content?.length) {
+          <button mat-raised-button class="policy-content" (click)="onOpenPolicy(p.id)">
+            {{ "Common.ReadMore" | transloco }}
+          </button>
+        }
+      </div>
 
-    <mat-checkbox [(ngModel)]="p.checked"
-      (change)="onPolicyCheckChange(p.id, $event)">{{ "Client.Booking.FillDetails.Accept" | transloco }}</mat-checkbox>
-    <div id="terms-hint" class="error">
-      {{
+      <mat-checkbox [(ngModel)]="p.checked"
+        (change)="onPolicyCheckChange(p.id, $event)">{{ "Client.Booking.FillDetails.Accept" | transloco }}</mat-checkbox>
+      <div id="terms-hint" class="error">
+        {{
           attention ? ("Client.Booking.FillDetails.AcceptHint" | transloco) : ""
         }}
+      </div>
     </div>
-  </div>
   }
 </div>
 
@@ -173,11 +189,11 @@
   <h3>{{ "Client.Booking.Payment.Label" | transloco }}</h3>
   <mat-radio-group class="available-payment-options" [(ngModel)]="selectedPaymenOption">
     @for (option of paymentOptions; track option) {
-    <div class="payment-option">
-      <mat-radio-button class="payment-radio-button" [value]="option">
-        {{ option.name | transloco }}
-      </mat-radio-button>
-    </div>
+      <div class="payment-option">
+        <mat-radio-button class="payment-radio-button" [value]="option">
+          {{ option.name | transloco }}
+        </mat-radio-button>
+      </div>
     }
   </mat-radio-group>
 

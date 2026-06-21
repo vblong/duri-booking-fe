@@ -47,6 +47,27 @@
         </mat-hint>
       </div>
     </div>
+    <!-- Cancellation policy -->
+    <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
+      <h5 class="title">
+        {{
+          "Administration.Store.Settings.BookingSettings.ClientSettings.CancellableBefore"
+            | transloco
+        }}
+      </h5>
+      <div class="setting-field max-width">
+        <mat-form-field class="max-width" appearance="outline">
+          <mat-label>{{ "Common.Value" | transloco }}</mat-label>
+          <input matInput formControlName="cancellationBefore" type="number" [min]="1" [max]="24" />
+        </mat-form-field>
+        <mat-hint class="tip">
+          {{
+            "Administration.Store.Settings.BookingSettings.ClientSettings.CancellableBeforeHint"
+              | transloco
+          }}
+        </mat-hint>
+      </div>
+    </div>
     <!-- Custom policy -->
     <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
       <h5 class="title">

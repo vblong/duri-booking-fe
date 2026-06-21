@@ -1,15 +1,35 @@
+import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { AppModule } from '../../../../app.module';
-import { AuthService } from '../../../../services/auth.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { User } from '../../../../models/user.model';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AuthService } from '../../../../services/auth.service';
 import { NotificationService } from '../../../../services/notification.service';
 import { UserService } from '../../../../services/user.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-user-info',
-  imports: [AppModule],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    TranslocoPipe,
+  ],
   templateUrl: './user-info.component.html',
   styleUrl: './user-info.component.scss',
 })
@@ -25,6 +45,7 @@ export class UserInfoComponent implements OnInit {
     name: new FormControl('', [Validators.required]),
     description: new FormControl(''),
     address: new FormControl(''),
+    phoneNumber: new FormControl(null),
   });
 
   public ngOnInit(): void {
@@ -42,6 +63,7 @@ export class UserInfoComponent implements OnInit {
     try {
       await this.userService.update(this.form.value);
       this.notification.showSaved();
+      this.form.markAsPristine();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

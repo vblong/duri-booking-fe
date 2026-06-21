@@ -286,6 +286,8 @@
           "ClientSettings": {
             "AllowAnyone": "Allow \"Anyone\" selection",
             "AllowAnyoneHint": "Display \"Anyone\" option for client when booking services",
+            "CancellableBefore": "Booking cancellation limit",
+            "CancellableBeforeHint": "Number of hours before the appointment that client can cancel (1 - 24)",
             "CustomPolicies": "Custom policies",
             "CustomPoliciesHint": "Customized policies tailored to your store and display to clients during booking",
             "DeleteCustomPolicyDescription": "Are you sure you want to delete this policy?",
@@ -379,11 +381,12 @@
         "CancellationConditions": "Cancellation",
         "CancellationConditionsHint": "If you need to cancel an appointment, please let the salon know as early as possible so that your appointment can be rescheduled.",
         "EmailIsRequired": "Valid email is required",
+        "LoginHint": "to book faster",
         "NameIsRequired": "Name is required",
         "OtherPolicies": "Others",
         "PhoneIsRequired": "Phone is required",
         "RebookingConditions": "Rebooking conditions",
-        "RebookingConditionsHint": "If your plans change, you can rebook your booking up to 1 hour before the appointment.",
+        "RebookingConditionsHint": "If your plans change, you can rebook your booking up to {{num}} hour before the appointment.",
         "StorePolicies": "Store policies"
       },
       "Payment": {
@@ -451,6 +454,7 @@
     "Accept": "Accept",
     "Actions": "Actions",
     "Add": "Add",
+    "Address": "Address",
     "Annualy": "Annualy",
     "Apply": "Apply",
     "Arrange": "Arrange",
@@ -487,9 +491,12 @@
     "Enabled": "Enabled",
     "End": "End",
     "Error": {
+      "AccountRegistrationFailed": "Registration failed",
+      "EmailExisted": "Email is already used, please choose another email",
       "Forbidden": "Forbidden action",
       "General": "An error has occured",
-      "NotFound": "Not found"
+      "NotFound": "Not found",
+      "PasswordTooShort": "Password is too short"
     },
     "Female": "Female",
     "Filter": "Filter",
@@ -511,6 +518,7 @@
     "Nickname": "Nickname",
     "No": "No",
     "OClock": "{{hour}} O'clock",
+    "Or": "Or",
     "Other": "Other",
     "Paginator": {
       "FirstPage": "First page",
@@ -796,6 +804,7 @@
   },
   "User": {
     "Auth": {
+      "EmailRequired": "Valid email required",
       "EmailVerificationFailed": "Email verification failed: {{message}}",
       "EmailVerificationSuccessful": "Your email has been verified successfully",
       "ForgetPassword": "Forget password?",
@@ -804,6 +813,7 @@
         "Label": "Login",
         "PasswordPlaceholder": "Enter your password"
       },
+      "NameRequired": "Name is required",
       "NewPassword": "New password",
       "NewPasswordRequired": "New password required",
       "Password": "Password",

@@ -56,6 +56,7 @@
               serviceGroup of serviceCatalog.serviceGroups;
               track serviceGroup.id
             ) {
+              <div class="service-group-title">{{ serviceGroup.name }}</div>
               @for (service of serviceGroup.services; track service.id) {
                 <span class="info-data list-item">
                   <em>{{ service.name }}</em> {{ SYMBOL.DOT }} {{ service.price
@@ -63,7 +64,7 @@
                   {{ SYMBOL.DOT }}
                   {{ service.durationInMinutes | timeFormatPipe: true }}
                   @if (service.serviceExtras.length) {
-                    <ul>
+                    <ul class="service-extra-list">
                       @for (
                         serviceExtra of service.serviceExtras;
                         track serviceExtra.id
@@ -86,6 +87,9 @@
               }
             }
           }
+          <h4 class="text-align-right">
+            Total: {{ booking?.bookingTotalPrice }} {{ SYMBOL.EURO }}
+          </h4>
         </div>
       }
 

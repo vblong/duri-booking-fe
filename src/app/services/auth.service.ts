@@ -74,21 +74,10 @@ export class AuthService {
 
   register(registerPayload: any) {
     return lastValueFrom(
-      this.http
-        .post('register', {
-          ...registerPayload,
-          role: 'customer',
-        })
-        .pipe(
-          catchError((err: any) => {
-            if (err?.error?.error) {
-              this.notification.showWarnResponse(err?.error?.error);
-            } else {
-              this.notification.showHttpErrorResponse(err);
-            }
-            return of(false);
-          }),
-        ),
+      this.http.post('register', {
+        ...registerPayload,
+        role: 'customer',
+      }),
     );
   }
 

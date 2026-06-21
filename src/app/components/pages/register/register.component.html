@@ -1,95 +1,80 @@
 <app-base-page>
   <mat-card class="register-card">
-    <h1>Register</h1>
+    <h1>{{ "User.Auth.Register" | transloco }}</h1>
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Email</mat-label>
-        <input
-          matInput
-          formControlName="email"
-          type="email"
-          placeholder="Enter your email"
-        />
-        <mat-error
-          *ngIf="
-            registerForm.get('email')?.invalid &&
-            registerForm.get('email')?.touched
-          "
-        >
-          Please enter a valid email
-        </mat-error>
-      </mat-form-field>
+      <div class="max-width">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ "User.Email" | transloco }}</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="Enter your email" />
+        </mat-form-field>
+        @if (
+          registerForm.get("email")?.invalid &&
+          registerForm.get("email")?.touched
+        ) {
+          <mat-error class="tip">
+            {{ "User.Auth.EmailRequired" | transloco }}
+          </mat-error>
+        }
+      </div>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Name</mat-label>
-        <input
-          matInput
-          formControlName="name"
-          type="text"
-          placeholder="Enter your name"
-        />
-        <mat-error
-          *ngIf="
-            registerForm.get('name')?.invalid &&
-            registerForm.get('name')?.touched
-          "
-        >
-          Name is required
-        </mat-error>
-      </mat-form-field>
+      <div class="max-width">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ "Common.Name" | transloco }}</mat-label>
+          <input matInput formControlName="name" type="text" placeholder="Enter your name" />
+        </mat-form-field>
+        @if (
+          registerForm.get("name")?.invalid && registerForm.get("name")?.touched
+        ) {
+          <mat-error class="tip">
+            {{ "User.Auth.NameRequired" | transloco }}
+          </mat-error>
+        }
+      </div>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Password</mat-label>
-        <input
-          matInput
-          formControlName="password"
-          type="password"
-          placeholder="Enter your password"
-        />
-        <mat-error
-          *ngIf="
-            registerForm.get('password')?.invalid &&
-            registerForm.get('password')?.touched
-          "
-        >
-          Password is required
-        </mat-error>
-      </mat-form-field>
+      <div class="max-width">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ "User.Auth.Password" | transloco }}</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Enter your password" />
+        </mat-form-field>
+        @if (
+          registerForm.get("password")?.invalid &&
+          registerForm.get("password")?.touched
+        ) {
+          <mat-error class="tip">
+            {{ "User.Auth.PasswordRequired" | transloco }}
+          </mat-error>
+        }
+        @if (password?.hasError("minlength")) {
+          <mat-error class="tip">
+            {{
+              "User.Auth.PasswordMinimumLength"
+                | transloco: { num: constants.User.MinimumPasswordLength }
+            }}
+          </mat-error>
+        }
+      </div>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Repeat Password</mat-label>
-        <input
-          matInput
-          formControlName="repeatPassword"
-          type="password"
-          placeholder="Repeat your password"
-        />
-        <mat-error
-          *ngIf="
-            registerForm.get('repeatPassword')?.invalid &&
-            registerForm.get('repeatPassword')?.touched
-          "
-        >
-          Passwords must match
-        </mat-error>
-      </mat-form-field>
+      <div class="max-width">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ "User.Auth.RepeatPassword" | transloco }}</mat-label>
+          <input matInput formControlName="repeatPassword" type="password" placeholder="Repeat your password" />
+        </mat-form-field>
+        @if (
+          registerForm.get("repeatPassword")?.invalid &&
+          registerForm.get("repeatPassword")?.touched
+        ) {
+          <mat-error class="tip">
+            {{ "User.Auth.PasswordMismatched" | transloco }}
+          </mat-error>
+        }
+      </div>
 
-      <button
-        mat-raised-button
-        color="primary"
-        class="full-width"
-        [disabled]="registerForm.invalid"
-      >
-        Register
+      <button mat-raised-button color="primary" class="full-width" [disabled]="registerForm.invalid">
+        {{ "User.Auth.Register" | transloco }}
       </button>
     </form>
-    <button
-      mat-flat-button
-      color="accent"
-      class="full-width login-button"
-      (click)="router.navigate(['login'])"
-    >
-      Login
+    <button mat-flat-button color="accent" class="full-width login-button" (click)="router.navigate(['login'])">
+      {{ "User.Auth.Login.Label" | transloco }}
     </button>
   </mat-card>
 </app-base-page>

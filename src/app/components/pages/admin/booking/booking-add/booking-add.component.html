@@ -111,8 +111,8 @@
       <div class="form-group col-6">
         <mat-form-field class="max-width" appearance="outline">
           <mat-label>{{ "Common.To" | transloco }}</mat-label>
-          <input matInput matTimepickerMin="0:00" matTimepickerMax="23:59" [matTimepicker]="endTimePicker"
-            formControlName="endTime" />
+          <input matInput [matTimepickerMin]="endPickerTimePossibleStart" matTimepickerMax="23:59"
+            [matTimepicker]="endTimePicker" formControlName="endTime" />
           @if (form?.get("endTime")?.invalid) {
             <mat-error>
               {{ "Administration.Booking.EndTimeInvalid" | transloco }}

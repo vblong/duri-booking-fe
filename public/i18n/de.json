@@ -62,7 +62,7 @@
       "StartTimeInvalid": "Ungültige Startzeit",
       "TeamMember": {
         "DynamicHint": "👥 Kunden hat Beliebiger Mitarbeiter gewählt.",
-        "Label": "Thành viên"
+        "Label": "Teamsmitglied"
       },
       "WaitList": {
         "CustomerInfo": "Kundeninformationen",
@@ -286,6 +286,8 @@
           "ClientSettings": {
             "AllowAnyone": "Auswahl von \"Beliebigen Mitarbeiter\" zulassen",
             "AllowAnyoneHint": "Option \"Beliebige Mitarbeiter\" für Kunden bei der Buchung von Dienstleistungen anzeigen",
+            "CancellableBefore": "Frist für die Buchungsstornierung",
+            "CancellableBeforeHint": "Anzahl der Stunden vor dem Termin, bis zu denen der Kunde stornieren kann (1 - 24)",
             "CustomPolicies": "Benutzerdefinierte Richtlinien",
             "CustomPoliciesHint": "Benutzerdefinierte Richtlinien, die auf Ihren Shop zugeschnitten sind und Kunden während der Buchung angezeigt werden",
             "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?",
@@ -379,11 +381,12 @@
         "CancellationConditions": "Stornierung",
         "CancellationConditionsHint": "Wenn Sie einen Termin absagen müssen, informieren Sie den Salon bitte so früh wie möglich, damit Ihr Termin neu vereinbart werden kann.",
         "EmailIsRequired": "Gültige Email erforderlich",
+        "LoginHint": "um schneller zu buchen",
         "NameIsRequired": "Name erforderlich",
         "OtherPolicies": "Others",
         "PhoneIsRequired": "Telefonnummer erforderlich",
         "RebookingConditions": "Umbuchungsbedingungen",
-        "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu einer Stunde vorher umbuchen.",
+        "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu {{num}} Stunde vorher umbuchen.",
         "StorePolicies": "Geschäftsbedingungen"
       },
       "Payment": {
@@ -451,6 +454,7 @@
     "Accept": "Akzeptieren",
     "Actions": "Aktionen",
     "Add": "Hinzüfugen",
+    "Address": "Adresse",
     "Annualy": "Jährlich",
     "Apply": "Anwenden",
     "Arrange": "Arrangieren",
@@ -487,9 +491,12 @@
     "Enabled": "Aktiviert",
     "End": "Ende",
     "Error": {
+      "AccountRegistrationFailed": "Registrierung fehlgeschlagen",
+      "EmailExisted": "Diese E-Mail-Adresse wird bereits verwendet. Bitte wählen Sie eine andere E-Mail-Adresse.",
       "Forbidden": "Verbotene Aktion",
       "General": "Es ist ein Fehler aufgetreten",
-      "NotFound": "Nicht gefunden"
+      "NotFound": "Nicht gefunden",
+      "PasswordTooShort": "Passwort zu kurz"
     },
     "Female": "Weiblich",
     "Filter": "Filter",
@@ -511,6 +518,7 @@
     "Nickname": "Spitzname",
     "No": "Nein",
     "OClock": "{{hour}} Uhr",
+    "Or": "Oder",
     "Other": "Andere",
     "Paginator": {
       "FirstPage": "Erste Seite",
@@ -795,6 +803,7 @@
   },
   "User": {
     "Auth": {
+      "EmailRequired": "Gültige E-Mail-Adresse erforderlich",
       "EmailVerificationFailed": "Die E-Mail-Verifizierung ist fehlgeschlagen: {{message}}",
       "EmailVerificationSuccessful": "Ihre E-Mail-Adresse wurde erfolgreich verifiziert.",
       "ForgetPassword": "Paswort vergessen?",
@@ -803,6 +812,7 @@
         "Label": "Einloggen",
         "PasswordPlaceholder": "Geben Sie Ihre Passwort"
       },
+      "NameRequired": "Name erforderlich",
       "NewPassword": "Neues Passwort",
       "NewPasswordRequired": "Neues Passwort erforderlich",
       "Password": "Passwort",

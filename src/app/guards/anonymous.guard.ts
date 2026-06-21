@@ -1,24 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import {
-    ActivatedRoute,
     ActivatedRouteSnapshot,
     CanActivate,
-    Params,
     Router,
     RouterStateSnapshot,
 } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import {
-    firstValueFrom,
-    lastValueFrom,
-    map,
-    Observable,
-    of,
-    switchMap,
-    take,
-    takeLast,
-    tap,
-} from 'rxjs';
+import { map, Observable, of, switchMap, take } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { NotificationService } from '../services/notification.service';
 
@@ -44,7 +32,7 @@ export class AnonymOrSameLoggedInGuard implements CanActivate {
                 switchMap((user: any) => {
                     if (user) {
                         return this.transloco
-                            .selectTranslate('Common.Error.Forbidden')
+                            .selectTranslate('Common.ErrorMessage.Forbidden')
                             .pipe(
                                 take(1),
                                 map(() => {

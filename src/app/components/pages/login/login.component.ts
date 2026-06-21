@@ -60,7 +60,9 @@ export class LoginComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((user) => {
         if (user) {
-          if (['admin', 'manager', 'employee'].includes(user?.role)) {
+          if (this.redirectUrl?.length) {
+            this.router.navigate([this.redirectUrl]);
+          } else if (['admin', 'manager', 'employee'].includes(user?.role)) {
             this.router.navigate(['/admin']);
           } else {
             this.router.navigate(['/']);
@@ -71,10 +73,10 @@ export class LoginComponent implements OnInit {
 
   async onAsyncSubmit() {
     try {
-      await this.authService.loginPromise(this.loginForm.value as any);
+      await this.authService.loginPromise(this.loginForm.value);
       const me = await lastValueFrom(this.authService.me());
       if (!me) {
-        this.notification.showError('An unexpected error has occured');
+        this.notification.showGeneralError();
         return;
       }
       const roles = new Set([
@@ -89,7 +91,7 @@ export class LoginComponent implements OnInit {
       } else if (roles.has('manager')) {
         this.router.navigate(['/admin']);
       } else {
-        this.router.navigate(['/']);
+        this.router.navigate(['/user-profile']);
       }
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);

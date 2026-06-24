@@ -86,6 +86,10 @@ export class HeaderComponent implements OnInit {
     this.router.navigate(['/user-profile']);
   }
 
+  onGoToBookings() {
+    this.router.navigate(['/user-profile/bookings']);
+  }
+
   onGotoDashboard() {
     this.router.navigate(['/admin']);
   }

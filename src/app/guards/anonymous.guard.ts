@@ -32,7 +32,7 @@ export class AnonymOrSameLoggedInGuard implements CanActivate {
                 switchMap((user: any) => {
                     if (user) {
                         return this.transloco
-                            .selectTranslate('Common.ErrorMessage.Forbidden')
+                            .selectTranslate('Common.Error.Forbidden')
                             .pipe(
                                 take(1),
                                 map(() => {

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, lastValueFrom, map } from 'rxjs';
 import { Booking } from '../models/booking.model';
@@ -8,6 +8,20 @@ import { Booking } from '../models/booking.model';
 })
 export class BookingService {
   http = inject(HttpClient);
+
+  getMyBookings(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string = 'createdAt',
+    sortOrder: string = 'desc',
+  ): Promise<Booking[]> {
+    const params = new HttpParams()
+      .set('pageIndex', pageIndex)
+      .set('pageSize', pageSize)
+      .set('sortBy', sortBy)
+      .set('sortOrder', sortOrder);
+    return lastValueFrom(this.http.get<Booking[]>('booking/my', { params }));
+  }
 
   getBookingByDate(date: Date) {
     return this.http.post('getBookingByDate', {

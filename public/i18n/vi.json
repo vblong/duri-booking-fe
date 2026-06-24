@@ -452,6 +452,7 @@
   },
   "Common": {
     "Accept": "Chấp nhận",
+    "Account": "Tài khoản",
     "Actions": "Hoạt động",
     "Add": "Thêm",
     "Address": "Địa chỉ",
@@ -734,7 +735,7 @@
         "MaxLocation": "Số lượng địa điểm tối đa cho mỗi cửa hàng",
         "MaxStore": "Số lượng cửa hàng tối đa"
       },
-      "NavLabel": "Thanh toán",
+      "NavLabel": "Gói & Thanh toán",
       "NoPlan": "Bạn không có gói cước nào đang hoạt động",
       "PriceAnnualy": "Trả hàng năm",
       "PriceMonthly": "Trả hàng tháng",
@@ -748,6 +749,9 @@
         "trialing": "Đang dùng thử"
       },
       "YourPlan": "Gói cước của bạn: {{name}}"
+    },
+    "Bookings": {
+      "NavLabel": "Lịch hẹn của tôi"
     },
     "ChangePassword": {
       "NavLabel": "Đổi mật khẩu"
@@ -775,6 +779,7 @@
     }
   },
   "Sysadmin": {
+    "NavLabel": "Cài đặt",
     "Payment": {
       "NavLabel": "Thanh toán"
     },

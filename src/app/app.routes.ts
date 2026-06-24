@@ -168,6 +168,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'bookings',
+        loadComponent: () =>
+          import('./components/pages/user-profile/my-bookings/my-bookings.component').then(
+            (m) => m.MyBookingsComponent,
+          ),
+      },
+      {
         path: 'change-password',
         loadComponent: () =>
           import('./components/pages/user-profile/user-change-password/user-change-password.component').then(

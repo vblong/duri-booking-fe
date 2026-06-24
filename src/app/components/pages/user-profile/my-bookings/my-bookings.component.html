@@ -1,0 +1,26 @@
+<div class="container">
+    <h1>{{ "Profile.Bookings.NavLabel" | transloco }}</h1>
+    @for (b of bookings; track b.id) {
+        <div class="booking">
+            <div id="left">
+                <div class="title">
+                    {{ b.studio?.name }}
+                </div>
+                <div class="subtitle">
+                    {{ formatDateTime(b.bookingTime) }} {{ SYMBOL.DOT
+          }}{{ b.bookingTotalPrice }}{{ SYMBOL.EURO }}
+                </div>
+            </div>
+            <div id="right">
+                <button mat-stroked-button (click)="onOpenBooking(b.id)">
+                    <mat-icon>open_in_new</mat-icon>{{ "Sysadmin.User.Details" | transloco }}
+                </button>
+            </div>
+        </div>
+    }
+    @if (canLoadMore) {
+        <button class="load-more-button" mat-stroked-button (click)="onLoadMore()">
+            <mat-icon>loop</mat-icon>{{ "Common.LoadMore" | transloco }}
+        </button>
+    }
+</div>

@@ -452,6 +452,7 @@
   },
   "Common": {
     "Accept": "Akzeptieren",
+    "Account": "Konto",
     "Actions": "Aktionen",
     "Add": "Hinzüfugen",
     "Address": "Adresse",
@@ -733,7 +734,7 @@
         "MaxLocation": "Maximale Anzahl Standorte pro Filiale",
         "MaxStore": "Maximale Anzahl Filialen"
       },
-      "NavLabel": "Abrechnung",
+      "NavLabel": "Abonnement & Abrechnung",
       "NoPlan": "Sie haben kein aktives Abo",
       "PriceAnnualy": "Jährlich zahlen",
       "PriceMonthly": "Monatlich zahlen",
@@ -747,6 +748,9 @@
         "trialing": "In der Testphase"
       },
       "YourPlan": "Ihr Abo: {{name}}"
+    },
+    "Bookings": {
+      "NavLabel": "Meine Termine"
     },
     "ChangePassword": {
       "NavLabel": "Passwort ändern"
@@ -774,6 +778,7 @@
     }
   },
   "Sysadmin": {
+    "NavLabel": "Einstellungen",
     "Payment": {
       "NavLabel": "Zahlung"
     },

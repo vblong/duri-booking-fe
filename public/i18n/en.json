@@ -452,6 +452,7 @@
   },
   "Common": {
     "Accept": "Accept",
+    "Account": "Account",
     "Actions": "Actions",
     "Add": "Add",
     "Address": "Address",
@@ -732,7 +733,7 @@
         "MaxLocation": "Maximum location per store",
         "MaxStore": "Maximum stores"
       },
-      "NavLabel": "Billing",
+      "NavLabel": "Subscription & Billing",
       "NoPlan": "You don't have an active plan",
       "PriceAnnualy": "Pay annually",
       "PriceMonthly": "Pay monthly",
@@ -747,8 +748,11 @@
       },
       "YourPlan": "Your plan: {{name}}"
     },
+    "Bookings": {
+      "NavLabel": "My bookings"
+    },
     "ChangePassword": {
-      "NavLabel": "Change passwort"
+      "NavLabel": "Change password"
     },
     "NavLabel": "Profile",
     "Notification": {
@@ -773,6 +777,7 @@
     }
   },
   "Sysadmin": {
+    "NavLabel": "Settings",
     "Payment": {
       "NavLabel": "Payment"
     },

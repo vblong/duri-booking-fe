@@ -1,7 +1,9 @@
 import { UserRelationship } from '../services/studio-employee.service';
 import { BaseModel } from './base.model';
+import { BookingType } from './booking-type.model';
 import { ClientServiceCatalog } from './client-service.model';
 import { ServiceCatalog } from './service-catalog.model';
+import { Studio } from './studio.model';
 import { User } from './user.model';
 
 export enum BookingPaymentStatus {
@@ -44,4 +46,6 @@ export interface Booking extends BaseModel {
     cancellationNote: string;
     serviceCatalogs: ClientServiceCatalog[];
     employee: User;
+    studio?: Studio;
+    bookingType?: BookingType;
 }

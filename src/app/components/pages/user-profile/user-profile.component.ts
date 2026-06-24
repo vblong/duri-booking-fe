@@ -24,6 +24,14 @@ export class UserProfileComponent implements AfterViewInit {
       link: '/user-profile/info',
     },
     {
+      icon: 'today',
+      iconType: 'material',
+      label: 'Profile.Bookings.NavLabel',
+      active: false,
+      expandChildren: false,
+      link: '/user-profile/bookings',
+    },
+    {
       icon: 'key',
       iconType: 'material',
       label: 'Profile.ChangePassword.NavLabel',

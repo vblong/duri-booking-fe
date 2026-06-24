@@ -33,20 +33,20 @@
   </p>
   <div class="horizontal-divider"></div>
   <button mat-menu-item (click)="onGoToProfile()">
-    <mat-icon>account_circle</mat-icon>Profile
+    <mat-icon>account_circle</mat-icon>{{ "Common.Account" | transloco }}
   </button>
   @if (isManagementRole) {
     <button mat-menu-item (click)="onGotoDashboard()">
-      <mat-icon>storefront</mat-icon>My studios
+      <mat-icon>storefront</mat-icon>{{ "Administration.MyStores" | transloco }}
     </button>
   }
   @if (isSysAdminRole) {
     <button mat-menu-item (click)="onGotoSettings()">
-      <mat-icon>settings</mat-icon>Settings
+      <mat-icon>settings</mat-icon>{{ "Sysadmin.NavLabel" | transloco }}
     </button>
   }
   <button mat-menu-item class="button-icon" (click)="onLogout()">
-    <mat-icon>logout</mat-icon>Logout
+    <mat-icon>logout</mat-icon>{{ "Common.Logout" | transloco }}
   </button>
 </mat-menu>
 

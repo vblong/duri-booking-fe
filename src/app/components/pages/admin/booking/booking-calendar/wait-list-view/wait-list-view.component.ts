@@ -1,6 +1,10 @@
 import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { AppModule } from '../../../../../../app.module';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
 import { formatDate } from '../../../../../../helper/datetime.helper';
@@ -14,6 +18,7 @@ import { DeviceService } from '../../../../../../services/device.service';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { WaitListService } from '../../../../../../services/wait-list.service';
+import { DeleteConfirmationDialogComponent } from '../../../../../ui/dialogs/delete-confirmation-dialog/delete-confirmation-dialog.component';
 import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
 
 @Component({
@@ -28,6 +33,7 @@ export class WaitListViewComponent implements OnInit {
   private readonly waitListService = inject(WaitListService);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly matDialog = inject(MatDialog);
+  private readonly matDialogRef = inject(MatDialogRef);
   private readonly deviceService = inject(DeviceService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly noti = inject(NotificationService);
@@ -103,6 +109,26 @@ export class WaitListViewComponent implements OnInit {
         ...e,
         status: e.id === id ? status : e.status,
       }));
+    } catch (err: any) {
+      this.noti.showHttpErrorResponse(err);
+    }
+  }
+
+  protected onDeleteWaitlistEntry(id: number) {
+    try {
+      const d = this.matDialog.open(DeleteConfirmationDialogComponent);
+      d.afterClosed().subscribe(async (result) => {
+        if (result) {
+          const entry = this.waitList.find((e) => e.id === id);
+          if (!entry) {
+            this.noti.showGeneralError();
+            return;
+          }
+          await this.waitListService.delete(id, entry.studioId);
+          this.noti.showDeleted();
+          this.matDialogRef.close();
+        }
+      });
     } catch (err: any) {
       this.noti.showHttpErrorResponse(err);
     }

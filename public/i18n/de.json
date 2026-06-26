@@ -503,6 +503,12 @@
     "Filter": "Filter",
     "From": "von",
     "Gender": "Geschlecht",
+    "GeneralDialog": {
+      "Delete": {
+        "Description": "Dies kann nicht rückgängig gemacht werden.",
+        "Title": "Sind Sie sicher, dass Sie löschen möchten?"
+      }
+    },
     "HelloName": "Hallo, {{name}}",
     "Home": "Home",
     "Image": "Bild",

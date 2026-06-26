@@ -504,6 +504,12 @@
     "Filter": "Lọc",
     "From": "Từ",
     "Gender": "Giới tính",
+    "GeneralDialog": {
+      "Delete": {
+        "Description": "Thao tác này không thể đảo ngược",
+        "Title": "Bạn có chắc chắn muốn xóa không?"
+      }
+    },
     "HelloName": "Chào {{name}}",
     "Home": "Trang chủ",
     "Image": "Ảnh",

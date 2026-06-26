@@ -774,12 +774,13 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   }
 
   public onAddToWaitList() {
-    this.matDialog.open(JoinWaitListComponent, {
+    const d = this.matDialog.open(JoinWaitListComponent, {
       width: '80vw',
       data: {
         admin: true,
       },
     });
+    d.afterClosed().subscribe(() => this.loadWaitList());
   }
 
   protected onCalendarSettingChanged() {

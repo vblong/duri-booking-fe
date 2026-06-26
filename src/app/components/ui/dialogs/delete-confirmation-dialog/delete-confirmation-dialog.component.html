@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>
+    {{ dialogData?.title ?? "Common.GeneralDialog.Delete.Title" | transloco }}
+</h2>
+<mat-dialog-content>
+    <p [innerHTML]="
+      dialogData?.description ?? 'Common.GeneralDialog.Delete.Description'
+        | transloco
+    "></p>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-flat-button mat-dialog-close (click)="onClose(false)">
+        {{ dialogData?.cancel ?? "Common.No" | transloco }}
+    </button>
+    <button mat-button mat-dialog-close cdkFocusInitial (click)="onClose(true)">
+        {{ dialogData?.confirm ?? "Common.Yes" | transloco }}
+    </button>
+</mat-dialog-actions>

@@ -503,6 +503,12 @@
     "Filter": "Filter",
     "From": "From",
     "Gender": "gGender",
+    "GeneralDialog": {
+      "Delete": {
+        "Description": "This cannot be reverse",
+        "Title": "Are you sure you want to delete?"
+      }
+    },
     "HelloName": "Hi, {{name}}",
     "Home": "Home",
     "Image": "Image",

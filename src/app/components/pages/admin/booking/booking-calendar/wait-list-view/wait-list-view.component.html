@@ -1,92 +1,148 @@
-<p mat-dialog-title>{{'Administration.Booking.WaitList.Title' | transloco}} {{ formattedSelectedDate }}</p>
+<p mat-dialog-title>
+    {{ "Administration.Booking.WaitList.Title" | transloco }}
+    {{ formattedSelectedDate }}
+</p>
 <mat-dialog-content>
     <mat-accordion>
-        @for(wl of waitList; track wl.id) {
-        <mat-expansion-panel class="headers-align" [class.mobile]="mobile">
-            <mat-expansion-panel-header>
-                <mat-panel-title>
-                    <p class="excerpt-1">
-                        <!-- {{getFormattedPreferredTime(wl.preferredTimeFrom)}} -
+        @for (wl of waitList; track wl.id) {
+            <mat-expansion-panel class="headers-align" [class.mobile]="mobile">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <p class="excerpt-1">
+                            <!-- {{getFormattedPreferredTime(wl.preferredTimeFrom)}} -
                         {{getFormattedPreferredTime(wl.preferredTimeTo)}} {{SYMBOL.DOT}} -->
-                        {{getTimePart(wl.preferredTimeFrom)}} {{ SYMBOL.DOT }}
-                        @if(wl.notes.length) { {{SYMBOL.NOTES}} }
-                        {{ getWaitListPriceDuration(wl.id).price }}{{SYMBOL.EURO}}
-                        @if(getWaitListPriceDuration(wl.id).duration)
-                        {{{SYMBOL.DOT}} {{ getWaitListPriceDuration(wl.id).duration ?? 0 | timeFormatPipe: true }}}
-                        {{SYMBOL.DOT}} {{wl.customerName}}
-                    </p>
-                </mat-panel-title>
+                            {{ getTimePart(wl.preferredTimeFrom) }} {{ SYMBOL.DOT }}
+                            @if (wl.notes.length) {
+                                {{ SYMBOL.NOTES }}
+                            }
+                            {{ getWaitListPriceDuration(wl.id).price }}{{ SYMBOL.EURO }}
+                            @if (getWaitListPriceDuration(wl.id).duration) {
+                                {{ SYMBOL.DOT }}
+                                {{
+                  getWaitListPriceDuration(wl.id).duration ?? 0
+                    | timeFormatPipe: true
+                }}
+                            }
+                            {{ SYMBOL.DOT }} {{ wl.customerName }}
+                        </p>
+                    </mat-panel-title>
 
-                <mat-panel-description>
-                    @if(!mobile) { {{`Administration.Booking.WaitList.Status.${wl.status}` | transloco}} }
-                    @if(wl.status === WLStatus.WAITING) { <mat-icon>hourglass_bottom</mat-icon>}
-                    @if(wl.status === WLStatus.BOOKED) { <mat-icon>check</mat-icon>}
-                    @if(wl.status === WLStatus.CONTACTED) { <mat-icon>phone</mat-icon>}
-                </mat-panel-description>
-
-            </mat-expansion-panel-header>
-            <p class="section-header">{{'Administration.Booking.WaitList.PreferredTime' | transloco}}</p>
-            {{getFormattedPreferredTime(wl.preferredTimeFrom)}} - {{getFormattedPreferredTime(wl.preferredTimeTo)}}
-            <div class="horizontal-divider"></div>
-            <p class="section-header">{{'Administration.Service.NavLabel' | transloco}}</p>
-            <ul [class.mobile]="mobile">
-                @for(s of wl.services?.services; track $index) {
-                <li>{{s.name}} {{SYMBOL.DOT}} {{ s.price }}{{SYMBOL.EURO}} {{SYMBOL.DOT}}
-                    {{s.durationInMinutes | timeFormatPipe: true}}</li>
-                <ul>
-                    @for(se of s.serviceExtras; track $index) {
-                    <li>{{se.name}} {{SYMBOL.DOT}} {{ se.price }}{{SYMBOL.EURO}} {{SYMBOL.DOT}}
-                        {{se.durationInMinutes | timeFormatPipe: true}}</li>
+                    <mat-panel-description>
+                        @if (!mobile) {
+                            {{
+                `Administration.Booking.WaitList.Status.${wl.status}`
+                  | transloco
+              }}
+                        }
+                        @if (wl.status === WLStatus.WAITING) {
+                            <mat-icon>hourglass_bottom</mat-icon>
+                        }
+                        @if (wl.status === WLStatus.BOOKED) {
+                            <mat-icon>check</mat-icon>
+                        }
+                        @if (wl.status === WLStatus.CONTACTED) {
+                            <mat-icon>phone</mat-icon>
+                        }
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <p class="section-header">
+                    {{ "Administration.Booking.WaitList.PreferredTime" | transloco }}
+                </p>
+                {{ getFormattedPreferredTime(wl.preferredTimeFrom) }} -
+                {{ getFormattedPreferredTime(wl.preferredTimeTo) }}
+                <div class="horizontal-divider"></div>
+                <p class="section-header">
+                    {{ "Administration.Service.NavLabel" | transloco }}
+                </p>
+                <ul [class.mobile]="mobile">
+                    @for (s of wl.services?.services; track $index) {
+                        <li>
+                            {{ s.name }} {{ SYMBOL.DOT }} {{ s.price }}{{ SYMBOL.EURO }}
+                            {{ SYMBOL.DOT }} {{ s.durationInMinutes | timeFormatPipe: true }}
+                        </li>
+                        <ul>
+                            @for (se of s.serviceExtras; track $index) {
+                                <li>
+                                    {{ se.name }} {{ SYMBOL.DOT }} {{ se.price }}{{ SYMBOL.EURO }}
+                                    {{ SYMBOL.DOT }}
+                                    {{ se.durationInMinutes | timeFormatPipe: true }}
+                                </li>
+                            }
+                        </ul>
                     }
                 </ul>
+                <div class="horizontal-divider"></div>
+                <p class="section-header">
+                    {{ "Administration.Booking.WaitList.CustomerInfo" | transloco }}
+                </p>
+                <div class="item" [class.mobile]="mobile">
+                    <div class="title">
+                        {{ "Administration.Booking.WaitList.CustomerName" | transloco }}
+                    </div>
+                    <div class="info">{{ wl.customerName }}</div>
+                </div>
+                <div class="item" [class.mobile]="mobile">
+                    <div class="title">
+                        {{ "Administration.Booking.WaitList.CustomerPhone" | transloco }}
+                    </div>
+                    <div class="info">{{ wl.customerPhone }}</div>
+                </div>
+                @if (wl.notes.length) {
+                    <div class="item notes" [class.mobile]="mobile">
+                        <div class="title">
+                            {{ "Administration.Booking.WaitList.CustomerNotes" | transloco }}
+                        </div>
+                        <div class="info" id="notes">{{ wl.notes }}</div>
+                    </div>
                 }
-            </ul>
-            <div class="horizontal-divider"></div>
-            <p class="section-header">{{'Administration.Booking.WaitList.CustomerInfo' | transloco}}</p>
-            <div class="item" [class.mobile]="mobile">
-                <div class="title">
-                    {{'Administration.Booking.WaitList.CustomerName' | transloco}}
+                <div class="horizontal-divider"></div>
+                <p class="section-header">{{ "Common.Actions" | transloco }}</p>
+                <div class="item">
+                    <div class="title">
+                        {{ "Administration.Booking.WaitList.Status.Title" | transloco }}
+                    </div>
+                    <div class="info" id="status">
+                        {{
+              `Administration.Booking.WaitList.Status.${wl.status}` | transloco
+            }}
+                        @if (wl.status === WLStatus.WAITING) {
+                            <mat-icon>hourglass_bottom</mat-icon>
+                        }
+                        @if (wl.status === WLStatus.BOOKED) {
+                            <mat-icon>check</mat-icon>
+                        }
+                        @if (wl.status === WLStatus.CONTACTED) {
+                            <mat-icon>phone</mat-icon>
+                        }
+                    </div>
                 </div>
-                <div class="info">{{wl.customerName}}</div>
-            </div>
-            <div class="item" [class.mobile]="mobile">
-                <div class="title">
-                    {{'Administration.Booking.WaitList.CustomerPhone' | transloco}}
+                <div class="actions" [class.mobile]="mobile">
+                    @if (wl.status === WLStatus.WAITING) {
+                        <button mat-stroked-button (click)="changeStatus(wl.id, WLStatus.CONTACTED)">
+                            {{
+                "Administration.Booking.WaitList.MarkAsContacted" | transloco
+              }}
+                        </button>
+                    }
+                    @if (wl.status === WLStatus.CONTACTED) {
+                        <button mat-stroked-button (click)="changeStatus(wl.id, WLStatus.BOOKED)">
+                            {{
+                "Administration.Booking.WaitList.MarkAsConverted" | transloco
+              }}
+                        </button>
+                    }
+                    <button mat-stroked-button (click)="onDeleteWaitlistEntry(wl.id)">
+                        <mat-icon>delete</mat-icon>
+                        {{ "Common.Delete" | transloco }}
+                    </button>
                 </div>
-                <div class="info">{{wl.customerPhone}}</div>
-            </div>
-            @if(wl.notes.length){
-            <div class="item notes" [class.mobile]="mobile">
-                <div class="title">
-                    {{'Administration.Booking.WaitList.CustomerNotes' | transloco}}
-                </div>
-                <div class="info" id="notes">{{wl.notes}}</div>
-            </div>
-            }
-            <div class="horizontal-divider"></div>
-            <p class="section-header">{{'Common.Actions' | transloco}}</p>
-            <div class="item">
-                <div class="title">{{ 'Administration.Booking.WaitList.Status.Title' | transloco}}</div>
-                <div class="info" id="status">
-                    {{ `Administration.Booking.WaitList.Status.${wl.status}` | transloco}}
-                    @if(wl.status === WLStatus.WAITING) { <mat-icon>hourglass_bottom</mat-icon>}
-                    @if(wl.status === WLStatus.BOOKED) { <mat-icon>check</mat-icon>}
-                    @if(wl.status === WLStatus.CONTACTED) { <mat-icon>phone</mat-icon>}
-                </div>
-            </div>
-            <div class="actions" [class.mobile]="mobile">
-                @if(wl.status === WLStatus.WAITING){
-                <button mat-stroked-button
-                    (click)="changeStatus(wl.id, WLStatus.CONTACTED)">{{'Administration.Booking.WaitList.MarkAsContacted' | transloco}}</button>}
-                @if(wl.status === WLStatus.CONTACTED){
-                <button mat-stroked-button
-                    (click)="changeStatus(wl.id, WLStatus.BOOKED)">{{'Administration.Booking.WaitList.MarkAsConverted' | transloco}}</button>}
-            </div>
-        </mat-expansion-panel>
+            </mat-expansion-panel>
         }
     </mat-accordion>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-button mat-dialog-close>{{'Common.Close' | transloco}}</button>
-    <button mat-stroked-button (click)="onAddToWaitList()">{{'Common.Add' | transloco}}</button>
+    <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+    <button mat-stroked-button (click)="onAddToWaitList()">
+        {{ "Common.Add" | transloco }}
+    </button>
 </mat-dialog-actions>

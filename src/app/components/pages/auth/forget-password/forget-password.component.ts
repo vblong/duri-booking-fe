@@ -76,7 +76,7 @@ export class ForgetPasswordComponent implements OnInit {
       },
       {
         validators: passwordsMatchValidator,
-      }
+      },
     );
   }
 
@@ -89,9 +89,8 @@ export class ForgetPasswordComponent implements OnInit {
       } else {
         await this.authService.resetPassword(this.form.value, 2);
         this.notification.show('Success');
-        this.authService.logout();
-        this.router.navigate(['/login']);
         this.form.markAsPristine();
+        this.authService.logout();
       }
     } catch (err) {
       this.notification.showHttpErrorResponse(err);

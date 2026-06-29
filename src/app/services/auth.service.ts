@@ -6,6 +6,7 @@ import { NotificationService } from './notification.service';
 import { SystemService } from './system.service';
 import { TokenService } from './token.service';
 import { SKIP_AUTH } from '../interceptors/auth.interceptor';
+import { Router } from '@angular/router';
 
 export type LoginResponse = {
   token: string;
@@ -20,6 +21,7 @@ export class AuthService {
   private readonly notification = inject(NotificationService);
   private readonly systemService = inject(SystemService);
   private readonly tokenService = inject(TokenService);
+  private readonly router = inject(Router);
 
   user$ = new BehaviorSubject<User | null>(null);
 
@@ -85,11 +87,12 @@ export class AuthService {
     return lastValueFrom(this.http.post('change-pwd', payload));
   }
 
-  logout() {
+  logout(redirect: boolean = true) {
     this.tokenService.clear();
     this.user$.next(null);
     this.systemService.resetAllStore();
     localStorage.removeItem('activeStudioId');
+    if (redirect) this.router.navigate(['/login']);
   }
 
   onTokenExpired() {

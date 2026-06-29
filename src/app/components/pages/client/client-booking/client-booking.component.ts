@@ -41,6 +41,9 @@ import { FillDetailsComponent } from './components/fill-details/fill-details.com
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthService } from '../../../../services/auth.service';
+import { lastValueFrom } from 'rxjs';
+import { TokenService } from '../../../../services/token.service';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -102,6 +105,8 @@ export class ClientBookingComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
+  private readonly tokenService = inject(TokenService);
 
   protected readonly clientBookingStore = inject(ClientBookingStore);
 
@@ -311,6 +316,17 @@ export class ClientBookingComponent implements OnInit {
       this.router.navigateByUrl(
         `/confirm/${this.route?.snapshot?.firstChild?.params?.['id']}`,
       );
+    }
+
+    this.checkLoggedInAccount();
+  }
+
+  private async checkLoggedInAccount() {
+    try {
+      const user = await lastValueFrom(this.authService.me(true));
+    } catch (err) {
+      this.authService.user$.next(null);
+      this.tokenService.clear();
     }
   }
 

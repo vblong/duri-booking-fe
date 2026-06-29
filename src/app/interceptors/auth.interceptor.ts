@@ -47,6 +47,10 @@ export const authInterceptor: HttpInterceptorFn = (
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
         if (req.context.get(SKIP_AUTH)) return throwError(() => error);
+        if (error.error?.code === 'ACCOUNT_DELETED') {
+          authService.logout();
+          return throwError(() => error);
+        }
         return handle401Error(authReq, next, authService, tokenService, router);
       } else if (error.status === 403) {
         router.navigate(['/']);
@@ -79,9 +83,8 @@ function handle401Error(
       }),
       catchError((err: any) => {
         isRefreshing = false;
-        authService.logout();
         tokenService.clear();
-        router.navigate(['/login']);
+        authService.logout();
         return throwError(() => err);
       }),
     );
@@ -99,9 +102,8 @@ function handle401Error(
     }),
     catchError((err) => {
       isRefreshing = false;
-      authService.logout();
       tokenService.clear();
-      router.navigate(['/login']);
+      authService.logout();
       return throwError(() => err);
     }),
   );

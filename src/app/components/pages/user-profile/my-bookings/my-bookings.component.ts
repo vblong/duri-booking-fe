@@ -27,6 +27,16 @@ export class MyBookingsComponent implements OnInit {
   sortBy = 'createdAt';
   sortOrder = 'desc';
 
+  get nextBookings(): Booking[] {
+    const today = new Date();
+    return this.bookings.filter((e) => new Date(e.bookingTime) > today);
+  }
+
+  get pastBookings(): Booking[] {
+    const today = new Date();
+    return this.bookings.filter((e) => new Date(e.bookingTime) <= today);
+  }
+
   public ngOnInit(): void {
     this.loadData();
   }
@@ -39,7 +49,7 @@ export class MyBookingsComponent implements OnInit {
         this.sortBy,
         this.sortOrder,
       );
-      this.canLoadMore = results.length > 0;
+      this.canLoadMore = results.length >= this.pageSize;
       this.bookings = [...this.bookings, ...results];
     } catch (err) {
       this.noti.showHttpErrorResponse(err);

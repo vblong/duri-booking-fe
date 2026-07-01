@@ -757,7 +757,9 @@
       "YourPlan": "Gói cước của bạn: {{name}}"
     },
     "Bookings": {
-      "NavLabel": "Lịch hẹn của tôi"
+      "NavLabel": "Lịch hẹn của tôi",
+      "NextBookings": "Lịch hẹn sắp tới",
+      "PastBookings": "Lịch hẹn cũ"
     },
     "ChangePassword": {
       "NavLabel": "Đổi mật khẩu"

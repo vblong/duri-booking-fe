@@ -755,7 +755,9 @@
       "YourPlan": "Your plan: {{name}}"
     },
     "Bookings": {
-      "NavLabel": "My bookings"
+      "NavLabel": "My bookings",
+      "NextBookings": "Next bookings",
+      "PastBookings": "Past bookings"
     },
     "ChangePassword": {
       "NavLabel": "Change password"

@@ -756,7 +756,9 @@
       "YourPlan": "Ihr Abo: {{name}}"
     },
     "Bookings": {
-      "NavLabel": "Meine Termine"
+      "NavLabel": "Meine Buchungen",
+      "NextBookings": "Nächste Buchungen",
+      "PastBookings": "Vergangene Buchungen"
     },
     "ChangePassword": {
       "NavLabel": "Passwort ändern"

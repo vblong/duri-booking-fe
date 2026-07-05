@@ -1,43 +1,47 @@
 <ng-container *transloco="let t">
-  <h2 mat-dialog-title>{{t('Administration.Service.Edit.Title', { name: service?.name})}}</h2>
+  <h2 mat-dialog-title>
+    {{ t("Administration.Service.Edit.Title", { name: service?.name }) }}
+  </h2>
   <mat-dialog-content>
-    @if(form) {
-    <form [formGroup]="form" class="form-grid form container">
-      <div class="form-group col-12">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>{{t('Common.Name')}}</mat-label>
-          <input formControlName="name" matInput />
-        </mat-form-field>
-      </div>
+    @if (form) {
+      <form [formGroup]="form" class="form-grid form container">
+        <div class="form-group col-12">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>{{ t("Common.Name") }}</mat-label>
+            <input formControlName="name" matInput />
+          </mat-form-field>
+        </div>
 
-      <div class="form-group col-12">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>{{t('Common.Description')}}</mat-label>
-          <textarea [rows]="5" formControlName="description" matInput></textarea>
-        </mat-form-field>
-      </div>
+        <div class="form-group col-12">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>{{ t("Common.Description") }}</mat-label>
+            <textarea [rows]="5" formControlName="description" matInput></textarea>
+          </mat-form-field>
+        </div>
 
-      <div class="form-group col-6">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>{{t('Common.Price')}} ({{ SYMBOL.EURO }})</mat-label>
-          <input matInput formControlName="price" type="number" min="0" />
-        </mat-form-field>
-      </div>
+        <div class="form-group col-6">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>{{ t("Common.Price") }} ({{ SYMBOL.EURO }})</mat-label>
+            <input matInput formControlName="price" type="number" min="0" />
+          </mat-form-field>
+        </div>
 
-      <div class="form-group col-6">
-        <mat-form-field class="max-width" appearance="outline">
-          <mat-label>{{t('Administration.Service.Edit.Duration')}}</mat-label>
-          <input matInput formControlName="durationInMinutes" type="number" min="1" />
-        </mat-form-field>
-      </div>
+        <div class="form-group col-6">
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>{{
+              t("Administration.Service.Edit.Duration")
+            }}</mat-label>
+            <input matInput formControlName="durationInMinutes" type="number" min="1" />
+          </mat-form-field>
+        </div>
 
-      <div class="form-group col-12">
-        <mat-checkbox formControlName="applyToEmployees">
-          {{t('Administration.Service.Edit.ApplyToEmployee')}}
-        </mat-checkbox>
-      </div>
+        <div class="form-group col-12">
+          <mat-checkbox formControlName="applyToEmployees">
+            {{ t("Administration.Service.Edit.ApplyToEmployee") }}
+          </mat-checkbox>
+        </div>
 
-      <div class="form-group col-6">
+        <!-- <div class="form-group col-6">
         <mat-slide-toggle formControlName="enabled">
           {{ form.get("enabled")?.value === true ? t('Common.Enabled') : t('Common.Disabled') }}
         </mat-slide-toggle>
@@ -46,18 +50,18 @@
       <div class="form-group col-6">
         <mat-checkbox formControlName="internal">{{t('Administration.Service.Edit.InternalOnly')}}</mat-checkbox>
         <p>{{t('Administration.Service.Edit.InternalHint')}}</p>
-      </div>
-    </form>
+      </div> -->
+      </form>
     }
   </mat-dialog-content>
   <mat-dialog-actions>
     <div class="action-buttons">
-      <button mat-button mat-dialog-close>{{t('Common.Close')}}</button>
+      <button mat-button mat-dialog-close>{{ t("Common.Close") }}</button>
       <button [disabled]="
-        (!form.dirty || form.invalid) &&
-        (!employeeForm.dirty || employeeForm.invalid)
-      " mat-flat-button (click)="onSave()">
-        {{t('Common.Save')}}
+          (!form.dirty || form.invalid) &&
+          (!employeeForm.dirty || employeeForm.invalid)
+        " mat-flat-button (click)="onSave()">
+        {{ t("Common.Save") }}
       </button>
     </div>
   </mat-dialog-actions>

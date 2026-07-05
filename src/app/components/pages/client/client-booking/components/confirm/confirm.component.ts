@@ -62,6 +62,7 @@ export class ConfirmComponent implements OnInit {
   canEdit = true;
   cancelTooltip = '';
   editTooltip = '';
+  showServiceDuration: boolean = false;
 
   get isBookingOver() {
     const bookingEndTime = bookingTimeStringToZonedDateTime(
@@ -130,10 +131,27 @@ export class ConfirmComponent implements OnInit {
         this.studio.id,
       );
 
-      this.applyBookingEditLimitPolicy();
+      this.applySettings();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
+  }
+
+  private applySettings() {
+    this.applyHideServiceDuration();
+    this.applyBookingEditLimitPolicy();
+  }
+
+  private applyHideServiceDuration() {
+    try {
+      const hideServiceDurationSetting = this.studioSettings.find(
+        (e) => e.key === 'hideServiceDuration',
+      );
+      if (hideServiceDurationSetting?.value) {
+        this.showServiceDuration =
+          JSON.parse(hideServiceDurationSetting.value) === false;
+      }
+    } catch { }
   }
 
   private applyBookingEditLimitPolicy() {

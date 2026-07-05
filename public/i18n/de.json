@@ -292,6 +292,8 @@
             "CustomPoliciesHint": "Benutzerdefinierte Richtlinien, die auf Ihren Shop zugeschnitten sind und Kunden während der Buchung angezeigt werden",
             "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?",
             "DeleteCustomPolicyTitle": "Benutzerdefinierte Richtlinie löschen",
+            "HideServiceDuration": "Servicedauer ausblenden",
+            "HideServiceDurationHint": "Die Servicedauer wird dem Kunden nicht angezeigt (auch nicht in der Benachrichtigung).",
             "MaximumBookableDate": "Maximales Buchungsdatum",
             "MaximumBookableDateHint": "Frühestes Datum in der Zukunft, bis zu dem Kunden Ihre Dienstleistungen buchen können (1-180 Tage). In diesem Fall: {{value}}",
             "NeedConsent": "Zustimmung erforderlich",

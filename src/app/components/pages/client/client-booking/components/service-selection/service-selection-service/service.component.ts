@@ -1,7 +1,9 @@
 import { Component, inject, Input } from '@angular/core';
 
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { environment } from '../../../../../../../../environments/environment';
 import { Constants } from '../../../../../../../constants';
@@ -14,8 +16,6 @@ import { TimeFormatPipePipe } from '../../../../../../../pipes/time-format-pipe.
 import { ClientBookingStore } from '../../../../../../../services/client-booking.store';
 import { ServiceSelectionServiceExtraComponent } from '../service-selection-service-extra/service-selection-service-extra.component';
 import { ServiceInfoDialogComponent } from './service-info-dialog/service-info-dialog.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-service-selection-service',

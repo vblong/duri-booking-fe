@@ -21,9 +21,9 @@
       </div>
       <mat-card>
         <mat-card-header>
-          <mat-card-title>{{
-            "Client.ConfirmBooking.Customer" | transloco
-          }}</mat-card-title>
+          <mat-card-title>
+            {{ "Client.ConfirmBooking.Customer" | transloco }}
+          </mat-card-title>
         </mat-card-header>
         <div class="studio-info">
           <mat-icon class="info-icon">email</mat-icon>
@@ -41,15 +41,17 @@
             </div>
           </div>
         </div>
-        <div class="studio-info">
-          <mat-icon class="info-icon">access_time</mat-icon>
-          <div class="info-text">
-            <div>
-              {{ "Common.Duration" | transloco }}:
-              {{ booking?.bookingDurationInMinutes | timeFormatPipe: true }}
+        @if (showServiceDuration) {
+          <div class="studio-info">
+            <mat-icon class="info-icon">access_time</mat-icon>
+            <div class="info-text">
+              <div>
+                {{ "Common.Duration" | transloco }}:
+                {{ booking?.bookingDurationInMinutes | timeFormatPipe: true }}
+              </div>
             </div>
           </div>
-        </div>
+        }
         <div class="studio-info">
           <mat-icon class="info-icon">person</mat-icon>
           <div class="info-text">
@@ -107,8 +109,10 @@
                           <h5>
                             {{ service.name }} {{ SYMBOL.DOT }}
                             {{ service.price }} {{ SYMBOL.EURO }}
-                            {{ SYMBOL.DOT }}
-                            {{ service.durationInMinutes | timeFormatPipe }}
+                            @if (showServiceDuration) {
+                              {{ SYMBOL.DOT }}
+                              {{ service.durationInMinutes | timeFormatPipe }}
+                            }
                           </h5>
                         </div>
                         @if (service.serviceExtras?.length) {
@@ -120,11 +124,13 @@
                               <h5>
                                 {{ serviceExtra.name }} {{ SYMBOL.DOT }}
                                 {{ serviceExtra.price }}{{ SYMBOL.EURO }}
-                                {{ SYMBOL.DOT }}
-                                {{
-                                  serviceExtra.durationInMinutes
-                                    | timeFormatPipe: true
-                                }}
+                                @if (showServiceDuration) {
+                                  {{ SYMBOL.DOT }}
+                                  {{
+                                    serviceExtra.durationInMinutes
+                                      | timeFormatPipe: true
+                                  }}
+                                }
                               </h5>
                             </div>
                           }

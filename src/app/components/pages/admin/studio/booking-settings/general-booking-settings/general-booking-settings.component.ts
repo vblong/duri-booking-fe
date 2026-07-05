@@ -102,6 +102,7 @@ export class GeneralBookingSettingsComponent implements OnInit {
         Validators.max(24),
       ]),
       customPolicies: new FormControl([]),
+      hideServiceDuration: new FormControl(false),
     });
   }
 

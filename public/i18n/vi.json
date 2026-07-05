@@ -291,6 +291,8 @@
             "CustomPoliciesHint": "Các chính sách tùy chỉnh được thiết kế riêng cho cửa hàng của bạn và hiển thị cho khách hàng trong quá trình đặt dịch vụ",
             "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?",
             "DeleteCustomPolicyTitle": "Xóa chính sách tùy chỉnh",
+            "HideServiceDuration": "Ẩn thời lượng dịch vụ",
+            "HideServiceDurationHint": "Thời lượng dịch vụ sẽ không hiển thị cho khách hàng (bao gồm cả trong thông báo)",
             "MaximumBookableDate": "Ngày tối đa có thể đặt dịch vụ",
             "MaximumBookableDateHint": "Ngày xa nhất trong tương lai mà khách hàng có thể đặt dịch vụ của bạn (1-180 ngày). Trong trường hợp này: {{value}}",
             "NeedConsent": "Cần sự đồng ý",

@@ -44,6 +44,7 @@ export type ClientBookingState = {
   bookingTypeId: string;
   isLoadingTimeslots: boolean;
   customPolicies: StudioCustomPolicy[];
+  hideServiceDuration: boolean;
 };
 
 const initialState: ClientBookingState = {
@@ -63,6 +64,7 @@ const initialState: ClientBookingState = {
   selectableEmployee: [],
   isLoadingTimeslots: false,
   customPolicies: [],
+  hideServiceDuration: false,
 };
 
 export const ClientBookingStore = signalStore(
@@ -557,6 +559,12 @@ export const ClientBookingStore = signalStore(
         patchState(store, (state) => ({
           ...state,
           displayServiceCatalogsChanged: value,
+        }));
+      },
+      updateHideServiceDuration(value: boolean) {
+        patchState(store, (state) => ({
+          ...state,
+          hideServiceDuration: value,
         }));
       },
     };

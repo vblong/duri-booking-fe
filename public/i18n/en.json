@@ -292,6 +292,8 @@
             "CustomPoliciesHint": "Customized policies tailored to your store and display to clients during booking",
             "DeleteCustomPolicyDescription": "Are you sure you want to delete this policy?",
             "DeleteCustomPolicyTitle": "Delete custom policy",
+            "HideServiceDuration": "Hide service duration",
+            "HideServiceDurationHint": "Service duration will not be displayed (also in notification) for customer",
             "MaximumBookableDate": "Maximum bookable date",
             "MaximumBookableDateHint": " Farthest date in the future that customers can book your services (1-180 days). In this case: {{value}}",
             "NeedConsent": "Need consent",

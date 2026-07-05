@@ -495,6 +495,14 @@ export class ClientBookingComponent implements OnInit {
     this.clientBookingStore.initCustomPoliciesFromStudioSetting(
       this.studioSettings.find((e) => e.key === 'customPolicies'),
     );
+
+    const hideServiceDuration = this.studioSettings.find(
+      (e) => e.key === 'hideServiceDuration',
+    );
+    if (hideServiceDuration?.value) {
+      const val = JSON.parse(hideServiceDuration.value) === true;
+      this.clientBookingStore.updateHideServiceDuration(val);
+    }
   }
 
   async loadBookingTypes() {

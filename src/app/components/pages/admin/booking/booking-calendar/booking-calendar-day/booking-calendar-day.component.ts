@@ -380,8 +380,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
         events.push(coverted);
       }
 
+      let header = employee?.relationShip?.alias?.length
+        ? employee?.relationShip?.alias
+        : null;
       const groupEvent: GroupEvents = {
-        header: employee.name,
+        header: header ?? employee.name,
         groupId: eId,
         events: events,
       };

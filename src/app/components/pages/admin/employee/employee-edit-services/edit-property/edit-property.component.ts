@@ -17,6 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoModule } from '@jsverse/transloco';
 import { MatInputModule } from '@angular/material/input';
+import { DeviceService } from '../../../../../../services/device.service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-edit-property',
@@ -29,6 +31,7 @@ import { MatInputModule } from '@angular/material/input';
     MatButtonModule,
     TranslocoModule,
     MatInputModule,
+    AsyncPipe,
   ],
   templateUrl: './edit-property.component.html',
   styleUrl: './edit-property.component.scss',
@@ -37,6 +40,9 @@ export class EditPropertyComponent implements OnInit {
   SYMBOL = SYMBOL;
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef);
+  private readonly deviceService = inject(DeviceService);
+
+  mobile$ = this.deviceService.isMobile$;
 
   form!: FormGroup;
 

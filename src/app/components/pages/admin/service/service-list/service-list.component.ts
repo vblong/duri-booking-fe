@@ -1,5 +1,12 @@
 import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { Component, effect, inject, Input } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  Input,
+  OnInit,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
@@ -28,6 +35,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AppModule } from '../../../../../app.module';
+import { DeviceService } from '../../../../../services/device.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -44,7 +53,7 @@ import { AppModule } from '../../../../../app.module';
   templateUrl: './service-list.component.html',
   styleUrl: './service-list.component.scss',
 })
-export class ServiceListComponent {
+export class ServiceListComponent implements OnInit {
   SYMBOL = SYMBOL;
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly serviceService = inject(ServiceService);
@@ -54,6 +63,8 @@ export class ServiceListComponent {
   private readonly studioStore = inject(StudioStore);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly transloco = inject(TranslocoService);
+  private readonly deviceService = inject(DeviceService);
+  private readonly destroyRef = inject(DestroyRef);
 
   private _serviceGroupId: string = '';
   @Input() set serviceGroupId(param: string) {
@@ -67,6 +78,8 @@ export class ServiceListComponent {
   get selectedService() {
     return this.services.find((e) => e.id === this.selectedServiceId);
   }
+
+  mobile$ = this.deviceService.isMobile$;
 
   reorderMode: boolean = false;
   services: Service[] = [];
@@ -93,6 +106,34 @@ export class ServiceListComponent {
         this.loadServiceEmployees();
       }
     });
+  }
+
+  public ngOnInit(): void {
+    this.mobile$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((isMobile: boolean) => this.buildTableHeaders(isMobile));
+  }
+
+  private async buildTableHeaders(isMobile: boolean) {
+    this.displayedColumns = [
+      { property: 'name', columnLabel: 'Common.Name', span: isMobile ? 3 : 4 },
+      {
+        property: 'image',
+        columnLabel: 'Common.Image',
+        span: isMobile ? 0 : 3,
+      },
+      {
+        property: 'price',
+        columnLabel: 'Common.Price',
+        span: isMobile ? 3 : 2,
+      },
+      {
+        property: 'durationInMinutes',
+        columnLabel: 'Common.Duration',
+        span: isMobile ? 3 : 2,
+      },
+      { property: 'actions', columnLabel: '', span: isMobile ? 2 : 1 },
+    ];
   }
 
   private async loadServiceEmployees() {

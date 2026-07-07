@@ -1,15 +1,15 @@
 <app-base-page>
   <div class="container">
     @if (success === true) {
-    <h3 class="success">
-      {{ "User.Auth.EmailVerificationSuccessful" }}
-    </h3>
+      <h3 class="success">
+        {{ "User.Auth.EmailVerificationSuccessful" | transloco }}
+      </h3>
     } @else {
-    <h3 class="error">
-      {{
+      <h3 class="error">
+        {{
           "User.Auth.EmailVerificationFailed" | transloco: { message: message }
         }}
-    </h3>
+      </h3>
     }
     <div class="actions">
       <button *ngIf="success === true" mat-stroked-button (click)="router.navigate(['/login'])">

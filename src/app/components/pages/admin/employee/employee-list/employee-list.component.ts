@@ -167,7 +167,7 @@ export class EmployeeListComponent implements OnInit {
       data: {
         employee: this.employees.find((e) => e.id === employeeId),
       },
-      width: '80vw',
+      width: '95vw',
       height: '80vh',
     });
     d.afterClosed().subscribe(() => this.loadEmployees());
@@ -175,7 +175,7 @@ export class EmployeeListComponent implements OnInit {
 
   public onEditServices(employeeId: string) {
     const d = this.matDialog.open(EmployeeEditServicesComponent, {
-      width: '80vw',
+      width: '95vw',
       height: 'auto',
       data: {
         employee: this.employees.find((e) => e.id === employeeId),

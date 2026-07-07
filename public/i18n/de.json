@@ -347,7 +347,7 @@
       "MaximumMemberExceededPrefix": "Maximale Mitgliederanzahl überschritten ({{num}}/{{maxNum}}).",
       "MaximumMemberExceededSuffix": "um mehr zu erhalten",
       "NavLabel": "Team",
-      "NewTeamMember": "Thành viên mới",
+      "NewTeamMember": "Neues Teamsmitglied",
       "Notifications": {
         "DialogDescription": "Sie können Benachrichtigungen für Ihre Teammitglieder ein- und ausschalten.",
         "DialogTitle": "Benachrichtigungsverwaltung",

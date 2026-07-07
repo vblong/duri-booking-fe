@@ -9,9 +9,11 @@
 
     <div class="form-grid form row-header">
       @for (col of displayedColumns; track $index) {
-        <div class="form-group label" [class]="'col-' + col.span">
-          {{ t(col.columnLabel) }}
-        </div>
+        @if (col.span) {
+          <div class="form-group label" [class]="'col-' + col.span">
+            {{ t(col.columnLabel) }}
+          </div>
+        }
       }
     </div>
 
@@ -20,66 +22,69 @@
       @for (s of services; track s.id) {
         <div class="form-grid form row" [class.drag-item]="reorderMode" cdkDrag>
           @for (col of displayedColumns; track $index) {
-            <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
-              @switch (col.property) {
-                @case ("name") {
-                  {{ s.name }}
-                }
-                @case ("image") {
-                  <div class="service-image-uploader">
-                    @if (s.image) {
-                      <img class="service-image" [src]="getImageUrl(s.image)" alt="service avatar" />
-                    } @else {
-                      <img class="service-image" src="/assets/images/placeholder.jpg" alt="service-img" />
+            @if (col.span) {
+              <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
+                @switch (col.property) {
+                  @case ("name") {
+                    <p class="excerpt">{{ s.name }}</p>
+                  }
+                  @case ("image") {
+                    <div class="service-image-uploader">
+                      @if (s.image) {
+                        <img class="service-image" [src]="getImageUrl(s.image)" alt="service avatar" />
+                      } @else {
+                        <img class="service-image" src="/assets/images/placeholder.jpg" alt="service-img" />
+                      }
+                      <input id="service-image-selector" aria-label="service-image-selector" hidden #fileInput
+                        type="file" (change)="onFileSelected($event, s.id)" />
+                      <button mat-icon-button (click)="fileInput.click()">
+                        <mat-icon>upload</mat-icon>
+                      </button>
+                    </div>
+                  }
+                  @case ("price") {
+                    {{ s.price }} {{ SYMBOL.EURO }}
+                  }
+                  @case ("durationInMinutes") {
+                    {{ s.durationInMinutes | timeFormatPipe: true }}
+                  }
+                  @case ("active") {
+                    @if (s.enabled) {
+                      <mat-icon>check</mat-icon>
                     }
-                    <input hidden #fileInput type="file" (change)="onFileSelected($event, s.id)" />
-                    <button mat-icon-button (click)="fileInput.click()">
-                      <mat-icon>upload</mat-icon>
+                  }
+                  @case ("internal") {
+                    @if (s.internal) {
+                      <mat-icon>check</mat-icon>
+                    }
+                  }
+                  @case ("employees") {
+                    @for (
+                      employee of getServiceResponsibleEmployees(s.id);
+                      track $index
+                    ) {
+                      <mat-chip class="employee">{{ employee.name }}</mat-chip>
+                    }
+                  }
+                  @case ("actions") {
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+                      (click)="onSelectService(s.id)">
+                      <mat-icon>more_horiz</mat-icon>
                     </button>
-                  </div>
-                }
-                @case ("price") {
-                  {{ s.price }} {{ SYMBOL.EURO }}
-                }
-                @case ("durationInMinutes") {
-                  {{ s.durationInMinutes | timeFormatPipe: true }}
-                }
-                @case ("active") {
-                  @if (s.enabled) {
-                    <mat-icon>check</mat-icon>
-                  }
-                }
-                @case ("internal") {
-                  @if (s.internal) {
-                    <mat-icon>check</mat-icon>
-                  }
-                }
-                @case ("employees") {
-                  @for (
-                    employee of getServiceResponsibleEmployees(s.id);
-                    track $index
-                  ) {
-                    <mat-chip class="employee">{{ employee.name }}</mat-chip>
-                  }
-                }
-                @case ("actions") {
-                  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-                    (click)="onSelectService(s.id)">
-                    <mat-icon>more_horiz</mat-icon>
-                  </button>
 
-                  @if (expandExtras.has(s.id)) {
-                    <button mat-icon-button (click)="expandExtras.delete(s.id)">
-                      <mat-icon>expand_less</mat-icon>
-                    </button>
-                  } @else {
-                    <button mat-icon-button (click)="expandExtras.add(s.id)">
-                      <mat-icon>expand_more</mat-icon>
-                    </button>
+                    @if (expandExtras.has(s.id)) {
+                      <button mat-icon-button (click)="expandExtras.delete(s.id)">
+                        <mat-icon>expand_less</mat-icon>
+                      </button>
+                    } @else {
+                      <button mat-icon-button (click)="expandExtras.add(s.id)">
+                        <mat-icon>expand_more</mat-icon>
+                      </button>
+                    }
                   }
                 }
-              }
-            </div>
+              </div>
+            }
           }
         </div>
 

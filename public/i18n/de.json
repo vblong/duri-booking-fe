@@ -494,6 +494,8 @@
     "Enabled": "Aktiviert",
     "End": "Ende",
     "Error": {
+      "AccountHasActivePlan": "Konto verfügt über ein aktives Abonnement",
+      "AccountHasAdminOrManagerRole": "Konto verfügt über eine Admin- oder Manager-Rolle",
       "AccountRegistrationFailed": "Registrierung fehlgeschlagen",
       "EmailExisted": "Diese E-Mail-Adresse wird bereits verwendet. Bitte wählen Sie eine andere E-Mail-Adresse.",
       "Forbidden": "Verbotene Aktion",
@@ -805,7 +807,9 @@
       "Details": "Details",
       "ManagePlan": "Abo verwalten",
       "ManagePlanAssignPlan": "Abo zuweisen",
+      "ManagePlanAssignPlanHint": "Diesen Plan dem Benutzer zuweisen",
       "ManagePlanCreatePaymentLink": "Zahlungslink erstellen",
+      "ManagePlanCreatePaymentLinkHint": "Einen Zahlungslink erstellen, den der Nutzer für die eigene Zahlung verwenden kann.",
       "ManagePlanDialogTitle": "Abonnement von {{name}}",
       "ManagePlanDropdownLabel": "Abonnement",
       "ManagePlanNoPlan": "Dieser Benutzer hat kein Abonnement",

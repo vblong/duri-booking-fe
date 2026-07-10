@@ -18,11 +18,7 @@
   @for (e of users; track e.id) {
     <div class="form-grid form row">
       @for (col of displayedColumns; track $index) {
-        <div
-          class="form-group"
-          [class]="'col-' + col.span"
-          [class.action-cell]="col.property === 'actions'"
-        >
+        <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
           @switch (col.property) {
             @case ("name") {
               {{ e.name }}
@@ -31,11 +27,7 @@
               {{ e.email }}
             }
             @case ("actions") {
-              <button
-                mat-icon-button
-                (click)="selectedUserId = e.id"
-                [matMenuTriggerFor]="menu"
-              >
+              <button mat-icon-button (click)="selectedUserId = e.id" [matMenuTriggerFor]="menu">
                 <mat-icon>more_horiz</mat-icon>
               </button>
             }
@@ -60,5 +52,9 @@
   <button mat-menu-item (click)="onManagePlan()">
     <mat-icon [svgIcon]="'subscription_plan'"></mat-icon>
     Manage plan
+  </button>
+  <button mat-menu-item (click)="onDeleteUser()">
+    <mat-icon>delete</mat-icon>
+    {{ "Common.Delete" | transloco }}
   </button>
 </mat-menu>

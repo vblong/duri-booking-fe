@@ -33,7 +33,7 @@
     (mouseleave)="onMouseUp()">
     <div class="list-header">
       @for (ee of groupEvents; track $index) {
-        <div class="header excerpt">
+        <div class="header excerpt" [style.width]="employeeDivWidth">
           {{ ee.header }}
         </div>
       }

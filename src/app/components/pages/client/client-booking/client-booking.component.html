@@ -9,10 +9,29 @@
     </div>
   } @else {
     <div class="container">
-      <h3>{{ studio?.name }}</h3>
-      <h4>{{ studio?.street }} {{ studio?.streetNumber }}</h4>
-      <h4>{{ studio?.postalCode }} {{ studio?.city }}</h4>
-      <h4>{{ studio?.phone }}</h4>
+      <div class="studio-info">
+        <div id="left">
+          <h3>{{ studio?.name }}</h3>
+          <h4>{{ studio?.street }} {{ studio?.streetNumber }}</h4>
+          <h4>{{ studio?.postalCode }} {{ studio?.city }}</h4>
+          <h4>{{ studio?.phone }}</h4>
+        </div>
+        <div id="right">
+          <!-- <button mat-flat-button><mat-icon>info</mat-icon>About us</button>
+          <div class="info-meta">
+            <div class="info-meta-item">
+              <mat-icon>favorite_border</mat-icon> 98k
+            </div>
+            <div class="info-meta-item">
+              <mat-icon>remove_red_eye</mat-icon> 98k
+            </div>
+            <div class="info-meta-item"><mat-icon>autorenew</mat-icon> 91%</div>
+          </div> -->
+        </div>
+        <!-- <div class="info-item"><mat-icon>autorenew</mat-icon> 91% -->
+        <!-- </div> -->
+        <!-- </div> -->
+      </div>
       <p></p>
 
       <!-- SERVICE SELECTION -->

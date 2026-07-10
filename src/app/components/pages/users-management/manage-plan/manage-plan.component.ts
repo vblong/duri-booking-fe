@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { AppModule } from '../../../../app.module';
 import { SubscriptionUserService } from '../../../../services/subscription-user.service';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { User } from '../../../../models/user.model';
 import {
   SubscriptionUser,
@@ -11,16 +11,40 @@ import {
 import { NotificationService } from '../../../../services/notification.service';
 import { SubscriptionPlanService } from '../../../../services/subscription-plan.service';
 import { SubscriptionPlan } from '../../../../models/subscription-plan.model';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
 } from '@angular/material/core';
 import { Clipboard } from '@angular/cdk/clipboard';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-manage-plan',
-  imports: [AppModule],
+  imports: [
+    TranslocoPipe,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    MatDatepickerModule,
+    MatInputModule,
+    MatButtonModule,
+  ],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },

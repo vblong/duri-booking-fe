@@ -495,6 +495,8 @@
     "Enabled": "Bật",
     "End": "Kết thúc",
     "Error": {
+      "AccountHasActivePlan": "Tài khoản có gói đăng ký đang hoạt động",
+      "AccountHasAdminOrManagerRole": "Tài khoản có vai trò quản trị viên hoặc quản lý",
       "AccountRegistrationFailed": "Đăng kí thất bại",
       "EmailExisted": "Email đã được sử dụng, vui lòng chọn email khác",
       "Forbidden": "Hành động không được phép",
@@ -806,7 +808,9 @@
       "Details": "Chi tiết",
       "ManagePlan": "Quản lý gói",
       "ManagePlanAssignPlan": "Gán gói",
+      "ManagePlanAssignPlanHint": "Gán gói này cho người dùng",
       "ManagePlanCreatePaymentLink": "Tạo liên kết thanh toán",
+      "ManagePlanCreatePaymentLinkHint": "Tạo liên kết thanh toán để người dùng có thể tự thực hiện thanh toán.",
       "ManagePlanDialogTitle": "Gói đăng kí của {{name}}",
       "ManagePlanDropdownLabel": "Gói đăng kí",
       "ManagePlanNoPlan": "Người này không đăng kí gói nào",

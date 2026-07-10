@@ -4,7 +4,9 @@
   }}</mat-label>
   <mat-select [(ngModel)]="employeeId">
     @for (e of employees; track e.id) {
-      <mat-option [value]="e.id">{{ e.name }}</mat-option>
+      <mat-option [value]="e.id">
+        {{ e?.relationShip?.alias?.length ? e?.relationShip?.alias : e.name }}
+      </mat-option>
     }
   </mat-select>
 </mat-form-field>

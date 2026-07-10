@@ -18,12 +18,12 @@ export class UserService {
   getUsers(
     filters: { name: string },
     pageSize: number = 10,
-    pageIndex: number = 1
+    pageIndex: number = 1,
   ) {
     return lastValueFrom(
       this.http
         .post<UserResponse>(`users`, { filters, pageSize, pageIndex })
-        .pipe(map((v: UserResponse) => v.users))
+        .pipe(map((v: UserResponse) => v.users)),
     );
   }
 
@@ -33,5 +33,9 @@ export class UserService {
 
   setPassword(userId: string, pwd: string) {
     return lastValueFrom(this.http.post(`user/pwd/set`, { userId, pwd }));
+  }
+
+  delete(userId: string) {
+    return lastValueFrom(this.http.delete(`user/${userId}`));
   }
 }

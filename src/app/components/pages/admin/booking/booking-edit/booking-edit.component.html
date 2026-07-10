@@ -130,9 +130,7 @@
               (cancelled)="editEmployee = false"
               (employeeIdChanged)="onEmployeeChanged($event)"></app-booking-edit-employee>
           } @else {
-            <p>
-              {{ "Common.Name" | transloco }}: {{ booking?.employee?.name }}
-            </p>
+            <p>{{ "Common.Name" | transloco }}: {{ employeeName }}</p>
             @if (booking?.dynamic_employee) {
               <mat-hint>
                 {{

@@ -3,150 +3,152 @@
 </h1>
 <mat-dialog-content>
   @if (!userPlan) {
-  <h3>{{ "Sysadmin.User.ManagePlanNoPlan" | transloco }}</h3>
-  <div class="new-plan max-width">
-    <mat-form-field appearance="outline" class="max-width">
-      <mat-label>{{
+    <h3>{{ "Sysadmin.User.ManagePlanNoPlan" | transloco }}</h3>
+    <div class="new-plan max-width">
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>{{
           "Sysadmin.User.ManagePlanDropdownLabel" | transloco
         }}</mat-label>
-      <mat-select [(ngModel)]="selectedPlanId">
-        @for (plan of allPlans; track plan.id) {
-        <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-    <div class="actions">
-      <div class="assign-plan">
-        <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onAddPlan()">
-          {{ "Sysadmin.User.ManagePlanAssignPlan" | transloco }}
-        </button>
-        <mat-hint>{{
+        <mat-select [(ngModel)]="selectedPlanId">
+          @for (plan of allPlans; track plan.id) {
+            <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <div class="actions">
+        <div class="assign-plan">
+          <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onAddPlan()">
+            {{ "Sysadmin.User.ManagePlanAssignPlan" | transloco }}
+          </button>
+          <mat-hint>{{
             "Sysadmin.User.ManagePlanAssignPlanHint" | transloco
           }}</mat-hint>
-      </div>
-      <div class="payment-link">
-        @if (paymentLink) {
-        <button mat-stroked-button (click)="onCopyPaymentLink()">
-          <mat-icon>preview</mat-icon>
-          {{ "Common.Copy" | transloco }}
-        </button>
-        <p class="excerpt">
-          <a class="excerpt" [href]="paymentLink" target="_blank">
-            {{ paymentLink }}
-          </a>
-        </p>
-        } @else {
-        <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
-          {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
-        </button>
-        <mat-hint>
-          {{ "Sysadmin.User.ManagePlanCreatePaymentLinkHint" | transloco }}
-        </mat-hint>
-        }
+        </div>
+        <div class="payment-link">
+          @if (paymentLink) {
+            <button mat-stroked-button (click)="onCopyPaymentLink()">
+              <mat-icon>preview</mat-icon>
+              {{ "Common.Copy" | transloco }}
+            </button>
+            <p class="excerpt">
+              <a class="excerpt" [href]="paymentLink" target="_blank">
+                {{ paymentLink }}
+              </a>
+            </p>
+          } @else {
+            <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
+              {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
+            </button>
+            <mat-hint>
+              {{ "Sysadmin.User.ManagePlanCreatePaymentLinkHint" | transloco }}
+            </mat-hint>
+          }
+        </div>
       </div>
     </div>
-  </div>
   } @else {
-  <form [formGroup]="form" class="form-grid form container">
-    <!-- Plan id -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Subscription plan</mat-label>
-        <mat-select formControlName="planId">
-          @for (plan of allPlans; track plan.id) {
-          <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <!--  Pending Plan id -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Pending subscription plan</mat-label>
-        <mat-select formControlName="pendingPlanId">
-          @for (plan of allPlans; track plan.id) {
-          <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <!-- Status -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Status</mat-label>
-        <mat-select formControlName="status">
-          @for (e of suStatusesDropdown; track $index) {
-          <mat-option [value]="e.value">{{ e.label }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <!-- Provider -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Provider</mat-label>
-        <mat-select formControlName="provider">
-          @for (e of suProviderDropdown; track $index) {
-          <mat-option [value]="e.value">{{ e.label }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <!-- provider customer id -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Provider customer id</mat-label>
-        <input matInput formControlName="providerCustomerId" />
-      </mat-form-field>
-    </div>
-    <!-- provider sub id -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>Provider sub id</mat-label>
-        <input matInput formControlName="providerSubId" />
-      </mat-form-field>
-    </div>
-    @if (!userPlan.providerSubId?.length) {
-    <div class="form-group col-12">
-      <div class="payment-link">
-        @if (paymentLink) {
-        <button mat-stroked-button (click)="onCopyPaymentLink()">
-          <mat-icon>content_copy</mat-icon>
-          {{ "Common.Copy" | transloco }}
-        </button>
-        <p class="excerpt">
-          <a class="excerpt" [href]="paymentLink" target="_blank">
-            {{ paymentLink }}
-          </a>
-        </p>
-        } @else {
-        <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
-          {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
-        </button>
-        <mat-hint>
-          {{
+    <form [formGroup]="form" class="form-grid form container">
+      <!-- Plan id -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Subscription plan</mat-label>
+          <mat-select formControlName="planId">
+            @for (plan of allPlans; track plan.id) {
+              <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!--  Pending Plan id -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Pending subscription plan</mat-label>
+          <mat-select formControlName="pendingPlanId">
+            @for (plan of allPlans; track plan.id) {
+              <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- Status -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            @for (e of suStatusesDropdown; track $index) {
+              <mat-option [value]="e.value">{{ e.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- Provider -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Provider</mat-label>
+          <mat-select formControlName="provider">
+            @for (e of suProviderDropdown; track $index) {
+              <mat-option [value]="e.value">{{ e.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- provider customer id -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Provider customer id</mat-label>
+          <input matInput formControlName="providerCustomerId" />
+        </mat-form-field>
+      </div>
+      <!-- provider sub id -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Provider sub id</mat-label>
+          <input matInput formControlName="providerSubId" />
+        </mat-form-field>
+      </div>
+      @if (!userPlan.providerSubId?.length) {
+        <div class="form-group col-12">
+          <div class="payment-link">
+            @if (paymentLink) {
+              <button mat-stroked-button (click)="onCopyPaymentLink()">
+                <mat-icon>content_copy</mat-icon>
+                {{ "Common.Copy" | transloco }}
+              </button>
+              <p class="excerpt">
+                <a class="excerpt" [href]="paymentLink" target="_blank">
+                  {{ paymentLink }}
+                </a>
+              </p>
+            } @else {
+              <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
+                {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
+              </button>
+              <mat-hint>
+                {{
                   "Sysadmin.User.ManagePlanCreatePaymentLinkHint" | transloco
                 }}
-        </mat-hint>
-        }
+              </mat-hint>
+            }
+          </div>
+        </div>
+      }
+      <!-- currentPeriodEnd -->
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>End date</mat-label>
+          <input matInput [matDatepicker]="currentPeriodEndPicker" formControlName="currentPeriodEnd" />
+          <mat-datepicker-toggle matIconSuffix [for]="currentPeriodEndPicker"></mat-datepicker-toggle>
+          <mat-datepicker #currentPeriodEndPicker></mat-datepicker>
+        </mat-form-field>
       </div>
-    </div>
-    }
-    <!-- currentPeriodEnd -->
-    <div class="form-group col-6">
-      <mat-form-field appearance="outline" class="max-width">
-        <mat-label>End date</mat-label>
-        <input matInput [matDatepicker]="currentPeriodEndPicker" formControlName="currentPeriodEnd" />
-        <mat-datepicker-toggle matIconSuffix [for]="currentPeriodEndPicker"></mat-datepicker-toggle>
-        <mat-datepicker #currentPeriodEndPicker></mat-datepicker>
-      </mat-form-field>
-    </div>
-  </form>
+    </form>
   }
 </mat-dialog-content>
 <mat-dialog-actions>
   <button mat-button mat-dialog-close><mat-icon>close</mat-icon>Close</button>
-  <button *ngIf="userPlan" [disabled]="form.invalid || !form.dirty" mat-flat-button (click)="onUpdate()">
-    <mat-icon>save</mat-icon>Save
-  </button>
+  @if (userPlan) {
+    <button [disabled]="form.invalid || !form.dirty" mat-flat-button (click)="onUpdate()">
+      <mat-icon>save</mat-icon>Save
+    </button>
+  }
 </mat-dialog-actions>

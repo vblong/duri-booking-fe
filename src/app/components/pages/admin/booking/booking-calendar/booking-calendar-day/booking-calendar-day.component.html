@@ -65,7 +65,11 @@
       </mat-label>
       <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeSelected()">
         @for (e of employees; track e.id) {
-          <mat-option [value]="e.id">{{ e.name }}</mat-option>
+          <mat-option [value]="e.id">
+            {{
+              e?.relationShip?.alias?.length ? e?.relationShip?.alias : e?.name
+            }}
+          </mat-option>
         }
       </mat-select>
     </mat-form-field>

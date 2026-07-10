@@ -72,6 +72,7 @@ export class NotificationService {
     }
     message = message || 'Common.Error.General';
     message = message.trim();
+    message = message.startsWith('Error: ') ? message.slice(7) : message;
     this.snackBar.open(
       this.transloco.translate(message),
       undefined,

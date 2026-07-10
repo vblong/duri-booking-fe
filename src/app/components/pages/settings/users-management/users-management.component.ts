@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { AppModule } from '../../../../app.module';
-import { UserService } from '../../../../services/user.service';
-import { User } from '../../../../models/user.model';
-import { TableColumn } from '../../../../models/tableColumn.model';
 import { MatDialog } from '@angular/material/dialog';
-import { SetPasswordComponent } from './set-password/set-password.component';
-import { ChangeRolesComponent } from './change-roles/change-roles.component';
-import { ManagePlanComponent } from '../../users-management/manage-plan/manage-plan.component';
-import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { AppModule } from '../../../../app.module';
+import { TableColumn } from '../../../../models/tableColumn.model';
+import { User } from '../../../../models/user.model';
 import { AuthService } from '../../../../services/auth.service';
 import { NotificationService } from '../../../../services/notification.service';
+import { UserService } from '../../../../services/user.service';
+import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
+import { DeleteConfirmationDialogComponent } from '../../../ui/dialogs/delete-confirmation-dialog/delete-confirmation-dialog.component';
+import { ManagePlanComponent } from '../../users-management/manage-plan/manage-plan.component';
+import { ChangeRolesComponent } from './change-roles/change-roles.component';
+import { SetPasswordComponent } from './set-password/set-password.component';
 
 @Component({
   selector: 'app-users-management',
@@ -66,6 +67,21 @@ export class UsersManagementComponent {
     this.dialog.open(ManagePlanComponent, {
       data: this.selectedUser,
       width: '90%',
+    });
+  }
+
+  public onDeleteUser() {
+    const d = this.dialog.open(DeleteConfirmationDialogComponent);
+    d.afterClosed().subscribe(async (result) => {
+      try {
+        if (result) {
+          await this.userService.delete(this.selectedUserId);
+          this.notification.showDeleted();
+          this.onSearch();
+        }
+      } catch (err) {
+        this.notification.showHttpErrorResponse(err);
+      }
     });
   }
 

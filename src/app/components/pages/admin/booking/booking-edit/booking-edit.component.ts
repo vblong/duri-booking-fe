@@ -112,6 +112,12 @@ export class BookingEditComponent {
     return em.name;
   }
 
+  get employeeName() {
+    if (this?.booking?.employee?.relationship?.alias?.length)
+      return this?.booking?.employee?.relationship?.alias;
+    return this?.booking?.employee?.name ?? '';
+  }
+
   constructor() {
     effect(() => {
       this.employees = this.studioEmployeeStore.employees() ?? [];

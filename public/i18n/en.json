@@ -494,6 +494,8 @@
     "Enabled": "Enabled",
     "End": "End",
     "Error": {
+      "AccountHasActivePlan": "Account has an active subscription plan",
+      "AccountHasAdminOrManagerRole": "Account has admin or manager role",
       "AccountRegistrationFailed": "Registration failed",
       "EmailExisted": "Email is already used, please choose another email",
       "Forbidden": "Forbidden action",

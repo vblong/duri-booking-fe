@@ -116,6 +116,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
   startX = 0;
   scrollLeft = 0;
   moved = false;
+  employeeDivWidth: string = `100%`;
 
   get dateStr(): string {
     if (!this.currentDate) return '';
@@ -144,6 +145,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
 
   public setGroupEvent(ge: GroupEvents[]) {
     this.groupEvents = ge;
+    this.employeeDivWidth = `${(1 / ge.length) * 100}%`;
     if (this.mobile) {
       this.blockWrapperScrollEnabled = this.groupEvents.length > 5;
     } else {

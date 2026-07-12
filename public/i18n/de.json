@@ -338,6 +338,9 @@
       "EmailExisted": "Die E-Mail-Adresse ist gültig. Ihr Teammitglied erhält eine Einladung per E-Mail, die angenommen werden muss, bevor es sich anmelden und Buchungen einsehen kann.",
       "EmailInvalid": "Ungültiger Email",
       "EmailNotExisted": "Die E-Mail-Adresse ist bereits mit einem bestehenden Konto verknüpft.",
+      "Images": {
+        "Title": "Bilder"
+      },
       "InvitationSent": "Die Einladungs-E-Mail wurde versendet.",
       "LinkEmail": {
         "Headline": "Konto mit E-Mail verknüpfen",
@@ -491,6 +494,7 @@
     "Download": "Herunterladen",
     "Duration": "Dauer",
     "Edit": "Bearbeiten",
+    "Empty": "Leer",
     "Enabled": "Aktiviert",
     "End": "Ende",
     "Error": {
@@ -517,6 +521,7 @@
     "Home": "Home",
     "Image": "Bild",
     "InStock": "Auf Lager",
+    "Library": "Bibliothek",
     "Loading": "Laden...",
     "LoadMore": "Mehr laden",
     "Login": "Anmelden",
@@ -555,6 +560,7 @@
     "Select": "Auswählen",
     "SelectAll": "Alles auswählen",
     "Selected": "Ausgewählt",
+    "SelectFile": "Datei auswählen",
     "SendEmailNotification": "E-Mail-Benachrichtigung senden",
     "Setting": "Einstellung",
     "Start": "Anfang",
@@ -589,6 +595,7 @@
     "Total": "Gesamt",
     "Type": "Typ",
     "Update": "Aktulisieren",
+    "Upload": "Hochladen",
     "Value": "Wert",
     "View": "Anzeigen",
     "Week": "Woche",

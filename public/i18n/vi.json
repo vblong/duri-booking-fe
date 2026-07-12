@@ -337,6 +337,9 @@
       "EmailExisted": "Email hợp lệ. Thành viên trong nhóm của bạn sẽ nhận được thư mời qua email; họ cần chấp nhận lời mời này trước khi có thể đăng nhập và xem lịch hẹn.",
       "EmailInvalid": "Email không hợp lệ",
       "EmailNotExisted": "Email này đã được liên kết với một tài khoản hiện có.",
+      "Images": {
+        "Title": "Ảnh"
+      },
       "InvitationSent": "Email mời đã được gửi",
       "LinkEmail": {
         "Headline": "Liên kết tài khoản với email",
@@ -492,6 +495,7 @@
     "Download": "Tải xuống",
     "Duration": "Thời gian làm",
     "Edit": "Chỉnh sửa",
+    "Empty": "Trống trơn",
     "Enabled": "Bật",
     "End": "Kết thúc",
     "Error": {
@@ -518,6 +522,7 @@
     "Home": "Trang chủ",
     "Image": "Ảnh",
     "InStock": "Trong Kho",
+    "Library": "Thư viện",
     "Loading": "Đang tải...",
     "LoadMore": "Tải thêm",
     "Login": "Đăng nhập",
@@ -556,6 +561,7 @@
     "Select": " Chọn",
     "SelectAll": "Chọn tất cả",
     "Selected": "Đã chọn",
+    "SelectFile": "Chọn tệp",
     "SendEmailNotification": "Gửi thông báo qua email",
     "Setting": "Cài đặt",
     "Start": "Bắt đầu",
@@ -590,6 +596,7 @@
     "Total": "Tổng cộng",
     "Type": "Loại",
     "Update": "Cập nhật",
+    "Upload": "Tải lên",
     "Value": "Giá trị",
     "View": "Xem",
     "Week": "Tuần",

@@ -15,3 +15,11 @@ export interface StudioEmployee extends BaseModel {
   alias: string;
   description: string;
 }
+
+export interface StudioEmployeeImage extends BaseModel {
+  id: number;
+  image: string;
+  storeId: string;
+  studioEmployeeId: string;
+  createdBy: string;
+}

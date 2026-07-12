@@ -11,4 +11,8 @@ export enum SYMBOL {
   CHURN_RISK = '💔',
   VIP = '👑',
   NEW = '🆕',
+  HOURGLASS = '⌛',
+  ARROW_UP = '⬆',
+  CHECK_MARK = '✅',
+  CLOSE = '❌',
 }

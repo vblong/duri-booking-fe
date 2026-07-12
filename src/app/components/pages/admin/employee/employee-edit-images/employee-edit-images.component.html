@@ -1,0 +1,76 @@
+<h1 mat-dialog-title>
+    {{ "Administration.Team.Images.Title" | transloco }} - {{ employeeName }}
+</h1>
+<mat-dialog-content>
+    <div class="library-container">
+        <div class="header">
+            <h4>{{ "Common.Upload" | transloco }}</h4>
+            <!-- @if (selectedFiles.length) {
+                <button mat-stroked-button (click)="onUpload()">
+                    <mat-icon>upload</mat-icon>{{ "Common.Upload" | transloco }}
+                </button>
+            } @else { -->
+            <button mat-stroked-button (click)="fileInput.click()">
+                <mat-icon>attach_file</mat-icon>{{ "Common.SelectFile" | transloco }}
+            </button>
+            <!-- } -->
+            <input id="file" multiple accept="image/*" aria-label="file" hidden #fileInput type="file"
+                (change)="onFileSelected($event)" />
+        </div>
+        <div class="body">
+            @if (selectedFiles?.length) {
+                @for (f of selectedFiles; track $index) {
+                    <div class="file-to-upload">
+                        @switch (f.status) {
+                            @case ("waiting") {
+                                {{ SYMBOL.HOURGLASS }}
+                            }
+                            @case ("uploading") {
+                                {{ SYMBOL.ARROW_UP }}
+                            }
+                            @case ("done") {
+                                {{ SYMBOL.CHECK_MARK }}
+                            }
+                            @case ("failed") {
+                                {{ SYMBOL.CLOSE }}
+                            }
+                        }
+                        {{ f.file.name }} ({{ f.file.size | fileSize }})
+                        @if (f.status === "waiting") {
+                            <button mat-icon-button (click)="onRemoveSelectedFile($index)">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        }
+                    </div>
+                }
+                @if (canUpload) {
+                    <button mat-flat-button (click)="onUpload()">
+                        <mat-icon>upload</mat-icon>{{ "Common.Upload" | transloco }}
+                    </button>
+                }
+            }
+
+            <div class="horizontal-divider"></div>
+
+            <h4>{{ "Common.Library" | transloco }}</h4>
+
+            <div class="images">
+                @if (employeeImages.length === 0) {
+                    <p>{{ "Common.Empty" | transloco }}</p>
+                }
+                @for (image of employeeImages; track $index) {
+                    <div class="image-container" [class.mobile]="mobile$ | async">
+                        <img alt="employee" onKeyPress [src]="image.image | imageUrl" class="thumbnail"
+                            (click)="onOpenImage(image.image)" />
+                        <button mat-icon-button (click)="onDeleteImage(image)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+</mat-dialog-actions>

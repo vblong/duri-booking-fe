@@ -4,6 +4,7 @@ import { firstValueFrom, lastValueFrom, map, tap } from 'rxjs';
 import { User } from '../models/user.model';
 import {
   StudioEmployee,
+  StudioEmployeeImage,
   StudioEmployeeRole,
 } from '../models/studio-employee.model';
 import { StudioEmployeeStore } from './studio-employee.store';
@@ -178,6 +179,41 @@ export class StudioEmployeeService {
   async linkEmail(relationshipId: string, email: string) {
     return lastValueFrom(
       this.http.post('studio-employee/link-email', { relationshipId, email }),
+    );
+  }
+
+  async loadEmployeeImages(storeId: string, relationshipId: string) {
+    return lastValueFrom(
+      this.http.get<StudioEmployeeImage[]>(
+        `store/${storeId}/employee/${relationshipId}/images`,
+      ),
+    );
+  }
+
+  async uploadEmployeeImage(
+    storeId: string,
+    relationShipId: string,
+    file: File,
+  ): Promise<StudioEmployeeImage> {
+    const formData = new FormData();
+    formData.append('image', file);
+    return lastValueFrom(
+      this.http.post<StudioEmployeeImage>(
+        `store/${storeId}/employee/${relationShipId}/images`,
+        formData,
+      ),
+    );
+  }
+
+  async deleteEmployeeImage(
+    storeId: string,
+    relationShipId: string,
+    imageId: number,
+  ) {
+    return lastValueFrom(
+      this.http.delete(
+        `store/${storeId}/employee/${relationShipId}/images/${imageId}`,
+      ),
     );
   }
 }

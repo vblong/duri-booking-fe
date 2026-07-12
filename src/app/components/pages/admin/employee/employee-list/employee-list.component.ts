@@ -28,6 +28,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { RouterModule } from '@angular/router';
 import { DeviceService } from '../../../../../services/device.service';
 import { AsyncPipe } from '@angular/common';
+import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-edit-images.component';
 
 @Component({
   selector: 'app-employee-list',
@@ -160,6 +161,16 @@ export class EmployeeListComponent implements OnInit {
       maxWidth: '100vw',
     });
     d.afterClosed().subscribe(() => this.loadEmployees());
+  }
+
+  public onEditImages(employeeId: string) {
+    this.matDialog.open(EmployeeEditImagesComponent, {
+      data: {
+        employee: this.employees.find((e) => e.id === employeeId),
+      },
+      width: '95vw',
+      height: '80vh',
+    });
   }
 
   public onEditWorkingTime(employeeId: string) {

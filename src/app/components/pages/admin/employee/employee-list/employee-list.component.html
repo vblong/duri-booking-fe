@@ -84,6 +84,9 @@
     <mat-icon>manage_accounts</mat-icon>{{ "Administration.Team.Details.Title" | transloco }}
   </button>
   @if (canManageEmployee(selectedEmployeeId, true)) {
+    <button mat-menu-item (click)="onEditImages(selectedEmployeeId)">
+      <mat-icon>collections</mat-icon>{{ "Administration.Team.Images.Title" | transloco }}
+    </button>
     <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
       <mat-icon>access_time</mat-icon>{{ "Administration.Team.WorkingTimes.Title" | transloco }}
     </button>

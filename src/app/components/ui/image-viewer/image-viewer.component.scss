@@ -1,0 +1,40 @@
+.viewer {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 60vw;
+  min-height: 60vh;
+}
+
+.viewer img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 56px;
+  height: 56px;
+
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+}
+
+.left {
+  left: 16px;
+}
+
+.right {
+  right: 16px;
+}
+
+.nav:hover {
+  background: rgba(0, 0, 0, 0.75);
+}

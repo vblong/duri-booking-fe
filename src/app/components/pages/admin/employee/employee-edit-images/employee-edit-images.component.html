@@ -53,6 +53,7 @@
             <div class="horizontal-divider"></div>
 
             <h4>{{ "Common.Library" | transloco }}</h4>
+            <p>{{ "Administration.Team.Images.Hint" | transloco }}</p>
 
             <div class="images">
                 @if (employeeImages.length === 0) {
@@ -61,7 +62,7 @@
                 @for (image of employeeImages; track $index) {
                     <div class="image-container" [class.mobile]="mobile$ | async">
                         <img alt="employee" onKeyPress [src]="image.image | imageUrl" class="thumbnail"
-                            (click)="onOpenImage(image.image)" />
+                            (click)="onOpenImage($index)" />
                         <button mat-icon-button (click)="onDeleteImage(image)">
                             <mat-icon>delete</mat-icon>
                         </button>

@@ -9,6 +9,8 @@ import { RegisterComponent } from './components/pages/register/register.componen
 import { AdminGuard } from './guards/admin.guard';
 import { AuthGuard } from './guards/auth.guard';
 import { AnonymOrSameLoggedInGuard } from './guards/anonymous.guard';
+import { ClientStoreOverviewComponent } from './components/pages/client/client-store-overview/client-store-overview.component';
+import { ClientStoreComponent } from './components/pages/client/client-store/client-store.component';
 
 export const routes: Routes = [
   {
@@ -306,8 +308,23 @@ export const routes: Routes = [
   },
   {
     path: 'place/:studioSlug',
-    component: ClientBookingComponent,
+    component: ClientStoreComponent,
     resolve: { studio: ClientBookingResolver },
+    children: [
+      {
+        path: '',
+        redirectTo: 'booking',
+        pathMatch: 'prefix',
+      },
+      {
+        path: 'booking',
+        component: ClientBookingComponent,
+      },
+      {
+        path: 'about',
+        component: ClientStoreOverviewComponent,
+      },
+    ],
   },
   {
     path: 'booking',

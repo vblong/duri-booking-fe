@@ -338,6 +338,7 @@
       "EmailInvalid": "Email không hợp lệ",
       "EmailNotExisted": "Email này đã được liên kết với một tài khoản hiện có.",
       "Images": {
+        "Hint": "Ảnh sẽ được hiển thị trên trang đặt lịch của cửa hàng",
         "Title": "Ảnh"
       },
       "InvitationSent": "Email mời đã được gửi",
@@ -371,6 +372,9 @@
     }
   },
   "Client": {
+    "About": {
+      "Label": "Giới thiệu"
+    },
     "Booking": {
       "Anyone": "Bất kì ai",
       "BookNow": "Đặt ngay",
@@ -393,6 +397,7 @@
         "SalonsGuidelines": "Chính sách cửa hàng",
         "StorePolicies": "Chính sách cửa hàng"
       },
+      "Label": "Đặt lịch",
       "Payment": {
         "Label": "Thanh toán",
         "PayOnSite": "Thanh toán trực tiếp",
@@ -453,6 +458,12 @@
       "HeadlinePast": "Lịch hẹn tại {{storeName}}",
       "RescheduleTooltip": "Chỉ có thể đặt lại lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
       "Services": "Dịch vụ"
+    },
+    "OpeningTimes": {
+      "Label": "Giờ mở cửa"
+    },
+    "Teams": {
+      "Label": "Thành viên"
     }
   },
   "Common": {
@@ -511,6 +522,7 @@
     "Female": "Nữ",
     "Filter": "Lọc",
     "From": "Từ",
+    "Galery": "Kho ảnh",
     "Gender": "Giới tính",
     "GeneralDialog": {
       "Delete": {
@@ -519,15 +531,18 @@
       }
     },
     "HelloName": "Chào {{name}}",
+    "Hide": "Ẩn",
     "Home": "Trang chủ",
     "Image": "Ảnh",
     "InStock": "Trong Kho",
+    "Less": "Bớt",
     "Library": "Thư viện",
     "Loading": "Đang tải...",
     "LoadMore": "Tải thêm",
     "Login": "Đăng nhập",
     "Logout": "Đăng xuất",
     "Male": "Nam",
+    "Map": "Bản đồ",
     "Monthly": "Hàng tháng",
     "More": "Thêm",
     "Name": "Tên",

@@ -55,10 +55,8 @@ export enum BOOKING_STATE {
 @Component({
   selector: 'app-client-booking',
   imports: [
-    BasePageComponent,
     TranslocoPipe,
     MatIconModule,
-    NgIf,
     MatButtonModule,
     ServiceSelectionComponent,
     TimeSelectionComponent,
@@ -112,7 +110,6 @@ export class ClientBookingComponent implements OnInit {
 
   studioId!: string;
   studioSlug!: string;
-  studioLoading: boolean = true;
   animatedPrice = false;
 
   readonly panelOpenState = signal(false);
@@ -144,14 +141,6 @@ export class ClientBookingComponent implements OnInit {
   sessionServicesRestored = signal<boolean>(false);
   sessionDatetimeRestored = signal<boolean>(false);
   sessionCustomerRestored = signal<boolean>(false);
-
-  get unOperatedStudio() {
-    return (
-      !this.studio ||
-      this.bookingTypeId === '' ||
-      this.clientBookingStore.employee()?.id === ''
-    );
-  }
 
   get canGoNext() {
     let canGo = false;
@@ -301,8 +290,6 @@ export class ClientBookingComponent implements OnInit {
           }
         }
 
-        this.studioLoading = false;
-
         if (this.studio) this.init();
         else this.router.navigate(['/']);
       });
@@ -323,8 +310,8 @@ export class ClientBookingComponent implements OnInit {
 
   private async checkLoggedInAccount() {
     try {
-      const user = await lastValueFrom(this.authService.me(true));
-    } catch (err) {
+      await lastValueFrom(this.authService.me(true));
+    } catch {
       this.authService.user$.next(null);
       this.tokenService.clear();
     }

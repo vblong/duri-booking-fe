@@ -216,4 +216,12 @@ export class StudioEmployeeService {
       ),
     );
   }
+
+  async getEmployeeImage(storeId: string, relationShipId: string) {
+    return lastValueFrom(
+      this.http.get<StudioEmployeeImage[]>(
+        `store/${storeId}/employee/${relationShipId}/images`,
+      ),
+    );
+  }
 }

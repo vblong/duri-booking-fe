@@ -339,6 +339,7 @@
       "EmailInvalid": "Ungültiger Email",
       "EmailNotExisted": "Die E-Mail-Adresse ist bereits mit einem bestehenden Konto verknüpft.",
       "Images": {
+        "Hint": "Bilder werden auf der Buchungseite des Laden angezeigt",
         "Title": "Bilder"
       },
       "InvitationSent": "Die Einladungs-E-Mail wurde versendet.",
@@ -372,6 +373,9 @@
     }
   },
   "Client": {
+    "About": {
+      "Label": "Über uns"
+    },
     "Booking": {
       "Anyone": "Beliebiger Mitarbeiter",
       "BookNow": "Jetzt buchen",
@@ -394,6 +398,7 @@
         "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu {{num}} Stunde vorher umbuchen.",
         "StorePolicies": "Geschäftsbedingungen"
       },
+      "Label": "Termin buchen",
       "Payment": {
         "Label": "Zahlung",
         "PayOnSite": "Vor ort zahlen",
@@ -453,6 +458,12 @@
       "HeadlinePast": "Buchung bei {{storeName}}",
       "RescheduleTooltip": "Eine Terminverschiebung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
       "Services": "Leistungen"
+    },
+    "OpeningTimes": {
+      "Label": "Öffnungszeiten"
+    },
+    "Teams": {
+      "Label": "Team"
     }
   },
   "Common": {
@@ -510,6 +521,7 @@
     "Female": "Weiblich",
     "Filter": "Filter",
     "From": "von",
+    "Galery": "Galerie",
     "Gender": "Geschlecht",
     "GeneralDialog": {
       "Delete": {
@@ -518,15 +530,18 @@
       }
     },
     "HelloName": "Hallo, {{name}}",
+    "Hide": "Ausblenden",
     "Home": "Home",
     "Image": "Bild",
     "InStock": "Auf Lager",
+    "Less": "Weniger",
     "Library": "Bibliothek",
     "Loading": "Laden...",
     "LoadMore": "Mehr laden",
     "Login": "Anmelden",
     "Logout": "Abmelden",
     "Male": "Männlich",
+    "Map": "Karte",
     "Monthly": "Monatlich",
     "More": "Mehr",
     "Name": "Name",

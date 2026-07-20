@@ -339,6 +339,7 @@
       "EmailInvalid": "Email is invalid",
       "EmailNotExisted": "Email is already associated with an existing account.",
       "Images": {
+        "Hint": "Images will be displayed on store's booking page",
         "Title": "Images"
       },
       "InvitationSent": "Invitation email has been sent",
@@ -372,6 +373,9 @@
     }
   },
   "Client": {
+    "About": {
+      "Label": "About us"
+    },
     "Booking": {
       "Anyone": "Any team member",
       "BookNow": "Book now",
@@ -394,6 +398,7 @@
         "RebookingConditionsHint": "If your plans change, you can rebook your booking up to {{num}} hour before the appointment.",
         "StorePolicies": "Store policies"
       },
+      "Label": "Book an appointment",
       "Payment": {
         "Label": "Payment",
         "PayOnSite": "Pay on site",
@@ -453,6 +458,12 @@
       "HeadlinePast": "Booking at {{storeName}}",
       "RescheduleTooltip": "Reschedule is only possible {{num}} hours before your appointment",
       "Services": "Services"
+    },
+    "OpeningTimes": {
+      "Label": "Opening times"
+    },
+    "Teams": {
+      "Label": "Team"
     }
   },
   "Common": {
@@ -510,6 +521,7 @@
     "Female": "Female",
     "Filter": "Filter",
     "From": "From",
+    "Galery": "Galery",
     "Gender": "gGender",
     "GeneralDialog": {
       "Delete": {
@@ -518,15 +530,18 @@
       }
     },
     "HelloName": "Hi, {{name}}",
+    "Hide": "Hide",
     "Home": "Home",
     "Image": "Image",
     "InStock": "In Stock",
+    "Less": "Less",
     "Library": "Library",
     "Loading": "Loading",
     "LoadMore": "Load more",
     "Login": "Login",
     "Logout": "Logout",
     "Male": "Male",
+    "Map": "Map",
     "Monthly": "Monthly",
     "More": "More",
     "Name": "Name",

@@ -1,0 +1,57 @@
+@if (studio?.description?.length) {
+    <section class="info-section">
+        <div class="section-header">
+            {{ "Client.About.Label" | transloco }}
+        </div>
+        <div class="section-body">
+            {{ studio.description }}
+        </div>
+    </section>
+    <div class="horizontal-divider"></div>
+}
+
+@if (translationsLoaded) {
+    <section class="info-section">
+        <div class="section-header">
+            {{ "Client.OpeningTimes.Label" | transloco }}
+        </div>
+        <div class="section-body">
+            @for (d of weekdates; track $index) {
+                <div class="weekdate-time">
+                    <p id="weekdate">{{ getTranslatedWeekdates(d) }}</p>
+                    <p id="time">{{ getWeekdateOpeningTime(d) }}</p>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<div class="horizontal-divider"></div>
+
+<section class="info-section">
+    <div class="section-header">
+        {{ "Common.Galery" | transloco }}
+    </div>
+    <div class="section-body">
+        <app-client-store-team-overview [studio]="studio"></app-client-store-team-overview>
+    </div>
+</section>
+
+<div class="horizontal-divider"></div>
+
+<section id="address" class="info-section">
+    <div class="section-header">
+        {{ "Common.Map" | transloco }}
+    </div>
+    <div class="section-body">
+        <div class="address">
+            <h5>{{ studio.name }}</h5>
+            <h5>{{ studio.street }} {{ studio.streetNumber }}</h5>
+            <h5>{{ studio.postalCode }} {{ studio.city }}</h5>
+        </div>
+        <div class="map">
+            <iframe title="maps" width="100%" height="350" style="border: 0" loading="lazy" [src]="mapUrl">
+            </iframe>
+        </div>
+    </div>
+</section>

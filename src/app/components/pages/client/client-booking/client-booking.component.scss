@@ -1,32 +1,3 @@
-.container {
-  padding: 10px;
-  .studio-info {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    div {
-      width: 50%;
-      &#right {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        .info-meta {
-          width: 100%;
-          display: flex;
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: flex-end;
-          .info-meta-item {
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-end;
-          }
-        }
-      }
-    }
-  }
-}
-
 .step-container {
   display: flex;
   flex-direction: column;

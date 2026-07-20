@@ -126,9 +126,10 @@ export class EmployeeEditImagesComponent implements OnInit {
     }
   }
 
-  public onOpenImage(filename: string): void {
+  public onOpenImage(index: number): void {
+    const imageFiles: string[] = this.employeeImages.map((e) => e.image);
     this.dialog.open(ImageViewerComponent, {
-      data: filename,
+      data: { images: imageFiles, index },
       panelClass: 'image-dialog',
       maxWidth: '95vw',
       maxHeight: '95vh',

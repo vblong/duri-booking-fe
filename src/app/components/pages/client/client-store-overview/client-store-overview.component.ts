@@ -7,10 +7,19 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { WEEKDATES_LOWERCASE } from '../../../../constants';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientStoreTeamOverviewComponent } from './client-store-team-overview/client-store-team-overview.component';
+import { ClientStoreGaleryComponent } from './client-store-galery/client-store-galery.component';
+import {
+  StudioEmployeeService,
+  UserRelationship,
+} from '../../../../services/studio-employee.service';
 
 @Component({
   selector: 'app-client-store-overview',
-  imports: [TranslocoPipe, ClientStoreTeamOverviewComponent],
+  imports: [
+    TranslocoPipe,
+    ClientStoreTeamOverviewComponent,
+    ClientStoreGaleryComponent,
+  ],
   templateUrl: './client-store-overview.component.html',
   styleUrl: './client-store-overview.component.scss',
 })
@@ -20,8 +29,10 @@ export class ClientStoreOverviewComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
   private readonly transloco = inject(TranslocoService);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly studioEmployeeService = inject(StudioEmployeeService);
 
   studio!: Studio;
+  employees: UserRelationship[] = [];
   studioId!: string;
   weekdates = WEEKDATES_LOWERCASE;
   translationsLoaded = false;
@@ -65,6 +76,8 @@ export class ClientStoreOverviewComponent implements OnInit {
         this.mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
           `https://www.google.com/maps?q=${encodeURIComponent(this.address)}&output=embed`,
         );
+
+        this.loadEmployees();
       });
 
     this.transloco
@@ -73,5 +86,11 @@ export class ClientStoreOverviewComponent implements OnInit {
       .subscribe(() => {
         this.translationsLoaded = true;
       });
+  }
+
+  private async loadEmployees() {
+    this.employees = await this.studioEmployeeService.getByStudioId(
+      this.studio.id,
+    );
   }
 }

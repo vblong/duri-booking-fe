@@ -1,8 +1,8 @@
 @if (studio?.description?.length) {
     <section class="info-section">
-        <div class="section-header">
+        <h3 class="section-header">
             {{ "Client.About.Label" | transloco }}
-        </div>
+        </h3>
         <div class="section-body">
             {{ studio.description }}
         </div>
@@ -12,9 +12,9 @@
 
 @if (translationsLoaded) {
     <section class="info-section">
-        <div class="section-header">
+        <h3 class="section-header">
             {{ "Client.OpeningTimes.Label" | transloco }}
-        </div>
+        </h3>
         <div class="section-body">
             @for (d of weekdates; track $index) {
                 <div class="weekdate-time">
@@ -29,20 +29,32 @@
 <div class="horizontal-divider"></div>
 
 <section class="info-section">
-    <div class="section-header">
-        {{ "Common.Galery" | transloco }}
-    </div>
+    <h3 class="section-header">
+        {{ "Client.Teams.Label" | transloco }}
+    </h3>
     <div class="section-body">
-        <app-client-store-team-overview [studio]="studio"></app-client-store-team-overview>
+        <!-- <app-carousel></app-carousel> -->
+        <app-client-store-team-overview [studio]="studio" [employees]="employees"></app-client-store-team-overview>
+    </div>
+</section>
+
+<div class="horizontal-divider"></div>
+
+<section class="info-section">
+    <h3 class="section-header">
+        {{ "Common.Galery" | transloco }}
+    </h3>
+    <div class="section-body">
+        <app-client-store-galery [studio]="studio" [employees]="employees"></app-client-store-galery>
     </div>
 </section>
 
 <div class="horizontal-divider"></div>
 
 <section id="address" class="info-section">
-    <div class="section-header">
+    <h3 class="section-header">
         {{ "Common.Map" | transloco }}
-    </div>
+    </h3>
     <div class="section-body">
         <div class="address">
             <h5>{{ studio.name }}</h5>

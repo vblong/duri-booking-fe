@@ -1,0 +1,26 @@
+<div class="employee-container">
+    <div class="employee" [class.collapsed]="collapsed">
+        @if (employeeImages.length === 0) {
+            {{ "Common.Empty" | transloco }}
+        }
+        @for (image of employeeImages; track image.id) {
+            <div class="image-container">
+                <img alt="employee" onKeyPress [src]="image.image | imageUrl" class="thumbnail"
+                    (click)="onOpenImage($index)" />
+                {{
+          "Common.ByEmployee"
+            | transloco: { name: employeeName(image.studioEmployeeId) }
+        }}
+            </div>
+        }
+    </div>
+    @if (collapsed) {
+        <button mat-stroked-button (click)="collapsed = !collapsed">
+            <mat-icon>expand_more</mat-icon>{{ "Common.More" | transloco }}
+        </button>
+    } @else {
+        <button mat-stroked-button (click)="collapsed = !collapsed">
+            <mat-icon>expand_less</mat-icon>{{ "Common.Hide" | transloco }}
+        </button>
+    }
+</div>

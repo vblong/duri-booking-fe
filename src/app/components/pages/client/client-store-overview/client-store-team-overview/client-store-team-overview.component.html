@@ -1,26 +1,25 @@
-<div class="employee-container">
-    <div class="employee" [class.collapsed]="collapsed">
-        @if (employeeImages.length === 0) {
-            {{ "Common.Empty" | transloco }}
-        }
-        @for (image of employeeImages; track image.id) {
-            <div class="image-container">
-                <img alt="employee" onKeyPress [src]="image.image | imageUrl" class="thumbnail"
-                    (click)="onOpenImage($index)" />
-                {{
-          "Common.ByEmployee"
-            | transloco: { name: employeeName(image.studioEmployeeId) }
-        }}
-            </div>
-        }
-    </div>
-    @if (collapsed) {
-        <button mat-stroked-button (click)="collapsed = !collapsed">
-            <mat-icon>expand_more</mat-icon>{{ "Common.More" | transloco }}
-        </button>
-    } @else {
-        <button mat-stroked-button (click)="collapsed = !collapsed">
-            <mat-icon>expand_less</mat-icon>{{ "Common.Hide" | transloco }}
-        </button>
+<div class="container">
+    @for (e of employees(); track e.id) {
+        <mat-card class="example-card" appearance="outlined">
+            <mat-card-header>
+                <mat-card-title-group>
+                    <mat-card-title>
+                        @if (e.relationShip?.alias?.length) {
+                            {{ e.relationShip.alias }}
+                        } @else {
+                            {{ e.name }}
+                        }
+                    </mat-card-title>
+                    @if (e.image) {
+                        <img mat-card-sm-image alt="employee avatar" [src]="e.image | imageUrl" />
+                    } @else {
+                        <img mat-card-sm-image alt="employee avatar" src="web-app-manifest-512x512.png" />
+                    }
+                </mat-card-title-group>
+            </mat-card-header>
+            <mat-card-content>
+                {{ e.relationShip?.description }}
+            </mat-card-content>
+        </mat-card>
     }
 </div>

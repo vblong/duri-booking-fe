@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { lastValueFrom, Observable } from 'rxjs';
+import { formatDate } from '../helper/datetime.helper';
 
 export interface AvailableTimeslotsResponseObject {
   employeeId: string;
@@ -28,7 +29,7 @@ export class ClientBookingService {
       {
         serviceIds: serviceIds,
         studioId: studioId,
-        date: date.toLocaleDateString('en-CA'),
+        date: formatDate(date, 'yyyy-MM-dd'),
         excludeBookingIds: excludeBookingIds,
         employeeId: employeeId,
         employeeIds: employeeIds,

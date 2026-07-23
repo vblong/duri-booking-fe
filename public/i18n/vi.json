@@ -115,6 +115,10 @@
       },
       "SearchHint": "Tên, số điện thoại hoặc email...",
       "Tags": {
+        "BLACK_LIST": {
+          "Description": "Khách hàng trong danh sách đen sẽ không thể đặt lịch hẹn",
+          "Label": "🚫 Danh sách đen"
+        },
         "CHURN_RISK": {
           "Description": "Đã đặt hơn 3 lần và lần cuối cùng cách đây hơn 60 ngày.",
           "Label": "💔 Sắp bỏ đi"

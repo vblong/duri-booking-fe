@@ -116,6 +116,10 @@
       },
       "SearchHint": "Name, Phonenummer, oder Email...",
       "Tags": {
+        "BLACK_LIST": {
+          "Description": "Kunden auf der schwarzen Liste können keinen Termin vereinbaren.",
+          "Label": "🚫 Schwarze Liste"
+        },
         "CHURN_RISK": {
           "Description": "Mehr als dreimal gebucht, die letzte Buchung liegt mehr als 60 Tage zurück.",
           "Label": "💔 Abwanderungsrisiko"

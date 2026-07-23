@@ -116,6 +116,10 @@
       },
       "SearchHint": "Name, phone, or email...",
       "Tags": {
+        "BLACK_LIST": {
+          "Description": "Black listed customers won't be able to make an appointment",
+          "Label": "🚫 Black list"
+        },
         "CHURN_RISK": {
           "Description": "Booked more than 3 times and last time was more than 60 days ago.",
           "Label": "💔 Churn risk"

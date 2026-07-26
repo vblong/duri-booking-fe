@@ -182,6 +182,9 @@ export class CustomersListComponent implements OnInit {
     this.customerTags = await this.customerTagService.getFromByStudio(
       this.studio.id,
     );
+    const sorted = this.customerTags.slice();
+    sorted.sort((a, b) => (a.type === CustomerTagType.SYSTEM ? -1 : 1));
+    this.customerTags = sorted;
   }
 
   protected getTagName(tagId: number) {

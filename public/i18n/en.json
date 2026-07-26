@@ -518,7 +518,7 @@
       "AccountRegistrationFailed": "Registration failed",
       "EmailExisted": "Email is already used, please choose another email",
       "Forbidden": "Forbidden action",
-      "General": "An error has occured",
+      "General": "An error occurred; please contact the store for assistance.",
       "NotFound": "Not found",
       "PasswordTooShort": "Password is too short"
     },

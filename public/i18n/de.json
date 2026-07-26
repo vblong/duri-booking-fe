@@ -518,7 +518,7 @@
       "AccountRegistrationFailed": "Registrierung fehlgeschlagen",
       "EmailExisted": "Diese E-Mail-Adresse wird bereits verwendet. Bitte wählen Sie eine andere E-Mail-Adresse.",
       "Forbidden": "Verbotene Aktion",
-      "General": "Es ist ein Fehler aufgetreten",
+      "General": "Es ist ein Fehler aufgetreten. Bitte kontaktieren Sie das Geschäft, um Hilfe zu erhalten.",
       "NotFound": "Nicht gefunden",
       "PasswordTooShort": "Passwort zu kurz"
     },

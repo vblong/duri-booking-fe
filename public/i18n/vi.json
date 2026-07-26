@@ -519,7 +519,7 @@
       "AccountRegistrationFailed": "Đăng kí thất bại",
       "EmailExisted": "Email đã được sử dụng, vui lòng chọn email khác",
       "Forbidden": "Hành động không được phép",
-      "General": "Có lỗi xảy ra",
+      "General": "Có lỗi xảy ra, vui lòng liên hệ với cửa hàng để được hỗ trợ.",
       "NotFound": "Không tìm thấy",
       "PasswordTooShort": "Mật khẩu quá ngắn"
     },

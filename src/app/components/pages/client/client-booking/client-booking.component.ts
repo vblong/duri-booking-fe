@@ -654,9 +654,7 @@ export class ClientBookingComponent implements OnInit {
             }
           },
           error: (error) => {
-            this.notification.showWarnResponse(
-              'The selected time is not available',
-            );
+            this.notification.showHttpErrorResponse(error);
           },
         });
     } else {

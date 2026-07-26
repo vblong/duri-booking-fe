@@ -2,31 +2,36 @@
   <div class="form-group col-6">
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>{{ "Common.Name" | transloco }}</mat-label>
-      <input matInput [value]="user.name" formControlName="name" />
+      <input id="name" aria-label="name" matInput [value]="user.name" formControlName="name" />
     </mat-form-field>
   </div>
   <div class="form-group col-6">
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>{{ "Common.Address" | transloco }}</mat-label>
-      <input matInput [value]="user.address" formControlName="address" />
+      <input id="address" aria-label="address" matInput [value]="user.address" formControlName="address" />
     </mat-form-field>
   </div>
   <div class="form-group col-12">
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>{{ "Common.Description" | transloco }}</mat-label>
-      <textarea matInput [rows]="3" [value]="user.description" formControlName="description"></textarea>
+      <textarea id="description" aria-label="description" matInput [rows]="3" [value]="user.description"
+        formControlName="description"></textarea>
     </mat-form-field>
   </div>
   <div class="form-group col-6">
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>{{ "User.Email" | transloco }}</mat-label>
-      <input matInput [value]="user.email" disabled />
+      <input id="email" aria-label="email" matInput [value]="user.email" disabled />
+      @if (user.emailVerified) {
+        <mat-icon matSuffix>check</mat-icon>
+      }
     </mat-form-field>
   </div>
   <div class="form-group col-6">
     <mat-form-field class="max-width" appearance="outline">
       <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
-      <input matInput [value]="user.phoneNumber" formControlName="phoneNumber" />
+      <input id="phone-number" aria-label="phone-number" matInput [value]="user.phoneNumber"
+        formControlName="phoneNumber" />
     </mat-form-field>
   </div>
 

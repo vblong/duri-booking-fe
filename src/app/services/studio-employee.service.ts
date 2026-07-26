@@ -132,6 +132,7 @@ export class StudioEmployeeService {
         description: '',
       },
       language: this.transloco.getActiveLang(),
+      emailVerified: false,
     };
   }
 

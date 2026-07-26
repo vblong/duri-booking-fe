@@ -7,6 +7,7 @@ import { SystemService } from './system.service';
 import { TokenService } from './token.service';
 import { SKIP_AUTH } from '../interceptors/auth.interceptor';
 import { Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 
 export type LoginResponse = {
   token: string;
@@ -22,6 +23,7 @@ export class AuthService {
   private readonly systemService = inject(SystemService);
   private readonly tokenService = inject(TokenService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   user$ = new BehaviorSubject<User | null>(null);
 
@@ -79,6 +81,7 @@ export class AuthService {
       this.http.post('register', {
         ...registerPayload,
         role: 'customer',
+        language: this.transloco.getActiveLang(),
       }),
     );
   }

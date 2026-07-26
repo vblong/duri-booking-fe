@@ -15,4 +15,5 @@ export interface User {
   relationShip?: StudioEmployee;
   relationship?: StudioEmployee;
   language: string;
+  emailVerified: boolean;
 }

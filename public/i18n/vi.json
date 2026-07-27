@@ -763,7 +763,7 @@
       "CancelDescription": "Bằng cách hủy đăng ký, các cửa hàng hiện có của bạn có thể không hoạt động nữa. Bạn có chắc chắn muốn hủy không?",
       "CancelTitle": "Hủy đăng ký",
       "ChoosePlan": "Đăng ký gói cước",
-      "ChoosePlanDescription": "Mở rộng quy mô cửa hàng của bạn — hãy để chúng tôi quản lý.",
+      "ChoosePlanDescription": "Bạn mở cửa hàng mới? Hãy để chúng tôi quản lý.",
       "EndsAt": "Kết thúc vào ngày {{date}}",
       "Feature": {
         "MaxCustomTags": "Nhãn tùy chỉnh tối đa",

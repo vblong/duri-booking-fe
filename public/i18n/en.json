@@ -761,7 +761,7 @@
       "CancelDescription": "By cancelling a subscription, your existing stores may not work anymore. Are you sure you want to cancel?",
       "CancelTitle": "Cancel subscription",
       "ChoosePlan": "Subscribe a plan",
-      "ChoosePlanDescription": "Scale your store — leave the management to to us.",
+      "ChoosePlanDescription": "Start a store? Leave the management to us.",
       "EndsAt": "Ends at {{date}}",
       "Feature": {
         "MaxCustomTags": "Maximum custom tags",

@@ -37,8 +37,15 @@
     }
   </mat-card>
 }
-<button mat-stroked-button (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])">
-  <mat-icon>sync</mat-icon>{{ "Profile.Billing.ChoosePlan" | transloco }}
-</button>
+
+<div class="nav-buttons">
+  <button mat-stroked-button (click)="router.navigate(['/user-profile/subscription/choose-a-plan'])">
+    <mat-icon>sync</mat-icon>{{ "Profile.Billing.ChoosePlan" | transloco }}
+  </button>
+
+  <button mat-stroked-button (click)="router.navigate(['/admin'])">
+    <mat-icon>storefront</mat-icon>{{ "Administration.MyStores" | transloco }}
+  </button>
+</div>
 
 <app-invoices></app-invoices>

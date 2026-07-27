@@ -5,17 +5,16 @@
   align-items: center;
   .plan-container {
     margin-top: 10px;
-    display: flex;
-    flex-direction: row;
     gap: 15px;
-    justify-content: center;
     width: 100%;
-
+    text-align: center;
     .plan {
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
+      width: 300px;
+      margin: 10px;
       border: 1px solid var(--duri-primary);
       padding: 15px 25px 35px 25px;
       border-radius: 15px;

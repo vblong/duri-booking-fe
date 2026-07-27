@@ -67,11 +67,13 @@ export class ChangePlanComponent implements OnInit {
     try {
       const plan = this.availablePlans.find((e) => e.id === planid);
       if (!plan) {
-        this.notification.showError('Error extracting plan');
+        this.notification.showNotFoundError();
         return;
       }
       const response = await this.billingService.checkout(`${plan.code}`);
-      window.location.href = response.url;
+      if (plan.code === 'free') {
+        this.router.navigate(['/user-profile/subscription/active-plan']);
+      } else window.location.href = response.url;
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

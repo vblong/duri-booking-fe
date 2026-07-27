@@ -28,3 +28,9 @@ h4 {
     }
   }
 }
+
+.nav-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}

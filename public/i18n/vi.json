@@ -290,7 +290,7 @@
             "AllowAnyone": "Cho phép lựa chọn \"Bất kỳ ai\"",
             "AllowAnyoneHint": "Hiển thị tùy chọn \"Bất kỳ ai\" cho khách hàng khi đặt dịch vụ",
             "CancellableBefore": "Giới hạn hủy lịch",
-            "CancellableBeforeHint": "Số giờ trước lịch hẹn mà khách hàng có thể hủy (1 - 24)",
+            "CancellableBeforeHint": "Hạn chót trước khi khách có thể hủy lịch hẹn (vd 1h 30m)",
             "CustomPolicies": "Chính sách tùy chỉnh",
             "CustomPoliciesHint": "Các chính sách tùy chỉnh được thiết kế riêng cho cửa hàng của bạn và hiển thị cho khách hàng trong quá trình đặt dịch vụ",
             "DeleteCustomPolicyDescription": "Bạn có chắc muốn xóa chính sánh này không?",
@@ -397,7 +397,7 @@
         "NameIsRequired": "Tên là bắt buộc",
         "PhoneIsRequired": "Số điện thoại là bắt buộc",
         "RebookingConditions": "Điều kiện đổi giờ",
-        "RebookingConditionsHint": "Nếu kế hoạch của bạn thay đổi, bạn có thể đặt lại lịch {{num}} giờ trước khi lịch của bạn bắt đầu",
+        "RebookingConditionsHint": "Nếu kế hoạch của bạn thay đổi, bạn có thể đặt lại lịch {{num}} trước khi lịch của bạn bắt đầu",
         "SalonsGuidelines": "Chính sách cửa hàng",
         "StorePolicies": "Chính sách cửa hàng"
       },
@@ -451,16 +451,16 @@
       }
     },
     "CancelBooking": "Hủy lịch hẹn",
-    "CancelBookingDescription": "Bạn chỉ có thể hủy trước lịch hẹn của bạn {{num}} giờ. Bạn có muốn hủy không?",
+    "CancelBookingDescription": "Bạn chỉ có thể hủy trước lịch hẹn của bạn {{text}}. Bạn có muốn hủy không?",
     "ConfirmBooking": {
       "BookingNotFound": "Không tìm thấy lịch hẹn",
-      "CancellationTooltip": "Chỉ có thể hủy lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
+      "CancellationTooltip": "Hạn chót hủy lịch là {{text}}.",
       "Customer": "Khách hàng",
       "EmailSentHint": "Email xác nhận đã được gửi về email của bạn. Lưu ý có thể nằm trong thùng thư rác.",
       "Headline": "Cám ơn! Lịch hẹn của bạn đã được xác nhận",
       "HeadlineCancelled": "Lịch hẹn đã bị hủy",
       "HeadlinePast": "Lịch hẹn tại {{storeName}}",
-      "RescheduleTooltip": "Chỉ có thể đặt lại lịch hẹn trước {{num}} giờ so với giờ hẹn của bạn",
+      "RescheduleTooltip": "Hạn chót đổi lịch hẹn là {{text}}.",
       "Services": "Dịch vụ"
     },
     "OpeningTimes": {
@@ -523,6 +523,7 @@
       "NotFound": "Không tìm thấy",
       "PasswordTooShort": "Mật khẩu quá ngắn"
     },
+    "Example": "Ví dụ",
     "Female": "Nữ",
     "Filter": "Lọc",
     "From": "Từ",

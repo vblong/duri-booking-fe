@@ -65,6 +65,7 @@ export interface PaymentOption {
     MatRadioModule,
     TimeFormatPipePipe,
   ],
+  providers: [TimeFormatPipePipe],
   templateUrl: './fill-details.component.html',
   styleUrl: './fill-details.component.scss',
 })
@@ -78,6 +79,7 @@ export class FillDetailsComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly authService = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly timeFormatPipe = inject(TimeFormatPipePipe);
 
   user!: User;
   attention = false;
@@ -88,6 +90,7 @@ export class FillDetailsComponent implements OnInit {
   selectedTime: string = '';
   selectedPaymenOption: PaymentOption | null = null;
   rebookingBefore: number = 6;
+  rebookingBeforeStr = '';
   showLoginHint: boolean = true;
 
   paymentOptions: PaymentOption[] = [
@@ -166,8 +169,12 @@ export class FillDetailsComponent implements OnInit {
         const rebookingBefore = settings.find(
           (e) => e.studioId === studio.id && e.key === 'cancellationBefore',
         );
-        if (rebookingBefore)
+        if (rebookingBefore) {
           this.rebookingBefore = Number.parseInt(rebookingBefore.value);
+          this.rebookingBeforeStr = this.timeFormatPipe.transform(
+            this.rebookingBefore,
+          );
+        }
       }
     });
   }

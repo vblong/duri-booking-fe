@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -23,6 +23,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-general-booking-settings',
@@ -47,12 +48,14 @@ export class GeneralBookingSettingsComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly deviceService = inject(DeviceService);
   private readonly matDialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
 
   @Input({ required: true }) studio!: Studio;
 
   settings: StudioSetting[] = [];
   form!: FormGroup;
   mobile$: Observable<boolean> = this.deviceService.isMobile$;
+  cancellationBeforeStr: string = '';
 
   get maxBookableDate(): Date {
     const date = new Date();
@@ -96,10 +99,11 @@ export class GeneralBookingSettingsComponent implements OnInit {
         Validators.min(1),
         Validators.max(180),
       ]),
+      cancellationBeforeStr: new FormControl(''),
       cancellationBefore: new FormControl(6, [
         Validators.required,
-        Validators.min(1),
-        Validators.max(24),
+        Validators.min(0),
+        Validators.max(1440),
       ]),
       customPolicies: new FormControl([]),
       hideServiceDuration: new FormControl(false),
@@ -116,6 +120,21 @@ export class GeneralBookingSettingsComponent implements OnInit {
       control.patchValue(JSON.parse(setting.value));
       // control.patchValue(structuredClone(setting.value));
     }
+
+    const cancellationBeforeControl = this.form.get('cancellationBefore');
+    this.form
+      .get('cancellationBeforeStr')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value: string) => {
+        const val = this.durationToMinutes(value);
+        if (val !== null) {
+          cancellationBeforeControl?.setErrors(null);
+          cancellationBeforeControl?.patchValue(val);
+        } else {
+          cancellationBeforeControl?.setErrors({ cancellationBefore: true });
+          cancellationBeforeControl?.patchValue(null);
+        }
+      });
   }
 
   protected async onSave() {
@@ -210,5 +229,34 @@ export class GeneralBookingSettingsComponent implements OnInit {
         }));
       }
     });
+  }
+
+  durationToMinutes(value: string): number | null {
+    if (!value?.trim()) {
+      return null;
+    }
+
+    const regex = /(\d+)\s*([dhm])/gi;
+
+    let total = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = regex.exec(value)) !== null) {
+      const amount = Number(match[1]);
+
+      switch (match[2].toLowerCase()) {
+        case 'd':
+          total += amount * 24 * 60;
+          break;
+        case 'h':
+          total += amount * 60;
+          break;
+        case 'm':
+          total += amount;
+          break;
+      }
+    }
+
+    return total;
   }
 }

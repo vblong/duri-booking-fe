@@ -291,7 +291,7 @@
             "AllowAnyone": "Auswahl von \"Beliebigen Mitarbeiter\" zulassen",
             "AllowAnyoneHint": "Option \"Beliebige Mitarbeiter\" für Kunden bei der Buchung von Dienstleistungen anzeigen",
             "CancellableBefore": "Frist für die Buchungsstornierung",
-            "CancellableBeforeHint": "Anzahl der Stunden vor dem Termin, bis zu denen der Kunde stornieren kann (1 - 24)",
+            "CancellableBeforeHint": "Frist, bevor der Kunde den Termin stornieren kann (z.b 1h 30m)",
             "CustomPolicies": "Benutzerdefinierte Richtlinien",
             "CustomPoliciesHint": "Benutzerdefinierte Richtlinien, die auf Ihren Shop zugeschnitten sind und Kunden während der Buchung angezeigt werden",
             "DeleteCustomPolicyDescription": "Möchten Sie diese Richtlinie wirklich löschen?",
@@ -399,7 +399,7 @@
         "OtherPolicies": "Others",
         "PhoneIsRequired": "Telefonnummer erforderlich",
         "RebookingConditions": "Umbuchungsbedingungen",
-        "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu {{num}} Stunde vorher umbuchen.",
+        "RebookingConditionsHint": "Wenn sich Ihre Pläne ändern, können Sie Ihren Termin bis zu {{num}} vorher umbuchen.",
         "StorePolicies": "Geschäftsbedingungen"
       },
       "Label": "Termin buchen",
@@ -451,16 +451,16 @@
       }
     },
     "CancelBooking": "Buchung stornieren",
-    "CancelBookingDescription": "Sie können Ihre Buchung bis zu {{num}} Stunden vor Ihrem Termin stornieren. Möchten Sie wirklich stornieren?",
+    "CancelBookingDescription": "Sie können Ihre Buchung bis zu {{text}} vor Ihrem Termin stornieren. Möchten Sie wirklich stornieren?",
     "ConfirmBooking": {
       "BookingNotFound": "Buchung nicht gefunden",
-      "CancellationTooltip": "Eine Stornierung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
+      "CancellationTooltip": "Stornierung nur vor {{text}} möglich.",
       "Customer": "Kunde",
       "EmailSentHint": "Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet. Bitte beachten Sie, dass diese möglicherweise in Ihrem Spam-Ordner gelandet ist.",
       "Headline": "Vielen Dank! Ihre Buchung wurde bestätigt.",
       "HeadlineCancelled": "Die Buchung wurde storniert.",
       "HeadlinePast": "Buchung bei {{storeName}}",
-      "RescheduleTooltip": "Eine Terminverschiebung ist erst {{num}} Stunden vor Ihrem Termin möglich.",
+      "RescheduleTooltip": "Terminverschiebung ist nur vor {{text}} möglich.",
       "Services": "Leistungen"
     },
     "OpeningTimes": {
@@ -522,6 +522,7 @@
       "NotFound": "Nicht gefunden",
       "PasswordTooShort": "Passwort zu kurz"
     },
+    "Example": "Beispiel",
     "Female": "Weiblich",
     "Filter": "Filter",
     "From": "von",

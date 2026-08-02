@@ -78,10 +78,16 @@
       </h5>
       <div class="setting-field max-width">
         <mat-form-field class="max-width" appearance="outline">
-          <mat-label>{{ "Common.Value" | transloco }}</mat-label>
-          <input id="cancellationBefore" aria-label="cancellationBefore" matInput formControlName="cancellationBefore"
-            type="number" [min]="1" [max]="24" />
+          <mat-label>{{ "Ex: 1d, 3h, 1h 30m" | transloco }}</mat-label>
+          <input id="cancellationBeforeStr" aria-label="cancellationBeforeStr" matInput
+            formControlName="cancellationBeforeStr" type="text" />
         </mat-form-field>
+        @if (form.get("cancellationBefore")?.hasError("required")) {
+          <mat-error>{{ "Common.Example" | transloco }}: 1d, 3h, 1h 30m</mat-error>
+        }
+        @if (form.get("cancellationBefore")?.hasError("max")) {
+          <mat-error>Max: 1d</mat-error>
+        }
         <mat-hint class="tip">
           {{
             "Administration.Store.Settings.BookingSettings.ClientSettings.CancellableBeforeHint"

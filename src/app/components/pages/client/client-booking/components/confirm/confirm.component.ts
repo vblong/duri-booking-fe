@@ -35,12 +35,13 @@ import { StudioSetting } from '../../../../../../models/studio-settings.model';
     TimeFormatPipePipe,
     DatePipe,
   ],
+  providers: [TimeFormatPipePipe],
   templateUrl: './confirm.component.html',
   styleUrl: './confirm.component.scss',
 })
 export class ConfirmComponent implements OnInit {
   SYMBOL = SYMBOL;
-  HOURS_BEFORE_EDIT = 6;
+  MINUTES_BEFORE_EDIT = 6 * 60; // default to 6 hours if policy is not set by salon owner
 
   private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
@@ -51,6 +52,7 @@ export class ConfirmComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
   private readonly studioSettingsService = inject(StudioSettingsService);
   private readonly dialog = inject(MatDialog);
+  private readonly timeFormatPipe = inject(TimeFormatPipePipe);
 
   studio!: Studio;
   studioSettings: StudioSetting[] = [];
@@ -159,48 +161,64 @@ export class ConfirmComponent implements OnInit {
       const cancellationBeforePolicy = this.studioSettings.find(
         (e) => e.key === 'cancellationBefore',
       );
-      if (cancellationBeforePolicy)
-        this.HOURS_BEFORE_EDIT = Number.parseInt(
+      if (cancellationBeforePolicy) {
+        this.MINUTES_BEFORE_EDIT = Number.parseInt(
           cancellationBeforePolicy.value,
         );
+      }
     } catch (err) {
       console.error(`Error setting cancellation policy ${err}`);
     }
 
+    const deadline = this.getEditDeadline(this.booking.bookingTime);
     this.canCancel =
       this.booking.status === 'open' &&
-      this.isGreaterThanEditHours(this.booking.bookingTime);
+      this.editDeadlineExceeded(this.booking.bookingTime) === false;
     this.cancelTooltip = this.canCancel
       ? ''
       : this.transloco.translate('Client.ConfirmBooking.CancellationTooltip', {
-        num: this.HOURS_BEFORE_EDIT,
+        text: deadline.toLocaleString('de-DE'),
       });
     this.canEdit =
-      this.isGreaterThanEditHours(this.booking.bookingTime) &&
+      this.editDeadlineExceeded(this.booking.bookingTime) === false &&
       this.booking.status === 'open';
     this.editTooltip = this.canEdit
       ? ''
       : this.transloco.translate('Client.ConfirmBooking.RescheduleTooltip', {
-        num: this.HOURS_BEFORE_EDIT,
+        text: deadline.toLocaleString('de-DE'),
       });
   }
 
-  private isGreaterThanEditHours(givenTimeStr: string) {
-    // Parse the given time string to a Date object
-    const givenTime = new Date(givenTimeStr);
+  private getEditDeadline(givenTimeStr: string) {
+    const timeZone = this.studio?.timezone;
 
-    // Get the current time
-    const currentTime = new Date();
+    // Parse the local date/time
+    const plainDateTime = Temporal.PlainDateTime.from(
+      givenTimeStr.replace(' ', 'T'),
+    );
 
-    // Calculate the time difference in milliseconds
-    const timeDifference = givenTime.getTime() - currentTime.getTime();
+    // Interpret it as being in Europe/Berlin
+    const zonedDateTime = plainDateTime.toZonedDateTime(timeZone);
+    const editDeadline = zonedDateTime.subtract({
+      minutes: this.MINUTES_BEFORE_EDIT,
+    });
+    return editDeadline;
+  }
 
-    // Convert hours into milliseconds
-    const twentyFourHoursInMilliseconds =
-      this.HOURS_BEFORE_EDIT * 60 * 60 * 1000;
+  private editDeadlineExceeded(givenTimeStr: string) {
+    const timeZone = this.studio?.timezone;
+    const editDeadline = this.getEditDeadline(givenTimeStr);
+    const timeNow = Temporal.Now.zonedDateTimeISO(timeZone);
 
-    // Check if the time difference is less than hours
-    return timeDifference > twentyFourHoursInMilliseconds;
+    /**
+     * Temporal.ZonedDateTime.compare(a, b)
+     * -1 -> a is earlier than b
+     * 0 -> same
+     * 1 -> a is later than b
+     * if timeNow is later than editDeadline ====> return true
+     */
+    const compared = Temporal.ZonedDateTime.compare(timeNow, editDeadline);
+    return compared === 1;
   }
 
   onEditBooking() {
@@ -223,7 +241,7 @@ export class ConfirmComponent implements OnInit {
         title: 'Client.CancelBooking',
         description: this.transloco.translate(
           'Client.CancelBookingDescription',
-          { num: this.HOURS_BEFORE_EDIT },
+          { text: this.timeFormatPipe.transform(this.MINUTES_BEFORE_EDIT) },
         ),
       },
     });

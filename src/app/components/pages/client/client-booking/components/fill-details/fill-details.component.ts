@@ -42,6 +42,7 @@ import { StudioStore } from '../../../../../../services/studio.store';
 import { AuthService } from '../../../../../../services/auth.service';
 import { User } from '../../../../../../models/user.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 
 export interface PaymentOption {
   name: string;
@@ -64,6 +65,7 @@ export interface PaymentOption {
     MatCheckboxModule,
     MatRadioModule,
     TimeFormatPipePipe,
+    RouterLink,
   ],
   providers: [TimeFormatPipePipe],
   templateUrl: './fill-details.component.html',
@@ -81,6 +83,8 @@ export class FillDetailsComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly timeFormatPipe = inject(TimeFormatPipePipe);
 
+  @Output() newsletterOptInChanged: EventEmitter<boolean> = new EventEmitter();
+
   user!: User;
   attention = false;
   studioSettings: StudioSetting[] = [];
@@ -92,6 +96,7 @@ export class FillDetailsComponent implements OnInit {
   rebookingBefore: number = 6;
   rebookingBeforeStr = '';
   showLoginHint: boolean = true;
+  newsletterOptIn: boolean = false;
 
   paymentOptions: PaymentOption[] = [
     {

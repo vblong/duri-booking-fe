@@ -21,6 +21,18 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'info',
+    children: [
+      {
+        path: 'data-privacy',
+        loadComponent: () =>
+          import('./components/pages/data-privacy/data-privacy.component').then(
+            (m) => m.DataPrivacyComponent,
+          ),
+      },
+    ],
+  },
+  {
     path: 'admin',
     loadComponent: () =>
       import('./components/pages/admin/admin.component').then(

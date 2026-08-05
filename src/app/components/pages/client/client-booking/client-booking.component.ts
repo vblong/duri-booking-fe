@@ -111,6 +111,7 @@ export class ClientBookingComponent implements OnInit {
   studioId!: string;
   studioSlug!: string;
   animatedPrice = false;
+  newsletterOptIn = false;
 
   readonly panelOpenState = signal(false);
 
@@ -641,6 +642,7 @@ export class ClientBookingComponent implements OnInit {
           this.bookingTypeId,
           employeeId,
           this.clientBookingStore.employee()?.id === '0',
+          this.newsletterOptIn,
         )
         .subscribe({
           next: (result: any) => {
@@ -704,5 +706,9 @@ export class ClientBookingComponent implements OnInit {
     } else {
       this.router.navigateByUrl(environment.url);
     }
+  }
+
+  protected onNewsletterOptInChanged(value: boolean) {
+    this.newsletterOptIn = value;
   }
 }

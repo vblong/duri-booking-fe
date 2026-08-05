@@ -211,3 +211,16 @@
     {{ selectedPaymenOption?.description | transloco }}
   </p>
 </div>
+
+<!-- Opt in options -->
+<div class="details-container">
+  <mat-checkbox [(ngModel)]="newsletterOptIn" (ngModelChange)="newsletterOptInChanged.emit(newsletterOptIn)">
+    {{ "Client.Booking.NewsletterOptIn" | transloco }}
+  </mat-checkbox>
+  <p>
+    {{ "Client.Booking.DataPrivacyHint" | transloco }}
+    <a [routerLink]="'/info/data-privacy'">
+      {{ "Client.Booking.DataPrivacyHintLink" | transloco }}
+    </a>
+  </p>
+</div>

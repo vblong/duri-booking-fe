@@ -384,6 +384,8 @@
       "Anyone": "Any team member",
       "BookNow": "Book now",
       "ContactInfo": "Contact info",
+      "DataPrivacyHint": "Unsubscribe by clicking 'unsubscribe' in an email you received, or contact the salon directly regarding emails sent by the salon and the use of personal data. Learn more about how data is used and protected in our privacy policy.",
+      "DataPrivacyHintLink": "privacy policy.",
       "DynamicPricing": "Dynamic pricing",
       "DynamicPricingDescription": "Prices and service duration may vary depending on the selected team member. The final price and duration will be clearly shown on the last step before you confirm your booking.",
       "ExtrasOptional": "Extras (Optional)",
@@ -403,6 +405,7 @@
         "StorePolicies": "Store policies"
       },
       "Label": "Book an appointment",
+      "NewsletterOptIn": "I want to receive notifications about offers, promotions, and the latest news from the salon.",
       "Payment": {
         "Label": "Payment",
         "PayOnSite": "Pay on site",

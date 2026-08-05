@@ -383,6 +383,8 @@
       "Anyone": "Bất kì ai",
       "BookNow": "Đặt ngay",
       "ContactInfo": "Thông tin liên lạc",
+      "DataPrivacyHint": "Bạn có thể hủy đăng ký bằng cách nhấp vào 'hủy đăng ký' trong bất kỳ email nào bạn nhận được, hoặc liên hệ trực tiếp với salon để hỏi về các email do salon gửi và cách chúng tôi sử dụng dữ liệu cá nhân. Tìm hiểu thêm về cách chúng tôi sử dụng và bảo vệ dữ liệu của bạn trong",
+      "DataPrivacyHintLink": "chính sách bảo mật.",
       "DynamicPricing": "Giá linh hoạt",
       "DynamicPricingDescription": "Giá cả và thời gian dịch vụ có thể thay đổi tùy thuộc vào thành viên nhóm được chọn. Giá cuối cùng và thời gian sẽ được hiển thị rõ ràng ở bước cuối cùng trước khi bạn xác nhận đặt chỗ.",
       "ExtrasOptional": "Bổ sung (tùy chọn)",
@@ -463,6 +465,7 @@
       "RescheduleTooltip": "Hạn chót đổi lịch hẹn là {{text}}.",
       "Services": "Dịch vụ"
     },
+    "NewsletterOptIn": "Tôi muốn nhận thông báo về ưu đãi, khuyến mãi và tin tức mới từ salon.",
     "OpeningTimes": {
       "Label": "Giờ mở cửa"
     },

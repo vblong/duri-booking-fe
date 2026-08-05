@@ -384,6 +384,8 @@
       "Anyone": "Beliebiger Mitarbeiter",
       "BookNow": "Jetzt buchen",
       "ContactInfo": "Kontaktinformationen",
+      "DataPrivacyHint": "Melde dich ab, indem du auf „abmelden“ in einer gesendeten E-mail klickst, oder wende dich direkt an den Salon im Bezug auf die E-Mails die vom Salon gesendet werden und wie persönliche Daten genutzt werden. Erfahre mehr darüber wie die Daten nutzt und beschützt in unseren",
+      "DataPrivacyHintLink": "Datenschutzrichtlinien.",
       "DynamicPricing": "Dynamische Preise",
       "DynamicPricingDescription": "Preise und Behandlungsdauer können je nach ausgewähltem Teammitglied variieren. Der endgültige Preis und die Dauer werden im letzten Schritt angezeigt, bevor Sie die Buchung bestätigen.",
       "ExtrasOptional": "Extras (Optional)",
@@ -403,6 +405,7 @@
         "StorePolicies": "Geschäftsbedingungen"
       },
       "Label": "Termin buchen",
+      "NewsletterOptIn": "Ich möchte über Angebote und Aktionen dieses Salons informiert werden.",
       "Payment": {
         "Label": "Zahlung",
         "PayOnSite": "Vor ort zahlen",

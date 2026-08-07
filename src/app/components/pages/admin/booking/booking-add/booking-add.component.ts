@@ -355,7 +355,18 @@ export class BookingAddComponent implements OnInit {
         this.selectedBookingType?.flexibleTime &&
         this.selectedBookingType?.multi_days === false
       ) {
-        this.endPickerTimePossibleStart = `${this.selectedDate.getHours()}:${this.selectedDate.getMinutes()}`;
+        const startTimeControl = this.form.get('time');
+
+        if (startTimeControl?.value) {
+          try {
+            const startTime = new Date(startTimeControl?.value);
+            this.endPickerTimePossibleStart = `${startTime.getHours()}:${startTime.getMinutes()}`;
+          } catch {
+            this.endPickerTimePossibleStart = '00:00';
+          }
+        } else {
+          this.endPickerTimePossibleStart = `${this.selectedDate.getHours()}:${this.selectedDate.getMinutes()}`;
+        }
       } else {
         this.endPickerTimePossibleStart = '00:00';
       }
@@ -368,6 +379,27 @@ export class BookingAddComponent implements OnInit {
       serviceIdsControl?.updateValueAndValidity();
       this.cdr.detectChanges();
     });
+
+    this.form
+      .get('time')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((startTime) => {
+        // Set endtime possible value from the start of start time only when it's not multiple date
+        try {
+          startTime = new Date(startTime);
+          if (
+            this.selectedBookingType?.flexibleTime &&
+            this.selectedBookingType?.multi_days === false &&
+            startTime
+          ) {
+            this.endPickerTimePossibleStart = `${startTime.getHours()}:${startTime.getMinutes()}`;
+          } else {
+            this.endPickerTimePossibleStart = '00:00';
+          }
+        } catch {
+          this.endPickerTimePossibleStart = '00:00';
+        }
+      });
   }
 
   public onRemoveServiceOrExtra(id: string) {

@@ -68,11 +68,15 @@ export class AuthService {
 
   loginPromise(loginPayload: { email: string; password: string }) {
     return lastValueFrom(
-      this.http.post<LoginResponse>('login', loginPayload).pipe(
-        tap((result: LoginResponse) => {
-          this.tokenService.setTokens(result.token, result.refreshToken);
-        }),
-      ),
+      this.http
+        .post<LoginResponse>('login', loginPayload, {
+          withCredentials: true,
+        })
+        .pipe(
+          tap((result: LoginResponse) => {
+            this.tokenService.setTokens(result.token, result.refreshToken);
+          }),
+        ),
     );
   }
 
@@ -127,9 +131,15 @@ export class AuthService {
     const refreshToken = this.tokenService.getRefreshToken() ?? 'a';
     const user = this.tokenService.getUser() ?? { id: '0' };
 
-    return this.http.post<LoginResponse>('user/auth/refresh', {
-      refreshToken,
-      user,
-    });
+    return this.http.post<LoginResponse>(
+      'user/auth/refresh',
+      {
+        refreshToken,
+        user,
+      },
+      {
+        withCredentials: true,
+      },
+    );
   }
 }

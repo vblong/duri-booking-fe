@@ -30,20 +30,22 @@
             <p></p>
         </div>
 
-        <div class="horizontal-nav">
-            <nav class="navbar">
-                <ul>
-                    <li>
-                        <a [routerLink]="`/place/${this.studio?.handle}/booking`"
-                            routerLinkActive="active">{{ "Client.Booking.Label" | transloco }}</a>
-                    </li>
-                    <li>
-                        <a [routerLink]="`/place/${this.studio?.handle}/about`"
-                            routerLinkActive="active">{{ "Client.About.Label" | transloco }}</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
+        @if (editBookingMode === false) {
+            <div class="horizontal-nav">
+                <nav class="navbar">
+                    <ul>
+                        <li>
+                            <a [routerLink]="`/place/${this.studio?.handle}/booking`"
+                                routerLinkActive="active">{{ "Client.Booking.Label" | transloco }}</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="`/place/${this.studio?.handle}/about`"
+                                routerLinkActive="active">{{ "Client.About.Label" | transloco }}</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
         <p></p>
         <router-outlet></router-outlet>
     }

@@ -1,5 +1,5 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -10,11 +10,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { environment } from '../../../../../environments/environment';
+import { lastValueFrom } from 'rxjs';
 import { BookingType } from '../../../../models/booking-type.model';
 import {
   ClientService,
@@ -26,6 +27,7 @@ import { StudioSetting } from '../../../../models/studio-settings.model';
 import { Studio } from '../../../../models/studio.model';
 import { User } from '../../../../models/user.model';
 import { TimeFormatPipePipe } from '../../../../pipes/time-format-pipe.pipe';
+import { AuthService } from '../../../../services/auth.service';
 import { BookingTypeService } from '../../../../services/booking-type.service';
 import { ClientBookingService } from '../../../../services/client-booking.service';
 import { ClientBookingStore } from '../../../../services/client-booking.store';
@@ -34,16 +36,12 @@ import { ServiceService } from '../../../../services/service.service';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
 import { StudioSettingsService } from '../../../../services/studio-settings.service';
 import { StudioStore } from '../../../../services/studio.store';
-import { BasePageComponent } from '../../../ui/base-page/base-page.component';
+import { TokenService } from '../../../../services/token.service';
 import { InformationDialogComponent } from '../../../ui/dialogs/information/information-dialog/information-dialog.component';
 import { ConfirmBookingChangedComponent } from './components/confirm-booking-changed/confirm-booking-changed.component';
 import { FillDetailsComponent } from './components/fill-details/fill-details.component';
 import { ServiceSelectionComponent } from './components/service-selection/service-selection.component';
 import { TimeSelectionComponent } from './components/time-selection/time-selection.component';
-import { MatButtonModule } from '@angular/material/button';
-import { AuthService } from '../../../../services/auth.service';
-import { lastValueFrom } from 'rxjs';
-import { TokenService } from '../../../../services/token.service';
 
 export enum BOOKING_STATE {
   SELECT_EMPLOYEE,
@@ -105,6 +103,7 @@ export class ClientBookingComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly authService = inject(AuthService);
   private readonly tokenService = inject(TokenService);
+  private readonly location = inject(Location);
 
   protected readonly clientBookingStore = inject(ClientBookingStore);
 
@@ -547,7 +546,7 @@ export class ClientBookingComponent implements OnInit {
     if (backendBooking?.employeeId === employeeId) {
       confirmObs.subscribe({
         next: () => {
-          this.notification.show('Booking updated');
+          this.notification.showSaved();
           this.router.navigate([`/confirm/${backendBooking?.id}`]);
           this.clientBookingStore.reset();
         },
@@ -573,7 +572,7 @@ export class ClientBookingComponent implements OnInit {
         if (confirmResult) {
           confirmObs.subscribe({
             next: () => {
-              this.notification.show('Booking updated');
+              this.notification.showSaved();
               this.router.navigate([`/confirm/${backendBooking?.id}`]);
               this.clientBookingStore.reset();
             },
@@ -698,14 +697,9 @@ export class ClientBookingComponent implements OnInit {
     });
   }
 
-  public onBackToStore() {
+  public onBack() {
     this.clientBookingStore.reset();
-    if (this.studio?.handle) {
-      const link = `/place/${this.studio?.handle}`;
-      this.router.navigateByUrl(link);
-    } else {
-      this.router.navigateByUrl(environment.url);
-    }
+    this.location.back();
   }
 
   protected onNewsletterOptInChanged(value: boolean) {

@@ -226,7 +226,7 @@ export class ConfirmComponent implements OnInit {
       this.notification.show(this.editTooltip);
       return;
     }
-    this.router.navigate([`/booking`], {
+    this.router.navigate([`/place/${this.studio.handle}`], {
       queryParams: { action: 'edit' },
     });
   }

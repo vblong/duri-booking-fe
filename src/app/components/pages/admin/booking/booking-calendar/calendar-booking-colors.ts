@@ -21,7 +21,7 @@ export function createCalendarColors(bookingTypes: BookingType[]): {
   for (const bt of bookingTypes) {
     const key = bt.name.replaceAll(/\s+/g, '');
     colors[key] = {
-      colorName: bt.name,
+      colorName: key,
       lightColors: {
         main: bt.borderColor,
         container: bt.backgroundColor,

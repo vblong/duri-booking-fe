@@ -550,7 +550,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     const bookingType = this.bookingTypes.find(
       (e) => e.id === booking?.bookingTypeId,
     );
-    const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
+    const calendarId = (bookingType?.name ?? '').replaceAll(/[^a-zA-Z]/g, '');
     const borderColor = this.getBookingEventBorderColor(booking, calendarId);
     const backgroundColor =
       this.calendarColors[calendarId].lightColors.container;

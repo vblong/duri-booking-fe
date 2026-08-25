@@ -313,7 +313,7 @@ export class BookingCalendarComponent
       const bookingType = this.allBookingTypes.find(
         (e) => e.id === booking?.bookingTypeId,
       );
-      const calendarId = (bookingType?.name ?? '').replaceAll(/\s+/g, '');
+      const calendarId = (bookingType?.name ?? '').replaceAll(/[^a-zA-Z]/g, '');
       const serviceNames: any[] = [];
       for (const sc of booking.serviceCatalogs) {
         for (const sg of sc?.serviceGroups ?? []) {

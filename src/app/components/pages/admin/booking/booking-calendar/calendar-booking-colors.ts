@@ -19,7 +19,7 @@ export function createCalendarColors(bookingTypes: BookingType[]): {
 } {
   const colors: { [key: string]: EVENT_COLOR } = {};
   for (const bt of bookingTypes) {
-    const key = bt.name.replaceAll(/\s+/g, '');
+    const key = bt.name.replaceAll(/[^a-zA-Z]/g, '');
     colors[key] = {
       colorName: key,
       lightColors: {

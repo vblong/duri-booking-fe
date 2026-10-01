@@ -1,0 +1,19 @@
+<h1 mat-dialog-title>Change role of {{ employeeName }}</h1>
+<mat-dialog-content>
+    <h3>Choose a role</h3>
+    <mat-radio-group aria-label="Select an option" class="radio-group" [(ngModel)]="selectedRole">
+        @for (r of studioRoles; track r.id) {
+            <mat-radio-button class="radio-button" [value]="r.id" (change)="dirty = true">
+                {{ r.name }}
+            </mat-radio-button>
+        }
+    </mat-radio-group>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-dialog-close>
+        {{ "Common.Close" | transloco }}
+    </button>
+    <button [disabled]="dirty === false" mat-flat-button (click)="onSave()">
+        <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+    </button>
+</mat-dialog-actions>

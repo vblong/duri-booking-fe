@@ -1,0 +1,51 @@
+<h3>
+    {{ "Administration.Team.RolePermission.NavLabel" | transloco }}:
+    {{ studioRole?.name }}
+</h3>
+<mat-tab-group mat-align-tabs="center">
+    <mat-tab [label]="'Administration.Team.RolePermission.Details' | transloco" class="padding-5">
+        @if (form) {
+            <form [formGroup]="form">
+                <mat-form-field appearance="outline" class="max-width">
+                    <mat-label>{{ "Common.Name" | transloco }}</mat-label>
+                    <input matInput id="name" formControlName="name" required />
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="max-width">
+                    <mat-label>{{ "Common.Description" | transloco }}</mat-label>
+                    <textarea matInput id="description" formControlName="description" [rows]="5">
+          </textarea>
+                </mat-form-field>
+                <div class="max-width">
+                    <mat-checkbox formControlName="isDefault">
+                        {{ "Common.Default" | transloco }}
+                    </mat-checkbox>
+                    <p>
+                        {{
+              "Administration.Team.RolePermission.RoleDefaultHint" | transloco
+            }}
+                    </p>
+                    <p>
+                        {{
+              "Administration.Team.RolePermission.RoleDefaultUniqueHint"
+                | transloco
+            }}
+                    </p>
+                </div>
+
+                <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+                    {{ "Common.Save" | transloco }}
+                </button>
+                @if (studioRole.isSystem === false) {
+                    <button mat-button class="red-hint" (click)="onDelete()">
+                        <mat-icon>delete</mat-icon>
+                        {{ "Common.Delete" | transloco }}
+                    </button>
+                }
+            </form>
+        }
+    </mat-tab>
+    <mat-tab [label]="'Administration.Team.RolePermission.Permissions' | transloco">
+        <app-role-permissions-details [(studioRole)]="studioRole"></app-role-permissions-details>
+    </mat-tab>
+</mat-tab-group>

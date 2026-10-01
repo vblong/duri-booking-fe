@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
@@ -29,6 +29,9 @@ import { RouterModule } from '@angular/router';
 import { DeviceService } from '../../../../../services/device.service';
 import { AsyncPipe } from '@angular/common';
 import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-edit-images.component';
+import { EmployeeEditRoleComponent } from '../employee-edit-role/employee-edit-role.component';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
+import { StudioRole } from '../../../../../models/studio-role-permission.model';
 
 @Component({
   selector: 'app-employee-list',
@@ -45,6 +48,9 @@ import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-ed
 })
 export class EmployeeListComponent implements OnInit {
   private readonly studioEmployeeService = inject(StudioEmployeeService);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
   private readonly studioStore = inject(StudioStore);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
@@ -59,6 +65,7 @@ export class EmployeeListComponent implements OnInit {
   studio!: Studio;
   selectedEmployeeId = '';
   employees: UserRelationship[] = [];
+  studioRoles: StudioRole[] = [];
   currentPlan!: SubscriptionUser;
 
   displayedColumns: TableColumn[] = [
@@ -92,26 +99,43 @@ export class EmployeeListComponent implements OnInit {
     return this.employees.length >= this.maxEmployees;
   }
 
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) {
+        this.studio = as;
+        this.loadEmployees();
+        this.loadStudioRoles();
+      }
+    });
+  }
   public ngOnInit(): void {
     this.authService.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((u) => {
         if (u) this.loggedInId = u.id;
       });
-    this.loadEmployees();
     this.loadPlan();
   }
 
   private async loadEmployees() {
-    const studio = this.studioStore.getActive();
-    if (!studio) return;
-    this.studio = studio;
-    this.employees = await this.studioEmployeeService.getByStudioId(studio.id);
+    this.employees = await this.studioEmployeeService.getByStudioId(
+      this.studio.id,
+    );
   }
 
   private async loadPlan() {
     const allPlans = await this.subscriptionUserService.getMyPlans();
     if (allPlans.length) this.currentPlan = allPlans[0];
+  }
+
+  private async loadStudioRoles() {
+    try {
+      this.studioRoles =
+        await this.studioRolePermissionService.getAllByStudioId(this.studio.id);
+    } catch (err: any) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 
   public canManageEmployee(
@@ -248,5 +272,21 @@ export class EmployeeListComponent implements OnInit {
       },
       width: '80vw',
     });
+  }
+
+  protected onEditRole(employeeId: string) {
+    this.matDialog.open(EmployeeEditRoleComponent, {
+      data: {
+        employee: this.employees.find((e) => e.id === employeeId),
+      },
+    });
+  }
+
+  protected getEmployeeRole(employeeId: string) {
+    const employee = this.employees.find((e) => e.id === employeeId);
+    const role = this.studioRoles.find(
+      (e) => e.id === employee?.relationShip.studioRoleId,
+    );
+    return role?.name ?? '';
   }
 }

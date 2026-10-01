@@ -1,0 +1,29 @@
+<h1 mat-dialog-title>
+    {{ "Administration.Team.RolePermission.Create" | transloco }}
+</h1>
+<mat-dialog-content>
+    <form [formGroup]="form" class="padding-5">
+        <mat-form-field appearance="outline" class="max-width">
+            <mat-label>{{ "Common.Name" | transloco }}</mat-label>
+            <input id="name" label="name" matInput formControlName="name" />
+        </mat-form-field>
+
+        <mat-checkbox formControlName="isDefault">
+            {{ "Common.Default" | transloco }}
+        </mat-checkbox>
+        <p>
+            {{ "Administration.Team.RolePermission.RoleDefaultHint" | transloco }}
+        </p>
+        <p>
+            {{
+        "Administration.Team.RolePermission.RoleDefaultUniqueHint" | transloco
+      }}
+        </p>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
+    <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
+        {{ "Common.Create" | transloco }}
+    </button>
+</mat-dialog-actions>

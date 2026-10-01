@@ -14,6 +14,7 @@ export interface StudioEmployee extends BaseModel {
   role: StudioEmployeeRole;
   alias: string;
   description: string;
+  studioRoleId?: string | null;
 }
 
 export interface StudioEmployeeImage extends BaseModel {

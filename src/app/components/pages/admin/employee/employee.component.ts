@@ -7,4 +7,4 @@ import { EmployeeListComponent } from './employee-list/employee-list.component';
   templateUrl: './employee.component.html',
   styleUrl: './employee.component.scss',
 })
-export class EmployeeComponent {}
+export class EmployeeComponent { }

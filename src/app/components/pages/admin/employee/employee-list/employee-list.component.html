@@ -63,7 +63,7 @@
               {{ e.relationShip.alias }}
             }
             @case ("role") {
-              {{ e.relationShip.role }}
+              {{ getEmployeeRole(e.id) }}
             }
             @case ("actions") {
               @if (canManageEmployee(e.id, true)) {
@@ -84,6 +84,9 @@
     <mat-icon>manage_accounts</mat-icon>{{ "Administration.Team.Details.Title" | transloco }}
   </button>
   @if (canManageEmployee(selectedEmployeeId, true)) {
+    <button mat-menu-item (click)="onEditRole(selectedEmployeeId)">
+      <mat-icon>security</mat-icon>{{ "Administration.Team.Role.Title" | transloco }}
+    </button>
     <button mat-menu-item (click)="onEditImages(selectedEmployeeId)">
       <mat-icon>collections</mat-icon>{{ "Administration.Team.Images.Title" | transloco }}
     </button>
@@ -93,6 +96,7 @@
     <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
       <mat-icon>work_history</mat-icon>{{ "Administration.Team.Services.Title" | transloco }}
     </button>
+
     @if (isSelectedEmployeeNoEmail) {
       <button mat-menu-item (click)="onLinkEmail(selectedEmployeeId)">
         <mat-icon>email</mat-icon>{{ "Administration.Team.LinkEmail.Title" | transloco }}

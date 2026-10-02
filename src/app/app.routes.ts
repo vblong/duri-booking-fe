@@ -101,10 +101,35 @@ export const routes: Routes = [
       },
       {
         path: 'employees',
-        loadComponent: () =>
-          import('./components/pages/admin/employee/employee.component').then(
-            (m) => m.EmployeeComponent,
-          ),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./components/pages/admin/employee/employee.component').then(
+                (m) => m.EmployeeComponent,
+              ),
+          },
+          {
+            path: 'role-permission',
+
+            children: [
+              {
+                path: '',
+                loadComponent: () =>
+                  import('./components/pages/admin/employee/role-permission/role-permission.component').then(
+                    (m) => m.RolePermissionComponent,
+                  ),
+              },
+              {
+                path: ':id',
+                loadComponent: () =>
+                  import('./components/pages/admin/employee/role-permission/role-details/role-details.component').then(
+                    (m) => m.RoleDetailsComponent,
+                  ),
+              },
+            ],
+          },
+        ],
       },
       {
         path: 'customers',

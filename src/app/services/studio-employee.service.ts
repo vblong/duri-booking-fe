@@ -225,4 +225,13 @@ export class StudioEmployeeService {
       ),
     );
   }
+
+  async changeRole(storeId: string, employeeId: string, studioRoleId: string) {
+    return lastValueFrom(
+      this.http.put<UserRelationship>(
+        `studio/${storeId}/employee/${employeeId}/role`,
+        { studioRoleId },
+      ),
+    );
+  }
 }

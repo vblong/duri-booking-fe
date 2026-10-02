@@ -62,7 +62,7 @@ export class EmployeeEditImagesComponent implements OnInit {
   selectedFiles: FileUpload[] = [];
 
   get employeeName() {
-    if (this.employee?.relationShip.alias.length)
+    if (this.employee?.relationShip?.alias?.length)
       return this.employee.relationShip.alias;
     return this.employee.name;
   }

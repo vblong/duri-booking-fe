@@ -135,6 +135,18 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.owner,
             StudioEmployeeRole.employee,
           ],
+          // TODO Uncomment to release it
+          // children: [
+          //   {
+          //     icon: 'security',
+          //     iconType: 'material',
+          //     label: 'Administration.Team.RolePermission.NavLabel',
+          //     link: '/admin/employees/role-permission',
+          //     active: false,
+          //     expandChildren: false,
+          //     scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          //   },
+          // ],
         },
         {
           icon: 'contact_phone',
@@ -226,7 +238,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
     if (this.studio.handle?.length) {
       const link = `${environment.url}place/${this.studio.handle}`;
       this.clipboard.copy(link);
-      this.notification.show('Copied');
+      this.notification.show('Common.Copied');
     }
   }
 }

@@ -1,0 +1,28 @@
+<div class="padding-5">
+    @for (pg of permissionGroups; track $index) {
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>
+                    {{
+            `Administration.Team.RolePermission.PermissionTypes.${pg}`
+              | transloco
+          }}
+                </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                @for (p of permissionsOfGroup(pg); track $index) {
+                    <mat-checkbox [(ngModel)]="permissions[p]" (ngModelChange)="dirty = true" class="max-width">
+                        {{
+              `Administration.Team.RolePermission.PermissionTypes.${p}`
+                | transloco
+            }}
+                    </mat-checkbox>
+                }
+            </mat-card-content>
+        </mat-card>
+    }
+
+    <button mat-flat-button [disabled]="dirty === false" (click)="onSave()">
+        <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+    </button>
+</div>

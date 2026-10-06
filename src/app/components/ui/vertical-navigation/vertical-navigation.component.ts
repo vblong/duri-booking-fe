@@ -79,6 +79,7 @@ export class VerticalNavigationComponent implements OnInit {
   }
 
   private filterNavItems(role: string) {
+    // Todo
     this.filteredNavItems = this.navItems.filter((e) => {
       if (e.scope) {
         return e.scope.includes(

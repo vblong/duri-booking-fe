@@ -6,6 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
 import { StudioRole } from '../../../../../../models/studio-role-permission.model';
 import { Studio } from '../../../../../../models/studio.model';
 import { TableColumn } from '../../../../../../models/tableColumn.model';
@@ -14,14 +15,22 @@ import { NotificationService } from '../../../../../../services/notification.ser
 import { StudioRolePermissionService } from '../../../../../../services/studio-role-permission.service';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { RoleCreateEditDialogComponent } from '../role-create-edit-dialog/role-create-edit-dialog.component';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-role-list',
-  imports: [MatIconModule, MatButtonModule, TranslocoPipe, MatChipsModule],
+  imports: [
+    MatIconModule,
+    MatButtonModule,
+    TranslocoPipe,
+    MatChipsModule,
+    HasPermissionDirective,
+  ],
   templateUrl: './role-list.component.html',
   styleUrl: './role-list.component.scss',
 })
 export class RoleListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly studioRolePermissionService = inject(
     StudioRolePermissionService,
   );

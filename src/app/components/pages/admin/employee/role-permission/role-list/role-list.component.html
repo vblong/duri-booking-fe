@@ -51,7 +51,9 @@
                             }
                         }
                         @case ("actions") {
-                            <button mat-icon-button (click)="onClicked(e.id)">
+                            <button mat-icon-button [appHasPermission]="
+                  StudioPermission.EMPLOYEE_ROLE_PERMISSION_MANAGE
+                " (click)="onClicked(e.id)">
                                 <mat-icon>open_in_new</mat-icon>
                             </button>
                         }

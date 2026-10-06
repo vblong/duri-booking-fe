@@ -14,13 +14,15 @@
             </div>
         }
     </div>
-    @if (collapsed) {
-        <button mat-stroked-button (click)="collapsed = !collapsed">
-            <mat-icon>expand_more</mat-icon>{{ "Common.More" | transloco }}
-        </button>
-    } @else {
-        <button mat-stroked-button (click)="collapsed = !collapsed">
-            <mat-icon>expand_less</mat-icon>{{ "Common.Hide" | transloco }}
-        </button>
+    @if (employeeImages.length) {
+        @if (collapsed) {
+            <button mat-stroked-button (click)="collapsed = !collapsed">
+                <mat-icon>expand_more</mat-icon>{{ "Common.More" | transloco }}
+            </button>
+        } @else {
+            <button mat-stroked-button (click)="collapsed = !collapsed">
+                <mat-icon>expand_less</mat-icon>{{ "Common.Hide" | transloco }}
+            </button>
+        }
     }
 </div>

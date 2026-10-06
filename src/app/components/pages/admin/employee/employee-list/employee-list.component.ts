@@ -32,6 +32,7 @@ import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-ed
 import { EmployeeEditRoleComponent } from '../employee-edit-role/employee-edit-role.component';
 import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 import { StudioRole } from '../../../../../models/studio-role-permission.model';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-employee-list',
@@ -130,11 +131,19 @@ export class EmployeeListComponent implements OnInit {
   }
 
   private async loadStudioRoles() {
-    try {
-      this.studioRoles =
-        await this.studioRolePermissionService.getAllByStudioId(this.studio.id);
-    } catch (err: any) {
-      this.notification.showHttpErrorResponse(err);
+    if (
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+      )
+    ) {
+      try {
+        this.studioRoles =
+          await this.studioRolePermissionService.getAllByStudioId(
+            this.studio.id,
+          );
+      } catch (err: any) {
+        this.notification.showHttpErrorResponse(err);
+      }
     }
   }
 

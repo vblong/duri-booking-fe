@@ -11,6 +11,8 @@ import { AuthGuard } from './guards/auth.guard';
 import { AnonymOrSameLoggedInGuard } from './guards/anonymous.guard';
 import { ClientStoreOverviewComponent } from './components/pages/client/client-store-overview/client-store-overview.component';
 import { ClientStoreComponent } from './components/pages/client/client-store/client-store.component';
+import { studioRoleGuard } from './guards/studio-role.guard';
+import { StudioPermission } from './guards/studio-role-permission.list';
 
 export const routes: Routes = [
   {
@@ -46,6 +48,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/pages/admin/no-studio/no-studio.component').then(
             (m) => m.NoStudioComponent,
+          ),
+      },
+      {
+        path: 'store-unauthorized',
+        loadComponent: () =>
+          import('./components/pages/admin/store-unauthorized/store-unauthorized.component').then(
+            (m) => m.StoreUnauthorizedComponent,
           ),
       },
       {
@@ -119,6 +128,11 @@ export const routes: Routes = [
                   import('./components/pages/admin/employee/role-permission/role-permission.component').then(
                     (m) => m.RolePermissionComponent,
                   ),
+                canActivate: [
+                  studioRoleGuard(
+                    StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+                  ),
+                ],
               },
               {
                 path: ':id',
@@ -126,6 +140,11 @@ export const routes: Routes = [
                   import('./components/pages/admin/employee/role-permission/role-details/role-details.component').then(
                     (m) => m.RoleDetailsComponent,
                   ),
+                canActivate: [
+                  studioRoleGuard(
+                    StudioPermission.EMPLOYEE_ROLE_PERMISSION_MANAGE,
+                  ),
+                ],
               },
             ],
           },

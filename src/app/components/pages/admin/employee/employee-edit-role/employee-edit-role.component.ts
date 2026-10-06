@@ -86,6 +86,9 @@ export class EmployeeEditRoleComponent implements OnInit {
           this.employee.id,
           this.selectedRole,
         );
+        this.studioRolePermissionService.invalidatePermissionCache(
+          this.studio.id,
+        );
         this.dirty = false;
         this.noti.showSaved();
       }

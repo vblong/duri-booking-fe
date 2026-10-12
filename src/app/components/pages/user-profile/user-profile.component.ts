@@ -22,6 +22,7 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       expandChildren: false,
       link: '/user-profile/info',
+      studioPermissions: [],
     },
     {
       icon: 'today',
@@ -30,6 +31,7 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       expandChildren: false,
       link: '/user-profile/bookings',
+      studioPermissions: [],
     },
     {
       icon: 'key',
@@ -38,6 +40,7 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       expandChildren: false,
       link: '/user-profile/change-password',
+      studioPermissions: [],
     },
     {
       icon: 'subscription_plan',
@@ -46,6 +49,7 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       expandChildren: false,
       link: '/user-profile/subscription',
+      studioPermissions: [],
     },
     {
       icon: 'notifications',
@@ -54,6 +58,7 @@ export class UserProfileComponent implements AfterViewInit {
       active: false,
       expandChildren: false,
       link: '/user-profile/notifications',
+      studioPermissions: [],
     },
   ];
 

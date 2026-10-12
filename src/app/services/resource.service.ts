@@ -8,22 +8,25 @@ export class ResourceService {
   private readonly http = inject(HttpClient);
 
   getByStudio(id: string) {
-    return lastValueFrom(this.http.get<Resource[]>(`resource/${id}`));
+    return lastValueFrom(this.http.get<Resource[]>(`studio/${id}/resource`));
   }
 
-  create(input: Partial<Resource>) {
-    return lastValueFrom(this.http.post<Resource>(`resource/`, input));
+  create(studioId: string, input: Partial<Resource>) {
+    return lastValueFrom(
+      this.http.post<Resource>(`studio/${studioId}resource/`, input),
+    );
   }
 
   update(studioId: string, resource: Resource) {
     return lastValueFrom(
-      this.http.put<Resource>(`resource/${studioId}/${resource.id}`, {
+      this.http.put<Resource>(`studio/${studioId}/resource/${resource.id}`, {
         name: resource.name,
-        quantity: resource.quantity
+        quantity: resource.quantity,
       }),
     );
   }
+
   delete(studioId: string, id: number) {
-    return lastValueFrom(this.http.delete(`resource/${studioId}/${id}`));
+    return lastValueFrom(this.http.delete(`studio/${studioId}/resource/${id}`));
   }
 }

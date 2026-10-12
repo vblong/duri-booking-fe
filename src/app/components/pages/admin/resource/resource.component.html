@@ -1,44 +1,45 @@
 <ng-container *transloco="let t">
-  <button mat-stroked-button (click)="onCreate()">
+  <button *appHasPermission="StudioPermission.RESOURCE_MANAGE" mat-stroked-button (click)="onCreate()">
     {{ "Administration.Resource.New" | transloco }}
   </button>
 
   <div class="form-grid form row-header">
     @for (col of displayedColumns; track $index) {
-    <div class="form-group label" [class]="'col-' + col.span">
-      {{ t(col.columnLabel) }}
-    </div>
+      <div class="form-group label" [class]="'col-' + col.span">
+        {{ t(col.columnLabel) }}
+      </div>
     }
   </div>
 
   @for (res of resources; track res.id) {
-  <div class="form-grid form row">
-    @for (col of displayedColumns; track $index) {
-    <div class="form-group" [class]="'col-' + col.span">
-      @switch (col.property) {
-      @case ("name") {
-      {{ res.name }}
-      }
-      @case ("quantity") {
-      {{ res.quantity }}
-      }
-      @case ("actions") {
-      <button mat-icon-button (click)="selectedResourceId = res.id" [matMenuTriggerFor]="menu">
-        <mat-icon>more_horiz</mat-icon>
-      </button>
-      }
+    <div class="form-grid form row">
+      @for (col of displayedColumns; track $index) {
+        <div class="form-group" [class]="'col-' + col.span">
+          @switch (col.property) {
+            @case ("name") {
+              {{ res.name }}
+            }
+            @case ("quantity") {
+              {{ res.quantity }}
+            }
+            @case ("actions") {
+              <button *appHasPermission="StudioPermission.RESOURCE_MANAGE" mat-icon-button
+                (click)="selectedResourceId = res.id" [matMenuTriggerFor]="menu">
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            }
+          }
+        </div>
       }
     </div>
-    }
-  </div>
   }
 
   <mat-menu #menu="matMenu">
     <button mat-menu-item (click)="onEdit()">
-      <mat-icon>edit</mat-icon>{{"Common.Edit" | transloco}}
+      <mat-icon>edit</mat-icon>{{ "Common.Edit" | transloco }}
     </button>
     <button mat-menu-item (click)="onDelete()">
-      <mat-icon>delete</mat-icon>{{"Common.Delete" | transloco}}
+      <mat-icon>delete</mat-icon>{{ "Common.Delete" | transloco }}
     </button>
   </mat-menu>
 </ng-container>

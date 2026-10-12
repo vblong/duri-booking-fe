@@ -66,7 +66,7 @@ export class ResourceCreateEditComponent implements OnInit {
       if (this.editMode) {
         await this.resourceService.update(this.studio.id, this.form.value);
       } else {
-        await this.resourceService.create(this.form.value);
+        await this.resourceService.create(this.studio.id, this.form.value);
         this.dialogRef.close();
       }
       this.notification.showSaved();

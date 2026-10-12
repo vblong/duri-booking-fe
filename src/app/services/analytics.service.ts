@@ -8,19 +8,19 @@ import { formatDate } from '../helper/datetime.helper';
 export class AnalyticsService {
     private readonly http = inject(HttpClient);
 
-    public async loadOverview(storeId: string, from: Date, to: Date) {
+    public async loadOverview(studioId: string, from: Date, to: Date) {
         const params = new HttpParams()
             .set('from', formatDate(from, 'yyyy-MM-dd'))
             .set('to', formatDate(to, 'yyyy-MM-dd'));
         return lastValueFrom(
-            this.http.get<AnalyticsOverview>(`analytics/store/${storeId}`, {
+            this.http.get<AnalyticsOverview>(`studio/${studioId}/analytics`, {
                 params,
             }),
         );
     }
 
     public download(
-        storeId: string,
+        studioId: string,
         from: Date,
         to: Date,
         type: 'csv' | 'pdf',
@@ -30,7 +30,7 @@ export class AnalyticsService {
             .set('from', formatDate(from, 'yyyy-MM-dd'))
             .set('to', formatDate(to, 'yyyy-MM-dd'))
             .set('language', language);
-        return this.http.get(`analytics/store/${storeId}/${type}`, {
+        return this.http.get(`studio/${studioId}/analytics/${type}`, {
             params: params,
             responseType: 'blob',
         });

@@ -377,6 +377,7 @@
           "analytics.read": "Analysen anzeigen",
           "booking": "Buchung",
           "booking.cancellation.manage": "Buchung stornieren",
+          "booking.default.create": "Standardbuchung für Kunden erstellen",
           "booking.employee.manage": "Buchungsmitarbeiter verwalten",
           "booking.read": "Buchungen anzeigen",
           "booking.time.manage": "Buchungszeit verwalten",

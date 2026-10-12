@@ -6,9 +6,11 @@ export interface NavigationItem {
   iconType: 'material' | 'custom';
   link: string;
   active: boolean;
+  // @Deprecated scope
   scope?: StudioEmployeeRole[];
   rightButton?: NavItemButton;
   children?: NavigationItem[];
+  studioPermissions: string[];
   expandChildren: boolean;
 }
 

@@ -175,9 +175,11 @@ export const routes: Routes = [
           import('./components/pages/admin/resource/resource.component').then(
             (m) => m.ResourceComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.RESOURCE_READ)],
       },
       {
         path: 'analytics',
+
         children: [
           {
             path: '',
@@ -185,6 +187,7 @@ export const routes: Routes = [
               import('./components/pages/admin/analytics/analytics.component').then(
                 (m) => m.AnalyticsComponent,
               ),
+            canActivate: [studioRoleGuard(StudioPermission.ANALYTICS_READ)],
           },
           {
             path: 'export',
@@ -192,6 +195,7 @@ export const routes: Routes = [
               import('./components/pages/admin/analytics/export-revenue/export-revenue.component').then(
                 (m) => m.ExportRevenueComponent,
               ),
+            canActivate: [studioRoleGuard(StudioPermission.ANALYTICS_EXPORT)],
           },
         ],
       },

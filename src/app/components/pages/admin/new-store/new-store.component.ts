@@ -9,7 +9,10 @@ import {
 import { Router, RouterModule } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
 import { Studio } from '../../../../models/studio.model';
-import { SubscriptionUser } from '../../../../models/subscription-user.model';
+import {
+  SubscriptionUser,
+  SubscriptionUserStatus,
+} from '../../../../models/subscription-user.model';
 import { NotificationService } from '../../../../services/notification.service';
 import { StudioEmployeeService } from '../../../../services/studio-employee.service';
 import { StudioService } from '../../../../services/studio.service';
@@ -74,7 +77,11 @@ export class NewStoreComponent implements OnInit {
   }
 
   private async loadPlan() {
-    const allPlans = await this.subscriptionUser.getMyPlans();
+    const allPlans = (await this.subscriptionUser.getMyPlans()).filter((p) =>
+      [SubscriptionUserStatus.ACTIVE, SubscriptionUserStatus.TRIALING].includes(
+        p.status,
+      ),
+    );
     if (allPlans.length) {
       this.plan = allPlans[0];
     }

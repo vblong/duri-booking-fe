@@ -24,6 +24,7 @@ import { environment } from '../../../../environments/environment';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { NotificationService } from '../../../services/notification.service';
 import { NoStudioComponent } from './no-studio/no-studio.component';
+import { StudioPermission } from '../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-admin',
@@ -100,6 +101,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [],
         },
         {
           icon: 'event',
@@ -113,6 +115,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.owner,
             StudioEmployeeRole.employee,
           ],
+          studioPermissions: [],
         },
         {
           icon: 'nail',
@@ -122,6 +125,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [],
         },
         {
           icon: 'groups',
@@ -135,6 +139,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.owner,
             StudioEmployeeRole.employee,
           ],
+          studioPermissions: [StudioPermission.EMPLOYEE_INFO_READ],
           // TODO Uncomment to release it
           // children: [
           //   {
@@ -145,6 +150,9 @@ export class AdminComponent implements OnInit, AfterViewInit {
           //     active: false,
           //     expandChildren: false,
           //     scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          //     studioPermissions: [
+          //       StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+          //     ],
           //   },
           // ],
         },
@@ -156,6 +164,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [],
           children: [
             {
               icon: 'label',
@@ -165,6 +174,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
               active: false,
               expandChildren: false,
               scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+              studioPermissions: [],
             },
           ],
         },
@@ -176,6 +186,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [StudioPermission.ANALYTICS_READ],
           children: [
             {
               icon: 'download',
@@ -185,6 +196,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
               expandChildren: true,
               scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
               link: '/admin/analytics/export',
+              studioPermissions: [StudioPermission.ANALYTICS_EXPORT],
             },
           ],
         },
@@ -196,6 +208,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [StudioPermission.RESOURCE_READ],
         },
         {
           icon: 'link',
@@ -210,6 +223,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.employee,
             StudioEmployeeRole.observer,
           ],
+          studioPermissions: [],
           rightButton: {
             click: this.handleCopyLink.bind(this),
             icon: 'content_copy',
@@ -229,6 +243,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+          studioPermissions: [],
         },
       ];
     }

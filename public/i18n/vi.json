@@ -376,6 +376,7 @@
           "analytics.read": "Xem số liệu phân tích",
           "booking": "Lịch hẹn",
           "booking.cancellation.manage": "Hủy lịch hẹn",
+          "booking.default.create": "Tạo lịch hẹn cho khách hàng",
           "booking.employee.manage": "Sửa nhân viên",
           "booking.read": "Xem lịch hẹn",
           "booking.time.manage": "Sửa thời gian",

@@ -377,6 +377,7 @@
           "analytics.read": "View analytics",
           "booking": "Booking",
           "booking.cancellation.manage": "Cancel booking",
+          "booking.default.create": "Create default booking for customer",
           "booking.employee.manage": "Manage booking employee",
           "booking.read": "View bookings",
           "booking.time.manage": "Manage booking time",

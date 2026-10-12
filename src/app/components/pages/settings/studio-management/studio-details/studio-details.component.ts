@@ -39,6 +39,7 @@ export class StudioDetailsComponent implements OnInit {
         active: false,
         expandChildren: false,
         scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
+        studioPermissions: [],
       },
       {
         icon: 'payments',
@@ -48,6 +49,7 @@ export class StudioDetailsComponent implements OnInit {
         active: false,
         expandChildren: false,
         scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
+        studioPermissions: [],
       },
     ];
   }

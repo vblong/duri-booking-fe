@@ -1,4 +1,12 @@
-import { Directive, ElementRef, inject, Input, Renderer2 } from '@angular/core';
+import {
+    Directive,
+    ElementRef,
+    inject,
+    Input,
+    Renderer2,
+    TemplateRef,
+    ViewContainerRef,
+} from '@angular/core';
 import { StudioRolePermissionService } from '../services/studio-role-permission.service';
 
 @Directive({
@@ -6,9 +14,10 @@ import { StudioRolePermissionService } from '../services/studio-role-permission.
     standalone: true,
 })
 export class HasPermissionDirective {
-    private readonly element = inject(ElementRef);
-    private readonly renderer = inject(Renderer2);
+    private readonly templateRef = inject(TemplateRef<unknown>);
+    private readonly viewContainer = inject(ViewContainerRef);
     private readonly permissionService = inject(StudioRolePermissionService);
+    private requestId = 0;
 
     @Input()
     set appHasPermission(permission: string) {
@@ -16,8 +25,13 @@ export class HasPermissionDirective {
     }
 
     private async checkPermission(permission: string) {
-        this.renderer.setStyle(this.element.nativeElement, 'display', 'none');
+        const id = ++this.requestId;
+        this.viewContainer.clear();
         const valid = await this.permissionService.hasPermission(permission);
-        if (valid) this.renderer.removeStyle(this.element.nativeElement, 'display');
+        // Ignore safe results if the input changed while awaiting
+        if (valid && id === this.requestId) {
+            this.viewContainer.clear();
+            this.viewContainer.createEmbeddedView(this.templateRef);
+        }
     }
 }

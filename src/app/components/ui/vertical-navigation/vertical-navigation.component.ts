@@ -13,6 +13,7 @@ import { StudioEmployeeStore } from '../../../services/studio-employee.store';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StudioRolePermissionService } from '../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-vertical-navigation',
@@ -24,6 +25,9 @@ export class VerticalNavigationComponent implements OnInit {
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioPermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   @Input() navItems: NavigationItem[] = [];
   @Input() level: number = 0;
@@ -78,16 +82,27 @@ export class VerticalNavigationComponent implements OnInit {
     }
   }
 
-  private filterNavItems(role: string) {
-    // Todo
-    this.filteredNavItems = this.navItems.filter((e) => {
-      if (e.scope) {
-        return e.scope.includes(
-          StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
+  private async filterNavItems(role: string) {
+    const items = this.navItems;
+    const visibility = await Promise.all(
+      items.map(async (e) => {
+        if (
+          e?.scope?.includes(
+            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
+          ) === false
+        ) {
+          return false;
+        }
+        if (!e.studioPermissions.length) return true;
+        const validities = await Promise.all(
+          e.studioPermissions.map((f) =>
+            this.studioPermissionService.hasPermission(f),
+          ),
         );
-      }
-      return true;
-    });
+        return validities.some((f) => f);
+      }),
+    );
+    this.filteredNavItems = items.filter((_, i) => visibility[i]);
     this.openAll();
     this.collapseUnrelated();
   }

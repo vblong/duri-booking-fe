@@ -23,6 +23,7 @@ export class SettingsComponent {
       link: '/settings/studio',
       active: false,
       expandChildren: false,
+      studioPermissions: [],
     },
     {
       icon: 'payment',
@@ -31,6 +32,7 @@ export class SettingsComponent {
       link: '/settings/payment',
       active: false,
       expandChildren: false,
+      studioPermissions: [],
     },
     {
       icon: 'people',
@@ -39,6 +41,7 @@ export class SettingsComponent {
       link: '/settings/users',
       active: false,
       expandChildren: false,
+      studioPermissions: [],
     },
     {
       icon: 'admin_panel_settings',
@@ -47,6 +50,7 @@ export class SettingsComponent {
       link: '/settings/role',
       active: false,
       expandChildren: false,
+      studioPermissions: [],
     },
     {
       icon: 'subscription_plan',
@@ -55,6 +59,7 @@ export class SettingsComponent {
       link: '/settings/subscription',
       active: false,
       expandChildren: false,
+      studioPermissions: [],
     },
   ];
 }

@@ -1,7 +1,9 @@
 import { Component, effect, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../app.module';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { Resource } from '../../../../models/resource.model';
 import { Studio } from '../../../../models/studio.model';
 import { TableColumn } from '../../../../models/tableColumn.model';
@@ -10,14 +12,23 @@ import { ResourceService } from '../../../../services/resource.service';
 import { StudioStore } from '../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ResourceCreateEditComponent } from './resource-create-edit/resource-create-edit.component';
+import { HasPermissionDirective } from '../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-resource',
-  imports: [AppModule],
+  imports: [
+    TranslocoModule,
+    MatMenuModule,
+    MatIconModule,
+    MatButtonModule,
+    HasPermissionDirective,
+  ],
   templateUrl: './resource.component.html',
   styleUrl: './resource.component.scss',
 })
 export class ResourceComponent {
+  StudioPermission = StudioPermission;
   private readonly resourceService = inject(ResourceService);
   private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
@@ -26,17 +37,17 @@ export class ResourceComponent {
 
   displayedColumns: TableColumn[] = [
     {
-      columnLabel: "Common.Name",
+      columnLabel: 'Common.Name',
       property: 'name',
       span: 6,
     },
     {
-      columnLabel: "Administration.Resource.Quantity",
+      columnLabel: 'Administration.Resource.Quantity',
       property: 'quantity',
       span: 5,
     },
     { columnLabel: '', property: 'actions', span: 1 },
-  ]
+  ];
   studio!: Studio;
   resources: Resource[] = [];
   selectedResourceId: number = -1;
@@ -61,7 +72,7 @@ export class ResourceComponent {
 
   public onCreate() {
     const d = this.matDialog.open(ResourceCreateEditComponent);
-    d.afterClosed().subscribe(() => this.loadData())
+    d.afterClosed().subscribe(() => this.loadData());
   }
 
   public onEdit() {
@@ -72,24 +83,31 @@ export class ResourceComponent {
           studio: this.studio,
         },
       });
-      d.afterClosed().subscribe(() => this.loadData())
+      d.afterClosed().subscribe(() => this.loadData());
     }
   }
 
   public onDelete() {
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: this.translocoService.translate('Administration.Resource.Delete', { name: this.selectedResource?.name }),
-        description: this.translocoService.translate('Administration.Resource.DeleteDescription')
-      }
-    })
+        title: this.translocoService.translate(
+          'Administration.Resource.Delete',
+          { name: this.selectedResource?.name },
+        ),
+        description: this.translocoService.translate(
+          'Administration.Resource.DeleteDescription',
+        ),
+      },
+    });
     d.afterClosed().subscribe(async (result: boolean) => {
       if (result) {
         try {
-          await this.resourceService.delete(this.studio.id, this.selectedResourceId)
-          this.loadData()
-        }
-        catch (err: any) {
+          await this.resourceService.delete(
+            this.studio.id,
+            this.selectedResourceId,
+          );
+          this.loadData();
+        } catch (err: any) {
           this.notification.showHttpErrorResponse(err);
         }
       }

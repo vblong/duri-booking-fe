@@ -382,6 +382,8 @@
           "booking.read": "View bookings",
           "booking.time.manage": "Manage booking time",
           "booking.updatedat.read": "View booking update times",
+          "booking.waitlist.manage": "Manage wait list",
+          "booking.waitlist.read": "View wait list",
           "customer": "Customer",
           "customer.basic.manage": "Manage customer's basic info",
           "customer.basic.read": "View customer's basic info",
@@ -582,7 +584,8 @@
       "Forbidden": "Forbidden action",
       "General": "An error occurred; please contact the store for assistance.",
       "NotFound": "Not found",
-      "PasswordTooShort": "Password is too short"
+      "PasswordTooShort": "Password is too short",
+      "Prohibited": "Prohibited"
     },
     "Example": "Example",
     "Female": "Female",

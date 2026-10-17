@@ -7,18 +7,21 @@ import { CustomerTagMap } from '../models/customer.model';
 export class CustomerTagMapService {
     private readonly _http = inject(HttpClient);
 
-    public async addTag(customerId: number, tagId: number) {
+    public async addTag(studioId: string, customerId: number, tagId: number) {
         return lastValueFrom(
             this._http.post<CustomerTagMap>(
-                `customer-tag/map/${customerId}/${tagId}`,
+                `studio/${studioId}/customer-tag/map/${customerId}/${tagId}`,
                 {},
             ),
         );
     }
 
-    public async removeTag(customerId: number, tagId: number) {
+    public async removeTag(studioId: string, customerId: number, tagId: number) {
         return lastValueFrom(
-            this._http.delete(`customer-tag/map/${customerId}/${tagId}`, {}),
+            this._http.delete(
+                `studio/${studioId}/customer-tag/map/${customerId}/${tagId}`,
+                {},
+            ),
         );
     }
 }

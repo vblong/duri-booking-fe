@@ -64,12 +64,7 @@ export class RoleListComponent implements OnInit {
 
   private buildTableHeaders(isMobile: boolean) {
     this.tableColumns = [
-      { property: 'name', columnLabel: 'Common.Name', span: isMobile ? 3 : 1 },
-      {
-        property: 'slug',
-        columnLabel: 'Administration.Store.Settings.BasicSettings.Slug',
-        span: isMobile ? 0 : 1,
-      },
+      { property: 'name', columnLabel: 'Common.Name', span: isMobile ? 5 : 1 },
       {
         property: 'description',
         columnLabel: 'Common.Description',
@@ -78,19 +73,14 @@ export class RoleListComponent implements OnInit {
       {
         property: 'isDefault',
         columnLabel: 'Common.Default',
-        span: isMobile ? 3 : 1,
-      },
-      {
-        property: 'isSystem',
-        columnLabel: 'Common.System',
-        span: isMobile ? 3 : 1,
+        span: isMobile ? 5 : 1,
       },
       {
         property: 'permissions',
         columnLabel: 'Administration.Team.RolePermission.Permissions',
-        span: isMobile ? 0 : 4,
+        span: isMobile ? 0 : 6,
       },
-      { property: 'actions', columnLabel: '', span: isMobile ? 3 : 1 },
+      { property: 'actions', columnLabel: '', span: isMobile ? 2 : 1 },
     ];
   }
 

@@ -47,6 +47,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { HasPermissionDirective } from '../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../services/studio-role-permission.service';
 @Component({
   selector: 'app-customers-list',
   imports: [
@@ -69,12 +72,14 @@ import { MatButtonModule } from '@angular/material/button';
     MatCheckboxModule,
     MatSelectModule,
     MatButtonModule,
+    HasPermissionDirective,
   ],
   templateUrl: './customers-list.component.html',
   styleUrl: './customers-list.component.scss',
   providers: [{ provide: MatPaginatorIntl, useClass: PaginatorI18n }],
 })
 export class CustomersListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
   private readonly customerService = inject(CustomerService);
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
@@ -84,6 +89,9 @@ export class CustomersListComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
   private readonly matDialog = inject(MatDialog);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   mobile$ = this.deviceService.isMobile$;
 
@@ -138,6 +146,9 @@ export class CustomersListComponent implements OnInit {
   }
 
   private async buildTableHeaders(isMobile: boolean) {
+    const canViewTag = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.CUSTOMER_TAG_READ,
+    );
     this.displayedColumns = [
       { columnLabel: 'Common.Name', property: 'name', span: 4 },
       {
@@ -147,7 +158,7 @@ export class CustomersListComponent implements OnInit {
       },
       {
         columnLabel: 'Administration.Customer.Tags.NavLabel',
-        property: 'tags',
+        property: canViewTag ? 'tags' : '',
         span: isMobile ? 4 : 2,
       },
       {
@@ -179,9 +190,13 @@ export class CustomersListComponent implements OnInit {
     this.paginable.pageIndex = meta.pageIndex;
     this.paginable.pageSize = meta.pageSize;
 
-    this.customerTags = await this.customerTagService.getFromByStudio(
-      this.studio.id,
+    const canViewTag = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.CUSTOMER_TAG_READ,
     );
+    if (canViewTag)
+      this.customerTags = await this.customerTagService.getFromByStudio(
+        this.studio.id,
+      );
     const sorted = this.customerTags.slice();
     sorted.sort((a, b) => (a.type === CustomerTagType.SYSTEM ? -1 : 1));
     this.customerTags = sorted;

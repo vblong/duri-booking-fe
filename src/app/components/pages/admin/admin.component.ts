@@ -140,7 +140,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.employee,
           ],
           studioPermissions: [StudioPermission.EMPLOYEE_INFO_READ],
-          // TODO Uncomment to release it
+          // TODO Role Permission release:
+          // Uncomment the whole children array below
           // children: [
           //   {
           //     icon: 'security',
@@ -164,7 +165,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-          studioPermissions: [],
+          studioPermissions: [StudioPermission.CUSTOMER_BASIC_READ],
           children: [
             {
               icon: 'label',
@@ -174,7 +175,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
               active: false,
               expandChildren: false,
               scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-              studioPermissions: [],
+              studioPermissions: [StudioPermission.CUSTOMER_TAG_READ],
             },
           ],
         },

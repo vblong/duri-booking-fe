@@ -26,7 +26,7 @@ export class CustomerService {
 
         return lastValueFrom(
             this.http.get<{ data: Customer[]; meta: Paginable }>(
-                `customer-profile/studio/${studioId}`,
+                `studio/${studioId}/customer-profile`,
                 {
                     params,
                 },
@@ -34,33 +34,39 @@ export class CustomerService {
         );
     }
 
-    create(customer: Partial<Customer>) {
-        return lastValueFrom(this.http.post<Customer>('customer', customer));
-    }
-
-    update(customer: Customer) {
-        return lastValueFrom(this.http.put<Customer>('customer', customer));
-    }
-
     getByBookingIds(studioId: string, bookingIds: string[]) {
         const params = new HttpParams().set('ids', bookingIds.join(','));
         return lastValueFrom(
             this.http.get<Customer[]>(
-                `customer-profile/studio/${studioId}/bookings`,
+                `studio/${studioId}/customer-profile/bookings`,
                 { params },
             ),
+        );
+    }
+
+    create(studioId: string, customer: Partial<Customer>) {
+        return lastValueFrom(
+            this.http.post<Customer>(`studio/${studioId}/customer`, customer),
+        );
+    }
+
+    update(studioId: string, customer: Customer, type: 'basic' | 'advanced') {
+        return lastValueFrom(
+            this.http.put<Customer>(`studio/${studioId}/customer/${type}`, customer),
         );
     }
 
     searchByPhone(storeId: string, phone: string) {
         return lastValueFrom(
             this.http.get<Customer | null>(
-                `customer/store/${storeId}/phone/${phone}`,
+                `studio/${storeId}/customer/phone/${phone}`,
             ),
         );
     }
 
     delete(storeId: string, customerId: number) {
-        return lastValueFrom(this.http.delete(`customer/${storeId}/${customerId}`));
+        return lastValueFrom(
+            this.http.delete(`studio/${storeId}/customer/${customerId}`),
+        );
     }
 }

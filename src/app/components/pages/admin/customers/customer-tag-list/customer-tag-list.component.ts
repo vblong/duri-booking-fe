@@ -22,6 +22,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
 
 @Component({
   selector: 'app-customer-tag-list',
@@ -32,11 +34,13 @@ import { MatButtonModule } from '@angular/material/button';
     MatTooltipModule,
     MatMenuModule,
     MatButtonModule,
+    HasPermissionDirective,
   ],
   templateUrl: './customer-tag-list.component.html',
   styleUrl: './customer-tag-list.component.scss',
 })
 export class CustomerTagListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly studioStore = inject(StudioStore);
   private readonly customerTagService = inject(CustomerTagService);
   private readonly deviceService = inject(DeviceService);
@@ -155,7 +159,10 @@ export class CustomerTagListComponent implements OnInit {
     d.afterClosed().subscribe(async (result: boolean) => {
       if (result) {
         try {
-          await this.customerTagService.delete(this.selectedTagId);
+          await this.customerTagService.delete(
+            this.studio.id,
+            this.selectedTagId,
+          );
           this.noti.showDeleted();
           this.loadData();
         } catch (err: any) {

@@ -11,7 +11,7 @@ export class CustomerTagService {
 
     public getFromByStudio(studioId: string) {
         return lastValueFrom(
-            this._http.get<CustomerTag[]>(`customer-tag/${studioId}`).pipe(
+            this._http.get<CustomerTag[]>(`studio/${studioId}/customer-tag`).pipe(
                 tap((customerTag: CustomerTag[]) => {
                     this.customerTagStore.set(customerTag);
                 }),
@@ -21,20 +21,25 @@ export class CustomerTagService {
 
     public create(studioId: string, name: string) {
         return lastValueFrom(
-            this._http.post<CustomerTag>(`customer-tag`, { studioId, name }),
+            this._http.post<CustomerTag>(`studio/${studioId}/customer-tag`, {
+                studioId,
+                name,
+            }),
         );
     }
 
     public update(studioId: string, newName: string, tagId: number) {
         return lastValueFrom(
-            this._http.put<CustomerTag>(`customer-tag/${studioId}`, {
+            this._http.put<CustomerTag>(`studio/${studioId}/customer-tag`, {
                 id: tagId,
                 newName: newName,
             }),
         );
     }
 
-    public delete(tagId: number) {
-        return lastValueFrom(this._http.delete(`customer-tag/${tagId}`));
+    public delete(studioId: string, tagId: number) {
+        return lastValueFrom(
+            this._http.delete(`studio/${studioId}/customer-tag/${tagId}`),
+        );
     }
 }

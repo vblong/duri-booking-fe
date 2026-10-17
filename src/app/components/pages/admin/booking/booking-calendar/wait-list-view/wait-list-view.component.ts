@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
+  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { AppModule } from '../../../../../../app.module';
@@ -20,14 +21,30 @@ import { StudioStore } from '../../../../../../services/studio.store';
 import { WaitListService } from '../../../../../../services/wait-list.service';
 import { DeleteConfirmationDialogComponent } from '../../../../../ui/dialogs/delete-confirmation-dialog/delete-confirmation-dialog.component';
 import { JoinWaitListComponent } from '../../../../client/client-booking/components/time-selection/join-wait-list/join-wait-list.component';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-wait-list-view',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    HasPermissionDirective,
+    TimeFormatPipePipe,
+    TranslocoPipe,
+    MatDialogModule,
+    MatExpansionModule,
+    MatIconModule,
+    MatIconModule,
+    MatButtonModule,
+  ],
   templateUrl: './wait-list-view.component.html',
   styleUrl: './wait-list-view.component.scss',
 })
 export class WaitListViewComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
   WLStatus = WaitListStatus;
   private readonly waitListService = inject(WaitListService);
@@ -150,7 +167,7 @@ export class WaitListViewComponent implements OnInit {
     dateFrom.setHours(12, 0, 0, 0);
     const dateTo = new Date(this.date);
     dateTo.setHours(12, 0, 0, 0);
-    this.waitList = await this.waitListService.getByStudio({
+    this.waitList = await this.waitListService.getByStudio(this.studio?.id, {
       studioId: this.studio?.id,
       dateFrom,
       dateTo,

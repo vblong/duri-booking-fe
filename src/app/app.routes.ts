@@ -159,6 +159,9 @@ export const routes: Routes = [
               import('./components/pages/admin/customers/customers-list.component').then(
                 (m) => m.CustomersListComponent,
               ),
+            canActivate: [
+              studioRoleGuard(StudioPermission.CUSTOMER_BASIC_READ),
+            ],
           },
           {
             path: 'tags',
@@ -166,6 +169,7 @@ export const routes: Routes = [
               import('./components/pages/admin/customers/customer-tag-list/customer-tag-list.component').then(
                 (m) => m.CustomerTagListComponent,
               ),
+            canActivate: [studioRoleGuard(StudioPermission.CUSTOMER_TAG_READ)],
           },
         ],
       },

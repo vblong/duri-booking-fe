@@ -1,12 +1,19 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, effect, inject, OnInit } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import {
   MAT_DATE_LOCALE,
+  MatOptionModule,
   provideNativeDateAdapter,
 } from '@angular/material/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
+  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { AppModule } from '../../../../../app.module';
@@ -25,7 +32,18 @@ import { Subject } from 'rxjs';
 import { StudioStore } from '../../../../../services/studio.store';
 import { Studio } from '../../../../../models/studio.model';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { AsyncPipe } from '@angular/common';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -34,14 +52,27 @@ import { TranslocoService } from '@jsverse/transloco';
     { provide: MAT_DATE_LOCALE, useValue: 'de-DE' },
   ],
   imports: [
-    AppModule,
+    TranslocoPipe,
+    MatDialogModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    AsyncPipe,
+    MatSelectModule,
+    MatOptionModule,
+    MatDatepickerModule,
+    MatIconModule,
+    MatButtonModule,
+    MatTabsModule,
+    MatInputModule,
     CustomerProfileDetailsComponent,
     CustomerBookingHistoryComponent,
+    HasPermissionDirective,
   ],
   templateUrl: './customers-create-edit.component.html',
   styleUrl: './customers-create-edit.component.scss',
 })
 export class CustomersCreateEditComponent implements OnInit {
+  StudioPermission = StudioPermission;
   protected readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly customerService = inject(CustomerService);
   private readonly noti = inject(NotificationService);
@@ -50,16 +81,21 @@ export class CustomersCreateEditComponent implements OnInit {
   private readonly studioStore = inject(StudioStore);
   private readonly transloco = inject(TranslocoService);
   private readonly dialogRef = inject(MatDialogRef);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   mobile$ = this.deviceService.isMobile$;
   studio!: Studio;
   form!: FormGroup;
+  contactForm!: FormGroup;
   editMode: boolean = false;
   customer!: Customer;
   customerProfile!: CustomerProfile;
   customerTags!: CustomerTag[];
 
   customerUpdated$ = new Subject<Customer>();
+  canSave = false;
 
   get isBirthdayTodate() {
     if (!this.customer?.birthday) return false;
@@ -69,6 +105,13 @@ export class CustomersCreateEditComponent implements OnInit {
       now.getDate() === birthday.getDate() &&
       now.getMonth() === birthday.getMonth()
     );
+  }
+
+  constructor() {
+    effect(() => {
+      const studio = this.studioStore.getActive();
+      if (studio) this.studio = studio;
+    });
   }
 
   public ngOnInit(): void {
@@ -103,28 +146,55 @@ export class CustomersCreateEditComponent implements OnInit {
       emailVerified: new FormControl(false),
       storeId: new FormControl(null),
     });
+
+    this.contactForm = new FormGroup({
+      id: new FormControl(null),
+      phone: new FormControl(null, [Validators.required]),
+      email: new FormControl(null, [Validators.email]),
+      storeId: new FormControl(null),
+    });
   }
 
   private fillForm() {
     this.form.patchValue(this.customer);
+    this.contactForm.patchValue(this.customer);
   }
 
   protected async onSave() {
     try {
       if (this.editMode) {
-        const saved = await this.customerService.update(this.form.value);
-        this.noti.showSaved();
-        this.form.markAsPristine();
-        this.customerUpdated$.next({ ...this.customer, ...saved });
-      } else {
-        const studio = this.studioStore.getActive();
-        if (!studio) {
-          this.noti.showGeneralError();
-          return;
+        if (
+          await this.studioRolePermissionService.hasPermission(
+            StudioPermission.CUSTOMER_BASIC_MANAGE,
+          )
+        ) {
+          const saved = await this.customerService.update(
+            this.studio.id,
+            this.form.value,
+            'basic',
+          );
+          this.customerUpdated$.next({ ...this.customer, ...saved });
+          this.form.markAsPristine();
         }
-        await this.customerService.create({
+        if (
+          await this.studioRolePermissionService.hasPermission(
+            StudioPermission.CUSTOMER_CONTACT_MANAGE,
+          )
+        ) {
+          const saved = await this.customerService.update(
+            this.studio.id,
+            this.contactForm.value,
+            'advanced',
+          );
+          this.customerUpdated$.next({ ...this.customer, ...saved });
+          this.contactForm.markAsPristine();
+        }
+        this.noti.showSaved();
+      } else {
+        await this.customerService.create(this.studio.id, {
           ...this.form.value,
-          storeId: studio.id,
+          ...this.contactForm.value,
+          storeId: this.studio.id,
         });
         this.noti.showSaved();
         this.form.markAsPristine();

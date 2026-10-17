@@ -1,9 +1,10 @@
 <div class="toolbar">
-    <div class="search">
+    <div class="search" *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ">
         <mat-form-field class="max-width search-bar" appearance="outline">
             <mat-icon matPrefix>search</mat-icon>
-            <mat-icon *ngIf="searchTermEle.value.length > 0" matSuffix onKeyPress
-                (click)="searchTermEle.value = ''">close</mat-icon>
+            @if (searchTermEle.value.length > 0) {
+                <mat-icon matSuffix onKeyPress (click)="searchTermEle.value = ''">close</mat-icon>
+            }
             <input #searchTermEle matInput [placeholder]="'Administration.Customer.SearchHint' | transloco"
                 [formControl]="searchTerm" />
         </mat-form-field>
@@ -13,7 +14,7 @@
             <mat-icon>filter_alt</mat-icon>{{ "Common.Filter" | transloco }}
         </button>
     </div>
-    <div class="new-customer">
+    <div class="new-customer" *appHasPermission="StudioPermission.CUSTOMER_BASIC_MANAGE">
         @if (!(mobile$ | async)) {
             <button mat-stroked-button (click)="onNewCustomer()">
                 <mat-icon>add</mat-icon>{{ "Administration.Customer.NewCustomer" | transloco }}
@@ -91,7 +92,9 @@
                             {{ isBirthdayToday(c.id) ? SYMBOL.CAKE : "" }} {{ c.name }}
                         }
                         @case ("phone") {
-                            {{ c.phone }}
+                            <p *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ">
+                                {{ c.phone }}
+                            </p>
                         }
                         @case ("tags") {
                             @for (t of c?.tags; track $index) {

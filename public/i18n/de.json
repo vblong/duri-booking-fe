@@ -382,6 +382,8 @@
           "booking.read": "Buchungen anzeigen",
           "booking.time.manage": "Buchungszeit verwalten",
           "booking.updatedat.read": "Zeitpunkte der Buchungsaktualisierung anzeigen",
+          "booking.waitlist.manage": "Wartelist verwalten",
+          "booking.waitlist.read": "Wartelist anzeigen",
           "customer": "Kunden",
           "customer.basic.manage": "Basisdaten des Kunden verwalten",
           "customer.basic.read": "Basisdaten des Kunden anzeigen",
@@ -582,7 +584,8 @@
       "Forbidden": "Verbotene Aktion",
       "General": "Es ist ein Fehler aufgetreten. Bitte kontaktieren Sie das Geschäft, um Hilfe zu erhalten.",
       "NotFound": "Nicht gefunden",
-      "PasswordTooShort": "Passwort zu kurz"
+      "PasswordTooShort": "Passwort zu kurz",
+      "Prohibited": "Verboten"
     },
     "Example": "Beispiel",
     "Female": "Weiblich",

@@ -58,6 +58,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatInputModule } from '@angular/material/input';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 
 type SortableServiceTypes =
   | ServiceCatalog[]
@@ -104,6 +106,9 @@ export class BookingAddComponent implements OnInit {
   private readonly customerService = inject(CustomerService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly deviceService = inject(DeviceService);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   mobile$ = this.deviceService.isMobile$;
 
@@ -248,6 +253,9 @@ export class BookingAddComponent implements OnInit {
         StudioEmployeeRole.manager,
         StudioEmployeeRole.owner,
       ].includes(currentRole);
+
+      // TODO Role Permission release:
+      // Remove these 2 lines below
       if (!managementRole)
         this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
 
@@ -298,7 +306,14 @@ export class BookingAddComponent implements OnInit {
   }
 
   private async searchCustomerByPhone(phone: string) {
+    if (
+      (await this.studioRolePermissionService.hasPermission(
+        StudioPermission.CUSTOMER_CONTACT_READ,
+      )) === false
+    )
+      return;
     if (!this.activeStudio || !phone?.length) return;
+
     const customer = await this.customerService.searchByPhone(
       this.activeStudio.id,
       phone,

@@ -1,9 +1,9 @@
 @if (customer) {
-<h1 mat-dialog-title>{{ customer?.name }}</h1>
+    <h1 mat-dialog-title>{{ customer?.name }}</h1>
 } @else {
-<h1 mat-dialog-title>
-    {{ "Administration.Customer.NewCustomer" | transloco }}
-</h1>
+    <h1 mat-dialog-title>
+        {{ "Administration.Customer.NewCustomer" | transloco }}
+    </h1>
 }
 <mat-dialog-content>
     <h3>{{ "Administration.Customer.BasicInfo" | transloco }}</h3>
@@ -12,20 +12,6 @@
         <mat-form-field appearance="outline" class="form-group col-12">
             <mat-label>{{ "Common.Name" | transloco }}</mat-label>
             <input matInput formControlName="name" />
-        </mat-form-field>
-
-        <!-- Phone -->
-        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
-            [class.col-12]="mobile$ | async">
-            <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
-            <input matInput formControlName="phone" />
-        </mat-form-field>
-
-        <!-- Email -->
-        <mat-form-field appearance="outline" class="form-group" [class.col-6]="!(mobile$ | async)"
-            [class.col-12]="mobile$ | async">
-            <mat-label>{{ "User.Email" | transloco }}</mat-label>
-            <input matInput formControlName="email" />
         </mat-form-field>
 
         <!-- gender -->
@@ -48,9 +34,11 @@
             [class.col-12]="mobile$ | async">
             <mat-label>{{ "Common.Birthday" | transloco }}</mat-label>
             <input matInput formControlName="birthday" [matDatepicker]="picker" />
-            <mat-hint *ngIf="isBirthdayTodate">
-                {{ "Administration.Customer.TodayIsBirthday" | transloco }}
-            </mat-hint>
+            @if (isBirthdayTodate) {
+                <mat-hint>
+                    {{ "Administration.Customer.TodayIsBirthday" | transloco }}
+                </mat-hint>
+            }
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
@@ -63,27 +51,52 @@
             <textarea matInput class="max-width" [rows]="5" formControlName="note"></textarea>
         </mat-form-field>
 
-        <button mat-flat-button [disabled]="form.invalid || !form.dirty" (click)="onSave()">
+        <button *appHasPermission="StudioPermission.CUSTOMER_BASIC_MANAGE" mat-flat-button
+            [disabled]="form.invalid || !form.dirty" (click)="onSave()">
+            <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
+        </button>
+    </form>
+
+    <div class="horizontal-divider"></div>
+
+    <h3>{{ "Client.Booking.ContactInfo" | transloco }}</h3>
+    <form [formGroup]="contactForm" class="form-grid form">
+        <!-- Phone -->
+        <mat-form-field *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" appearance="outline"
+            class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            <mat-label>{{ "Common.PhoneNumber" | transloco }}</mat-label>
+            <input matInput formControlName="phone" />
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" appearance="outline"
+            class="form-group" [class.col-6]="!(mobile$ | async)" [class.col-12]="mobile$ | async">
+            <mat-label>{{ "User.Email" | transloco }}</mat-label>
+            <input matInput formControlName="email" />
+        </mat-form-field>
+
+        <button *appHasPermission="StudioPermission.CUSTOMER_CONTACT_MANAGE" mat-flat-button
+            [disabled]="contactForm.invalid || !contactForm.dirty" (click)="onSave()">
             <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
         </button>
     </form>
 
     @if (editMode) {
-    <div class="horizontal-divider"></div>
-    <mat-tab-group mat-align-tabs="center">
-        <mat-tab [label]="'Administration.Customer.Profile.Label' | transloco">
-            <app-customer-profile-details [profile]="customerProfile" [allTags]="dialogData?.storeTags"
-                [customerTags]="customerTags" (tagUpdated)="onTagUpdated($event)"></app-customer-profile-details>
-        </mat-tab>
-        <mat-tab [label]="'Administration.Customer.BookingHistory.Label' | transloco">
-            <app-customer-booking-history [profile]="customerProfile"></app-customer-booking-history>
-        </mat-tab>
-    </mat-tab-group>
+        <div class="horizontal-divider"></div>
+        <mat-tab-group mat-align-tabs="center" *appHasPermission="StudioPermission.CUSTOMER_HISTORY_READ">
+            <mat-tab [label]="'Administration.Customer.Profile.Label' | transloco">
+                <app-customer-profile-details [profile]="customerProfile" [allTags]="dialogData?.storeTags"
+                    [customerTags]="customerTags" (tagUpdated)="onTagUpdated($event)"></app-customer-profile-details>
+            </mat-tab>
+            <mat-tab [label]="'Administration.Customer.BookingHistory.Label' | transloco">
+                <app-customer-booking-history [profile]="customerProfile"></app-customer-booking-history>
+            </mat-tab>
+        </mat-tab-group>
     }
 </mat-dialog-content>
 <mat-dialog-actions>
     <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
-    <button mat-button class="delete-button" (click)="onDelete()">
+    <button *appHasPermission="StudioPermission.CUSTOMER_DELETE" mat-button class="delete-button" (click)="onDelete()">
         <mat-icon>delete</mat-icon>{{ "Common.Delete" | transloco }}
     </button>
 </mat-dialog-actions>

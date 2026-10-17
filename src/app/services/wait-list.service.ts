@@ -22,17 +22,24 @@ export class WaitListService {
         return lastValueFrom(this.http.post<WaitList>(`wait-list`, input));
     }
 
-    getByStudio(input: WaitListGetListByStudioRequest) {
-        return lastValueFrom(this.http.post<WaitList[]>(`wait-list/studio`, input));
+    getByStudio(studioId: string, input: WaitListGetListByStudioRequest) {
+        return lastValueFrom(
+            this.http.post<WaitList[]>(`studio/${studioId}/wait-list`, input),
+        );
     }
 
     changeStatus(id: number, studioId: string, status: WaitListStatus) {
         return lastValueFrom(
-            this.http.put<WaitList>(`wait-list/${id}`, { studioId, status }),
+            this.http.put<WaitList>(`studio/${studioId}/wait-list/${id}`, {
+                studioId,
+                status,
+            }),
         );
     }
 
     delete(id: number, studioId: string) {
-        return lastValueFrom(this.http.delete(`store/${studioId}/wait-list/${id}`));
+        return lastValueFrom(
+            this.http.delete(`studio/${studioId}/wait-list/${id}`),
+        );
     }
 }

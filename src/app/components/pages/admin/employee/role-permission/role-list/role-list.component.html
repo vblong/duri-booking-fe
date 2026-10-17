@@ -35,11 +35,6 @@
                                 <mat-icon>check</mat-icon>
                             }
                         }
-                        @case ("isSystem") {
-                            @if (e.isSystem) {
-                                <mat-icon>check</mat-icon>
-                            }
-                        }
                         @case ("permissions") {
                             @for (p of e.StudioRolePermissions; track p.id) {
                                 <mat-chip class="permission-chip">

@@ -36,12 +36,10 @@
                 <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
                     {{ "Common.Save" | transloco }}
                 </button>
-                @if (studioRole.isSystem === false) {
-                    <button mat-button class="red-hint" (click)="onDelete()">
-                        <mat-icon>delete</mat-icon>
-                        {{ "Common.Delete" | transloco }}
-                    </button>
-                }
+                <button mat-button class="red-hint" (click)="onDelete()">
+                    <mat-icon>delete</mat-icon>
+                    {{ "Common.Delete" | transloco }}
+                </button>
             </form>
         }
     </mat-tab>

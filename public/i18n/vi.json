@@ -381,6 +381,8 @@
           "booking.read": "Xem lịch hẹn",
           "booking.time.manage": "Sửa thời gian",
           "booking.updatedat.read": "Xem thời điểm đặt lịch",
+          "booking.waitlist.manage": "Quản lý danh sách chờ",
+          "booking.waitlist.read": "Xem danh sách chờ",
           "customer": "Khách hàng",
           "customer.basic.manage": "Quản lý thông tin cơ bản của khách hàng",
           "customer.basic.read": "Xem thông tin cơ bản của khách hàng",
@@ -583,7 +585,8 @@
       "Forbidden": "Hành động không được phép",
       "General": "Có lỗi xảy ra, vui lòng liên hệ với cửa hàng để được hỗ trợ.",
       "NotFound": "Không tìm thấy",
-      "PasswordTooShort": "Mật khẩu quá ngắn"
+      "PasswordTooShort": "Mật khẩu quá ngắn",
+      "Prohibited": "Bị cấm"
     },
     "Example": "Ví dụ",
     "Female": "Nữ",

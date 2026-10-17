@@ -67,6 +67,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatButtonModule } from '@angular/material/button';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { StudioRolePermissionService } from '../../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-booking-calendar-day',
@@ -87,6 +90,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatBadgeModule,
     MatExpansionModule,
     MatButtonModule,
+    HasPermissionDirective,
   ],
   providers: [
     provideNativeDateAdapter(),
@@ -96,6 +100,7 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './booking-calendar-day.component.scss',
 })
 export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
+  StudioPermission = StudioPermission;
   StudioEmployeeRole = StudioEmployeeRole;
   views = AvailableViews;
   private readonly deviceService = inject(DeviceService);
@@ -117,6 +122,9 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly waitListService = inject(WaitListService);
   protected readonly transloco = inject(TranslocoService);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   @ViewChild(DayViewComponent)
   dayView!: DayViewComponent;
@@ -200,12 +208,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       }
 
       this.currentRole = this.studioEmployeeStore.currentRole();
-      if (
-        [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(
-          this.currentRole,
-        )
-      )
-        this.loadWaitList();
+      this.loadWaitList();
     });
 
     effect(() => {
@@ -748,11 +751,17 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
 
   private async loadWaitList() {
     if (!this.studio) return;
+    const canReadWaitList =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.BOOKING_WAITLIST_READ,
+      );
+    if (!canReadWaitList) return;
+
     const dateFrom = new Date(this.selectedDate);
     dateFrom.setHours(12, 0, 0, 0);
     const dateTo = new Date(this.selectedDate);
     dateTo.setHours(12, 0, 0, 0);
-    this.waitList = await this.waitListService.getByStudio({
+    this.waitList = await this.waitListService.getByStudio(this.studio?.id, {
       studioId: this.studio?.id,
       dateFrom,
       dateTo,

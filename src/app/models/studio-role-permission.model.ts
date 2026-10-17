@@ -5,7 +5,6 @@ export interface StudioRole {
     slug: string;
     description: string;
     isDefault: boolean;
-    isSystem: boolean;
     createdAt: Date;
     updatedAt: Date;
     StudioRolePermissions?: StudioRolePermission[];

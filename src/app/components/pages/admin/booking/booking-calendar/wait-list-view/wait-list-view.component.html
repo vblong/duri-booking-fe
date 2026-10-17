@@ -118,20 +118,23 @@
                 </div>
                 <div class="actions" [class.mobile]="mobile">
                     @if (wl.status === WLStatus.WAITING) {
-                        <button mat-stroked-button (click)="changeStatus(wl.id, WLStatus.CONTACTED)">
+                        <button *appHasPermission="StudioPermission.BOOKING_WAITLIST_MANAGE" mat-stroked-button
+                            (click)="changeStatus(wl.id, WLStatus.CONTACTED)">
                             {{
                 "Administration.Booking.WaitList.MarkAsContacted" | transloco
               }}
                         </button>
                     }
                     @if (wl.status === WLStatus.CONTACTED) {
-                        <button mat-stroked-button (click)="changeStatus(wl.id, WLStatus.BOOKED)">
+                        <button *appHasPermission="StudioPermission.BOOKING_WAITLIST_MANAGE" mat-stroked-button
+                            (click)="changeStatus(wl.id, WLStatus.BOOKED)">
                             {{
                 "Administration.Booking.WaitList.MarkAsConverted" | transloco
               }}
                         </button>
                     }
-                    <button mat-stroked-button (click)="onDeleteWaitlistEntry(wl.id)">
+                    <button *appHasPermission="StudioPermission.BOOKING_WAITLIST_MANAGE" mat-stroked-button
+                        (click)="onDeleteWaitlistEntry(wl.id)">
                         <mat-icon>delete</mat-icon>
                         {{ "Common.Delete" | transloco }}
                     </button>
@@ -142,7 +145,7 @@
 </mat-dialog-content>
 <mat-dialog-actions>
     <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
-    <button mat-stroked-button (click)="onAddToWaitList()">
+    <button *appHasPermission="StudioPermission.BOOKING_WAITLIST_MANAGE" mat-stroked-button (click)="onAddToWaitList()">
         {{ "Common.Add" | transloco }}
     </button>
 </mat-dialog-actions>

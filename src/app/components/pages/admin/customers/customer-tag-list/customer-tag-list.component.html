@@ -1,5 +1,6 @@
 @if (translationsLoaded) {
-    <button [disabled]="lackSubscription" mat-stroked-button (click)="onCreateTag()">
+    <button *appHasPermission="StudioPermission.CUSTOMER_TAG_MANAGE" [disabled]="lackSubscription" mat-stroked-button
+        (click)="onCreateTag()">
         <mat-icon>add</mat-icon>{{ "Administration.Customer.Tags.NewTag" | transloco }}
     </button>
     <div class="hint">
@@ -55,7 +56,8 @@
                             }
                             @case ("actions") {
                                 @if (t.type === "custom") {
-                                    <button mat-icon-button [matMenuTriggerFor]="menu" (click)="selectedTagId = t.id">
+                                    <button *appHasPermission="StudioPermission.CUSTOMER_TAG_MANAGE" mat-icon-button
+                                        [matMenuTriggerFor]="menu" (click)="selectedTagId = t.id">
                                         <mat-icon>more_horiz</mat-icon>
                                     </button>
                                 }

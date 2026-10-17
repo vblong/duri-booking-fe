@@ -83,28 +83,24 @@
 <mat-expansion-panel class="calendar-setting-wrapper" [expanded]="settingOpen">
   <app-calendar-setting (changed)="onCalendarSettingChanged()"></app-calendar-setting>
 </mat-expansion-panel>
-@if (
-  [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(currentRole)
-) {
-  <div class="wait-list-container">
-    @if (waitList.length) {
-      <p>
-        {{
-          "Administration.Booking.WaitList.Info"
-            | transloco: { num: waitList.length }
-        }}
-      </p>
-      <button mat-stroked-button [matBadge]="waitList.length" (click)="onViewWaitList()">
-        {{ "Common.View" | transloco }}
-      </button>
-    } @else {
-      <p>{{ "Administration.Booking.WaitList.InfoEmpty" | transloco }}</p>
-      <button mat-stroked-button (click)="onAddToWaitList()">
-        {{ "Common.Create" | transloco }}
-      </button>
-    }
-  </div>
-}
+<div *appHasPermission="StudioPermission.BOOKING_WAITLIST_READ" class="wait-list-container">
+  @if (waitList.length) {
+    <p>
+      {{
+        "Administration.Booking.WaitList.Info"
+          | transloco: { num: waitList.length }
+      }}
+    </p>
+    <button mat-stroked-button [matBadge]="waitList.length" (click)="onViewWaitList()">
+      {{ "Common.View" | transloco }}
+    </button>
+  } @else {
+    <p>{{ "Administration.Booking.WaitList.InfoEmpty" | transloco }}</p>
+    <button *appHasPermission="StudioPermission.BOOKING_WAITLIST_MANAGE" mat-stroked-button (click)="onAddToWaitList()">
+      {{ "Common.Create" | transloco }}
+    </button>
+  }
+</div>
 
 @if (initialized) {
   <app-day-view [currentDate]="selectedDate" [groupEvents]="calendarGroupEvents" [START_HOUR]="calendarStartHours"

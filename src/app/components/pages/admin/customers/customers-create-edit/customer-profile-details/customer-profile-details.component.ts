@@ -25,16 +25,38 @@ import { ServiceService } from '../../../../../../services/service.service';
 import { UserRelationship } from '../../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
 import { DeviceService } from '../../../../../../services/device.service';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { Studio } from '../../../../../../models/studio.model';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatIconModule } from '@angular/material/icon';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-customer-profile-details',
-  imports: [AppModule, MatAutocompleteModule],
+  imports: [
+    MatAutocompleteModule,
+    AsyncPipe,
+    TranslocoPipe,
+    HasPermissionDirective,
+    CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatChipsModule,
+    MatIconModule,
+  ],
   templateUrl: './customer-profile-details.component.html',
   styleUrl: './customer-profile-details.component.scss',
 })
 export class CustomerProfileDetailsComponent implements OnInit {
   SYMBOL = SYMBOL;
+  StudioPermission = StudioPermission;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly customerTagMapService = inject(CustomerTagMapService);
@@ -43,6 +65,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly deviceService = inject(DeviceService);
   private readonly transloco = inject(TranslocoService);
+  private readonly studioStore = inject(StudioStore);
 
   @Input() profile!: CustomerProfile;
   @Input() customerTags: CustomerTag[] = [];
@@ -50,6 +73,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
 
   @Output() tagUpdated: EventEmitter<CustomerTagMap[]> = new EventEmitter();
 
+  studio!: Studio;
   tagSearchTerm: string = '';
   employees: UserRelationship[] = [];
   favService!: Service;
@@ -86,6 +110,11 @@ export class CustomerProfileDetailsComponent implements OnInit {
     effect(() => {
       this.employees = this.studioEmployeeStore.employees() ?? [];
     });
+
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
   }
 
   public ngOnInit(): void {
@@ -104,6 +133,7 @@ export class CustomerProfileDetailsComponent implements OnInit {
         return;
       }
       await this.customerTagMapService.removeTag(
+        this.studio.id,
         this.profile.customerId,
         tagId,
       );
@@ -123,7 +153,11 @@ export class CustomerProfileDetailsComponent implements OnInit {
         this.noti.showGeneralError();
         return;
       }
-      await this.customerTagMapService.addTag(this.profile.customerId, tagId);
+      await this.customerTagMapService.addTag(
+        this.studio.id,
+        this.profile.customerId,
+        tagId,
+      );
       this.customerTags.push(tag);
       this.tagSearchTerm = '';
       this.cdr.detectChanges();

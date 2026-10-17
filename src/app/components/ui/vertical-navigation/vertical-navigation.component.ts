@@ -86,6 +86,8 @@ export class VerticalNavigationComponent implements OnInit {
     const items = this.navItems;
     const visibility = await Promise.all(
       items.map(async (e) => {
+        // TODO Role Permission release:
+        // Remove the 1st if block below
         if (
           e?.scope?.includes(
             StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],

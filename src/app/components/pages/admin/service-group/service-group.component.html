@@ -23,11 +23,13 @@
           (cdkDropListDropped)="drop($event)">
           @if (serviceGroups.length > 1) {
             @if (reorderMode === false) {
-              <button mat-stroked-button (click)="reorderMode = !reorderMode">
+              <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button
+                (click)="reorderMode = !reorderMode">
                 <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
               </button>
             } @else {
-              <button mat-stroked-button (click)="reorderMode = !reorderMode">
+              <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button
+                (click)="reorderMode = !reorderMode">
                 <mat-icon>check</mat-icon>{{ "Common.Done" | transloco }}
               </button>
             }
@@ -40,13 +42,13 @@
               (click)="selectServiceGroup(sg.id)" (keypress)="selectServiceGroup(sg.id)">
               <div class="name">{{ sg.name }}</div>
               <div class="delete-button">
-                <button mat-icon-button (click)="onDelete(sg.id)">
+                <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-icon-button (click)="onDelete(sg.id)">
                   <mat-icon>delete</mat-icon>
                 </button>
               </div>
             </div>
           }
-          <button mat-stroked-button (click)="onCreate()">
+          <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button (click)="onCreate()">
             <mat-icon>add</mat-icon>
             {{ "Administration.Service.ServiceGroup.New" | transloco }}
           </button>

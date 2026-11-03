@@ -20,28 +20,22 @@ import { NotificationService } from './notification.service';
   providedIn: 'root',
 })
 export class ServiceService {
-  categoryStore = inject(CategoryStore);
-  http = inject(HttpClient);
-  notification = inject(NotificationService);
-  clientBookingStore = inject(ClientBookingStore);
-  router = inject(Router);
+  private readonly categoryStore = inject(CategoryStore);
+  private readonly http = inject(HttpClient);
+  private readonly notification = inject(NotificationService);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly router = inject(Router);
 
-  getAll() {
-    return this.http.get<Category[]>('categories').pipe(
-      tap((categories: Category[]) => {
-        this.categoryStore.setList(categories);
-      })
+  getById(studioId: string, id: string) {
+    return firstValueFrom(
+      this.http.get<Service>(`studio/${studioId}/services/${id}`),
     );
   }
 
-  getByid(id: string) {
-    return firstValueFrom(this.http.get<Service>(`services/${id}`));
-  }
-
-  getByServiceGroupId(serviceGroupId: string) {
+  getByServiceGroupId(studioId: string, serviceGroupId: string) {
     return firstValueFrom(
       this.http
-        .get<Service[]>('services', {
+        .get<Service[]>(`studio/${studioId}/services`, {
           params: { serviceGroupId: serviceGroupId },
         })
         .pipe(
@@ -49,27 +43,33 @@ export class ServiceService {
             const sorted = s.slice();
             sorted.sort((a, b) => a.sortOrder - b.sortOrder);
             return sorted;
-          })
-        )
+          }),
+        ),
     );
   }
 
-  create(payload: any) {
-    return firstValueFrom(this.http.post<ServiceExtra>(`services`, payload));
-  }
-
-  update(service: Service) {
+  create(studioId: string, payload: any) {
     return firstValueFrom(
-      this.http.put<any>(`services/${service.id}`, service)
+      this.http.post<ServiceExtra>(`studio/${studioId}/services`, payload),
     );
   }
 
-  delete(serviceId: string) {
-    return firstValueFrom(this.http.delete(`services/${serviceId}`));
+  update(studioId: string, service: Service) {
+    return firstValueFrom(
+      this.http.put<any>(`studio/${studioId}/services/${service.id}`, service),
+    );
   }
 
-  changeImage(id: string, payload: FormData) {
-    return firstValueFrom(this.http.post<any>(`service-image/${id}`, payload));
+  delete(studioId: string, serviceId: string) {
+    return firstValueFrom(
+      this.http.delete(`studio/${studioId}/services/${serviceId}`),
+    );
+  }
+
+  changeImage(studioId: string, id: string, payload: FormData) {
+    return firstValueFrom(
+      this.http.post<any>(`studio/${studioId}/service-image/${id}`, payload),
+    );
   }
 
   getAllClientServicesByStudioId(studioId: string) {
@@ -87,11 +87,11 @@ export class ServiceService {
                 ...s,
                 selected: false,
                 serviceExtras: s.serviceExtras?.map(
-                  (se: ClientServiceExtra) => ({ ...se, selected: false })
+                  (se: ClientServiceExtra) => ({ ...se, selected: false }),
                 ),
               })),
             })),
-          }))
+          })),
         ),
         map((result: ClientServiceCatalog[]) => {
           const sorted = result.slice();
@@ -99,8 +99,8 @@ export class ServiceService {
           return sorted;
         }),
         tap((sc: ClientServiceCatalog[]) =>
-          this.clientBookingStore.updateAllServiceCatalogs(sc)
-        )
+          this.clientBookingStore.updateAllServiceCatalogs(sc),
+        ),
       );
   }
 
@@ -123,26 +123,26 @@ export class ServiceService {
                         (se: ClientServiceExtra) => ({
                           ...se,
                           selected: false,
-                        })
+                        }),
                       ),
                     })),
-                  })
+                  }),
                 ),
-              })
+              }),
             ),
-          }))
+          })),
         ),
         map((result: ClientServiceV2[]) =>
           result?.map((r: ClientServiceV2) => {
             const sorted = r.serviceCatalogs.slice();
             sorted.sort((a, b) => a.sortOrder - b.sortOrder);
             return { ...r, serviceCatalogs: sorted };
-          })
+          }),
         ),
         tap((result: ClientServiceV2[]) =>
-          this.clientBookingStore.updateServicesV2(result)
-        )
-      )
+          this.clientBookingStore.updateServicesV2(result),
+        ),
+      ),
     );
   }
 }

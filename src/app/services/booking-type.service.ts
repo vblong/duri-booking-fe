@@ -15,58 +15,65 @@ export class BookingTypeService {
     const existing = this.bookingTypeStore.getByStudioId(studioId);
     if (existing.length) return lastValueFrom(of(existing));
     return lastValueFrom(
-      this.http.get<BookingType[]>(`booking-type/${studioId}`).pipe(
+      this.http.get<BookingType[]>(`studio/${studioId}/booking-type`).pipe(
         tap((bookingTypes: BookingType[]) => {
           for (const bookingType of bookingTypes) {
             this.bookingTypeStore.add(bookingType);
           }
-        })
-      )
+        }),
+      ),
     );
   }
 
-  public async getById(id: string) {
+  public async getById(studioId: string, id: string) {
     const existing = this.bookingTypeStore.getById(id);
     if (existing) return lastValueFrom(of(existing));
 
     return lastValueFrom(
-      this.http.get<BookingType>(`booking-type/${id}`).pipe(
+      this.http.get<BookingType>(`studio/${studioId}/booking-type/${id}`).pipe(
         tap((bookingType: BookingType) => {
           this.bookingTypeStore.add(bookingType);
-        })
-      )
+        }),
+      ),
     );
   }
 
-  public async create(payload: { name: string }) {
+  public async create(studioId: string, payload: { name: string }) {
     return lastValueFrom(
-      this.http.post<BookingType>('booking-type', payload).pipe(
-        tap((bookingType: BookingType) => {
-          this.bookingTypeStore.add(bookingType);
-        })
-      )
+      this.http
+        .post<BookingType>(`studio/${studioId}/booking-type`, payload)
+        .pipe(
+          tap((bookingType: BookingType) => {
+            this.bookingTypeStore.add(bookingType);
+          }),
+        ),
     );
   }
 
   public async update(bookingType: BookingType) {
     return lastValueFrom(
       this.http
-        .put<BookingType>(`booking-type/${bookingType.id}`, bookingType)
+        .put<BookingType>(
+          `studio/${bookingType.studioId}/booking-type/${bookingType.id}`,
+          bookingType,
+        )
         .pipe(
           tap((bookingType: BookingType) =>
-            this.bookingTypeStore.update(bookingType)
-          )
-        )
+            this.bookingTypeStore.update(bookingType),
+          ),
+        ),
     );
   }
 
   public async delete(bookingType: BookingType) {
     return lastValueFrom(
-      this.http.delete(`booking-type/${bookingType.id}`).pipe(
-        tap(() => {
-          this.bookingTypeStore.removeById(bookingType.id);
-        })
-      )
+      this.http
+        .delete(`studio/${bookingType.studioId}/booking-type/${bookingType.id}`)
+        .pipe(
+          tap(() => {
+            this.bookingTypeStore.removeById(bookingType.id);
+          }),
+        ),
     );
   }
 }

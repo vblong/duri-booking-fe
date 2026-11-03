@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -22,6 +22,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { Studio } from '../../../../../models/studio.model';
+import { StudioStore } from '../../../../../services/studio.store';
 
 @Component({
   selector: 'app-service-extra-create',
@@ -45,12 +47,21 @@ export class ServiceExtraCreateComponent implements OnInit {
   private readonly serviceExtraService = inject(ServiceExtraService);
   private readonly dialogRef = inject(MatDialogRef);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
+  private readonly studioStore = inject(StudioStore);
 
   SYMBOL = SYMBOL;
 
+  studio!: Studio;
   form!: FormGroup;
   serviceId!: string;
   imagePreviewUrl!: string | ArrayBuffer | null;
+
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
+  }
 
   public ngOnInit(): void {
     if (this.dialogData?.serviceId) {
@@ -102,7 +113,7 @@ export class ServiceExtraCreateComponent implements OnInit {
 
   async onSave() {
     try {
-      await this.serviceExtraService.create(this.form.value);
+      await this.serviceExtraService.create(this.studio.id, this.form.value);
       this.dialogRef.close(true);
     } catch (err) {
       this.notification.showHttpErrorResponse(err);

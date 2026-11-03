@@ -416,12 +416,14 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   }
 
   private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
+    if (!this.studio) return [];
     if (!employee.relationShip) return [];
     let shifts = [];
     if (this.employeeShiftsCache[employee.id]) {
       shifts = this.employeeShiftsCache[employee.id];
     } else {
       shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
+        this.studio?.id,
         employee.relationShip.id,
       );
       this.employeeShiftsCache[employee.id] = [...shifts];

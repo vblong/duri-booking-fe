@@ -40,7 +40,6 @@ import {
 })
 export class EmployeeLinkEmailComponent implements OnInit {
   private readonly dialogData = inject(MAT_DIALOG_DATA);
-  private readonly matDialog = inject(MatDialog);
   private readonly notification = inject(NotificationService);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
 
@@ -89,6 +88,7 @@ export class EmployeeLinkEmailComponent implements OnInit {
   public async onSave() {
     try {
       await this.studioEmployeeService.linkEmail(
+        this.employee.relationShip.studioId,
         this.employee.relationShip.id,
         this.form.get('email')?.value,
       );

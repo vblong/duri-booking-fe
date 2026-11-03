@@ -55,7 +55,7 @@ export class StudioEmployeeService {
     description: string,
   ) {
     return lastValueFrom(
-      this.http.post<StudioEmployee>('studio-employee', {
+      this.http.post<StudioEmployee>(`studio/${studioId}/studio-employee`, {
         studioId,
         employeeId,
         alias,
@@ -71,22 +71,23 @@ export class StudioEmployeeService {
     description: string;
   }) {
     return lastValueFrom(
-      this.http.post<StudioEmployee>('studio-employee/placeholder', input),
+      this.http.post<StudioEmployee>(
+        `studio/${input.studioId}/studio-employee/placeholder`,
+        input,
+      ),
     );
   }
 
   update(
     studioId: string,
     employeeId: string,
-    role: StudioEmployeeRole,
     alias: string,
     description: string,
   ) {
     return lastValueFrom(
-      this.http.put<UserRelationship>('studio-employee', {
+      this.http.put<UserRelationship>(`studio/${studioId}/studio-employee`, {
         studioId,
         employeeId,
-        role,
         alias,
         description,
       }),
@@ -95,7 +96,7 @@ export class StudioEmployeeService {
 
   removeEmployee(studioId: string, employeeId: string) {
     return lastValueFrom(
-      this.http.post<boolean>('studio-employee/remove', {
+      this.http.post<boolean>(`studio/${studioId}/studio-employee/remove`, {
         studioId: studioId,
         employeeId: employeeId,
       }),
@@ -177,22 +178,25 @@ export class StudioEmployeeService {
     );
   }
 
-  async linkEmail(relationshipId: string, email: string) {
+  async linkEmail(studioId: string, relationshipId: string, email: string) {
     return lastValueFrom(
-      this.http.post('studio-employee/link-email', { relationshipId, email }),
+      this.http.post(`studio/${studioId}/studio-employee/link-email`, {
+        relationshipId,
+        email,
+      }),
     );
   }
 
-  async loadEmployeeImages(storeId: string, relationshipId: string) {
+  async loadEmployeeImages(studioId: string, relationshipId: string) {
     return lastValueFrom(
       this.http.get<StudioEmployeeImage[]>(
-        `store/${storeId}/employee/${relationshipId}/images`,
+        `studio/${studioId}/employee/${relationshipId}/images`,
       ),
     );
   }
 
   async uploadEmployeeImage(
-    storeId: string,
+    studioId: string,
     relationShipId: string,
     file: File,
   ): Promise<StudioEmployeeImage> {
@@ -200,28 +204,28 @@ export class StudioEmployeeService {
     formData.append('image', file);
     return lastValueFrom(
       this.http.post<StudioEmployeeImage>(
-        `store/${storeId}/employee/${relationShipId}/images`,
+        `studio/${studioId}/employee/${relationShipId}/images`,
         formData,
       ),
     );
   }
 
   async deleteEmployeeImage(
-    storeId: string,
+    studioId: string,
     relationShipId: string,
     imageId: number,
   ) {
     return lastValueFrom(
       this.http.delete(
-        `store/${storeId}/employee/${relationShipId}/images/${imageId}`,
+        `studio/${studioId}/employee/${relationShipId}/images/${imageId}`,
       ),
     );
   }
 
-  async getEmployeeImage(storeId: string, relationShipId: string) {
+  async getEmployeeImage(studioId: string, relationShipId: string) {
     return lastValueFrom(
       this.http.get<StudioEmployeeImage[]>(
-        `store/${storeId}/employee/${relationShipId}/images`,
+        `studio/${studioId}/employee/${relationShipId}/images`,
       ),
     );
   }

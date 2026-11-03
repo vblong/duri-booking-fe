@@ -6,6 +6,7 @@ export const StudioPermission = {
 
     // booking
     BOOKING_READ: 'booking.read',
+    BOOKING_DEFAULT_CREATE: 'booking.default.create',
     BOOKING_TIME_MANAGE: 'booking.time.manage',
     BOOKING_EMPLOYEE_MANAGE: 'booking.employee.manage',
     BOOKING_UPDATEDAT_READ: 'booking.updatedat.read',
@@ -19,13 +20,14 @@ export const StudioPermission = {
 
     // Employee
     EMPLOYEE_CREATE: 'employee.create',
+    EMPLOYEE_DELETE: 'employee.delete',
     EMPLOYEE_INFO_READ: 'employee.info.read',
     EMPLOYEE_INFO_MANAGE: 'employee.info.manage',
     EMPLOYEE_PICTURE_READ: 'employee.picture.read',
     EMPLOYEE_PICTURE_MANAGE: 'employee.picture.manage',
     EMPLOYEE_SHIFT_READ: 'employee.shift.read',
     EMPLOYEE_SHIFT_MANAGE: 'employee.shift.manage',
-    EMPLOYEE_SERVICE_READ: 'employee.service.manage',
+    EMPLOYEE_SERVICE_READ: 'employee.service.read',
     EMPLOYEE_SERVICE_MANAGE: 'employee.service.manage',
     EMPLOYEE_NOTIFICATION_READ: 'employee.notification.read',
     EMPLOYEE_NOTIFICATION_MANAGE: 'employee.notification.manage',

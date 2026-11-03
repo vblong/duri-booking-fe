@@ -123,20 +123,6 @@ export class EmployeeAddComponent implements OnInit {
     );
   }
 
-  public async onAdd(userId: string) {
-    try {
-      const studio = this.studioStore.getActive();
-      if (!studio) {
-        this.notification.showNotFoundError();
-        return;
-      }
-      await this.studioEmployeeService.addEmployee(studio.id, userId, '', '');
-      this.notification.showSaved();
-    } catch (err) {
-      this.notification.showHttpErrorResponse(err);
-    }
-  }
-
   public async onAddPlaceholder() {
     try {
       await this.studioEmployeeService.addPlaceholderEmployee(

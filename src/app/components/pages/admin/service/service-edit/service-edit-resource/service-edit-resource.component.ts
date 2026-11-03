@@ -1,8 +1,22 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../../../app.module';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Resource } from '../../../../../../models/resource.model';
 import { ServiceResource } from '../../../../../../models/service-resource.model';
 import { Service } from '../../../../../../models/service.model';
@@ -16,9 +30,19 @@ import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmat
 
 @Component({
   selector: 'app-service-edit-resource',
-  imports: [AppModule],
+  imports: [
+    TranslocoPipe,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+  ],
   templateUrl: './service-edit-resource.component.html',
-  styleUrl: './service-edit-resource.component.scss'
+  styleUrl: './service-edit-resource.component.scss',
 })
 export class ServiceEditResourceComponent implements OnInit {
   private readonly resourceService = inject(ResourceService);
@@ -43,36 +67,43 @@ export class ServiceEditResourceComponent implements OnInit {
 
   displayedColumns: TableColumn[] = [
     { columnLabel: 'Common.Name', property: 'name', span: 5 },
-    { columnLabel: 'Administration.Resource.Quantity', property: 'quantity', span: 5 },
-    { columnLabel: '', property: 'actions', span: 2 }
-  ]
+    {
+      columnLabel: 'Administration.Resource.Quantity',
+      property: 'quantity',
+      span: 5,
+    },
+    { columnLabel: '', property: 'actions', span: 2 },
+  ];
 
   editingSrId: number = -1;
   editingSrQuantity: number = 1;
 
-  changes: { [key: number]: number } = {}
+  changes: { [key: number]: number } = {};
 
   get newResourceAvailable() {
-    const selectedResource = this.resources.find(e => e.id === this.newResourceId);
-    return selectedResource?.quantity || -1
+    const selectedResource = this.resources.find(
+      (e) => e.id === this.newResourceId,
+    );
+    return selectedResource?.quantity || -1;
   }
 
   get addableResources() {
-    const existingIds = new Set(this.serviceResource.map(e => e.resourceId));
-    return this.resources.filter(e => !existingIds.has(e.id))
+    const existingIds = new Set(this.serviceResource.map((e) => e.resourceId));
+    return this.resources.filter((e) => !existingIds.has(e.id));
   }
 
   constructor() {
     effect(() => {
       const as = this.studioStore.getActive();
       if (as) {
-        this.studio = as; this.loadResources();
+        this.studio = as;
+        this.loadResources();
         this.service = this?.dialogData?.service;
         if (this.studio && this.service) {
           this.loadServiceResources();
         }
       }
-    })
+    });
   }
 
   public ngOnInit(): void {
@@ -86,8 +117,8 @@ export class ServiceEditResourceComponent implements OnInit {
         studioId: new FormControl(this.studio.id, [Validators.required]),
         serviceId: new FormControl(this.service.id, [Validators.required]),
         resourceId: new FormControl(res.id, [Validators.required]),
-        quantity: new FormControl(0, [Validators.required])
-      })
+        quantity: new FormControl(0, [Validators.required]),
+      });
     }
   }
 
@@ -96,46 +127,60 @@ export class ServiceEditResourceComponent implements OnInit {
   }
 
   private async loadResources() {
-    this.resources = await this.resourceService.getByStudio(this.studio.id)
+    this.resources = await this.resourceService.getByStudio(this.studio.id);
     this.createForm();
   }
 
   private async loadServiceResources() {
-    this.serviceResource = await this.serviceResourceService.getByStudioService(this.studio.id, this.service.id)
+    this.serviceResource = await this.serviceResourceService.getByStudioService(
+      this.studio.id,
+      this.service.id,
+    );
   }
 
   public getResource(id: number) {
-    return this.resources.find(e => e.id === id);
+    return this.resources.find((e) => e.id === id);
   }
 
   public async onSave() {
     try {
-      await this.serviceResourceService.update(this.editingSrId, this.studio.id, this.editingSrQuantity);
+      await this.serviceResourceService.update(
+        this.editingSrId,
+        this.studio.id,
+        this.editingSrQuantity,
+      );
       this.editingSrId = -1;
       this.editingSrQuantity = 1;
       this.notification.showSaved();
-      this.loadServiceResources();
+      await this.loadServiceResources();
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
   }
 
-  public async onDelete(srId: number) {
+  public onDelete(srId: number) {
     try {
-      const theSr = this.serviceResource.find(e => e.id === srId);
-      const resource = this.resources.find(e => e.id === theSr?.resourceId);
+      const theSr = this.serviceResource.find((e) => e.id === srId);
+      const resource = this.resources.find((e) => e.id === theSr?.resourceId);
       const d = this.matDialog.open(ConfirmationDialogComponent, {
         data: {
-          title: this.transloco.translate('Administration.Service.Delete.Resource.Title', { name: resource?.name })
-        }
-      })
+          title: this.transloco.translate(
+            'Administration.Service.Delete.Resource.Title',
+            { name: resource?.name },
+          ),
+        },
+      });
       d.afterClosed().subscribe(async (result: boolean) => {
         if (result) {
-          await this.serviceResourceService.delete(srId, this.studio.id);
-          this.notification.showDeleted();
-          this.loadServiceResources();
+          try {
+            await this.serviceResourceService.delete(srId, this.studio.id);
+            this.notification.showDeleted();
+            await this.loadServiceResources();
+          } catch (err: any) {
+            this.notification.showHttpErrorResponse(err);
+          }
         }
-      })
+      });
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
@@ -143,18 +188,24 @@ export class ServiceEditResourceComponent implements OnInit {
 
   public async onCreate() {
     try {
-      await this.serviceResourceService.create(this.studio.id, this.service.id, this.newResourceId, this.newResourceQuantity);
+      await this.serviceResourceService.create(
+        this.studio.id,
+        this.service.id,
+        this.newResourceId,
+        this.newResourceQuantity,
+      );
       this.newResourceId = -1;
       this.newResourceQuantity = 1;
-      this.loadServiceResources();
+      await this.loadServiceResources();
       this.newMode = false;
+      this.notification.showSaved();
     } catch (err: any) {
       this.notification.showHttpErrorResponse(err);
     }
   }
 
   public getMaxAvailableQuantity(resourceId: number) {
-    const resource = this.resources.find(e => e.id === resourceId);
-    return (resource?.quantity || 0);
+    const resource = this.resources.find((e) => e.id === resourceId);
+    return resource?.quantity || 0;
   }
 }

@@ -6,8 +6,18 @@ import {
   OnInit,
 } from '@angular/core';
 import { AppModule } from '../../../../../app.module';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from '@angular/material/dialog';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceExtraService } from '../../../../../services/service-extra.service';
@@ -18,14 +28,29 @@ import { ServiceExtraEmployee } from '../../../../../models/service-extra-employ
 import { ServiceExtraEmployeeService } from '../../../../../services/service-extra-employee.service';
 import { combineLatest, Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-service-extra-edit',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatButtonModule,
+  ],
   templateUrl: './service-extra-edit.component.html',
   styleUrl: './service-extra-edit.component.scss',
 })
 export class ServiceExtraEditComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly notification = inject(NotificationService);
   private readonly serviceExtraService = inject(ServiceExtraService);
   private readonly serviceExtraEmployeeService = inject(
@@ -35,6 +60,9 @@ export class ServiceExtraEditComponent implements OnInit {
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   SYMBOL = SYMBOL;
 
@@ -147,7 +175,7 @@ export class ServiceExtraEditComponent implements OnInit {
         this.form.get('applyToEmployees')?.value;
 
       if (this.form.dirty && !this.form.invalid) {
-        await this.serviceExtraService.update(this.form.value);
+        await this.serviceExtraService.update(this.studio.id, this.form.value);
       }
       if (this.employeeForm.dirty && !this.employeeForm.invalid) {
         const originalEmployeeIds = new Set(
@@ -165,6 +193,7 @@ export class ServiceExtraEditComponent implements OnInit {
         await Promise.all(
           employeeToRemove.map((e) =>
             this.serviceExtraEmployeeService.delete(
+              this.studio.id,
               this.serviceExtra.id,
               e.employeeId,
             ),
@@ -195,6 +224,11 @@ export class ServiceExtraEditComponent implements OnInit {
 
   private async applyNewChangesToEmployees() {
     try {
+      const hasPermission =
+        await this.studioRolePermissionService.hasPermission(
+          StudioPermission.EMPLOYEE_SERVICE_MANAGE,
+        );
+      if (!hasPermission) return;
       const price = this.form.get('price')?.value;
       const durationInMinutes = this.form.get('durationInMinutes')?.value;
       const changedServices: ServiceExtraEmployee[] =

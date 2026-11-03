@@ -88,13 +88,13 @@ export class VerticalNavigationComponent implements OnInit {
       items.map(async (e) => {
         // TODO Role Permission release:
         // Remove the 1st if block below
-        if (
-          e?.scope?.includes(
-            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
-          ) === false
-        ) {
-          return false;
-        }
+        // if (
+        //   e?.scope?.includes(
+        //     StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
+        //   ) === false
+        // ) {
+        //   return false;
+        // }
         if (!e.studioPermissions.length) return true;
         const validities = await Promise.all(
           e.studioPermissions.map((f) =>

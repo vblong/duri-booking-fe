@@ -256,8 +256,8 @@ export class BookingAddComponent implements OnInit {
 
       // TODO Role Permission release:
       // Remove these 2 lines below
-      if (!managementRole)
-        this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
+      // if (!managementRole)
+      //   this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
 
       if (this.form && this.bookingTypes.length) {
         let defaultType;

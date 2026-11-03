@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { lastValueFrom, map } from 'rxjs';
 import {
   dayOrder,
-  StudioEmployeeWorkingTime
+  StudioEmployeeWorkingTime,
 } from '../models/studio-employee-working-time.model';
 
 @Injectable({
@@ -12,12 +12,12 @@ import {
 export class StudioEmployeeWorkingTimeService {
   private readonly http = inject(HttpClient);
 
-  loadByRelationshipId(relationshipId: string) {
+  loadByRelationshipId(studioId: string, relationshipId: string) {
     return lastValueFrom(
       this.http
-        .get<StudioEmployeeWorkingTime[]>(
-          `studio-employee-working-time/${relationshipId}`
-        )
+        .get<
+          StudioEmployeeWorkingTime[]
+        >(`studio/${studioId}/studio-employee/working-time/${relationshipId}`)
         .pipe(
           map((shifts: StudioEmployeeWorkingTime[]) => {
             const sorted = shifts.slice();
@@ -26,35 +26,37 @@ export class StudioEmployeeWorkingTimeService {
                 const dayDiff = dayOrder[a.dayOfWeek] - dayOrder[b.dayOfWeek];
                 if (dayDiff !== 0) return dayDiff;
                 return a.startTime.localeCompare(b.startTime);
-              }
+              },
             );
             return sorted;
-          })
-        )
+          }),
+        ),
     );
   }
 
-  create(input: Partial<StudioEmployeeWorkingTime>) {
+  create(studioId: string, input: Partial<StudioEmployeeWorkingTime>) {
     return lastValueFrom(
       this.http.post<StudioEmployeeWorkingTime>(
-        `studio-employee-working-time`,
-        input
-      )
+        `studio/${studioId}/studio-employee/working-time`,
+        input,
+      ),
     );
   }
 
-  update(input: Partial<StudioEmployeeWorkingTime>) {
+  update(studioId: string, input: Partial<StudioEmployeeWorkingTime>) {
     return lastValueFrom(
       this.http.put<StudioEmployeeWorkingTime>(
-        `studio-employee-working-time/${input.id}`,
-        input
-      )
+        `studio/${studioId}/studio-employee/working-time/${input.id}`,
+        input,
+      ),
     );
   }
 
-  delete(workingTimeId: string) {
+  delete(studioId: string, workingTimeId: string) {
     return lastValueFrom(
-      this.http.delete(`studio-employee-working-time/${workingTimeId}`)
+      this.http.delete(
+        `studio/${studioId}/studio-employee/working-time/${workingTimeId}`,
+      ),
     );
   }
 }

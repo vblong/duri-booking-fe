@@ -13,6 +13,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-booking-type-settings',
@@ -22,11 +24,13 @@ import { TranslocoPipe } from '@jsverse/transloco';
     MatIconModule,
     MatMenuModule,
     MatButtonModule,
+    HasPermissionDirective,
   ],
   templateUrl: './booking-type-settings.component.html',
   styleUrl: './booking-type-settings.component.scss',
 })
 export class BookingTypeSettingsComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly bookingTypeService = inject(BookingTypeService);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);

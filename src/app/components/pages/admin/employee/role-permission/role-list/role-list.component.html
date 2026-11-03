@@ -1,4 +1,4 @@
-<div class="heading">
+<div *appHasPermission="StudioPermission.EMPLOYEE_ROLE_PERMISSION_MANAGE" class="heading">
     <button mat-stroked-button (click)="onAdd()">
         <mat-icon>add</mat-icon>
         {{ "Common.Create" | transloco }}

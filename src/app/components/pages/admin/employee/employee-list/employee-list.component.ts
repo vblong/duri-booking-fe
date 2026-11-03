@@ -33,6 +33,8 @@ import { EmployeeEditRoleComponent } from '../employee-edit-role/employee-edit-r
 import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 import { StudioRole } from '../../../../../models/studio-role-permission.model';
 import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-employee-list',
@@ -43,11 +45,14 @@ import { StudioPermission } from '../../../../../guards/studio-role-permission.l
     TranslocoPipe,
     RouterModule,
     AsyncPipe,
+    MatChipsModule,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
 })
 export class EmployeeListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly studioRolePermissionService = inject(
     StudioRolePermissionService,
@@ -72,7 +77,11 @@ export class EmployeeListComponent implements OnInit {
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Common.Name', span: 4 },
     { property: 'alias', columnLabel: 'Common.Nickname', span: 4 },
-    { property: 'role', columnLabel: 'Sysadmin.Role.NavLabel', span: 3 },
+    {
+      property: 'role',
+      columnLabel: 'Administration.Team.Role.Title',
+      span: 3,
+    },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 
@@ -133,7 +142,7 @@ export class EmployeeListComponent implements OnInit {
   private async loadStudioRoles() {
     if (
       await this.studioRolePermissionService.hasPermission(
-        StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+        StudioPermission.EMPLOYEE_ROLE_READ,
       )
     ) {
       try {
@@ -147,6 +156,7 @@ export class EmployeeListComponent implements OnInit {
     }
   }
 
+  // TODO Role Permission release:
   public canManageEmployee(
     employeeId: string,
     allowManageSelf: boolean,
@@ -297,5 +307,9 @@ export class EmployeeListComponent implements OnInit {
       (e) => e.id === employee?.relationShip.studioRoleId,
     );
     return role?.name ?? '';
+  }
+
+  protected isOwner(employeeId: string) {
+    return this.studio?.createdBy === employeeId;
   }
 }

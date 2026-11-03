@@ -101,7 +101,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-          studioPermissions: [],
+          studioPermissions: [StudioPermission.STUDIO_READ],
         },
         {
           icon: 'event',
@@ -125,7 +125,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           active: false,
           expandChildren: false,
           scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-          studioPermissions: [],
+          studioPermissions: [StudioPermission.SERVICE_READ],
         },
         {
           icon: 'groups',
@@ -142,20 +142,20 @@ export class AdminComponent implements OnInit, AfterViewInit {
           studioPermissions: [StudioPermission.EMPLOYEE_INFO_READ],
           // TODO Role Permission release:
           // Uncomment the whole children array below
-          // children: [
-          //   {
-          //     icon: 'security',
-          //     iconType: 'material',
-          //     label: 'Administration.Team.RolePermission.NavLabel',
-          //     link: '/admin/employees/role-permission',
-          //     active: false,
-          //     expandChildren: false,
-          //     scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
-          //     studioPermissions: [
-          //       StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
-          //     ],
-          //   },
-          // ],
+          children: [
+            {
+              icon: 'security',
+              iconType: 'material',
+              label: 'Administration.Team.RolePermission.NavLabel',
+              link: '/admin/employees/role-permission',
+              active: false,
+              expandChildren: false,
+              scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
+              studioPermissions: [
+                StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+              ],
+            },
+          ],
         },
         {
           icon: 'contact_phone',

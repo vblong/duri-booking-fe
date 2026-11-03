@@ -5,100 +5,138 @@
 </h2>
 <mat-dialog-content>
   @for (sc of serviceCatalogs; track sc.id) {
-    <div class="sc">
-      <div class="sc-name">
-        <h3 class="sc-label">{{ sc.name }}</h3>
-        @if (isAllChecked(sc.id, null)) {
-          <button mat-raised-button (click)="onChangeAll(sc.id, null, false)">
-            {{ "Common.SelectAll" | transloco }}
-          </button>
-        } @else {
-          <button mat-raised-button (click)="onChangeAll(sc.id, null, true)">
-            {{ "Common.DeselectAll" | transloco }}
-          </button>
-        }
-      </div>
-      @for (sg of sc.serviceGroups; track sg.id) {
-        <div class="sg">
-          <div class="sg-name">
-            <h5 class="sg-label">{{ sg.name }}</h5>
-            @if (isAllChecked(sc.id, sg.id)) {
-              <button mat-raised-button (click)="onChangeAll(sc.id, sg.id, false)">
-                {{ "Common.DeselectAll" | transloco }}
-              </button>
+    <mat-card>
+      <div class="sc">
+        <div class="sc-name">
+          <h3 class="sc-label">{{ sc.name }}</h3>
+          <mat-checkbox *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_MANAGE"
+            [checked]="isAllChecked(sc.id, null)" (change)="onChangeAll(sc.id, null, !isAllChecked(sc.id, null))">
+            @if (isAllChecked(sc.id, null)) {
+              {{ "Common.DeselectAll" | transloco }}
             } @else {
-              <button mat-raised-button (click)="onChangeAll(sc.id, sg.id, true)">
-                {{ "Common.SelectAll" | transloco }}
-              </button>
+              {{ "Common.SelectAll" | transloco }}
             }
-          </div>
-          @for (s of sg.services; track s.id) {
-            <div class="service">
-              <div id="left">
-                <mat-checkbox id="check" [checked]="serviceSelected(s.id, sc.id, sg.id, true)"
-                  [indeterminate]="serviceSelected(s.id, sc.id, sg.id, false)" (change)="
-                    onServiceCheckedChange($event, sc.id, sg.id, s.id, true)
-                  "></mat-checkbox>
-                <span id="name" class="s-name">{{ s.name }}</span>
-              </div>
-              <div id="right">
-                @if (assignedService(s.id)) {
-                  <span id="price">
-                    {{ assignedService(s.id)?.price ?? 0 }}{{ SYMBOL.EURO }}
-                  </span>
-                  {{ SYMBOL.DOT }}
-                  <span id="duration">{{
-                    assignedService(s.id)?.durationInMinutes ?? 0
-                      | timeFormatPipe: true
-                  }}</span>
-                  <button mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, null)">
-                    <mat-icon>edit</mat-icon>
-                  </button>
+          </mat-checkbox>
+        </div>
+
+        @for (sg of sc.serviceGroups; track sg.id) {
+          @if (sg.services.length) {
+            <mat-card>
+              <div class="sg">
+                <div class="sg-name">
+                  <h4 class="sg-label">{{ sg.name }}</h4>
+
+                  <mat-checkbox *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_MANAGE"
+                    [checked]="isAllChecked(sc.id, sg.id)" (change)="
+                      onChangeAll(sc.id, sg.id, !isAllChecked(sc.id, sg.id))
+                    ">
+                    @if (isAllChecked(sc.id, sg.id)) {
+                      {{ "Common.DeselectAll" | transloco }}
+                    } @else {
+                      {{ "Common.SelectAll" | transloco }}
+                    }
+                  </mat-checkbox>
+                </div>
+                @for (s of sg.services; track s.id) {
+                  <div class="service">
+                    <div id="left">
+                      <mat-checkbox *appHasPermission="
+                          StudioPermission.EMPLOYEE_SERVICE_MANAGE;
+                          else noPermissionService
+                        " id="check" [checked]="serviceSelected(s.id, sc.id, sg.id, true)" [indeterminate]="
+                          serviceSelected(s.id, sc.id, sg.id, false)
+                        " (change)="
+                          onServiceCheckedChange(
+                            $event,
+                            sc.id,
+                            sg.id,
+                            s.id,
+                            true
+                          )
+                        "></mat-checkbox>
+
+                      <ng-template #noPermissionService>
+                        <mat-checkbox id="check" [checked]="serviceSelected(s.id, sc.id, sg.id, true)" [indeterminate]="
+                            serviceSelected(s.id, sc.id, sg.id, false)
+                          " disabled></mat-checkbox>
+                      </ng-template>
+
+                      <span id="name" class="s-name">{{ s.name }}</span>
+                    </div>
+                    <div id="right">
+                      @if (assignedService(s.id)) {
+                        <span id="price">
+                          {{ assignedService(s.id)?.price ?? 0
+                          }}{{ SYMBOL.EURO }}
+                        </span>
+                        {{ SYMBOL.DOT }}
+                        <span id="duration">{{
+                          assignedService(s.id)?.durationInMinutes ?? 0
+                            | timeFormatPipe: true
+                        }}</span>
+                        <button *appHasPermission="
+                            StudioPermission.EMPLOYEE_SERVICE_MANAGE
+                          " mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, null)">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                  @for (se of s.serviceExtras; track se.id) {
+                    <div class="service-extra">
+                      <div id="left">
+                        <mat-checkbox *appHasPermission="
+                            StudioPermission.EMPLOYEE_SERVICE_MANAGE;
+                            else noPermissionServiceExtra
+                          " [checked]="assignedServiceExtra(se.id)" (change)="
+                            onServiceExtraCheckedChange(
+                              $event,
+                              sc.id,
+                              sg.id,
+                              s.id,
+                              se.id,
+                              true
+                            )
+                          "></mat-checkbox>
+
+                        <ng-template #noPermissionServiceExtra>
+                          <mat-checkbox [checked]="assignedServiceExtra(se.id)" disabled></mat-checkbox>
+                        </ng-template>
+                        <span class="se-name">{{ se.name }}</span>
+                      </div>
+                      <div id="right">
+                        @if (assignedServiceExtra(se.id)) {
+                          <span id="price">
+                            {{ assignedServiceExtra(se.id)?.price ?? 0
+                            }}{{ SYMBOL.EURO }}
+                          </span>
+                          {{ SYMBOL.DOT }}
+                          <span id="duration">{{
+                            assignedServiceExtra(se.id)?.durationInMinutes ?? 0
+                              | timeFormatPipe: true
+                          }}</span>
+                          <button *appHasPermission="
+                              StudioPermission.EMPLOYEE_SERVICE_MANAGE
+                            " mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, se.id)">
+                            <mat-icon>edit</mat-icon>
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
                 }
               </div>
-            </div>
-            @for (se of s.serviceExtras; track se.id) {
-              <div class="service-extra">
-                <div id="left">
-                  <mat-checkbox [checked]="assignedServiceExtra(se.id)" (change)="
-                      onServiceExtraCheckedChange(
-                        $event,
-                        sc.id,
-                        sg.id,
-                        s.id,
-                        se.id,
-                        true
-                      )
-                    "></mat-checkbox>
-                  <span class="se-name">{{ se.name }}</span>
-                </div>
-                <div id="right">
-                  @if (assignedServiceExtra(se.id)) {
-                    <span id="price">
-                      {{ assignedServiceExtra(se.id)?.price ?? 0
-                      }}{{ SYMBOL.EURO }}
-                    </span>
-                    {{ SYMBOL.DOT }}
-                    <span id="duration">{{
-                      assignedServiceExtra(se.id)?.durationInMinutes ?? 0
-                        | timeFormatPipe: true
-                    }}</span>
-                    <button mat-icon-button (click)="onEdit(sc.id, sg.id, s.id, se.id)">
-                      <mat-icon>edit</mat-icon>
-                    </button>
-                  }
-                </div>
-              </div>
-            }
+            </mat-card>
           }
-        </div>
-      }
-    </div>
+        }
+      </div>
+    </mat-card>
   }
 </mat-dialog-content>
 <mat-dialog-actions>
   <button mat-button mat-dialog-close>{{ "Common.Close" | transloco }}</button>
-  <button mat-flat-button [disabled]="!dirty" (click)="onSave()">
+  <button *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_MANAGE" mat-flat-button [disabled]="!dirty"
+    (click)="onSave()">
     <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
   </button>
 </mat-dialog-actions>

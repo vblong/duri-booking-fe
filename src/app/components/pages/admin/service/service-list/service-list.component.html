@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   <div class="container">
     <div class="heading">
-      <button mat-stroked-button (click)="onCreate()">
+      <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button (click)="onCreate()">
         <mat-icon>add</mat-icon>
         {{ "Administration.Service.Service.New" | transloco }}
       </button>
@@ -37,7 +37,8 @@
                       }
                       <input id="service-image-selector" aria-label="service-image-selector" hidden #fileInput
                         type="file" (change)="onFileSelected($event, s.id)" />
-                      <button mat-icon-button (click)="fileInput.click()">
+                      <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-icon-button
+                        (click)="fileInput.click()">
                         <mat-icon>upload</mat-icon>
                       </button>
                     </div>
@@ -67,7 +68,8 @@
                     }
                   }
                   @case ("actions") {
-                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+                    <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-icon-button
+                      [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
                       (click)="onSelectService(s.id)">
                       <mat-icon>more_horiz</mat-icon>
                     </button>
@@ -101,7 +103,8 @@
 
   @if (services.length > 1) {
     @if (reorderMode === false) {
-      <button mat-stroked-button (click)="reorderMode = !reorderMode">
+      <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button
+        (click)="reorderMode = !reorderMode">
         <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
       </button>
     } @else {
@@ -123,7 +126,7 @@
       <mat-icon>inventory_2</mat-icon>
       <span>{{ t("Administration.Service.Edit.Resource.Edit") }}</span>
     </button>
-    <button mat-menu-item (click)="onEditTeammember()">
+    <button *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_READ" mat-menu-item (click)="onEditTeammember()">
       <mat-icon>groups</mat-icon>
       <span>{{ t("Administration.Service.Edit.Employee.ButtonLabel") }}</span>
     </button>

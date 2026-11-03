@@ -22,9 +22,11 @@ export const StudioEmployeeStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withComputed(({ currentRole }) => ({
+    // TODO Role Permission release:
+    // Remove this function computed canManageBooking
     canManageBooking: computed(() => {
       return [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(
-        currentRole()
+        currentRole(),
       );
     }),
   })),
@@ -44,5 +46,5 @@ export const StudioEmployeeStore = signalStore(
         currentRole: role,
       }));
     },
-  }))
+  })),
 );

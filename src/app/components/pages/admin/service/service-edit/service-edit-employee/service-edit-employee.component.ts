@@ -1,8 +1,15 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../../../app.module';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { SYMBOL } from '../../../../../../enum/symbol.enum';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
 import { ServiceEmployee } from '../../../../../../models/service-employee.model';
 import { Service } from '../../../../../../models/service.model';
 import { Studio } from '../../../../../../models/studio.model';
@@ -13,15 +20,25 @@ import { ServiceEmployeeService } from '../../../../../../services/service-emplo
 import { StudioStore } from '../../../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { EditPropertyComponent } from '../../../employee/employee-edit-services/edit-property/edit-property.component';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
 
 @Component({
   selector: 'app-service-edit-employee',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [
+    MatDialogModule,
+    MatIconModule,
+    MatButtonModule,
+    TimeFormatPipePipe,
+    MatMenuModule,
+    TranslocoModule,
+    HasPermissionDirective,
+  ],
   templateUrl: './service-edit-employee.component.html',
-  styleUrl: './service-edit-employee.component.scss'
+  styleUrl: './service-edit-employee.component.scss',
 })
 export class ServiceEditEmployeeComponent implements OnInit {
-  SYMBOL = SYMBOL
+  StudioPermission = StudioPermission;
+  SYMBOL = SYMBOL;
   private readonly matData = inject(MAT_DIALOG_DATA);
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly matDialog = inject(MatDialog);
@@ -34,26 +51,39 @@ export class ServiceEditEmployeeComponent implements OnInit {
   serviceEmployees: ServiceEmployee[] = [];
   employees: any[] = [];
   displayedColumns: TableColumn[] = [
-    { columnLabel: 'Administration.Team.TeamMemberName', property: 'name', span: 6 },
+    {
+      columnLabel: 'Administration.Team.TeamMemberName',
+      property: 'name',
+      span: 6,
+    },
     { columnLabel: 'Common.Price', property: 'price', span: 2 },
-    { columnLabel: 'Administration.Service.Edit.Duration', property: 'duration', span: 2 },
-    { columnLabel: '', property: 'actions', span: 2 }
+    {
+      columnLabel: 'Administration.Service.Edit.Duration',
+      property: 'duration',
+      span: 2,
+    },
+    { columnLabel: '', property: 'actions', span: 2 },
   ];
   selectedEmployeeId = null;
 
   get selectedEmployee() {
-    return this.employees.find(e => e.id === this.selectedEmployeeId);
+    return this.employees.find((e) => e.id === this.selectedEmployeeId);
   }
 
   get selectedServiceEmployee() {
-    return this.serviceEmployees.find(e => e.employeeId === this.selectedEmployeeId)
+    return this.serviceEmployees.find(
+      (e) => e.employeeId === this.selectedEmployeeId,
+    );
   }
 
   constructor() {
     effect(() => {
       const studio = this.studioStore.getActive();
-      if (studio) { this.studio = studio; this.loadServiceEmployees(); }
-    })
+      if (studio) {
+        this.studio = studio;
+        this.loadServiceEmployees();
+      }
+    });
   }
 
   public ngOnInit(): void {
@@ -63,29 +93,35 @@ export class ServiceEditEmployeeComponent implements OnInit {
 
   private async loadServiceEmployees() {
     this.serviceEmployees = await this.serviceEmployeeService.getByStudio(
-      this.studio.id
+      this.studio.id,
     );
-    this.serviceEmployees = this.serviceEmployees.filter(e => e.serviceId === this.service.id);
-
+    this.serviceEmployees = this.serviceEmployees.filter(
+      (e) => e.serviceId === this.service.id,
+    );
   }
 
   protected getEmployeeServiceInfo(emploeeId: string) {
-    const se = this.serviceEmployees.find(e => e.employeeId === emploeeId);
-    return { price: se?.price, durationInMinutes: se?.durationInMinutes }
+    const se = this.serviceEmployees.find((e) => e.employeeId === emploeeId);
+    return { price: se?.price, durationInMinutes: se?.durationInMinutes };
   }
 
   protected isEmployeeAssigned(employeeId: string) {
-    return this.serviceEmployees.find(e => e.employeeId === employeeId && this.service.id === e.serviceId);
+    return this.serviceEmployees.find(
+      (e) => e.employeeId === employeeId && this.service.id === e.serviceId,
+    );
   }
 
   protected async onAssignEmployee(employeeId: string) {
-    if (!this.studio) { this.notification.showError("Studio not found"); return; }
+    if (!this.studio) {
+      this.notification.showError('Studio not found');
+      return;
+    }
     try {
       await this.serviceEmployeeService.create(this.studio.id, {
         durationInMinutes: this.service.durationInMinutes,
         employeeId: employeeId,
         price: this.service.price,
-        serviceId: this.service.id
+        serviceId: this.service.id,
       });
       this.notification.showSaved();
       this.loadServiceEmployees();
@@ -101,19 +137,19 @@ export class ServiceEditEmployeeComponent implements OnInit {
         durationInMinutes: this.selectedServiceEmployee?.durationInMinutes,
         base: {
           price: this.service.price,
-          durationInMinutes: this.service.durationInMinutes
-        }
-      }
+          durationInMinutes: this.service.durationInMinutes,
+        },
+      },
     });
     d.afterClosed().subscribe(
       async (result: { price: number; durationInMinutes: number }) => {
         if (result) {
           try {
-            await this.serviceEmployeeService.update({
+            await this.serviceEmployeeService.update(this.studio.id, {
               price: result.price,
               durationInMinutes: result.durationInMinutes,
               serviceId: this.service.id,
-              employeeId: this.selectedEmployee.id
+              employeeId: this.selectedEmployee.id,
             });
             this.notification.showSaved();
             this.loadServiceEmployees();
@@ -121,7 +157,7 @@ export class ServiceEditEmployeeComponent implements OnInit {
             this.notification.showHttpErrorResponse(err);
           }
         }
-      }
+      },
     );
   }
 
@@ -132,20 +168,33 @@ export class ServiceEditEmployeeComponent implements OnInit {
 
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: this.transloco.translate("Administration.Service.Edit.Employee.Delete", { name: this.selectedEmployee?.relationShip?.alias ?? this.selectedEmployee.name }),
-        description: this.transloco.translate("Administration.Service.Edit.Employee.DeleteDescription")
-      }
+        title: this.transloco.translate(
+          'Administration.Service.Edit.Employee.Delete',
+          {
+            name:
+              this.selectedEmployee?.relationShip?.alias ??
+              this.selectedEmployee.name,
+          },
+        ),
+        description: this.transloco.translate(
+          'Administration.Service.Edit.Employee.DeleteDescription',
+        ),
+      },
     });
     d.afterClosed().subscribe(async (result: boolean) => {
       try {
         if (result) {
-          await this.serviceEmployeeService.delete(this.service.id, this.selectedEmployee.id);
+          await this.serviceEmployeeService.delete(
+            this.studio.id,
+            this.service.id,
+            this.selectedEmployee.id,
+          );
           this.notification.showDeleted();
           this.loadServiceEmployees();
         }
       } catch (err: any) {
         this.notification.showHttpErrorResponse(err);
       }
-    })
+    });
   }
 }

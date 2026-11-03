@@ -1,13 +1,13 @@
-import { Component, effect, inject, model, OnInit } from '@angular/core';
+import { Component, effect, inject, model } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { StudioRole } from '../../../../../../../models/studio-role-permission.model';
 import { NotificationService } from '../../../../../../../services/notification.service';
 import { StudioRolePermissionService } from '../../../../../../../services/studio-role-permission.service';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-role-permissions-details',

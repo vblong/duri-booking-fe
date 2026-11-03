@@ -169,6 +169,7 @@
       },
       "Edit": {
         "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
+        "ApplyToEmployeeHint": "Neue Preise und Laufzeiten gelten aufgrund fehlender Berechtigungen nicht für alle zugewiesenen Mitglieder. Bitte wenden Sie sich an Ihren Inhaber/Manager, um die Erlaubnis einzuholen.",
         "Duration": "Dauer (Minuten)",
         "Employee": {
           "ButtonLabel": "Teamsmitglied",
@@ -320,7 +321,6 @@
       }
     },
     "Team": {
-      "ChangeRole": "Rolle ändern",
       "CreateEdit": {
         "AssignServices": "Alle Dienstleistungen zuweisen",
         "AssignServicesHint": "Alle Dienstleistungen (einschließlich Zusatzleistungen) der Preisliste werden automatisch zugewiesen.",
@@ -364,6 +364,9 @@
       "Remove": "Möchten Sie dieses Teammitglied wirklich entfernen?",
       "RemoveDescription": "Alle Einstellungen, die sich auf dieses Mitglied beziehen, werden entfernt.<br/><strong>Hinweis:</strong> Offene Buchungen bleiben erhalten; Manager und der Inhaber können diese jedoch weder einsehen noch verwalten.",
       "Role": {
+        "ChangeRole": "Rolle ändern",
+        "ChangeRoleTitle": "Rolle von {{name}} ändern",
+        "ChooseARole": "Rolle auswählen",
         "Title": "Rolle"
       },
       "RolePermission": {
@@ -397,6 +400,7 @@
           "customerTag.read": "Kundentags anzeigen",
           "employee": "Mitarbeiter",
           "employee.create": "Mitarbeiter erstellen",
+          "employee.delete": "Mitarbeiter entfernen",
           "employee.info.manage": "Mitarbeiterinformationen verwalten",
           "employee.info.read": "Mitarbeiterinformationen anzeigen",
           "employee.notification.manage": "Mitarbeiterbenachrichtigungen verwalten",
@@ -408,6 +412,7 @@
           "employee.role.permission.read": "Berechtigungen einer Rolle anzeigen",
           "employee.role.read": "Mitarbeiterrolle anzeigen",
           "employee.service.manage": "Mitarbeiterdienste verwalten",
+          "employee.service.read": "Mitarbeiterdienste anzeigen",
           "employee.shift.manage": "Mitarbeiterschichten verwalten",
           "employee.shift.read": "Mitarbeiterschichten anzeigen",
           "resource": "Ressource",
@@ -621,6 +626,7 @@
     "OClock": "{{hour}} Uhr",
     "Or": "Oder",
     "Other": "Andere",
+    "Owner": "Inhaber:in",
     "Paginator": {
       "FirstPage": "Erste Seite",
       "ItemsPerPage": "Elemente pro Seite",

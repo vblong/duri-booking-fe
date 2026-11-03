@@ -88,7 +88,6 @@ export class RoleListComponent implements OnInit {
     try {
       this.studioRoles =
         await this.studioRolePermissionService.getAllByStudioId(this.studio.id);
-      console.log('studio roles = ', this.studioRoles);
     } catch (err: any) {
       this.noti.showHttpErrorResponse(err);
     }

@@ -2,7 +2,7 @@
   <div class="container">
     <div class="heading">
       <h4>{{ "Administration.Service.ServiceExtra.Label" | transloco }}</h4>
-      <button mat-stroked-button (click)="onCreate()">
+      <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button (click)="onCreate()">
         <mat-icon>add</mat-icon>
         {{ "Administration.Service.ServiceExtra.New" | transloco }}
       </button>
@@ -51,8 +51,8 @@
                   }
                 }
                 @case ("actions") {
-                  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-                    (click)="selectedServiceExtraId = se.id">
+                  <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-icon-button [matMenuTriggerFor]="menu"
+                    aria-label="Example icon-button with a menu" (click)="selectedServiceExtraId = se.id">
                     <mat-icon>more_horiz</mat-icon>
                   </button>
                 }
@@ -64,7 +64,8 @@
     </div>
     @if (serviceExtras.length > 1) {
       @if (reorderMode === false) {
-        <button mat-stroked-button (click)="reorderMode = !reorderMode">
+        <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-stroked-button
+          (click)="reorderMode = !reorderMode">
           <mat-icon>shuffle</mat-icon>{{ "Common.Arrange" | transloco }}
         </button>
       } @else {
@@ -83,7 +84,7 @@
       <mat-icon>edit</mat-icon>
       <span>{{ t("Common.Edit") }}</span>
     </button>
-    <button mat-menu-item (click)="onEditTeammember()">
+    <button *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_READ" mat-menu-item (click)="onEditTeammember()">
       <mat-icon>groups</mat-icon>
       <span>{{ t("Administration.Service.Edit.Employee.ButtonLabel") }}</span>
     </button>

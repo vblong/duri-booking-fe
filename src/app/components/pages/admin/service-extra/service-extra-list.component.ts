@@ -25,6 +25,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { MatButtonModule } from '@angular/material/button';
+import { StudioPermission } from '../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../directives/has-permission.directive';
 
 @Component({
   selector: 'app-admin-service-extra-list',
@@ -36,12 +38,14 @@ import { MatButtonModule } from '@angular/material/button';
     DragDropModule,
     TranslocoModule,
     MatButtonModule,
+    HasPermissionDirective,
   ],
   standalone: true,
   templateUrl: './service-extra-list.component.html',
   styleUrl: './service-extra-list.component.scss',
 })
 export class ServiceExtraListComponent {
+  StudioPermission = StudioPermission;
   private readonly serviceExtraService = inject(ServiceExtraService);
   private readonly serviceExtraEmployeeService = inject(
     ServiceExtraEmployeeService,
@@ -57,7 +61,6 @@ export class ServiceExtraListComponent {
   _service!: Service;
   @Input() set service(param: Service) {
     this._service = param;
-    if (this.service) this.loadServiceExtras();
   }
   get service() {
     return this._service;
@@ -86,6 +89,7 @@ export class ServiceExtraListComponent {
       const studio = this.studioStore.getActive();
       if (studio) {
         this.studio = studio;
+        this.loadServiceExtras();
         this.loadServiceExtraEmployees();
       }
     });
@@ -102,6 +106,7 @@ export class ServiceExtraListComponent {
   private async loadServiceExtras() {
     this.serviceExtras =
       await this.serviceExtraService.getServiceExtraByServiceId(
+        this.studio.id,
         this.service.id,
       );
   }
@@ -165,7 +170,7 @@ export class ServiceExtraListComponent {
     d.afterClosed().subscribe(async (result) => {
       if (result) {
         try {
-          await this.serviceExtraService.delete(id);
+          await this.serviceExtraService.delete(this.studio.id, id);
           this.notification.showDeleted();
           this.loadServiceExtras();
         } catch (err) {
@@ -187,7 +192,9 @@ export class ServiceExtraListComponent {
         sortOrder: index,
       }));
       await Promise.all(
-        this.serviceExtras.map((s) => this.serviceExtraService.update(s)),
+        this.serviceExtras.map((s) =>
+          this.serviceExtraService.update(this.studio.id, s),
+        ),
       );
       this.notification.showSaved();
       this.loadServiceExtras();

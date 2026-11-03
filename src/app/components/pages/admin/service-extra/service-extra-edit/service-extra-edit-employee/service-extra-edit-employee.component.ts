@@ -13,17 +13,22 @@ import { StudioStore } from '../../../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { EditPropertyComponent } from '../../../employee/employee-edit-services/edit-property/edit-property.component';
 import { TimeFormatPipePipe } from '../../../../../../pipes/time-format-pipe.pipe';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
 
 @Component({
   selector: 'app-service-extra-edit-employee',
-  imports: [AppModule, TimeFormatPipePipe],
+  imports: [AppModule, TimeFormatPipePipe, HasPermissionDirective],
   templateUrl: './service-extra-edit-employee.component.html',
-  styleUrl: './service-extra-edit-employee.component.scss'
+  styleUrl: './service-extra-edit-employee.component.scss',
 })
 export class ServiceExtraEditEmployeeComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
   private readonly matData = inject(MAT_DIALOG_DATA);
-  private readonly serviceExtraEmployeeService = inject(ServiceExtraEmployeeService);
+  private readonly serviceExtraEmployeeService = inject(
+    ServiceExtraEmployeeService,
+  );
   private readonly matDialog = inject(MatDialog);
   private readonly transloco = inject(TranslocoService);
   private readonly notification = inject(NotificationService);
@@ -34,26 +39,39 @@ export class ServiceExtraEditEmployeeComponent implements OnInit {
   serviceEmployees: ServiceExtraEmployee[] = [];
   employees: any[] = [];
   displayedColumns: TableColumn[] = [
-    { columnLabel: 'Administration.Team.TeamMemberName', property: 'name', span: 6 },
+    {
+      columnLabel: 'Administration.Team.TeamMemberName',
+      property: 'name',
+      span: 6,
+    },
     { columnLabel: 'Common.Price', property: 'price', span: 2 },
-    { columnLabel: 'Administration.Service.Edit.Duration', property: 'duration', span: 2 },
-    { columnLabel: '', property: 'actions', span: 2 }
+    {
+      columnLabel: 'Administration.Service.Edit.Duration',
+      property: 'duration',
+      span: 2,
+    },
+    { columnLabel: '', property: 'actions', span: 2 },
   ];
   selectedEmployeeId = null;
 
   get selectedEmployee() {
-    return this.employees.find(e => e.id === this.selectedEmployeeId);
+    return this.employees.find((e) => e.id === this.selectedEmployeeId);
   }
 
   get selectedServiceEmployee() {
-    return this.serviceEmployees.find(e => e.employeeId === this.selectedEmployeeId)
+    return this.serviceEmployees.find(
+      (e) => e.employeeId === this.selectedEmployeeId,
+    );
   }
 
   constructor() {
     effect(() => {
       const studio = this.studioStore.getActive();
-      if (studio) { this.studio = studio; this.loadServiceExtraEmployees(); }
-    })
+      if (studio) {
+        this.studio = studio;
+        this.loadServiceExtraEmployees();
+      }
+    });
   }
 
   public ngOnInit(): void {
@@ -63,29 +81,37 @@ export class ServiceExtraEditEmployeeComponent implements OnInit {
 
   private async loadServiceExtraEmployees() {
     this.serviceEmployees = await this.serviceExtraEmployeeService.getByStudio(
-      this.studio.id
+      this.studio.id,
     );
-    this.serviceEmployees = this.serviceEmployees.filter(e => e.serviceExtraId === this.serviceExtra.id);
-
+    this.serviceEmployees = this.serviceEmployees.filter(
+      (e) => e.serviceExtraId === this.serviceExtra.id,
+    );
   }
 
   protected getEmployeeServiceInfo(emploeeId: string) {
-    const se = this.serviceEmployees.find(e => e.employeeId === emploeeId);
-    return { price: se?.price, durationInMinutes: se?.durationInMinutes ?? 0 }
+    const se = this.serviceEmployees.find((e) => e.employeeId === emploeeId);
+    return { price: se?.price, durationInMinutes: se?.durationInMinutes ?? 0 };
   }
 
   protected isEmployeeAssigned(employeeId: string) {
-    return this.serviceEmployees.find(e => e.employeeId === employeeId && this.serviceExtra.id === e.serviceExtraId);
+    return this.serviceEmployees.find(
+      (e) =>
+        e.employeeId === employeeId &&
+        this.serviceExtra.id === e.serviceExtraId,
+    );
   }
 
   protected async onAssignEmployee(employeeId: string) {
-    if (!this.studio) { this.notification.showError("Studio not found"); return; }
+    if (!this.studio) {
+      this.notification.showError('Studio not found');
+      return;
+    }
     try {
       await this.serviceExtraEmployeeService.create(this.studio.id, {
         durationInMinutes: this.serviceExtra.durationInMinutes,
         employeeId: employeeId,
         price: this.serviceExtra.price,
-        serviceExtraId: this.serviceExtra.id
+        serviceExtraId: this.serviceExtra.id,
       });
       this.notification.showSaved();
       this.loadServiceExtraEmployees();
@@ -101,19 +127,19 @@ export class ServiceExtraEditEmployeeComponent implements OnInit {
         durationInMinutes: this.selectedServiceEmployee?.durationInMinutes,
         base: {
           price: this.serviceExtra.price,
-          durationInMinutes: this.serviceExtra.durationInMinutes
-        }
-      }
+          durationInMinutes: this.serviceExtra.durationInMinutes,
+        },
+      },
     });
     d.afterClosed().subscribe(
       async (result: { price: number; durationInMinutes: number }) => {
         if (result) {
           try {
-            await this.serviceExtraEmployeeService.update({
+            await this.serviceExtraEmployeeService.update(this.studio.id, {
               price: result.price,
               durationInMinutes: result.durationInMinutes,
               serviceExtraId: this.serviceExtra.id,
-              employeeId: this.selectedEmployee.id
+              employeeId: this.selectedEmployee.id,
             });
             this.notification.showSaved();
             this.loadServiceExtraEmployees();
@@ -121,31 +147,48 @@ export class ServiceExtraEditEmployeeComponent implements OnInit {
             this.notification.showHttpErrorResponse(err);
           }
         }
-      }
+      },
     );
   }
 
   protected onDeleteServiceEmployee() {
-    if (!this.selectedEmployee || !this.serviceExtra || !this.selectedEmployeeId) {
+    if (
+      !this.selectedEmployee ||
+      !this.serviceExtra ||
+      !this.selectedEmployeeId
+    ) {
       return;
     }
 
     const d = this.matDialog.open(ConfirmationDialogComponent, {
       data: {
-        title: this.transloco.translate("Administration.Service.Edit.Employee.Delete", { name: this.selectedEmployee?.relationShip?.alias ?? this.selectedEmployee.name }),
-        description: this.transloco.translate("Administration.Service.Edit.Employee.DeleteDescription")
-      }
+        title: this.transloco.translate(
+          'Administration.Service.Edit.Employee.Delete',
+          {
+            name:
+              this.selectedEmployee?.relationShip?.alias ??
+              this.selectedEmployee.name,
+          },
+        ),
+        description: this.transloco.translate(
+          'Administration.Service.Edit.Employee.DeleteDescription',
+        ),
+      },
     });
     d.afterClosed().subscribe(async (result: boolean) => {
       try {
         if (result) {
-          await this.serviceExtraEmployeeService.delete(this.serviceExtra.id, this.selectedEmployee.id);
+          await this.serviceExtraEmployeeService.delete(
+            this.studio.id,
+            this.serviceExtra.id,
+            this.selectedEmployee.id,
+          );
           this.notification.showDeleted();
           this.loadServiceExtraEmployees();
         }
       } catch (err: any) {
         this.notification.showHttpErrorResponse(err);
       }
-    })
+    });
   }
 }

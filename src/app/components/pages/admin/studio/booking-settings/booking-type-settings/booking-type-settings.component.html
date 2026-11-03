@@ -6,7 +6,7 @@
           | transloco
       }}
     </h4>
-    <button mat-stroked-button (click)="onCreate()">
+    <button *appHasPermission="StudioPermission.STUDIO_MANAGE" mat-stroked-button (click)="onCreate()">
       <mat-icon>add</mat-icon>
       {{
         "Administration.Store.Settings.BookingSettings.BookingType.New"
@@ -87,7 +87,8 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef></th>
       <td mat-cell *matCellDef="let element">
-        <button mat-icon-button [matMenuTriggerFor]="menu" (click)="selectedBookingTypeId = element.id">
+        <button *appHasPermission="StudioPermission.STUDIO_MANAGE" mat-icon-button [matMenuTriggerFor]="menu"
+          (click)="selectedBookingTypeId = element.id">
           <mat-icon>more_horiz</mat-icon>
         </button>
       </td>

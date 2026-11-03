@@ -1,37 +1,35 @@
-@if (studioEmployeeStore.canManageBooking()) {
-  <div class="heading" [class.mobile]="mobile$ | async">
-    <button mat-stroked-button (click)="onAdd()" [disabled]="maxEmployeeExceeded">
-      <mat-icon>people</mat-icon>{{ "Administration.Team.NewTeamMember" | transloco }}
-    </button>
-    @if (maxEmployeeExceeded) {
-      <span class="max-employees-tip">
-        {{
-          "Administration.Team.MaximumMemberExceededPrefix"
-            | transloco
-              : {
-                  num: employees.length,
-                  maxNum: this.maxEmployees,
-                }
-        }}
+<div *appHasPermission="StudioPermission.EMPLOYEE_CREATE" class="heading" [class.mobile]="mobile$ | async">
+  <button mat-stroked-button (click)="onAdd()" [disabled]="maxEmployeeExceeded">
+    <mat-icon>people</mat-icon>{{ "Administration.Team.NewTeamMember" | transloco }}
+  </button>
+  @if (maxEmployeeExceeded) {
+    <span class="max-employees-tip">
+      {{
+        "Administration.Team.MaximumMemberExceededPrefix"
+          | transloco
+            : {
+                num: employees.length,
+                maxNum: this.maxEmployees,
+              }
+      }}
 
-        <a class="max-employees-tip"
-          [routerLink]="'/user-profile/subscription'">{{ "Administration.Team.MaximumMemberExceededLink" | transloco }}</a>
-        {{ "Administration.Team.MaximumMemberExceededSuffix" | transloco }}
-      </span>
-    } @else {
-      <p class="max-employees-tip">
-        {{
-          "Administration.Team.CurrentNumMember"
-            | transloco
-              : {
-                  num: employees.length,
-                  maxNum: this.maxEmployees,
-                }
-        }}
-      </p>
-    }
-  </div>
-}
+      <a class="max-employees-tip"
+        [routerLink]="'/user-profile/subscription'">{{ "Administration.Team.MaximumMemberExceededLink" | transloco }}</a>
+      {{ "Administration.Team.MaximumMemberExceededSuffix" | transloco }}
+    </span>
+  } @else {
+    <p class="max-employees-tip">
+      {{
+        "Administration.Team.CurrentNumMember"
+          | transloco
+            : {
+                num: employees.length,
+                maxNum: this.maxEmployees,
+              }
+      }}
+    </p>
+  }
+</div>
 
 <div class="form-grid form row-header">
   @for (col of displayedColumns; track $index) {
@@ -49,14 +47,16 @@
           @switch (col.property) {
             @case ("name") {
               <div class="cell-name">
-                @if (
-                  !e?.email?.length && studioEmployeeStore.canManageBooking()
-                ) {
-                  <button matTooltip="Account has no email" mat-icon-button (click)="onLinkEmail(e.id)">
+                @if (!e?.email?.length) {
+                  <button *appHasPermission="StudioPermission.EMPLOYEE_CREATE" matTooltip="Account has no email"
+                    mat-icon-button (click)="onLinkEmail(e.id)">
                     <mat-icon> email </mat-icon>
                   </button>
                 }
                 <p>{{ e.name }}</p>
+                @if (isOwner(e.id)) {
+                  <mat-chip>{{ "Common.Owner" | transloco }}</mat-chip>
+                }
               </div>
             }
             @case ("alias") {
@@ -66,11 +66,12 @@
               {{ getEmployeeRole(e.id) }}
             }
             @case ("actions") {
-              @if (canManageEmployee(e.id, true)) {
-                <button mat-icon-button (click)="selectedEmployeeId = e.id" [matMenuTriggerFor]="menu">
-                  <mat-icon>more_horiz</mat-icon>
-                </button>
-              }
+              <!-- // TODO Role Permission release: -->
+              <!-- @if (canManageEmployee(e.id, true)) { -->
+              <button mat-icon-button (click)="selectedEmployeeId = e.id" [matMenuTriggerFor]="menu">
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+              <!-- } -->
             }
           }
         </div>
@@ -80,34 +81,43 @@
 </div>
 
 <mat-menu #menu="matMenu">
-  <button mat-menu-item (click)="onEdit(selectedEmployeeId)">
+  <button *appHasPermission="StudioPermission.EMPLOYEE_INFO_READ" mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>manage_accounts</mat-icon>{{ "Administration.Team.Details.Title" | transloco }}
   </button>
-  @if (canManageEmployee(selectedEmployeeId, true)) {
-    <button mat-menu-item (click)="onEditRole(selectedEmployeeId)">
-      <mat-icon>security</mat-icon>{{ "Administration.Team.Role.Title" | transloco }}
-    </button>
-    <button mat-menu-item (click)="onEditImages(selectedEmployeeId)">
-      <mat-icon>collections</mat-icon>{{ "Administration.Team.Images.Title" | transloco }}
-    </button>
-    <button mat-menu-item (click)="onEditWorkingTime(selectedEmployeeId)">
-      <mat-icon>access_time</mat-icon>{{ "Administration.Team.WorkingTimes.Title" | transloco }}
-    </button>
-    <button mat-menu-item (click)="onEditServices(selectedEmployeeId)">
-      <mat-icon>work_history</mat-icon>{{ "Administration.Team.Services.Title" | transloco }}
-    </button>
+  <!-- // TODO Role Permission release: -->
+  <!-- @if (canManageEmployee(selectedEmployeeId, true)) { -->
+  <button *appHasPermission="StudioPermission.EMPLOYEE_ROLE_READ" mat-menu-item
+    (click)="onEditRole(selectedEmployeeId)">
+    <mat-icon>security</mat-icon>{{ "Administration.Team.Role.Title" | transloco }}
+  </button>
+  <button *appHasPermission="StudioPermission.EMPLOYEE_PICTURE_READ" mat-menu-item
+    (click)="onEditImages(selectedEmployeeId)">
+    <mat-icon>collections</mat-icon>{{ "Administration.Team.Images.Title" | transloco }}
+  </button>
+  <button *appHasPermission="StudioPermission.EMPLOYEE_SHIFT_READ" mat-menu-item
+    (click)="onEditWorkingTime(selectedEmployeeId)">
+    <mat-icon>access_time</mat-icon>{{ "Administration.Team.WorkingTimes.Title" | transloco }}
+  </button>
+  <button *appHasPermission="StudioPermission.EMPLOYEE_SERVICE_READ" mat-menu-item
+    (click)="onEditServices(selectedEmployeeId)">
+    <mat-icon>work_history</mat-icon>{{ "Administration.Team.Services.Title" | transloco }}
+  </button>
 
-    @if (isSelectedEmployeeNoEmail) {
-      <button mat-menu-item (click)="onLinkEmail(selectedEmployeeId)">
-        <mat-icon>email</mat-icon>{{ "Administration.Team.LinkEmail.Title" | transloco }}
-      </button>
-    }
-    <button mat-menu-item (click)="onManageNotifications()">
-      <mat-icon>notifications</mat-icon>{{ "Administration.Team.Notifications.Title" | transloco }}
+  @if (isSelectedEmployeeNoEmail) {
+    <button *appHasPermission="StudioPermission.EMPLOYEE_CREATE" mat-menu-item
+      (click)="onLinkEmail(selectedEmployeeId)">
+      <mat-icon>email</mat-icon>{{ "Administration.Team.LinkEmail.Title" | transloco }}
     </button>
   }
-  @if (canManageEmployee(selectedEmployeeId, false)) {
-    <button mat-menu-item (click)="onRemoveEmployee(selectedEmployeeId)">
+  <button *appHasPermission="StudioPermission.EMPLOYEE_NOTIFICATION_READ" mat-menu-item
+    (click)="onManageNotifications()">
+    <mat-icon>notifications</mat-icon>{{ "Administration.Team.Notifications.Title" | transloco }}
+  </button>
+  <!-- } -->
+
+  @if (isOwner(selectedEmployeeId) === false) {
+    <button *appHasPermission="StudioPermission.EMPLOYEE_DELETE" mat-menu-item
+      (click)="onRemoveEmployee(selectedEmployeeId)">
       <mat-icon>delete</mat-icon>{{ "Common.Remove" | transloco }}
     </button>
   }

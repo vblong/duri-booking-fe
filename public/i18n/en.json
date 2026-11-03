@@ -168,7 +168,8 @@
         }
       },
       "Edit": {
-        "ApplyToEmployee": "Apply prices and duration to all current assigned employees",
+        "ApplyToEmployee": "Apply prices and duration to all current assigned members",
+        "ApplyToEmployeeHint": "New prices and duration won't be applied to all assigned members due to lack of privileges, please ask your owner/manager for permission",
         "Duration": "Duration (minutes)",
         "Employee": {
           "ButtonLabel": "Team member",
@@ -320,7 +321,6 @@
       }
     },
     "Team": {
-      "ChangeRole": "Change role",
       "CreateEdit": {
         "AssignServices": "Assign all services",
         "AssignServicesHint": "Automatically assign all services (including extras) with the pricing list.",
@@ -364,6 +364,9 @@
       "Remove": "Do you really want to remove this team member?",
       "RemoveDescription": "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
       "Role": {
+        "ChangeRole": "Change role",
+        "ChangeRoleTitle": "Change role of {{name}}",
+        "ChooseARole": "Choose a role",
         "Title": "Role"
       },
       "RolePermission": {
@@ -397,6 +400,7 @@
           "customerTag.read": "View customer tags",
           "employee": "Employee",
           "employee.create": "Create employees",
+          "employee.delete": "Remove employee",
           "employee.info.manage": "Manage employee information",
           "employee.info.read": "View employee information",
           "employee.notification.manage": "Manage employee notifications",
@@ -408,6 +412,7 @@
           "employee.role.permission.read": "View a role's permissions",
           "employee.role.read": "View employee role",
           "employee.service.manage": "Manage employee services",
+          "employee.service.read": "Read employee services",
           "employee.shift.manage": "Manage employee shifts",
           "employee.shift.read": "View employee shifts",
           "resource": "Resource",
@@ -621,6 +626,7 @@
     "OClock": "{{hour}} O'clock",
     "Or": "Or",
     "Other": "Other",
+    "Owner": "Owner",
     "Paginator": {
       "FirstPage": "First page",
       "ItemsPerPage": "Items per page",

@@ -31,6 +31,8 @@ import { MatHint } from '@angular/material/form-field';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
+import { Studio } from '../../../../../models/studio.model';
+import { StudioStore } from '../../../../../services/studio.store';
 
 @Component({
   selector: 'app-booking-edit',
@@ -64,7 +66,9 @@ export class BookingEditComponent {
   private readonly customerTagStore = inject(CustomerTagStore);
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
+  private readonly studioStore = inject(StudioStore);
 
+  studio!: Studio;
   booking: any;
   bookingType!: BookingType;
   employees!: UserRelationship[];
@@ -127,6 +131,11 @@ export class BookingEditComponent {
       this.allTags = this.customerTagStore.items() ?? [];
       this.init();
     });
+
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
   }
 
   private async init() {
@@ -163,7 +172,12 @@ export class BookingEditComponent {
   }
 
   private async loadBookingTypes() {
+    if (!this.studio) {
+      this.notification.showGeneralError();
+      return;
+    }
     this.bookingType = await this.bookingTypeService.getById(
+      this.studio.id,
       this.booking.bookingTypeId,
     );
   }

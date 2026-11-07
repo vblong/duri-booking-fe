@@ -318,6 +318,10 @@
           "Opened": "Geöffnet",
           "To": "bis"
         }
+      },
+      "Unauthorized": {
+        "Message": "Sie haben keine Berechtigung, diese Seite anzuzeigen. Bitte wenden Sie sich an den Inhaber oder Manager Ihres Geschäfts, um Zugriff zu erhalten.",
+        "Title": "Zugriff verweigert"
       }
     },
     "Team": {
@@ -380,10 +384,14 @@
           "analytics.read": "Analysen anzeigen",
           "booking": "Buchung",
           "booking.cancellation.manage": "Buchung stornieren",
+          "booking.create": "Buchungen erstellen",
+          "booking.create.other": "Nicht-kundenbindende Buchungen erstellen",
           "booking.default.create": "Standardbuchung für Kunden erstellen",
           "booking.employee.manage": "Buchungsmitarbeiter verwalten",
           "booking.read": "Buchungen anzeigen",
-          "booking.time.manage": "Buchungszeit verwalten",
+          "booking.read.other": "Buchungen anderer Mitglieder anzeigen",
+          "booking.time.manage": "Buchungszeit und Notizen verwalten",
+          "booking.note.manage": "Buchungsnotizen verwalten",
           "booking.updatedat.read": "Zeitpunkte der Buchungsaktualisierung anzeigen",
           "booking.waitlist.manage": "Wartelist verwalten",
           "booking.waitlist.read": "Wartelist anzeigen",

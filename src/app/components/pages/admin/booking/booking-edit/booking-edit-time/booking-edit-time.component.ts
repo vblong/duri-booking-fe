@@ -1,5 +1,6 @@
 import {
   Component,
+  effect,
   EventEmitter,
   inject,
   Input,
@@ -30,6 +31,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { Studio } from '../../../../../../models/studio.model';
 
 @Component({
   selector: 'app-booking-edit-time',
@@ -58,12 +61,14 @@ export class BookingEditTimeComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly notification = inject(NotificationService);
   private readonly clientBookingService = inject(ClientBookingService);
+  private readonly studioStore = inject(StudioStore);
 
   @Input({ required: true }) booking!: any;
   @Input({ required: true }) bookingType!: BookingType;
   @Output() cancelled = new EventEmitter();
   @Output() changed = new EventEmitter();
 
+  studio!: Studio;
   form = this.fb.group({
     date: new FormControl(new Date()),
     time: new FormControl(new Date()),
@@ -74,6 +79,13 @@ export class BookingEditTimeComponent implements OnInit {
   public notificationControl = this.form.get('sendNotification');
   public get isNormalBooking() {
     return !this.bookingType?.internal;
+  }
+
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
   }
 
   public ngOnInit(): void {
@@ -91,6 +103,10 @@ export class BookingEditTimeComponent implements OnInit {
   }
 
   public async onSave() {
+    if (!this.studio) {
+      this.notification.showGeneralError();
+      return;
+    }
     if (!this.booking) return;
     if (
       this.dateControl?.value instanceof Date &&
@@ -103,12 +119,16 @@ export class BookingEditTimeComponent implements OnInit {
       const minutes = this.timeControl?.value.getMinutes();
       const saveDate = new Date(year, month, day, hour, minutes);
       try {
-        await this.clientBookingService.editBookingTimeAdmin(this.booking.id, {
-          ...this.booking,
-          bookingTime: formatDate(saveDate, 'dd.MM.yyyy HH:mm'),
-          bookingDurationInMinutes: this.booking.bookingDurationInMinutes,
-          sendNotification: this.form.get('sendNotification')?.value ?? true,
-        });
+        await this.clientBookingService.editBookingTimeAdmin(
+          this.studio.id,
+          this.booking.id,
+          {
+            ...this.booking,
+            bookingTime: formatDate(saveDate, 'dd.MM.yyyy HH:mm'),
+            bookingDurationInMinutes: this.booking.bookingDurationInMinutes,
+            sendNotification: this.form.get('sendNotification')?.value ?? true,
+          },
+        );
         this.notification.showSaved();
         this.form.markAsPristine();
         this.cancelled.emit();

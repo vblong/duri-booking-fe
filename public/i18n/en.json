@@ -318,6 +318,10 @@
           "Opened": "Opened",
           "To": "To"
         }
+      },
+      "Unauthorized": {
+        "Message": "You don't have permission to view this page. Please contact your store owner or manager to request access.",
+        "Title": "Access denied"
       }
     },
     "Team": {
@@ -379,11 +383,15 @@
           "analytics.export": "Export analytics",
           "analytics.read": "View analytics",
           "booking": "Booking",
+          "booking.create": "Create bookings",
+          "booking.create.other": "Create non-customer-binding bookings",
           "booking.cancellation.manage": "Cancel booking",
           "booking.default.create": "Create default booking for customer",
           "booking.employee.manage": "Manage booking employee",
           "booking.read": "View bookings",
+          "booking.read.other": "View other member's bookings",
           "booking.time.manage": "Manage booking time",
+          "booking.note.manage": "Manage booking notes",
           "booking.updatedat.read": "View booking update times",
           "booking.waitlist.manage": "Manage wait list",
           "booking.waitlist.read": "View wait list",

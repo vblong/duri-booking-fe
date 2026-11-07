@@ -138,6 +138,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   selectedDate: Date = new Date();
   selectedView: CalendarView = CalendarView.DAY;
   selectedEmployeeIds: string[] = [];
+  loggedInUserId!: string;
   employees: User[] = [];
   currentRole!: StudioEmployeeRole;
   bookingTypes: BookingType[] = [];
@@ -235,6 +236,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((u) => {
         if (!u) return;
+        this.loggedInUserId = u.id;
         if (!this.selectedEmployeeIds.includes(u.id)) {
           this.selectedEmployeeIds.push(u.id);
           const eId = this.route.snapshot.queryParams?.['eId'];
@@ -261,7 +263,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     }
 
     if (!this.selectedEmployeeIds.length) return;
-
+    
     let nextdate = new Date(this.selectedDate);
     nextdate.setDate(nextdate.getDate() + 1);
 
@@ -418,15 +420,19 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
     if (!this.studio) return [];
     if (!employee.relationShip) return [];
-    let shifts = [];
+    
+    let shifts: any[] = [];
     if (this.employeeShiftsCache[employee.id]) {
       shifts = this.employeeShiftsCache[employee.id];
     } else {
-      shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
-        this.studio?.id,
-        employee.relationShip.id,
-      );
-      this.employeeShiftsCache[employee.id] = [...shifts];
+      const canViewShift = await this.studioRolePermissionService.hasPermission(StudioPermission.EMPLOYEE_SHIFT_READ, employee.relationShip);
+      if(canViewShift) {
+        shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
+          this.studio?.id,
+          employee.relationShip.id,
+        );
+        this.employeeShiftsCache[employee.id] = [...shifts];
+      }
     }
     const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()];
     const todayShifts = shifts.filter((e) => e.dayOfWeek === weekdate);
@@ -693,11 +699,21 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       });
   }
 
-  public onTimeClicked(event: {
+  public async onTimeClicked(event: {
     groupId: string;
     time: number;
     timeLabel: string;
   }) {
+    const canCreateCustomerBindingBooking =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.BOOKING_CREATE,
+      );
+    const canCreateNonCustomerBindingBooking =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.BOOKING_CREATE_OTHER,
+      );
+    if(!canCreateCustomerBindingBooking && !canCreateNonCustomerBindingBooking) return;
+
     const date = new Date(this.selectedDate);
     date.setHours(event.time / 60 - 1);
     date.setMinutes(event.time % 60);
@@ -715,6 +731,16 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   }
 
   private async updateTeamMemberToRoute() {
+    // Remove employeeId of other members if permission is changed
+    const canViewOtherMembersBooking = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.BOOKING_READ_OTHER,
+    );
+    if (!canViewOtherMembersBooking) {
+      this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
+        (id) => id === this.loggedInUserId
+      );
+    }
+
     return this.router.navigate([], {
       queryParams: { eId: this.selectedEmployeeIds.join(',') },
       queryParamsHandling: 'merge',

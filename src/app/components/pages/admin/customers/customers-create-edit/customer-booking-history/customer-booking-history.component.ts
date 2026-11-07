@@ -6,6 +6,7 @@ import {
   Input,
   OnInit,
 } from '@angular/core';
+import { Studio } from '../../../../../../models/studio.model';
 import { AppModule } from '../../../../../../app.module';
 import {
   CustomerProfile,
@@ -23,10 +24,15 @@ import { DeviceService } from '../../../../../../services/device.service';
 import { MatDialog } from '@angular/material/dialog';
 import { BookingEditComponent } from '../../../booking/booking-edit/booking-edit.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StudioStore } from '../../../../../../services/studio.store';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { DatePipe } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-customer-booking-history',
-  imports: [AppModule],
+  imports: [TranslocoPipe, DatePipe, MatIconModule, MatButtonModule],
   templateUrl: './customer-booking-history.component.html',
   styleUrl: './customer-booking-history.component.scss',
 })
@@ -38,11 +44,13 @@ export class CustomerBookingHistoryComponent implements OnInit {
   private readonly deviceService = inject(DeviceService);
   private readonly matDialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioStore = inject(StudioStore)
 
   @Input() profile!: CustomerProfile;
   @Input() customerTags: CustomerTag[] = [];
   @Input() allTags: CustomerTag[] = [];
 
+  studio!: Studio;
   mobile: boolean = false;
   employees: UserRelationship[] = [];
   bookings: Booking[] = [];
@@ -57,6 +65,14 @@ export class CustomerBookingHistoryComponent implements OnInit {
     effect(() => {
       this.employees = this.studioEmployeeStore.employees() ?? [];
     });
+
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) {
+        this.studio = as;
+        this.loadData();
+      }
+    });
   }
 
   public ngOnInit(): void {
@@ -64,8 +80,6 @@ export class CustomerBookingHistoryComponent implements OnInit {
     this.deviceService.isMobile$.subscribe((isMobile) =>
       this.buildTableHeaders(isMobile),
     );
-
-    this.loadData();
   }
 
   private buildTableHeaders(isMobile: boolean) {
@@ -88,6 +102,7 @@ export class CustomerBookingHistoryComponent implements OnInit {
     try {
       const response: { data: Booking[]; meta: any } =
         await this.bookingService.getByCustomerId(
+          this.studio.id,
           this.profile.customerId,
           this.paginable.pageIndex,
           this.paginable.pageSize,

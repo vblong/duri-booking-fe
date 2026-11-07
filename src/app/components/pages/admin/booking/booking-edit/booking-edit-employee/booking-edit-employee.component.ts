@@ -20,6 +20,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Studio } from '../../../../../../models/studio.model';
+import { StudioStore } from '../../../../../../services/studio.store';
 
 @Component({
   selector: 'app-booking-edit-employee',
@@ -42,12 +44,14 @@ export class BookingEditEmployeeComponent {
   private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly clientBookingService = inject(ClientBookingService);
   private readonly notification = inject(NotificationService);
+  private readonly studioStore = inject(StudioStore);
 
   @Input({ required: true }) booking!: any;
   @Input({ required: true }) bookingType!: BookingType;
   @Output() cancelled = new EventEmitter();
   @Output() employeeIdChanged = new EventEmitter();
 
+  studio!: Studio;
   employeeId: string = '';
   employees: UserRelationship[] = [];
   sendEmailNotification: boolean = true;
@@ -62,12 +66,23 @@ export class BookingEditEmployeeComponent {
         this.employees = employees.filter((e) => e.id !== bookingEmployeeId);
       }
     });
+
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
   }
 
   public async onSave() {
+    if (!this.studio) {
+      this.notification.showGeneralError();
+      return;
+    }
+
     try {
       if (this.employeeId) {
         await this.clientBookingService.changeTeamMember(
+          this.studio.id,
           this.booking.id,
           this.employeeId,
           this.sendEmailNotification,

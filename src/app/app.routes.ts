@@ -71,6 +71,7 @@ export const routes: Routes = [
           import('./components/pages/admin/booking/booking.component').then(
             (m) => m.BookingComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.BOOKING_READ)],
       },
       {
         path: 'service-catalog',

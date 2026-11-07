@@ -115,7 +115,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.owner,
             StudioEmployeeRole.employee,
           ],
-          studioPermissions: [],
+          studioPermissions: [StudioPermission.BOOKING_READ],
         },
         {
           icon: 'nail',

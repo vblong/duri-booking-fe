@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
-  @for (item of filteredNavItems; track $index) {
+  @for (item of visibleItems; track $index) {
   <div class="nav-item-container" [style.marginLeft]="marginLeft" [routerLink]="item.link"
-    routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: !item.children }" #activeItem="routerLinkActive"
+    routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: !item.visibleChildren?.length }" #activeItem="routerLinkActive"
     onKeyPress (click)="onNavItemClicked($event, item)">
     <div class="left">
       @if (item.iconType === "material") {
@@ -19,7 +19,7 @@
       </button>
       }
 
-      @if (item.children) {
+      @if (item.visibleChildren?.length) {
       <button mat-icon-button (click)="onNavItemClicked($event, item)">
         <mat-icon>
           {{ item.expandChildren ? "expand_more" : "chevron_left" }}
@@ -29,8 +29,8 @@
     </div>
   </div>
 
-  @if (item.children && item.expandChildren) {
-  <app-vertical-navigation [level]="level + 1" [navItems]="item.children"></app-vertical-navigation>
+  @if (item.visibleChildren?.length && item.expandChildren) {
+  <app-vertical-navigation [level]="level + 1" [navItems]="item.visibleChildren ?? []" [prefiltered]="true"></app-vertical-navigation>
   }
   }
 </ng-container>

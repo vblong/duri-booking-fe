@@ -10,6 +10,8 @@ export interface NavigationItem {
   scope?: StudioEmployeeRole[];
   rightButton?: NavItemButton;
   children?: NavigationItem[];
+  // Set at runtime by VerticalNavigationComponent after permission filtering
+  visibleChildren?: NavigationItem[];
   studioPermissions: string[];
   expandChildren: boolean;
 }

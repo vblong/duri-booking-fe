@@ -92,25 +92,26 @@ export class ClientBookingService {
     });
   }
 
-  editBookingNotes(id: string, input: any) {
+  editBookingNotes(studioId: string, id: string, input: any) {
     return lastValueFrom(
-      this.http.post<any>(`booking-edit-admin/${id}`, input),
+      this.http.put<any>(`studio/${studioId}/booking/${id}/note`, input),
     );
   }
 
-  editBookingTimeAdmin(id: string, input: any) {
+  editBookingTimeAdmin(studioId: string, id: string, input: any) {
     return lastValueFrom(
-      this.http.post<any>(`booking-edit-admin/${id}`, input),
+      this.http.put<any>(`studio/${studioId}/booking/${id}`, input),
     );
   }
 
   changeTeamMember(
+    studioId: string,
     bookingId: string,
     employeeId: string,
     sendNotification: boolean,
   ) {
     return lastValueFrom(
-      this.http.post<any>(`booking-edit/${bookingId}/employee/${employeeId}`, {
+      this.http.put<any>(`studio/${studioId}/booking/${bookingId}/employee/${employeeId}`, {
         sendNotification,
       }),
     );

@@ -149,29 +149,37 @@ export class CustomersListComponent implements OnInit {
     const canViewTag = await this.studioRolePermissionService.hasPermission(
       StudioPermission.CUSTOMER_TAG_READ,
     );
+    const canViewCustomerHistory = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.CUSTOMER_HISTORY_READ,
+    );
+    const canViewCustomerContactInfo = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.CUSTOMER_CONTACT_READ,
+    );
     this.displayedColumns = [
       { columnLabel: 'Common.Name', property: 'name', span: 4 },
       {
-        columnLabel: 'Common.PhoneNumber',
-        property: 'phone',
+        columnLabel: canViewCustomerContactInfo ? 'Common.PhoneNumber' : '',
+        property: canViewCustomerContactInfo ? 'phone' : '',
         span: isMobile ? 0 : 2,
       },
       {
-        columnLabel: 'Administration.Customer.Tags.NavLabel',
+        columnLabel: canViewTag ? 'Administration.Customer.Tags.NavLabel' : '',
         property: canViewTag ? 'tags' : '',
         span: isMobile ? 4 : 2,
       },
       {
-        columnLabel: 'Administration.Customer.NumBooking',
-        property: 'totalVisits',
+        columnLabel: canViewCustomerHistory ? 'Administration.Customer.NumBooking' : '',
+        property: canViewCustomerHistory ? 'totalVisits' : '',
         span: isMobile ? 2 : 1,
       },
       {
-        columnLabel: 'Administration.Customer.LastVisitAt',
-        property: 'lastVisitAt',
+        columnLabel:  canViewCustomerHistory ? 'Administration.Customer.LastVisitAt' : '',
+        property: canViewCustomerHistory ? 'lastVisitAt' : '',
         span: isMobile ? 0 : 2,
       },
     ];
+
+
   }
 
   private async loadData() {

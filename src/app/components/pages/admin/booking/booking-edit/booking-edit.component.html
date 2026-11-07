@@ -2,11 +2,10 @@
   @if (bookingType) {
     {{ bookingType.name }}
   }
-  @if (studioEmployeeStore.canManageBooking()) {
-    <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
-      <mat-icon>content_copy</mat-icon>{{ "Administration.Booking.CopyId" | transloco }}
-    </button>
-  }
+  <!-- <button mat-button (click)="onCopyId()" [cdkCopyToClipboard]="booking?.id">
+    <mat-icon>content_copy</mat-icon
+    >{{ "Administration.Booking.CopyId" | transloco }}
+  </button> -->
 </div>
 
 <mat-dialog-content>
@@ -16,25 +15,31 @@
         <!-- Time -->
         <div class="info-title">
           <span>{{ "Common.Time.Label" | transloco }}</span>
-          @if (studioEmployeeStore.canManageBooking()) {
-            <button mat-button (click)="editTime = !editTime">
-              @if (editTime) {
-                <mat-icon>close</mat-icon>
-              } @else {
-                <mat-icon>edit</mat-icon>
-              }
-              @if (!editTime) {
-                {{ "Common.Edit" | transloco }}
-              } @else {
-                {{ "Common.Close" | transloco }}
-              }
-            </button>
-          }
+          <button
+            *appHasPermission="StudioPermission.BOOKING_TIME_MANAGE"
+            mat-button
+            (click)="editTime = !editTime"
+          >
+            @if (editTime) {
+              <mat-icon>close</mat-icon>
+            } @else {
+              <mat-icon>edit</mat-icon>
+            }
+            @if (!editTime) {
+              {{ "Common.Edit" | transloco }}
+            } @else {
+              {{ "Common.Close" | transloco }}
+            }
+          </button>
         </div>
         <span class="info-data">
           @if (editTime) {
-            <app-booking-edit-time [booking]="booking" [bookingType]="bookingType" (cancelled)="editTime = false"
-              (changed)="onTimeChanged()"></app-booking-edit-time>
+            <app-booking-edit-time
+              [booking]="booking"
+              [bookingType]="bookingType"
+              (cancelled)="editTime = false"
+              (changed)="onTimeChanged()"
+            ></app-booking-edit-time>
           } @else {
             {{ "Common.Duration" | transloco }}:
             <strong>{{ bookingDurationText }}</strong>
@@ -99,7 +104,10 @@
           <span>{{ "Administration.Customer.Note.Label" | transloco }}</span>
         </div>
         <span class="info-data" id="customer-note">
-          <app-edit-note [booking]="booking" (changed)="onNotesChanged()"></app-edit-note>
+          <app-edit-note
+            [booking]="booking"
+            (changed)="onNotesChanged()"
+          ></app-edit-note>
         </span>
       </div>
 
@@ -109,26 +117,31 @@
           <span>
             {{ "Administration.Booking.TeamMember.Label" | transloco }}
           </span>
-          @if (studioEmployeeStore.canManageBooking()) {
-            <button mat-button (click)="editEmployee = !editEmployee">
-              @if (editEmployee) {
-                <mat-icon>close</mat-icon>
-              } @else {
-                <mat-icon>edit</mat-icon>
-              }
-              @if (!editEmployee) {
-                {{ "Common.Edit" | transloco }}
-              } @else {
-                {{ "Common.Close" | transloco }}
-              }
-            </button>
-          }
+          <button
+            *appHasPermission="StudioPermission.BOOKING_EMPLOYEE_MANAGE"
+            mat-button
+            (click)="editEmployee = !editEmployee"
+          >
+            @if (editEmployee) {
+              <mat-icon>close</mat-icon>
+            } @else {
+              <mat-icon>edit</mat-icon>
+            }
+            @if (!editEmployee) {
+              {{ "Common.Edit" | transloco }}
+            } @else {
+              {{ "Common.Close" | transloco }}
+            }
+          </button>
         </div>
         <span class="info-data">
           @if (editEmployee) {
-            <app-booking-edit-employee [booking]="booking" [bookingType]="bookingType"
+            <app-booking-edit-employee
+              [booking]="booking"
+              [bookingType]="bookingType"
               (cancelled)="editEmployee = false"
-              (employeeIdChanged)="onEmployeeChanged($event)"></app-booking-edit-employee>
+              (employeeIdChanged)="onEmployeeChanged($event)"
+            ></app-booking-edit-employee>
           } @else {
             <p>{{ "Common.Name" | transloco }}: {{ employeeName }}</p>
             @if (booking?.dynamic_employee) {
@@ -143,26 +156,26 @@
       </div>
 
       <!-- Customer -->
-      @if (studioEmployeeStore.canManageBooking() && isNormalBooking) {
+      @if (isNormalBooking) {
         <div class="booking-info">
           <div class="info-title">
             <span>{{
               "Administration.Booking.Customer.Label" | transloco
             }}</span>
-            @if (studioEmployeeStore.canManageBooking() && customer) {
-              <button mat-button (click)="onOpenCustomer()">
-                <mat-icon>edit</mat-icon>{{ "Common.Edit" | transloco }}
+            @if (customer) {
+              <button *appHasPermission="StudioPermission.CUSTOMER_BASIC_READ" mat-button (click)="onOpenCustomer()">
+                <mat-icon>open_in_new</mat-icon>{{ "Common.View" | transloco }}
               </button>
             }
           </div>
-          <span class="info-data">
+          <span *appHasPermission="StudioPermission.CUSTOMER_BASIC_READ" class="info-data">
             {{ "Common.Name" | transloco }}: {{ booking.customerName }}
           </span>
-          <span class="info-data">
+          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data">
             {{ "Common.PhoneNumber" | transloco }}:
             {{ booking.customerPhone }}
           </span>
-          <span class="info-data">
+          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data">
             {{ "User.Email" | transloco }}: {{ booking.customerEmail }}
           </span>
           @if (customer?.note?.length) {
@@ -222,8 +235,13 @@
       <button class="action-button" mat-button mat-dialog-close>
         {{ "Common.Close" | transloco }}
       </button>
-      @if (!isCancelled && studioEmployeeStore.canManageBooking()) {
-        <button mat-button class="action-button" (click)="onCancelBooking()">
+      @if (!isCancelled) {
+        <button
+          *appHasPermission="StudioPermission.BOOKING_CANCELLATION_MANAGE"
+          mat-button
+          class="action-button"
+          (click)="onCancelBooking()"
+        >
           {{ "Common.Cancel" | transloco }}<mat-icon>delete</mat-icon>
         </button>
       }

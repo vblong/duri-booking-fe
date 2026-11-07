@@ -1,4 +1,5 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, effect, EventEmitter, inject, Input, Output } from '@angular/core';
+import { StudioStore } from '../../../../../../services/studio.store';
 import { formatDate } from '../../../../../../helper/datetime.helper';
 import { ClientBookingService } from '../../../../../../services/client-booking.service';
 import { NotificationService } from '../../../../../../services/notification.service';
@@ -9,6 +10,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Studio } from '../../../../../../models/studio.model';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-edit-note',
@@ -21,14 +25,16 @@ import { TranslocoPipe } from '@jsverse/transloco';
     ReactiveFormsModule,
     MatIconModule,
     TranslocoPipe,
+    HasPermissionDirective
   ],
   templateUrl: './edit-note.component.html',
   styleUrl: './edit-note.component.scss',
 })
 export class EditNoteComponent {
+  StudioPermission = StudioPermission;
   private readonly bookingService = inject(ClientBookingService);
   private readonly notification = inject(NotificationService);
-
+  private readonly studioStore = inject(StudioStore);
   private _booking: any;
   @Input({ required: true }) set booking(input: any) {
     this._booking = input;
@@ -40,16 +46,29 @@ export class EditNoteComponent {
 
   @Output() changed = new EventEmitter<void>();
 
+  studio!: Studio;
   editMode = false;
   content = '';
   dirty = false;
+
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
+  }
+  
   public change() {
     this.dirty = true;
   }
 
   public async onSave() {
+    if (!this.studio) {
+      this.notification.showGeneralError();
+      return;
+    }
     try {
-      await this.bookingService.editBookingNotes(this.booking?.id, {
+      await this.bookingService.editBookingNotes(this.studio.id, this.booking?.id, {
         ...this.booking,
         customerNotes: this.content,
         sendNotification: false,

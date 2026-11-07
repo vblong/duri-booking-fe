@@ -1,59 +1,62 @@
 // always copy the same list from backend
 export const StudioPermission = {
     // studio
-    STUDIO_READ: 'studio.read',
-    STUDIO_MANAGE: 'studio.manage',
+  STUDIO_READ: "studio.read",
+  STUDIO_MANAGE: "studio.manage",
 
-    // booking
-    BOOKING_READ: 'booking.read',
-    BOOKING_DEFAULT_CREATE: 'booking.default.create',
-    BOOKING_TIME_MANAGE: 'booking.time.manage',
-    BOOKING_EMPLOYEE_MANAGE: 'booking.employee.manage',
-    BOOKING_UPDATEDAT_READ: 'booking.updatedat.read',
-    BOOKING_CANCELLATION_MANAGE: 'booking.cancellation.manage',
-    BOOKING_WAITLIST_READ: 'booking.waitlist.read',
-    BOOKING_WAITLIST_MANAGE: 'booking.waitlist.manage',
+  // booking
+  BOOKING_READ: "booking.read",
+  BOOKING_READ_OTHER: "booking.read.other",
+  BOOKING_CREATE: "booking.create",
+  BOOKING_CREATE_OTHER: "booking.create.other",
+  BOOKING_TIME_MANAGE: "booking.time.manage",
+  BOOKING_NOTE_MANAGE: "booking.note.manage",
+  BOOKING_EMPLOYEE_MANAGE: "booking.employee.manage",
+  BOOKING_UPDATEDAT_READ: "booking.updatedat.read",
+  BOOKING_CANCELLATION_MANAGE: "booking.cancellation.manage",
+  BOOKING_WAITLIST_READ: "booking.waitlist.read",
+  BOOKING_WAITLIST_MANAGE: "booking.waitlist.manage",
 
-    // service
-    SERVICE_READ: 'service.read',
-    SERVICE_MANAGE: 'service.manage',
+  // service
+  SERVICE_READ: "service.read",
+  SERVICE_MANAGE: "service.manage",
 
-    // Employee
-    EMPLOYEE_CREATE: 'employee.create',
-    EMPLOYEE_DELETE: 'employee.delete',
-    EMPLOYEE_INFO_READ: 'employee.info.read',
-    EMPLOYEE_INFO_MANAGE: 'employee.info.manage',
-    EMPLOYEE_PICTURE_READ: 'employee.picture.read',
-    EMPLOYEE_PICTURE_MANAGE: 'employee.picture.manage',
-    EMPLOYEE_SHIFT_READ: 'employee.shift.read',
-    EMPLOYEE_SHIFT_MANAGE: 'employee.shift.manage',
-    EMPLOYEE_SERVICE_READ: 'employee.service.read',
-    EMPLOYEE_SERVICE_MANAGE: 'employee.service.manage',
-    EMPLOYEE_NOTIFICATION_READ: 'employee.notification.read',
-    EMPLOYEE_NOTIFICATION_MANAGE: 'employee.notification.manage',
-    EMPLOYEE_ROLE_READ: 'employee.role.read', // Read other employee's role
-    EMPLOYEE_ROLE_MANAGE: 'employee.role.manage', // Manage other employee's role
-    EMPLOYEE_ROLE_PERMISSION_READ: 'employee.role.permission.read', // Read a studio's role details
-    EMPLOYEE_ROLE_PERMISSION_MANAGE: 'employee.role.permission.manage', // Manage a studio's role details
+  // Employee
+  EMPLOYEE_CREATE: "employee.create",
+  EMPLOYEE_DELETE: "employee.delete",
+  EMPLOYEE_INFO_READ: "employee.info.read",
+  EMPLOYEE_INFO_MANAGE: "employee.info.manage",
+  EMPLOYEE_PICTURE_READ: "employee.picture.read",
+  EMPLOYEE_PICTURE_MANAGE: "employee.picture.manage",
+  EMPLOYEE_SHIFT_READ: "employee.shift.read",
+  EMPLOYEE_SHIFT_MANAGE: "employee.shift.manage",
+  EMPLOYEE_SERVICE_READ: "employee.service.read",
+  EMPLOYEE_SERVICE_MANAGE: "employee.service.manage",
+  EMPLOYEE_NOTIFICATION_READ: "employee.notification.read",
+  EMPLOYEE_NOTIFICATION_MANAGE: "employee.notification.manage",
+  EMPLOYEE_ROLE_READ: "employee.role.read", // Read other employee's role
+  EMPLOYEE_ROLE_MANAGE: "employee.role.manage", // Manage other employee's role
+  EMPLOYEE_ROLE_PERMISSION_READ: "employee.role.permission.read", // Read a studio's role details
+  EMPLOYEE_ROLE_PERMISSION_MANAGE: "employee.role.permission.manage", // Manage a studio's role details
 
-    // Customer
-    CUSTOMER_BASIC_READ: 'customer.basic.read',
-    CUSTOMER_BASIC_MANAGE: 'customer.basic.manage',
-    CUSTOMER_CONTACT_READ: 'customer.contact.read',
-    CUSTOMER_CONTACT_MANAGE: 'customer.contact.manage',
-    CUSTOMER_HISTORY_READ: 'customer.history.read',
-    CUSTOMER_HISTORY_MANAGE: 'customer.history.manage',
-    CUSTOMER_DELETE: 'customer.delete',
+  // Customer
+  CUSTOMER_BASIC_READ: "customer.basic.read",
+  CUSTOMER_BASIC_MANAGE: "customer.basic.manage",
+  CUSTOMER_CONTACT_READ: "customer.contact.read",
+  CUSTOMER_CONTACT_MANAGE: "customer.contact.manage",
+  CUSTOMER_HISTORY_READ: "customer.history.read",
+  CUSTOMER_HISTORY_MANAGE: "customer.history.manage",
+  CUSTOMER_DELETE: "customer.delete",
 
-    // Customer tag
-    CUSTOMER_TAG_READ: 'customerTag.read',
-    CUSTOMER_TAG_MANAGE: 'customerTag.manage',
+  // Customer tag
+  CUSTOMER_TAG_READ: "customerTag.read",
+  CUSTOMER_TAG_MANAGE: "customerTag.manage",
 
-    // Analytics
-    ANALYTICS_READ: 'analytics.read',
-    ANALYTICS_EXPORT: 'analytics.export',
+  // Analytics
+  ANALYTICS_READ: "analytics.read",
+  ANALYTICS_EXPORT: "analytics.export",
 
-    // resource
-    RESOURCE_READ: 'resource.read',
-    RESOURCE_MANAGE: 'resource.manage',
+  // resource
+  RESOURCE_READ: "resource.read",
+  RESOURCE_MANAGE: "resource.manage",
 } as const;

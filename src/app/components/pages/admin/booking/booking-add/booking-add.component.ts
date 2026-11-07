@@ -18,6 +18,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
@@ -29,9 +30,15 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 import { sortArray } from '../../../../../helper/array.helper';
 import { formatDate } from '../../../../../helper/datetime.helper';
 import { BookingType } from '../../../../../models/booking-type.model';
@@ -40,7 +47,6 @@ import { ServiceCatalog } from '../../../../../models/service-catalog.model';
 import { ServiceExtra } from '../../../../../models/service-extra.model';
 import { ServiceGroup } from '../../../../../models/service-group.model';
 import { Service } from '../../../../../models/service.model';
-import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { Studio } from '../../../../../models/studio.model';
 import { User } from '../../../../../models/user.model';
 import { BookingTypeService } from '../../../../../services/booking-type.service';
@@ -49,17 +55,9 @@ import { CustomerService } from '../../../../../services/customer.service';
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceService } from '../../../../../services/service.service';
-import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 import { StudioService } from '../../../../../services/studio.service';
 import { StudioStore } from '../../../../../services/studio.store';
-import { MatTimepickerModule } from '@angular/material/timepicker';
-import { MatTabsModule } from '@angular/material/tabs';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatInputModule } from '@angular/material/input';
-import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
-import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 
 type SortableServiceTypes =
   | ServiceCatalog[]
@@ -93,9 +91,10 @@ type SortableServiceTypes =
   styleUrl: './booking-add.component.scss',
 })
 export class BookingAddComponent implements OnInit {
+  StudioPermission = StudioPermission;
+
   private readonly studioStore = inject(StudioStore);
   private readonly studioService = inject(StudioService);
-  private readonly studioEmployeeStore = inject(StudioEmployeeStore);
   private readonly serviceService = inject(ServiceService);
   private readonly bookingService = inject(BookingService);
   private readonly bookingTypeService = inject(BookingTypeService);
@@ -171,9 +170,9 @@ export class BookingAddComponent implements OnInit {
       const activeStudio = this.studioStore.getActive();
       if (activeStudio) {
         this.activeStudio = activeStudio;
-        this.loadEmployees();
-        this.loadServableServices();
-        this.loadBookingTypes();
+        void this.loadEmployees();
+        void this.loadServableServices();
+        void this.loadBookingTypes();
       }
     });
   }
@@ -248,23 +247,36 @@ export class BookingAddComponent implements OnInit {
       this.bookingTypes = await this.bookingTypeService.getByStudioId(
         activeStudio.id,
       );
-      const currentRole = this.studioEmployeeStore.currentRole();
-      const managementRole = [
-        StudioEmployeeRole.manager,
-        StudioEmployeeRole.owner,
-      ].includes(currentRole);
+
+      const canCreateCustomerBindingBooking =
+        await this.studioRolePermissionService.hasPermission(
+          StudioPermission.BOOKING_CREATE,
+        );
+      const canCreateNonCustomerBindingBooking =
+        await this.studioRolePermissionService.hasPermission(
+          StudioPermission.BOOKING_CREATE_OTHER,
+        );
+
+      this.bookingTypes = this.bookingTypes.filter((e) =>
+        e.default
+          ? canCreateCustomerBindingBooking
+          : canCreateNonCustomerBindingBooking,
+      );
 
       // TODO Role Permission release:
-      // Remove these 2 lines below
+      // Remove those commented code
+      // const managementRole = [
+      //   StudioEmployeeRole.manager,
+      //   StudioEmployeeRole.owner,
+      // ].includes(currentRole);
+      // const currentRole = this.studioEmployeeStore.currentRole();
       // if (!managementRole)
       //   this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
 
       if (this.form && this.bookingTypes.length) {
         let defaultType;
-        if (managementRole) {
-          defaultType = this.bookingTypes.find(
-            (e) => !e.flexibleTime && !e.internal,
-          );
+        if (canCreateCustomerBindingBooking) {
+          defaultType = this.bookingTypes.find((e) => e.default);
         } else {
           defaultType = this.bookingTypes.find((e) => e.internal);
         }
@@ -446,7 +458,12 @@ export class BookingAddComponent implements OnInit {
 
   public async onSave() {
     try {
-      await this.bookingService.create(this.makeCreateObject());
+      const defaultBookingType = this.selectedBookingType?.default === true;
+      await this.bookingService.create(
+        this.activeStudio.id,
+        this.makeCreateObject(),
+        defaultBookingType,
+      );
       this.notification.showSaved();
       this.matDialogRef.close(true);
     } catch (err) {

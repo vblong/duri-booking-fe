@@ -317,6 +317,10 @@
           "Opened": "Mở",
           "To": "đến"
         }
+      },
+      "Unauthorized": {
+        "Message": "Bạn không có quyền xem trang này. Vui lòng liên hệ chủ cửa hàng hoặc quản lý để được cấp quyền.",
+        "Title": "Truy cập bị từ chối"
       }
     },
     "Team": {
@@ -379,11 +383,15 @@
           "analytics.export": "Xuất số liệu phân tích",
           "analytics.read": "Xem số liệu phân tích",
           "booking": "Lịch hẹn",
+          "booking.create": "Tạo lịch hẹn",
+          "booking.create.other": "Tạo lịch hẹn không ràng buộc khách hàng",
           "booking.cancellation.manage": "Hủy lịch hẹn",
           "booking.default.create": "Tạo lịch hẹn cho khách hàng",
           "booking.employee.manage": "Sửa nhân viên",
           "booking.read": "Xem lịch hẹn",
+          "booking.read.other": "Xem lịch hẹn của thành viên khác",
           "booking.time.manage": "Sửa thời gian",
+          "booking.note.manage": "Sửa ghi chú",
           "booking.updatedat.read": "Xem thời điểm đặt lịch",
           "booking.waitlist.manage": "Quản lý danh sách chờ",
           "booking.waitlist.read": "Xem danh sách chờ",

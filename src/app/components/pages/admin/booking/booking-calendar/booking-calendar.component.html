@@ -5,39 +5,43 @@
         <mat-label>
           {{ "Administration.Booking.SelectView" | transloco }}
         </mat-label>
-        <mat-select [(ngModel)]="selectedView" (ngModelChange)="onViewChange(CalendarView.DAY)">
+        <mat-select
+          [(ngModel)]="selectedView"
+          (ngModelChange)="onViewChange(CalendarView.DAY)"
+        >
           @for (v of views; track v.value) {
             <mat-option [value]="v.value">{{ v.label | transloco }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
-      @if (
-        [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(
-          currentRole
-        )
-      ) {
-        <mat-form-field appearance="outline" class="max-with">
-          <mat-label>
-            {{ "Administration.Booking.SelectTeamMember" | transloco }}
-          </mat-label>
-          <mat-select [(ngModel)]="employeeId" (ngModelChange)="onTeamMemberChange()">
-            @for (e of employees; track e.id) {
-              <mat-option [value]="e.id">
-                {{
-                  e?.relationShip?.alias?.length
-                    ? e?.relationShip?.alias
-                    : e.name
-                }}
-              </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      }
+      <mat-form-field
+        *appHasPermission="StudioPermission.BOOKING_READ_OTHER"
+        appearance="outline"
+        class="max-with"
+      >
+        <mat-label>
+          {{ "Administration.Booking.SelectTeamMember" | transloco }}
+        </mat-label>
+        <mat-select
+          [(ngModel)]="employeeId"
+          (ngModelChange)="onTeamMemberChange()"
+        >
+          @for (e of employees; track e.id) {
+            <mat-option [value]="e.id">
+              {{
+                e?.relationShip?.alias?.length ? e?.relationShip?.alias : e.name
+              }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
     }
   </div>
 
   @if (selectedView === CalendarView.DAY) {
-    <app-booking-calendar-day (viewChanged)="onViewChange($event)"></app-booking-calendar-day>
+    <app-booking-calendar-day
+      (viewChanged)="onViewChange($event)"
+    ></app-booking-calendar-day>
   }
 
   @if (selectedView === CalendarView.WEEK) {

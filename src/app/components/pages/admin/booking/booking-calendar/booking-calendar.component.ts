@@ -108,7 +108,6 @@ export class BookingCalendarComponent
   activeStudio!: Studio;
   eventIds: Set<string> = new Set();
   employees: User[] = [];
-  currentRole!: StudioEmployeeRole;
   customerTags: CustomerTag[] = [];
 
   @Input() bookings: any[] = [];
@@ -134,8 +133,6 @@ export class BookingCalendarComponent
           this.employeeId = '';
         }
       }
-
-      this.currentRole = this.studioEmployeeStore.currentRole();
     });
   }
 

@@ -4,10 +4,17 @@ import {
   FormControl,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule,
-  Validators,
+  ReactiveFormsModule
 } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 import { StudioEmployeeRole } from '../../../../../models/studio-employee.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { NotificationService } from '../../../../../services/notification.service';
@@ -16,14 +23,6 @@ import {
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
 import { StudioEmployeeStore } from '../../../../../services/studio-employee.store';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
-import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
 
 @Component({
   selector: 'app-employee-edit',
@@ -54,7 +53,6 @@ export class EmployeeEditComponent implements OnInit {
 
   loggedInId: string = '';
   employee!: UserRelationship;
-  currentRole: StudioEmployeeRole = this.studioEmployeeStore.currentRole();
 
   form!: FormGroup;
 

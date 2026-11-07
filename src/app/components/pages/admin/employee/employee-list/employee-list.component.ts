@@ -156,36 +156,6 @@ export class EmployeeListComponent implements OnInit {
     }
   }
 
-  // TODO Role Permission release:
-  public canManageEmployee(
-    employeeId: string,
-    allowManageSelf: boolean,
-  ): boolean {
-    const theEmployee = this.employees.find((e) => e.id === employeeId);
-    if (!theEmployee) return false;
-
-    // Can't manage self
-    if (!allowManageSelf && this.loggedInId === theEmployee.id) return false;
-
-    const currentRole = this.studioEmployeeStore.currentRole();
-
-    // Employee && observer can't manage other employee
-    if (
-      [StudioEmployeeRole.employee, StudioEmployeeRole.observer].includes(
-        currentRole,
-      )
-    )
-      return false;
-    // Manager can't manage owner and other managers
-    if (
-      currentRole === StudioEmployeeRole.manager &&
-      [StudioEmployeeRole.owner].includes(theEmployee.relationShip.role)
-    )
-      return false;
-    // Otherwise you can
-    return true;
-  }
-
   public onAdd() {
     const dialog = this.matDialog.open(EmployeeAddComponent, {
       width: '80vw',

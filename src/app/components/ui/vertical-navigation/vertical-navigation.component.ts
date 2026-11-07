@@ -6,17 +6,15 @@ import {
   Input,
   OnInit,
 } from '@angular/core';
-import { AppModule } from '../../../app.module';
-import { NavigationItem } from '../../../models/navigation-item.model';
-import { StudioEmployeeRole } from '../../../models/studio-employee.model';
-import { StudioEmployeeStore } from '../../../services/studio-employee.store';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { StudioRolePermissionService } from '../../../services/studio-role-permission.service';
-import { MatIconModule } from '@angular/material/icon';
-import { TranslocoModule } from '@jsverse/transloco';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { TranslocoModule } from '@jsverse/transloco';
+import { filter } from 'rxjs';
+import { NavigationItem } from '../../../models/navigation-item.model';
+import { StudioEmployeeStore } from '../../../services/studio-employee.store';
+import { StudioRolePermissionService } from '../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-vertical-navigation',
@@ -48,9 +46,9 @@ export class VerticalNavigationComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      const currentRole = this.studioEmployeeStore.currentRole();
-      if (currentRole && !this.prefiltered) {
-        this.filterNavItems(currentRole);
+      const currentEmployee = this.studioEmployeeStore.currentEmployee();
+      if (!this.prefiltered) {
+        void this.filterNavItems(currentEmployee?.relationShip.role ?? '');
       }
     });
   }
@@ -103,15 +101,6 @@ export class VerticalNavigationComponent implements OnInit {
   ): Promise<NavigationItem[]> {
     const visibility = await Promise.all(
       items.map(async (e) => {
-        // TODO Role Permission release:
-        // Remove the 1st if block below
-        // if (
-        //   e?.scope?.includes(
-        //     StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
-        //   ) === false
-        // ) {
-        //   return false;
-        // }
         if (!e.studioPermissions.length) return true;
         const validities = await Promise.all(
           e.studioPermissions.map((f) =>

@@ -263,16 +263,6 @@ export class BookingAddComponent implements OnInit {
           : canCreateNonCustomerBindingBooking,
       );
 
-      // TODO Role Permission release:
-      // Remove those commented code
-      // const managementRole = [
-      //   StudioEmployeeRole.manager,
-      //   StudioEmployeeRole.owner,
-      // ].includes(currentRole);
-      // const currentRole = this.studioEmployeeStore.currentRole();
-      // if (!managementRole)
-      //   this.bookingTypes = this.bookingTypes.filter((e) => e.internal);
-
       if (this.form && this.bookingTypes.length) {
         let defaultType;
         if (canCreateCustomerBindingBooking) {

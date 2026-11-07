@@ -66,12 +66,9 @@
               {{ getEmployeeRole(e.id) }}
             }
             @case ("actions") {
-              <!-- // TODO Role Permission release: -->
-              <!-- @if (canManageEmployee(e.id, true)) { -->
               <button mat-icon-button (click)="selectedEmployeeId = e.id" [matMenuTriggerFor]="menu">
                 <mat-icon>more_horiz</mat-icon>
               </button>
-              <!-- } -->
             }
           }
         </div>
@@ -84,8 +81,6 @@
   <button *appHasPermission="StudioPermission.EMPLOYEE_INFO_READ" mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>manage_accounts</mat-icon>{{ "Administration.Team.Details.Title" | transloco }}
   </button>
-  <!-- // TODO Role Permission release: -->
-  <!-- @if (canManageEmployee(selectedEmployeeId, true)) { -->
   <button *appHasPermission="StudioPermission.EMPLOYEE_ROLE_READ" mat-menu-item
     (click)="onEditRole(selectedEmployeeId)">
     <mat-icon>security</mat-icon>{{ "Administration.Team.Role.Title" | transloco }}
@@ -113,7 +108,6 @@
     (click)="onManageNotifications()">
     <mat-icon>notifications</mat-icon>{{ "Administration.Team.Notifications.Title" | transloco }}
   </button>
-  <!-- } -->
 
   @if (isOwner(selectedEmployeeId) === false) {
     <button *appHasPermission="StudioPermission.EMPLOYEE_DELETE" mat-menu-item

@@ -69,10 +69,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
           const currentRelationship = studioEmployees.find(
             (e) => e.id === user.id,
           );
-          const role = currentRelationship?.relationShip.role;
-          this.studioEmployeeStore.setCurrentRole(
-            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
-          );
+          if(currentRelationship)
+            this.studioEmployeeStore.setCurrentEmployee(currentRelationship);
         }
       });
   }
@@ -140,8 +138,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
             StudioEmployeeRole.employee,
           ],
           studioPermissions: [StudioPermission.EMPLOYEE_INFO_READ],
-          // TODO Role Permission release:
-          // Uncomment the whole children array below
           children: [
             {
               icon: 'security',

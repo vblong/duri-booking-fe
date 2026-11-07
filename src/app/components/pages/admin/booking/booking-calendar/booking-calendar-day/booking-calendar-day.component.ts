@@ -140,7 +140,6 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   selectedEmployeeIds: string[] = [];
   loggedInUserId!: string;
   employees: User[] = [];
-  currentRole!: StudioEmployeeRole;
   bookingTypes: BookingType[] = [];
   employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {};
   initialized: boolean = false;
@@ -208,7 +207,6 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
         if (markRemove.size) this.loadBookings();
       }
 
-      this.currentRole = this.studioEmployeeStore.currentRole();
       this.loadWaitList();
     });
 

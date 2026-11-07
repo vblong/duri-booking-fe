@@ -98,7 +98,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/studio',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [StudioPermission.STUDIO_READ],
         },
         {
@@ -108,11 +107,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/booking',
           active: false,
           expandChildren: false,
-          scope: [
-            StudioEmployeeRole.manager,
-            StudioEmployeeRole.owner,
-            StudioEmployeeRole.employee,
-          ],
           studioPermissions: [StudioPermission.BOOKING_READ],
         },
         {
@@ -122,7 +116,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/service-catalog',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [StudioPermission.SERVICE_READ],
         },
         {
@@ -132,11 +125,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/employees',
           active: false,
           expandChildren: false,
-          scope: [
-            StudioEmployeeRole.manager,
-            StudioEmployeeRole.owner,
-            StudioEmployeeRole.employee,
-          ],
           studioPermissions: [StudioPermission.EMPLOYEE_INFO_READ],
           children: [
             {
@@ -146,7 +134,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
               link: '/admin/employees/role-permission',
               active: false,
               expandChildren: false,
-              scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
               studioPermissions: [
                 StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
               ],
@@ -160,7 +147,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/customers',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [StudioPermission.CUSTOMER_BASIC_READ],
           children: [
             {
@@ -170,7 +156,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
               link: '/admin/customers/tags',
               active: false,
               expandChildren: false,
-              scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
               studioPermissions: [StudioPermission.CUSTOMER_TAG_READ],
             },
           ],
@@ -182,7 +167,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/analytics',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [StudioPermission.ANALYTICS_READ],
           children: [
             {
@@ -191,7 +175,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
               label: 'Administration.Analytics.Report.Export',
               active: false,
               expandChildren: true,
-              scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
               link: '/admin/analytics/export',
               studioPermissions: [StudioPermission.ANALYTICS_EXPORT],
             },
@@ -204,7 +187,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/resource',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [StudioPermission.RESOURCE_READ],
         },
         {
@@ -214,12 +196,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: `/place/${this.studio.handle}`,
           active: false,
           expandChildren: false,
-          scope: [
-            StudioEmployeeRole.manager,
-            StudioEmployeeRole.owner,
-            StudioEmployeeRole.employee,
-            StudioEmployeeRole.observer,
-          ],
           studioPermissions: [],
           rightButton: {
             click: this.handleCopyLink.bind(this),
@@ -239,7 +215,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           link: '/admin/studio',
           active: false,
           expandChildren: false,
-          scope: [StudioEmployeeRole.manager, StudioEmployeeRole.owner],
           studioPermissions: [],
         },
       ];

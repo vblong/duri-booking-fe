@@ -73,6 +73,24 @@ export class RolePermissionsDetailsComponent {
     );
   }
 
+  protected isAllChecked(group: string): boolean {
+    const keys = this.permissionsOfGroup(group);
+    return keys.length > 0 && keys.every((k) => this.permissions[k]);
+  }
+
+  protected isSomeChecked(group: string): boolean {
+    const keys = this.permissionsOfGroup(group);
+    return keys.some((k) => this.permissions[k]) && !this.isAllChecked(group);
+  }
+
+  protected onToggleGroup(group: string) {
+    const check = !this.isAllChecked(group);
+    for (const k of this.permissionsOfGroup(group)) {
+      this.permissions[k] = check;
+    }
+    this.dirty = true;
+  }
+
   async onSave() {
     try {
       const permissionKeys = [];

@@ -10,14 +10,24 @@
                 </mat-card-title>
             </mat-card-header>
             <mat-card-content>
-                @for (p of permissionsOfGroup(pg); track $index) {
-                    <mat-checkbox [(ngModel)]="permissions[p]" (ngModelChange)="dirty = true" class="max-width">
-                        {{
-              `Administration.Team.RolePermission.PermissionTypes.${p}`
-                | transloco
-            }}
-                    </mat-checkbox>
-                }
+                <mat-checkbox class="max-width select-all" [checked]="isAllChecked(pg)"
+                    [indeterminate]="isSomeChecked(pg)" (change)="onToggleGroup(pg)">
+                    @if (isAllChecked(pg)) {
+                        {{ "Common.DeselectAll" | transloco }}
+                    } @else {
+                        {{ "Common.SelectAll" | transloco }}
+                    }
+                </mat-checkbox>
+                <div class="tree-children">
+                    @for (p of permissionsOfGroup(pg); track $index) {
+                        <mat-checkbox [(ngModel)]="permissions[p]" (ngModelChange)="dirty = true" class="max-width tree-item">
+                            {{
+                  `Administration.Team.RolePermission.PermissionTypes.${p}`
+                    | transloco
+                }}
+                        </mat-checkbox>
+                    }
+                </div>
             </mat-card-content>
         </mat-card>
     }

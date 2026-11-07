@@ -38,7 +38,6 @@ export class StudioDetailsComponent implements OnInit {
         link: `/settings/studio/${this.studioId}/info`,
         active: false,
         expandChildren: false,
-        scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
         studioPermissions: [],
       },
       {
@@ -48,7 +47,6 @@ export class StudioDetailsComponent implements OnInit {
         link: `/settings/studio/${this.studioId}/payment-methods`,
         active: false,
         expandChildren: false,
-        scope: [StudioEmployeeRole.owner, StudioEmployeeRole.manager],
         studioPermissions: [],
       },
     ];

@@ -36,6 +36,13 @@
         </div>
 
         <div class="form-group col-12">
+          <app-color-field formControlName="color" [label]="t('Common.Color')" />
+          <mat-checkbox formControlName="applyColorToGroup">
+            {{ t("Administration.Service.Edit.ApplyColorToGroup") }}
+          </mat-checkbox>
+        </div>
+
+        <div class="form-group col-12">
           <mat-checkbox *appHasPermission="
               StudioPermission.EMPLOYEE_SERVICE_MANAGE;
               else noPermission

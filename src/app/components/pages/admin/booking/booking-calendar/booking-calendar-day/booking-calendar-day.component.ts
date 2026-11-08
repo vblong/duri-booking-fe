@@ -39,6 +39,7 @@ import { BookingService } from '../../../../../../services/booking.service';
 import { CustomerTagStore } from '../../../../../../services/customer-tag.stores';
 import { CustomerService } from '../../../../../../services/customer.service';
 import { DeviceService } from '../../../../../../services/device.service';
+import { getServiceColors } from '../../../../../../helper/service-color.helper';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
@@ -638,6 +639,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       name: name,
       clickable: true,
       tags: this.createEventTags(booking),
+      serviceColors: getServiceColors(booking),
     };
   }
 

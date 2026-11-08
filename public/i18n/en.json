@@ -168,6 +168,7 @@
         }
       },
       "Edit": {
+        "ApplyColorToGroup": "Apply this color to all services in the same group",
         "ApplyToEmployee": "Apply prices and duration to all current assigned members",
         "ApplyToEmployeeHint": "New prices and duration won't be applied to all assigned members due to lack of privileges, please ask your owner/manager for permission",
         "Duration": "Duration (minutes)",

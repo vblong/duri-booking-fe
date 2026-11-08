@@ -33,6 +33,10 @@
         </mat-form-field>
       </div>
 
+      <div class="form-group col-12">
+        <app-color-field formControlName="color" [label]="'Common.Color' | transloco" />
+      </div>
+
       @if (imagePreviewUrl) {
         <img [src]="imagePreviewUrl" width="200" alt="preview" />
       }

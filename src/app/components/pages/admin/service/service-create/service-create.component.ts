@@ -25,6 +25,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
 import { Studio } from '../../../../../models/studio.model';
 import { StudioStore } from '../../../../../services/studio.store';
+import { ColorFieldComponent } from '../../../../ui/color-field/color-field.component';
 
 @Component({
   selector: 'app-service-create',
@@ -38,6 +39,7 @@ import { StudioStore } from '../../../../../services/studio.store';
     MatSlideToggleModule,
     MatInputModule,
     MatCheckboxModule,
+    ColorFieldComponent,
   ],
   templateUrl: './service-create.component.html',
   styleUrl: './service-create.component.scss',
@@ -89,6 +91,7 @@ export class ServiceCreateComponent implements OnInit {
       image: new FormControl(null),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      color: new FormControl<string | null>(null),
     });
   }
 

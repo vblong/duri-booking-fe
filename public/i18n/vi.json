@@ -167,6 +167,7 @@
         }
       },
       "Edit": {
+        "ApplyColorToGroup": "Áp dụng màu này cho tất cả dịch vụ trong cùng nhóm",
         "ApplyToEmployee": "Áp dụng thay đổi giá và thời gian làm cho toàn bộ nhân viên đang được chỉ định",
         "ApplyToEmployeeHint": "Giá và thời hạn mới sẽ không được áp dụng cho tất cả các thành viên được chỉ định do thiếu quyền hạn, vui lòng xin phép chủ/quản lý của bạn",
         "Duration": "Thời gian làm (phút)",

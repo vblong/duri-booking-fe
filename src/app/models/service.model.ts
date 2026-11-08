@@ -12,4 +12,5 @@ export interface Service {
   serviceGroupId: string;
   enabled: boolean;
   internal: boolean;
+  color?: string | null;
 }

@@ -168,6 +168,7 @@
         }
       },
       "Edit": {
+        "ApplyColorToGroup": "Diese Farbe auf alle Services in derselben Gruppe anwenden",
         "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
         "ApplyToEmployeeHint": "Neue Preise und Laufzeiten gelten aufgrund fehlender Berechtigungen nicht für alle zugewiesenen Mitglieder. Bitte wenden Sie sich an Ihren Inhaber/Manager, um die Erlaubnis einzuholen.",
         "Duration": "Dauer (Minuten)",

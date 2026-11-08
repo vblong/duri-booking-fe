@@ -1,3 +1,4 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, effect, inject, OnInit } from '@angular/core';
 import {
   FormControl,
@@ -5,45 +6,43 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DATE_LOCALE,
   MatOptionModule,
   provideNativeDateAdapter,
 } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { AppModule } from '../../../../../app.module';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { Subject } from 'rxjs';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 import {
   Customer,
   CustomerProfile,
   CustomerTag,
   CustomerTagMap,
 } from '../../../../../models/customer.model';
+import { Studio } from '../../../../../models/studio.model';
 import { CustomerService } from '../../../../../services/customer.service';
 import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
+import { StudioStore } from '../../../../../services/studio.store';
+import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { CustomerBookingHistoryComponent } from './customer-booking-history/customer-booking-history.component';
 import { CustomerProfileDetailsComponent } from './customer-profile-details/customer-profile-details.component';
-import { Subject } from 'rxjs';
-import { StudioStore } from '../../../../../services/studio.store';
-import { Studio } from '../../../../../models/studio.model';
-import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { AsyncPipe } from '@angular/common';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatTabsModule } from '@angular/material/tabs';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
-import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
-import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-customers-create-edit',
@@ -155,9 +154,20 @@ export class CustomersCreateEditComponent implements OnInit {
     });
   }
 
-  private fillForm() {
+  private async fillForm() {
     this.form.patchValue(this.customer);
     this.contactForm.patchValue(this.customer);
+
+    const canEditBasicInfor =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.CUSTOMER_BASIC_MANAGE,
+      );
+    if (!canEditBasicInfor) this.form.disable();
+    const canEditContactInfo =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.CUSTOMER_CONTACT_MANAGE,
+      );
+    if (!canEditContactInfo) this.contactForm.disable();
   }
 
   protected async onSave() {

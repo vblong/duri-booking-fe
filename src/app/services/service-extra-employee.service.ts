@@ -10,44 +10,57 @@ export class ServiceExtraEmployeeService {
   getByStudio(studioId: string) {
     return lastValueFrom(
       this.http.get<ServiceExtraEmployee[]>(
-        `service-extra-employee/studio/${studioId}`
-      )
+        `studio/${studioId}/service-extra-employee/`,
+      ),
     );
   }
 
   getByStudioEmployee(studioId: string, employeeId: string) {
     return lastValueFrom(
       this.http.get<ServiceExtraEmployee[]>(
-        `service-extra-employee/studio/${studioId}/employee/${employeeId}`
-      )
+        `studio/${studioId}/service-extra-employee/employee/${employeeId}`,
+      ),
     );
   }
 
   create(studioId: string, input: Partial<ServiceExtraEmployee>) {
     return lastValueFrom(
-      this.http.post<ServiceExtraEmployee>(`service-extra-employee`, {
-        ...input,
-        studioId,
-      })
+      this.http.post<ServiceExtraEmployee>(
+        `studio/${studioId}/service-extra-employee`,
+        {
+          ...input,
+          studioId,
+        },
+      ),
     );
   }
 
-  update(input: Partial<ServiceExtraEmployee>) {
-    return lastValueFrom(this.http.put<ServiceExtraEmployee>(`service-extra-employee`, input))
+  update(studioId: string, input: Partial<ServiceExtraEmployee>) {
+    return lastValueFrom(
+      this.http.put<ServiceExtraEmployee>(
+        `studio/${studioId}/service-extra-employee`,
+        input,
+      ),
+    );
   }
 
   multiUpdate(studioId: string, changedServices: ServiceExtraEmployee[]) {
     return lastValueFrom(
-      this.http.post<boolean>(`service-extra-employee/multi-update`, {
-        studioId,
-        changedServices,
-      })
+      this.http.post<boolean>(
+        `studio/${studioId}/service-extra-employee/multi-update`,
+        {
+          studioId,
+          changedServices,
+        },
+      ),
     );
   }
 
-  delete(serviceExtraId: string, employeeId: string) {
+  delete(studioId: string, serviceExtraId: string, employeeId: string) {
     return lastValueFrom(
-      this.http.delete(`service-extra-employee/${serviceExtraId}/${employeeId}`)
+      this.http.delete(
+        `studio/${studioId}/service-extra-employee/${serviceExtraId}/${employeeId}`,
+      ),
     );
   }
 }

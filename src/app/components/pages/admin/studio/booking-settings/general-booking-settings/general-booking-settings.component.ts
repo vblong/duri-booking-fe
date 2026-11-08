@@ -24,6 +24,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-general-booking-settings',
@@ -38,17 +41,22 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     MatInputModule,
     MatCheckboxModule,
     CommonModule,
+    HasPermissionDirective,
   ],
   templateUrl: './general-booking-settings.component.html',
   styleUrl: './general-booking-settings.component.scss',
 })
 export class GeneralBookingSettingsComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly studioSettingsStore = inject(StudioSettingsStore);
   private readonly studioSettingsService = inject(StudioSettingsService);
   private readonly notification = inject(NotificationService);
   private readonly deviceService = inject(DeviceService);
   private readonly matDialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   @Input({ required: true }) studio!: Studio;
 
@@ -88,6 +96,11 @@ export class GeneralBookingSettingsComponent implements OnInit {
       this.settings = await this.studioSettingsService.getAll(this.studio.id);
     }
     this.fillForm();
+    const canManageStudio =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.STUDIO_MANAGE,
+      );
+    if (!canManageStudio) this.form.disable();
   }
 
   private createForm() {

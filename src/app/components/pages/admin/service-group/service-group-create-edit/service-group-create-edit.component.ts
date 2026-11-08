@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -18,6 +18,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { TranslocoModule } from '@jsverse/transloco';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
 
 @Component({
   selector: 'app-service-group-create-edit',
@@ -39,13 +41,21 @@ export class ServiceGroupCreateEditComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly notification = inject(NotificationService);
+  private readonly studioStore = inject(StudioStore);
 
+  studio!: Studio;
   form!: FormGroup;
   imageForm!: FormControl;
   serviceCatalogId: string = '';
   serviceGroupId: string = '';
   editMode = false;
   imagePreviewUrl!: string | ArrayBuffer | null;
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
+  }
 
   public ngOnInit(): void {
     this.serviceCatalogId =
@@ -73,7 +83,12 @@ export class ServiceGroupCreateEditComponent implements OnInit {
   }
 
   async mapServiceGroup() {
+    if (!this.studio) {
+      this.notification.showGeneralError();
+      return;
+    }
     const serviceGroup: ServiceGroup = await this.serviceGroupService.getById(
+      this.studio.id,
       this.serviceGroupId,
     );
     this.form.patchValue(serviceGroup);
@@ -104,6 +119,10 @@ export class ServiceGroupCreateEditComponent implements OnInit {
 
   async onSave() {
     try {
+      if (!this.studio) {
+        this.notification.showGeneralError();
+        return;
+      }
       const formData = new FormData();
       Object.entries(this.form.value).forEach(([key, value]) => {
         if (value instanceof File) {
@@ -120,11 +139,15 @@ export class ServiceGroupCreateEditComponent implements OnInit {
         const payload = this.form.value;
         delete payload['image'];
         result = await this.serviceGroupService.update(
+          this.studio.id,
           this.serviceGroupId,
           payload,
         );
       } else {
-        result = await this.serviceGroupService.create(formData);
+        result = await this.serviceGroupService.create(
+          this.studio.id,
+          formData,
+        );
         if (result?.id) {
           const sgId = result?.id;
           const scId = result?.serviceCatalogId;
@@ -143,9 +166,17 @@ export class ServiceGroupCreateEditComponent implements OnInit {
 
   async onSaveImage() {
     try {
+      if (!this.studio) {
+        this.notification.showGeneralError();
+        return;
+      }
       const formData = new FormData();
       formData.append('image', this.imageForm.value);
-      await this.serviceGroupService.changeImage(this.serviceGroupId, formData);
+      await this.serviceGroupService.changeImage(
+        this.studio.id,
+        this.serviceGroupId,
+        formData,
+      );
       this.imageForm.markAsPristine();
       this.notification.showSaved();
     } catch (err) {

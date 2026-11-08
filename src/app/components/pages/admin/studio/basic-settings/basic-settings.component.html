@@ -133,7 +133,7 @@
     </div>
   </form>
 
-  <div class="action-buttons">
+  <div *appHasPermission="StudioPermission.STUDIO_MANAGE" class="action-buttons">
     <button [disabled]="!form.dirty || form.invalid" mat-flat-button (click)="onSave()">
       {{ "Common.Save" | transloco }}
     </button>

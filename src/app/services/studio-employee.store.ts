@@ -1,33 +1,18 @@
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import { StudioEmployeeRole } from '../models/studio-employee.model';
+import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 import { UserRelationship } from './studio-employee.service';
-import { computed } from '@angular/core';
 
 export type StudioEmployeeState = {
   employees: UserRelationship[];
-  currentRole: StudioEmployeeRole;
+  currentEmployee: UserRelationship | null;
 };
 
 const initialState: StudioEmployeeState = {
   employees: [],
-  currentRole: StudioEmployeeRole.observer,
+  currentEmployee: null,
 };
 export const StudioEmployeeStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
-  withComputed(({ currentRole }) => ({
-    canManageBooking: computed(() => {
-      return [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(
-        currentRole()
-      );
-    }),
-  })),
   withMethods((store) => ({
     reset() {
       patchState(store, () => initialState);
@@ -38,11 +23,11 @@ export const StudioEmployeeStore = signalStore(
         employees: employees,
       }));
     },
-    setCurrentRole(role: StudioEmployeeRole) {
+    setCurrentEmployee(employee: UserRelationship | null) {
       patchState(store, (state) => ({
         ...state,
-        currentRole: role,
+        currentEmployee: employee,
       }));
     },
-  }))
+  })),
 );

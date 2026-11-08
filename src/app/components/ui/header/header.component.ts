@@ -78,6 +78,7 @@ export class HeaderComponent implements OnInit {
     return this.roles.has('admin');
   }
 
+  // Someone who has an active subscription will have this role assigned
   get isManagementRole() {
     return this.roles.has('manager');
   }

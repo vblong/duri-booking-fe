@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { lastValueFrom, map, tap } from 'rxjs';
+import { lastValueFrom, tap } from 'rxjs';
 import { StudioSetting } from '../models/studio-settings.model';
 import { StudioSettingsStore } from './studio-settings.store';
 
@@ -11,7 +11,7 @@ export class StudioSettingsService {
 
   getAll(studioId: string) {
     return lastValueFrom(
-      this.http.get<StudioSetting[]>(`studio-settings/${studioId}`).pipe(
+      this.http.get<StudioSetting[]>(`studio/${studioId}/studio-settings`).pipe(
         tap((result: StudioSetting[]) => {
           this.store.setSettings(studioId, result);
         }),
@@ -21,11 +21,13 @@ export class StudioSettingsService {
 
   getAllPublic(studioId: string) {
     return lastValueFrom(
-      this.http.get<StudioSetting[]>(`studio-settings/${studioId}/public`).pipe(
-        tap((result: StudioSetting[]) => {
-          this.store.setSettings(studioId, result);
-        }),
-      ),
+      this.http
+        .get<StudioSetting[]>(`studio/${studioId}/studio-settings/public`)
+        .pipe(
+          tap((result: StudioSetting[]) => {
+            this.store.setSettings(studioId, result);
+          }),
+        ),
     );
   }
 
@@ -34,7 +36,7 @@ export class StudioSettingsService {
     studioId: string,
   ) {
     return lastValueFrom(
-      this.http.post(`studio-settings`, {
+      this.http.post(`studio/${studioId}/studio-settings`, {
         studioId,
         settings,
       }),
@@ -43,7 +45,7 @@ export class StudioSettingsService {
 
   delete(key: string, studioId: string) {
     return lastValueFrom(
-      this.http.delete(`studio-settings/${studioId}/${key}`),
+      this.http.delete(`studio/${studioId}/studio-settings/${key}`),
     );
   }
 }

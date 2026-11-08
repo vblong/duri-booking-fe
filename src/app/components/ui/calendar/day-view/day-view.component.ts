@@ -52,7 +52,10 @@ export interface Event {
   zIndex: number;
   clickable?: boolean;
   tags?: string[];
+  serviceColors?: { color: string; label: string }[];
 }
+
+const MAX_SERVICE_DOTS = 3;
 @Component({
   selector: 'app-day-view',
   imports: [MatIconModule, TranslocoPipe, MatButtonModule],
@@ -328,6 +331,7 @@ export class DayViewComponent implements OnInit, AfterViewInit {
       ${tagElements}
       </div>`;
     }
+    this.appendServiceDots(node, event);
     const groupWidth = 1 / this.groupEvents.length;
 
     // Calculate top
@@ -370,6 +374,44 @@ export class DayViewComponent implements OnInit, AfterViewInit {
         clickEvent.stopPropagation();
         this.eventClicked.emit(event.id);
       });
+  }
+
+  private appendServiceDots(node: HTMLElement, event: Event) {
+    const colors = event.serviceColors ?? [];
+    if (!colors.length) return;
+    const shown = colors.slice(0, MAX_SERVICE_DOTS);
+    const extra = colors.length - shown.length;
+
+    const container = document.createElement('div');
+    container.className = 'service-dots';
+    container.setAttribute('role', 'img');
+    container.setAttribute(
+      'aria-label',
+      colors.map((c) => c.label).join(', '),
+    );
+    for (const c of shown) {
+      const dot = document.createElement('span');
+      dot.className = 'service-dot';
+      dot.style.backgroundColor = c.color;
+      dot.title = c.label;
+      container.appendChild(dot);
+    }
+    if (extra > 0) {
+      const more = document.createElement('span');
+      more.className = 'service-dots-more';
+      more.textContent = `+${extra}`;
+      more.title = colors
+        .slice(MAX_SERVICE_DOTS)
+        .map((c) => c.label)
+        .join(', ');
+      container.appendChild(more);
+    }
+    node.classList.add('has-service-dots');
+    node.style.setProperty(
+      '--service-dots-count',
+      `${shown.length + (extra > 0 ? 1 : 0)}`,
+    );
+    node.appendChild(container);
   }
 
   ngAfterViewInit(): void {

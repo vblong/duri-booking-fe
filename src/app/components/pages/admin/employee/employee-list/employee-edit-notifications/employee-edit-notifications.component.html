@@ -30,9 +30,17 @@
                                 }
                                 @default {
                                     <div class="cell-name">
-                                        <mat-checkbox [(ngModel)]="r[col.property]" (ngModelChange)="
+                                        <mat-checkbox *appHasPermission="
+                        StudioPermission.EMPLOYEE_NOTIFICATION_MANAGE;
+                        else noPermissionSelf
+                      " [(ngModel)]="r[col.property]" (ngModelChange)="
                         onChanges($event, r['eventName'], col.property)
                       "></mat-checkbox>
+                                        <ng-template #noPermissionSelf>
+                                            @if (r[col.property]) {
+                                                <mat-icon>check</mat-icon>
+                                            }
+                                        </ng-template>
                                     </div>
                                 }
                             }
@@ -55,9 +63,18 @@
                                 }
                                 @default {
                                     <div class="cell-name">
-                                        <mat-checkbox [(ngModel)]="r[col.property]" (ngModelChange)="
+                                        <mat-checkbox *appHasPermission="
+                        StudioPermission.EMPLOYEE_NOTIFICATION_MANAGE;
+                        else noPermissionOwner
+                      " [(ngModel)]="r[col.property]" (ngModelChange)="
                         onChanges($event, r['eventName'], col.property)
-                      "></mat-checkbox>
+                      ">
+                                        </mat-checkbox>
+                                        <ng-template #noPermissionOwner>
+                                            @if (r[col.property]) {
+                                                <mat-icon>check</mat-icon>
+                                            }
+                                        </ng-template>
                                     </div>
                                 }
                             }

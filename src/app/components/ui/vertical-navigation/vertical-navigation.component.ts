@@ -6,18 +6,19 @@ import {
   Input,
   OnInit,
 } from '@angular/core';
-import { AppModule } from '../../../app.module';
-import { NavigationItem } from '../../../models/navigation-item.model';
-import { StudioEmployeeRole } from '../../../models/studio-employee.model';
-import { StudioEmployeeStore } from '../../../services/studio-employee.store';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { TranslocoModule } from '@jsverse/transloco';
+import { filter } from 'rxjs';
+import { NavigationItem } from '../../../models/navigation-item.model';
+import { StudioEmployeeStore } from '../../../services/studio-employee.store';
 import { StudioRolePermissionService } from '../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-vertical-navigation',
-  imports: [AppModule],
+  imports: [RouterModule, MatIconModule, MatButtonModule, TranslocoModule],
   templateUrl: './vertical-navigation.component.html',
   styleUrl: './vertical-navigation.component.scss',
 })
@@ -31,7 +32,13 @@ export class VerticalNavigationComponent implements OnInit {
 
   @Input() navItems: NavigationItem[] = [];
   @Input() level: number = 0;
+  // Set when navItems were already filtered by the parent navigation
+  @Input() prefiltered: boolean = false;
   filteredNavItems: NavigationItem[] = [];
+
+  get visibleItems(): NavigationItem[] {
+    return this.prefiltered ? this.navItems : this.filteredNavItems;
+  }
 
   get marginLeft() {
     return `${this.level * 15 + 10}px`;
@@ -39,9 +46,9 @@ export class VerticalNavigationComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      const currentRole = this.studioEmployeeStore.currentRole();
-      if (currentRole) {
-        this.filterNavItems(currentRole);
+      const currentEmployee = this.studioEmployeeStore.currentEmployee();
+      if (!this.prefiltered) {
+        void this.filterNavItems(currentEmployee?.relationShip.role ?? '');
       }
     });
   }
@@ -83,18 +90,17 @@ export class VerticalNavigationComponent implements OnInit {
   }
 
   private async filterNavItems(role: string) {
-    const items = this.navItems;
+    this.filteredNavItems = await this.filterVisible(this.navItems, role);
+    this.openAll();
+    this.collapseUnrelated();
+  }
+
+  private async filterVisible(
+    items: NavigationItem[],
+    role: string,
+  ): Promise<NavigationItem[]> {
     const visibility = await Promise.all(
       items.map(async (e) => {
-        // TODO Role Permission release:
-        // Remove the 1st if block below
-        if (
-          e?.scope?.includes(
-            StudioEmployeeRole[role as keyof typeof StudioEmployeeRole],
-          ) === false
-        ) {
-          return false;
-        }
         if (!e.studioPermissions.length) return true;
         const validities = await Promise.all(
           e.studioPermissions.map((f) =>
@@ -104,9 +110,16 @@ export class VerticalNavigationComponent implements OnInit {
         return validities.some((f) => f);
       }),
     );
-    this.filteredNavItems = items.filter((_, i) => visibility[i]);
-    this.openAll();
-    this.collapseUnrelated();
+    const visible = items.filter((_, i) => visibility[i]);
+
+    await Promise.all(
+      visible.map(async (item) => {
+        item.visibleChildren = item.children
+          ? await this.filterVisible(item.children, role)
+          : undefined;
+      }),
+    );
+    return visible;
   }
 
   public rightButtonClicked(event: any, item: NavigationItem) {

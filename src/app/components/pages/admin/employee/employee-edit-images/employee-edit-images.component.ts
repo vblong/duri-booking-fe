@@ -23,6 +23,8 @@ import { DeviceService } from '../../../../../services/device.service';
 import { AsyncPipe } from '@angular/common';
 import { ImageViewerComponent } from '../../../../ui/image-viewer/image-viewer.component';
 import { DeleteConfirmationDialogComponent } from '../../../../ui/dialogs/delete-confirmation-dialog/delete-confirmation-dialog.component';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 
 interface FileUpload {
   file: File;
@@ -39,11 +41,13 @@ interface FileUpload {
     FileSizePipe,
     ImageUrlPipe,
     AsyncPipe,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-edit-images.component.html',
   styleUrl: './employee-edit-images.component.scss',
 })
 export class EmployeeEditImagesComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
 
   private readonly dialog = inject(MatDialog);

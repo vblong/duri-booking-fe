@@ -7,10 +7,19 @@ import {
   OnInit,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { combineLatest, Observable } from 'rxjs';
-import { AppModule } from '../../../../../app.module';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
 import { Service } from '../../../../../models/service.model';
@@ -19,13 +28,34 @@ import { NotificationService } from '../../../../../services/notification.servic
 import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
 import { ServiceService } from '../../../../../services/service.service';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoModule } from '@jsverse/transloco';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
+import { ColorFieldComponent } from '../../../../ui/color-field/color-field.component';
 @Component({
   selector: 'app-service-edit',
-  imports: [AppModule],
+  imports: [
+    MatDialogModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    TranslocoModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    HasPermissionDirective,
+    ColorFieldComponent,
+  ],
   templateUrl: './service-edit.component.html',
   styleUrl: './service-edit.component.scss',
 })
 export class ServiceEditComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly serviceService = inject(ServiceService);
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef);
@@ -34,6 +64,9 @@ export class ServiceEditComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   SYMBOL = SYMBOL;
 
@@ -75,12 +108,19 @@ export class ServiceEditComponent implements OnInit {
       sortOrder: new FormControl(0),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      color: new FormControl<string | null>(null),
+      applyColorToGroup: new FormControl(false),
       applyToEmployees: new FormControl(false),
     });
     this.employeeForm = new FormGroup({
       employees: new FormControl([...this.serviceEmployees]),
     });
     this.form.get('applyToEmployees')?.disable();
+    this.form.get('applyColorToGroup')?.disable();
+    this.form
+      .get('color')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.form.get('applyColorToGroup')?.enable());
     const obs = {
       priceChanges: this.form.get('price')?.valueChanges as Observable<number>,
       durationChanges: this.form.get('durationInMinutes')
@@ -148,7 +188,13 @@ export class ServiceEditComponent implements OnInit {
         this.form.get('applyToEmployees')?.value;
 
       if (this.form.dirty && !this.form.invalid) {
-        await this.serviceService.update(this.form.value);
+        await this.serviceService.update(this.studio.id, this.form.value);
+      }
+      const applyColorControl = this.form.get('applyColorToGroup');
+      if (applyColorControl?.enabled && applyColorControl.value) {
+        await this.applyColorToGroup(this.form.get('color')?.value ?? null);
+        applyColorControl.setValue(false);
+        applyColorControl.disable();
       }
       if (this.employeeForm.dirty && !this.employeeForm.invalid) {
         const originalEmployeeIds = new Set(
@@ -165,7 +211,11 @@ export class ServiceEditComponent implements OnInit {
         );
         await Promise.all(
           employeeToRemove.map((e) =>
-            this.serviceEmployeeService.delete(this.service.id, e.employeeId),
+            this.serviceEmployeeService.delete(
+              this.studio.id,
+              this.service.id,
+              e.employeeId,
+            ),
           ),
         );
         await Promise.all(
@@ -192,8 +242,26 @@ export class ServiceEditComponent implements OnInit {
     }
   }
 
+  private async applyColorToGroup(color: string | null) {
+    const siblings = await this.serviceService.getByServiceGroupId(
+      this.studio.id,
+      this.service.serviceGroupId,
+    );
+    const targets = siblings.filter(
+      (s) => s.id !== this.service.id && (s.color ?? null) !== color,
+    );
+    await Promise.all(
+      targets.map((s) => this.serviceService.update(this.studio.id, { ...s, color })),
+    );
+  }
+
   async applyNewChangesToEmployees() {
     try {
+      const hasPermission =
+        await this.studioRolePermissionService.hasPermission(
+          StudioPermission.EMPLOYEE_SERVICE_MANAGE,
+        );
+      if (!hasPermission) return;
       const price = this.form.get('price')?.value;
       const durationInMinutes = this.form.get('durationInMinutes')?.value;
       const changedServices: ServiceEmployee[] = this.serviceEmployees.map(

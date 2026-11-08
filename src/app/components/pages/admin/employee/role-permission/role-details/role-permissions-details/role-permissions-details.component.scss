@@ -1,0 +1,42 @@
+$tree-line: 1px solid var(--mat-sys-outline-variant, #bdbdbd);
+$tree-indent: 20px;
+$tree-connector: 16px;
+
+.select-all {
+  font-weight: 600;
+  display: block;
+}
+
+.tree-children {
+  margin-left: $tree-indent;
+}
+
+.tree-item {
+  position: relative;
+  display: block;
+  padding-left: $tree-connector + 4px;
+
+  // vertical line, stops at the connector for the last item
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: $tree-line;
+  }
+
+  &:last-child::before {
+    bottom: 50%;
+  }
+
+  // horizontal connector
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: $tree-connector;
+    border-top: $tree-line;
+  }
+}

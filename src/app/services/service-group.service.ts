@@ -7,10 +7,10 @@ import { ServiceGroup } from '../models/service-group.model';
 export class ServiceGroupService {
   http = inject(HttpClient);
 
-  getByServiceCatalogId(id: string) {
+  getByServiceCatalogId(studioId: string, id: string) {
     return firstValueFrom(
       this.http
-        .get<ServiceGroup[]>(`service-groups`, {
+        .get<ServiceGroup[]>(`studio/${studioId}/service-groups`, {
           params: { serviceCatalogId: id },
         })
         .pipe(
@@ -18,30 +18,41 @@ export class ServiceGroupService {
             const sorted = sg.slice();
             sorted.sort((a, b) => a.sortOrder - b.sortOrder);
             return sorted;
-          })
-        )
+          }),
+        ),
     );
   }
 
-  getById(id: string) {
-    return firstValueFrom(this.http.get<ServiceGroup>(`service-groups/${id}`));
-  }
-
-  create(payload: FormData) {
-    return firstValueFrom(this.http.post<any>('service-groups', payload));
-  }
-
-  update(id: string, payload: any) {
-    return firstValueFrom(this.http.put<any>(`service-groups/${id}`, payload));
-  }
-
-  changeImage(id: string, payload: FormData) {
+  getById(studioId: string, id: string) {
     return firstValueFrom(
-      this.http.post<any>(`service-groups-image/${id}`, payload)
+      this.http.get<ServiceGroup>(`studio/${studioId}/service-groups/${id}`),
     );
   }
 
-  delete(id: string) {
-    return firstValueFrom(this.http.delete<any>(`service-groups/${id}`));
+  create(studioId: string, payload: FormData) {
+    return firstValueFrom(
+      this.http.post<any>(`studio/${studioId}/service-groups`, payload),
+    );
+  }
+
+  update(studioId: string, id: string, payload: any) {
+    return firstValueFrom(
+      this.http.put<any>(`studio/${studioId}/service-groups/${id}`, payload),
+    );
+  }
+
+  changeImage(studioId: string, id: string, payload: FormData) {
+    return firstValueFrom(
+      this.http.put<any>(
+        `studio/${studioId}/service-groups/${id}/image`,
+        payload,
+      ),
+    );
+  }
+
+  delete(studioId: string, id: string) {
+    return firstValueFrom(
+      this.http.delete<any>(`studio/${studioId}/service-groups/${id}`),
+    );
   }
 }

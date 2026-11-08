@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, Input, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -18,6 +18,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { StudioStore } from '../../../../../services/studio.store';
+import { Studio } from '../../../../../models/studio.model';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-service-group-info',
@@ -31,14 +36,20 @@ import { TranslocoPipe } from '@jsverse/transloco';
     MatIconModule,
     MatButtonModule,
     TranslocoPipe,
+    HasPermissionDirective,
   ],
   templateUrl: './service-group-info.component.html',
   styleUrl: './service-group-info.component.scss',
 })
 export class ServiceGroupInfoComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly serviceGroupService = inject(ServiceGroupService);
   private readonly notification = inject(NotificationService);
   private readonly imageService = inject(ImageService);
+  private readonly studioStore = inject(StudioStore);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   private _serviceGroupId!: string;
   @Input({ required: true }) set serviceGroupId(input: string) {
@@ -53,22 +64,43 @@ export class ServiceGroupInfoComponent implements OnInit {
 
   previewMode: boolean = false;
   form!: FormGroup;
+  studio!: Studio;
+
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
+  }
 
   public ngOnInit(): void {
     if (this.serviceCatalogId) this.createForm();
   }
 
-  private createForm() {
+  private async createForm() {
     this.form = new FormGroup({
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
       sortOrder: new FormControl(0),
       serviceCatalogId: new FormControl(this.serviceCatalogId),
     });
+
+    if (
+      !(await this.studioRolePermissionService.hasPermission(
+        StudioPermission.SERVICE_MANAGE,
+      ))
+    ) {
+      this.form.disable();
+    }
   }
 
   private async mapServiceGroup() {
+    if (!this.studio) {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    }
     const serviceGroup: ServiceGroup = await this.serviceGroupService.getById(
+      this.studio.id,
       this.serviceGroupId,
     );
     this.serviceGroup = serviceGroup;
@@ -92,11 +124,19 @@ export class ServiceGroupInfoComponent implements OnInit {
 
   private async saveImage(serviceGroupId: string, image: File) {
     try {
+      if (!this.studio) {
+        this.notification.showGeneralError();
+        return;
+      }
       const formData = new FormData();
       formData.append('image', image);
-      await this.serviceGroupService.changeImage(serviceGroupId, formData);
+      await this.serviceGroupService.changeImage(
+        this.studio.id,
+        serviceGroupId,
+        formData,
+      );
       this.notification.showSaved();
-      this.mapServiceGroup();
+      await this.mapServiceGroup();
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
@@ -104,6 +144,10 @@ export class ServiceGroupInfoComponent implements OnInit {
 
   async onSave() {
     try {
+      if (!this.studio) {
+        this.notification.showGeneralError();
+        return;
+      }
       const formData = new FormData();
       Object.entries(this.form.value).forEach(([key, value]) => {
         if (value instanceof File) {
@@ -117,6 +161,7 @@ export class ServiceGroupInfoComponent implements OnInit {
 
       const payload = this.form.value;
       result = await this.serviceGroupService.update(
+        this.studio.id,
         this.serviceGroupId,
         payload,
       );

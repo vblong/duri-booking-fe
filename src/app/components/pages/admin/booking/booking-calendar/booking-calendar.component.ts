@@ -42,6 +42,9 @@ import { StudioStore } from '../../../../../services/studio.store';
 import { BookingCalendarDayComponent } from './booking-calendar-day/booking-calendar-day.component';
 import { createCalendarColors, EVENT_COLOR } from './calendar-booking-colors';
 import { AvailableViews, CalendarView } from './calendar-views';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 export interface ScheduleXEvent {
   id: any;
@@ -66,12 +69,15 @@ export interface ScheduleXEvent {
     ReactiveFormsModule,
     FormsModule,
     TranslocoPipe,
+    HasPermissionDirective,
   ],
   templateUrl: './booking-calendar.component.html',
   styleUrl: './booking-calendar.component.scss',
 })
 export class BookingCalendarComponent
-  implements OnInit, AfterViewInit, OnDestroy {
+  implements OnInit, AfterViewInit, OnDestroy
+{
+  StudioPermission = StudioPermission;
   StudioEmployeeRole = StudioEmployeeRole;
   CalendarView = CalendarView;
   views = AvailableViews;
@@ -88,17 +94,20 @@ export class BookingCalendarComponent
   private readonly route = inject(ActivatedRoute);
   private readonly transloco = inject(TranslocoService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   selectedView: CalendarView = CalendarView.DAY;
   translationsLoaded: boolean = false;
   employeeId: string = '';
+  loggedInUserId!: string;
   calendarApp: any;
   calendarColors: { [key: string]: EVENT_COLOR } = {};
   allBookingTypes: BookingType[] = [];
   activeStudio!: Studio;
   eventIds: Set<string> = new Set();
   employees: User[] = [];
-  currentRole!: StudioEmployeeRole;
   customerTags: CustomerTag[] = [];
 
   @Input() bookings: any[] = [];
@@ -124,8 +133,6 @@ export class BookingCalendarComponent
           this.employeeId = '';
         }
       }
-
-      this.currentRole = this.studioEmployeeStore.currentRole();
     });
   }
 
@@ -144,7 +151,17 @@ export class BookingCalendarComponent
     this.authService.user$
       .pipe(takeUntil(this.$destroyed))
       .subscribe(async (u) => {
-        if (this.employeeId === '') {
+        this.loggedInUserId = u?.id ?? '';
+        const canViewOtherMembersBooking =
+          await this.studioRolePermissionService.hasPermission(
+            StudioPermission.BOOKING_READ_OTHER,
+          );
+        if (!canViewOtherMembersBooking && this.employeeId !== this.loggedInUserId){
+          this.employeeId = this.loggedInUserId;
+          await this.updateTeamMemberToRoute();
+        }
+
+        if (this.employeeId === '' || this.employeeId === undefined) {
           this.employeeId = u?.id ?? '';
           if (!this.employeeId.length && this.employees.length)
             this.employeeId = this.employees[0].id;
@@ -211,6 +228,10 @@ export class BookingCalendarComponent
   }
 
   private async loadStoreTags() {
+    const viewTagPermission = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.CUSTOMER_TAG_READ,
+    );
+    if (!viewTagPermission) return;
     this.customerTags = await this.customerTagService.getFromByStudio(
       this.activeStudio.id,
     );
@@ -284,7 +305,7 @@ export class BookingCalendarComponent
           thisComponent.changeDate(date);
         },
         onRangeUpdate() {
-          thisComponent.loadBookings();
+          void thisComponent.loadBookings();
         },
       },
       plugins: [createEventsServicePlugin(), createCalendarControlsPlugin()],
@@ -325,7 +346,7 @@ export class BookingCalendarComponent
       let title = serviceNames.length
         ? serviceNames.join(',')
         : this.allBookingTypes?.find((bt) => bt.id === booking.bookingTypeId)
-          ?.name;
+            ?.name;
       if (booking?.customerNotes) title = '📝' + title;
       return {
         id: booking.id,
@@ -348,10 +369,17 @@ export class BookingCalendarComponent
     this.removeAllEvents();
     this.reloadBookings();
     this.employeeIdSelected.emit(this.employeeId);
-    this.updateTeamMemberToRoute();
+    void this.updateTeamMemberToRoute();
   }
 
   private async updateTeamMemberToRoute() {
+    // Remove employeeId of other members if permission is changed
+    const canViewOtherMembersBooking =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.BOOKING_READ_OTHER,
+      );
+    if (!canViewOtherMembersBooking) this.employeeId = this.loggedInUserId;
+
     return this.router.navigate([], {
       queryParams: { employeeId: this.employeeId },
       queryParamsHandling: 'merge',
@@ -370,6 +398,6 @@ export class BookingCalendarComponent
 
   public onViewChange(view: CalendarView) {
     this.selectedView = view;
-    this.updateViewToRoute();
+    void this.updateViewToRoute();
   }
 }

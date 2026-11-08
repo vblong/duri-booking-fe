@@ -11,13 +11,22 @@ import { StudioStore } from '../../../../services/studio.store';
 import { ConfirmationDialogComponent } from '../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceCatalogCreateComponent } from './service-catalog-create/service-catalog-create.component';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { HasPermissionDirective } from '../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../guards/studio-role-permission.list';
 @Component({
   selector: 'app-admin-service-catalog',
-  imports: [MatIconModule, MatButtonModule, DragDropModule, TranslocoPipe],
+  imports: [
+    MatIconModule,
+    MatButtonModule,
+    DragDropModule,
+    TranslocoPipe,
+    HasPermissionDirective,
+  ],
   templateUrl: './service-catalog.component.html',
   styleUrl: './service-catalog.component.scss',
 })
 export class ServiceCatalogComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly serviceCatalogService = inject(ServiceCatalogService);
   private readonly studioStore = inject(StudioStore);
   private readonly matDialog = inject(MatDialog);
@@ -71,7 +80,7 @@ export class ServiceCatalogComponent implements OnInit {
     d.afterClosed().subscribe(async (result) => {
       if (result) {
         try {
-          await this.serviceCatalogService.delete(id);
+          await this.serviceCatalogService.delete(sc.studioId, id);
           this.notification.showDeleted();
           this.loadServiceCatalogs();
         } catch (err) {

@@ -18,6 +18,8 @@ import {
 } from '../../../../../services/studio-employee.service';
 import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 import { StudioStore } from '../../../../../services/studio.store';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 
 @Component({
   selector: 'app-employee-edit-role',
@@ -29,11 +31,13 @@ import { StudioStore } from '../../../../../services/studio.store';
     MatDialogModule,
     TranslocoPipe,
     FormsModule,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-edit-role.component.html',
   styleUrl: './employee-edit-role.component.scss',
 })
 export class EmployeeEditRoleComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly studioRolePermissionService = inject(
     StudioRolePermissionService,

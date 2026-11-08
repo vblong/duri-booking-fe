@@ -1,4 +1,4 @@
-import { moveItemInArray } from '@angular/cdk/drag-drop';
+import { DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import {
   Component,
   DestroyRef,
@@ -7,15 +7,29 @@ import {
   Input,
   OnInit,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
+import {
+  TranslocoModule,
+  TranslocoPipe,
+  TranslocoService,
+} from '@jsverse/transloco';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
 import { SYMBOL } from '../../../../../enum/symbol.enum';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
 import { getImageURLByFilename } from '../../../../../helper/file.helper';
 import { ServiceEmployee } from '../../../../../models/service-employee.model';
 import { Service } from '../../../../../models/service.model';
 import { Studio } from '../../../../../models/studio.model';
 import { TableColumn } from '../../../../../models/tableColumn.model';
 import { TimeFormatPipePipe } from '../../../../../pipes/time-format-pipe.pipe';
+import { DeviceService } from '../../../../../services/device.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import { ServiceEmployeeService } from '../../../../../services/service-employee.service';
 import { ServiceService } from '../../../../../services/service.service';
@@ -30,13 +44,6 @@ import { ServiceCreateComponent } from '../service-create/service-create.compone
 import { ServiceEditEmployeeComponent } from '../service-edit/service-edit-employee/service-edit-employee.component';
 import { ServiceEditResourceComponent } from '../service-edit/service-edit-resource/service-edit-resource.component';
 import { ServiceEditComponent } from '../service-edit/service-edit.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatMenuModule } from '@angular/material/menu';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../../app.module';
-import { DeviceService } from '../../../../../services/device.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-admin-service-list',
@@ -47,13 +54,19 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     TranslocoPipe,
     TimeFormatPipePipe,
     ServiceExtraListComponent,
-    AppModule,
+    HasPermissionDirective,
+    DragDropModule,
+    MatExpansionModule,
+    TranslocoModule,
+    MatIconModule,
+    MatButtonModule,
   ],
   standalone: true,
   templateUrl: './service-list.component.html',
   styleUrl: './service-list.component.scss',
 })
 export class ServiceListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
   private readonly serviceEmployeeService = inject(ServiceEmployeeService);
   private readonly serviceService = inject(ServiceService);
@@ -69,7 +82,6 @@ export class ServiceListComponent implements OnInit {
   private _serviceGroupId: string = '';
   @Input() set serviceGroupId(param: string) {
     this._serviceGroupId = param;
-    this.loadServices();
   }
   get serviceGroupId(): string {
     return this._serviceGroupId;
@@ -103,6 +115,7 @@ export class ServiceListComponent implements OnInit {
       const studio = this.studioStore.getActive();
       if (studio) {
         this.studio = studio;
+        this.loadServices();
         this.loadServiceEmployees();
       }
     });
@@ -147,6 +160,7 @@ export class ServiceListComponent implements OnInit {
 
   public async loadServices(): Promise<void> {
     this.services = await this.serviceService.getByServiceGroupId(
+      this.studio.id,
       this.serviceGroupId,
     );
   }
@@ -257,7 +271,7 @@ export class ServiceListComponent implements OnInit {
     d.afterClosed().subscribe(async (result) => {
       if (result) {
         try {
-          await this.serviceService.delete(id);
+          await this.serviceService.delete(this.studio.id, id);
           this.notification.showDeleted();
           this.loadServices();
         } catch (err) {
@@ -296,7 +310,11 @@ export class ServiceListComponent implements OnInit {
     try {
       const formData = new FormData();
       formData.append('image', image);
-      await this.serviceService.changeImage(serviceId, formData);
+      await this.serviceService.changeImage(
+        this.studio.id,
+        serviceId,
+        formData,
+      );
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }
@@ -310,7 +328,7 @@ export class ServiceListComponent implements OnInit {
         sortOrder: index,
       }));
       await Promise.all(
-        this.services.map((s) => this.serviceService.update(s)),
+        this.services.map((s) => this.serviceService.update(this.studio.id, s)),
       );
       this.notification.showSaved();
       this.loadServices();

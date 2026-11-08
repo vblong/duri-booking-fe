@@ -167,7 +167,9 @@
         }
       },
       "Edit": {
+        "ApplyColorToGroup": "Áp dụng màu này cho tất cả dịch vụ trong cùng nhóm",
         "ApplyToEmployee": "Áp dụng thay đổi giá và thời gian làm cho toàn bộ nhân viên đang được chỉ định",
+        "ApplyToEmployeeHint": "Giá và thời hạn mới sẽ không được áp dụng cho tất cả các thành viên được chỉ định do thiếu quyền hạn, vui lòng xin phép chủ/quản lý của bạn",
         "Duration": "Thời gian làm (phút)",
         "Employee": {
           "ButtonLabel": "Thành viên",
@@ -316,6 +318,10 @@
           "Opened": "Mở",
           "To": "đến"
         }
+      },
+      "Unauthorized": {
+        "Message": "Bạn không có quyền xem trang này. Vui lòng liên hệ chủ cửa hàng hoặc quản lý để được cấp quyền.",
+        "Title": "Truy cập bị từ chối"
       }
     },
     "Team": {
@@ -360,9 +366,23 @@
         "DialogTitle": "Quản lý thông báo",
         "Title": "Thông báo"
       },
+      "PendingInvitations": {
+        "Email": "Email",
+        "Expired": "Đã hết hạn",
+        "Hint": "Các thành viên này đã được mời nhưng chưa chấp nhận. Chưa thể gán lịch đặt cho họ cho đến khi lời mời được chấp nhận.",
+        "NoEmail": "Không có email",
+        "Pending": "Đang chờ",
+        "RetentionNote": "Các lời mời đã hết hạn sẽ tự động bị xóa sau {{days}} ngày kể từ ngày hết hạn.",
+        "SentAt": "Ngày gửi",
+        "Status": "Trạng thái",
+        "Title": "Lời mời đang chờ"
+      },
       "Remove": "Bạn có thực sự muốn xóa thành viên nhóm này không?",
       "RemoveDescription": "Tất cả các thiết lập liên quan đến thành viên này sẽ bị xóa bỏ.<br/><strong>Lưu ý:</strong> Các lượt đặt lịch đang mở vẫn được giữ lại, nhưng người quản lý và chủ sở hữu sẽ không thể xem và quản lý chúng.",
       "Role": {
+        "ChangeRole": "Đổi chức danh",
+        "ChangeRoleTitle": "Đổi chức danh của {{name}}",
+        "ChooseARole": "Chọn chức danh",
         "Title": "Chức danh"
       },
       "RolePermission": {
@@ -375,11 +395,15 @@
           "analytics.export": "Xuất số liệu phân tích",
           "analytics.read": "Xem số liệu phân tích",
           "booking": "Lịch hẹn",
+          "booking.create": "Tạo lịch hẹn",
+          "booking.create.other": "Tạo lịch hẹn không ràng buộc khách hàng",
           "booking.cancellation.manage": "Hủy lịch hẹn",
           "booking.default.create": "Tạo lịch hẹn cho khách hàng",
           "booking.employee.manage": "Sửa nhân viên",
           "booking.read": "Xem lịch hẹn",
+          "booking.read.other": "Xem lịch hẹn của thành viên khác",
           "booking.time.manage": "Sửa thời gian",
+          "booking.note.manage": "Sửa ghi chú",
           "booking.updatedat.read": "Xem thời điểm đặt lịch",
           "booking.waitlist.manage": "Quản lý danh sách chờ",
           "booking.waitlist.read": "Xem danh sách chờ",
@@ -396,6 +420,7 @@
           "customerTag.read": "Xem thẻ khách hàng",
           "employee": "Nhân viên",
           "employee.create": "Tạo nhân viên",
+          "employee.delete": "Xóa nhân viên",
           "employee.info.manage": "Quản lý thông tin nhân viên",
           "employee.info.read": "Xem thông tin nhân viên",
           "employee.notification.manage": "Quản lý thông báo của nhân viên",
@@ -407,6 +432,7 @@
           "employee.role.permission.read": "Xem quyền hạn của chức danh",
           "employee.role.read": "Xem chức danh nhân viên",
           "employee.service.manage": "Quản lý dịch vụ của nhân viên",
+          "employee.service.read": "Xem dịch vụ của nhân viên",
           "employee.shift.manage": "Quản lý ca làm việc của nhân viên",
           "employee.shift.read": "Xem ca làm việc của nhân viên",
           "resource": "Tài sản",
@@ -622,6 +648,7 @@
     "OClock": "{{hour}} giờ",
     "Or": "Hoặc",
     "Other": "Khác",
+    "Owner": "Chủ cửa hàng",
     "Paginator": {
       "FirstPage": "Trang đầu tiên",
       "ItemsPerPage": "Số mục trên mỗi trang",

@@ -10,18 +10,18 @@
     <button mat-button (click)="editMode = false">
       <mat-icon>close</mat-icon>{{ "Common.Cancel" | transloco }}
     </button>
-    <button [disabled]="!dirty" mat-flat-button (click)="onSave()">
+    <button *appHasPermission="StudioPermission.BOOKING_NOTE_MANAGE" [disabled]="!dirty" mat-flat-button (click)="onSave()">
       <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
     </button>
   </div>
 } @else {
   @if (booking.customerNotes?.length) {
     <div>{{ booking.customerNotes }}</div>
-    <button mat-button class="edit-button" (click)="editMode = true">
+    <button *appHasPermission="StudioPermission.BOOKING_NOTE_MANAGE" mat-button class="edit-button" (click)="editMode = true">
       <mat-icon>edit</mat-icon>{{ "Administration.Customer.Note.EditNote" | transloco }}
     </button>
   } @else {
-    <button mat-stroked-button (click)="editMode = true">
+    <button *appHasPermission="StudioPermission.BOOKING_NOTE_MANAGE" mat-stroked-button (click)="editMode = true">
       <mat-icon>edit</mat-icon>{{ "Administration.Customer.Note.WriteNote" | transloco }}
     </button>
   }

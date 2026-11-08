@@ -1,13 +1,13 @@
-import { Component, effect, inject, model, OnInit } from '@angular/core';
+import { Component, effect, inject, model } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { StudioRole } from '../../../../../../../models/studio-role-permission.model';
 import { NotificationService } from '../../../../../../../services/notification.service';
 import { StudioRolePermissionService } from '../../../../../../../services/studio-role-permission.service';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-role-permissions-details',
@@ -71,6 +71,24 @@ export class RolePermissionsDetailsComponent {
     return Object.keys(this.permissions).filter(
       (e) => e.split('.')?.[0] === group,
     );
+  }
+
+  protected isAllChecked(group: string): boolean {
+    const keys = this.permissionsOfGroup(group);
+    return keys.length > 0 && keys.every((k) => this.permissions[k]);
+  }
+
+  protected isSomeChecked(group: string): boolean {
+    const keys = this.permissionsOfGroup(group);
+    return keys.some((k) => this.permissions[k]) && !this.isAllChecked(group);
+  }
+
+  protected onToggleGroup(group: string) {
+    const check = !this.isAllChecked(group);
+    for (const k of this.permissionsOfGroup(group)) {
+      this.permissions[k] = check;
+    }
+    this.dirty = true;
   }
 
   async onSave() {

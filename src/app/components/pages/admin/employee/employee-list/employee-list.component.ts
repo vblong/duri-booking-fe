@@ -8,6 +8,7 @@ import { TableColumn } from '../../../../../models/tableColumn.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import {
+  PendingInvitation,
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
@@ -27,12 +28,14 @@ import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { RouterModule } from '@angular/router';
 import { DeviceService } from '../../../../../services/device.service';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-edit-images.component';
 import { EmployeeEditRoleComponent } from '../employee-edit-role/employee-edit-role.component';
 import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 import { StudioRole } from '../../../../../models/studio-role-permission.model';
 import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-employee-list',
@@ -43,11 +46,15 @@ import { StudioPermission } from '../../../../../guards/studio-role-permission.l
     TranslocoPipe,
     RouterModule,
     AsyncPipe,
+    DatePipe,
+    MatChipsModule,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
 })
 export class EmployeeListComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly studioEmployeeService = inject(StudioEmployeeService);
   private readonly studioRolePermissionService = inject(
     StudioRolePermissionService,
@@ -66,13 +73,19 @@ export class EmployeeListComponent implements OnInit {
   studio!: Studio;
   selectedEmployeeId = '';
   employees: UserRelationship[] = [];
+  pendingInvitations: PendingInvitation[] = [];
+  expiredRetentionDays = 0;
   studioRoles: StudioRole[] = [];
   currentPlan!: SubscriptionUser;
 
   displayedColumns: TableColumn[] = [
     { property: 'name', columnLabel: 'Common.Name', span: 4 },
     { property: 'alias', columnLabel: 'Common.Nickname', span: 4 },
-    { property: 'role', columnLabel: 'Sysadmin.Role.NavLabel', span: 3 },
+    {
+      property: 'role',
+      columnLabel: 'Administration.Team.Role.Title',
+      span: 3,
+    },
     { property: 'actions', columnLabel: '', span: 1 },
   ];
 
@@ -106,6 +119,7 @@ export class EmployeeListComponent implements OnInit {
       if (as) {
         this.studio = as;
         this.loadEmployees();
+        this.loadPendingInvitations();
         this.loadStudioRoles();
       }
     });
@@ -130,10 +144,30 @@ export class EmployeeListComponent implements OnInit {
     if (allPlans.length) this.currentPlan = allPlans[0];
   }
 
+  private async loadPendingInvitations() {
+    if (
+      !(await this.studioRolePermissionService.hasPermission(
+        StudioPermission.EMPLOYEE_CREATE,
+      ))
+    ) {
+      this.pendingInvitations = [];
+      return;
+    }
+    try {
+      const res = await this.studioEmployeeService.getPendingInvitations(
+        this.studio.id,
+      );
+      this.pendingInvitations = res.invitations;
+      this.expiredRetentionDays = res.expiredRetentionDays;
+    } catch (err: any) {
+      this.notification.showHttpErrorResponse(err);
+    }
+  }
+
   private async loadStudioRoles() {
     if (
       await this.studioRolePermissionService.hasPermission(
-        StudioPermission.EMPLOYEE_ROLE_PERMISSION_READ,
+        StudioPermission.EMPLOYEE_ROLE_READ,
       )
     ) {
       try {
@@ -147,42 +181,16 @@ export class EmployeeListComponent implements OnInit {
     }
   }
 
-  public canManageEmployee(
-    employeeId: string,
-    allowManageSelf: boolean,
-  ): boolean {
-    const theEmployee = this.employees.find((e) => e.id === employeeId);
-    if (!theEmployee) return false;
-
-    // Can't manage self
-    if (!allowManageSelf && this.loggedInId === theEmployee.id) return false;
-
-    const currentRole = this.studioEmployeeStore.currentRole();
-
-    // Employee && observer can't manage other employee
-    if (
-      [StudioEmployeeRole.employee, StudioEmployeeRole.observer].includes(
-        currentRole,
-      )
-    )
-      return false;
-    // Manager can't manage owner and other managers
-    if (
-      currentRole === StudioEmployeeRole.manager &&
-      [StudioEmployeeRole.owner].includes(theEmployee.relationShip.role)
-    )
-      return false;
-    // Otherwise you can
-    return true;
-  }
-
   public onAdd() {
     const dialog = this.matDialog.open(EmployeeAddComponent, {
       width: '80vw',
       height: 'auto',
       data: {},
     });
-    dialog.afterClosed().subscribe(() => this.loadEmployees());
+    dialog.afterClosed().subscribe(() => {
+      this.loadEmployees();
+      this.loadPendingInvitations();
+    });
   }
 
   public onEdit(employeeId: string) {
@@ -297,5 +305,9 @@ export class EmployeeListComponent implements OnInit {
       (e) => e.id === employee?.relationShip.studioRoleId,
     );
     return role?.name ?? '';
+  }
+
+  protected isOwner(employeeId: string) {
+    return this.studio?.createdBy === employeeId;
   }
 }

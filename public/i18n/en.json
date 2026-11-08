@@ -168,7 +168,9 @@
         }
       },
       "Edit": {
-        "ApplyToEmployee": "Apply prices and duration to all current assigned employees",
+        "ApplyColorToGroup": "Apply this color to all services in the same group",
+        "ApplyToEmployee": "Apply prices and duration to all current assigned members",
+        "ApplyToEmployeeHint": "New prices and duration won't be applied to all assigned members due to lack of privileges, please ask your owner/manager for permission",
         "Duration": "Duration (minutes)",
         "Employee": {
           "ButtonLabel": "Team member",
@@ -317,10 +319,13 @@
           "Opened": "Opened",
           "To": "To"
         }
+      },
+      "Unauthorized": {
+        "Message": "You don't have permission to view this page. Please contact your store owner or manager to request access.",
+        "Title": "Access denied"
       }
     },
     "Team": {
-      "ChangeRole": "Change role",
       "CreateEdit": {
         "AssignServices": "Assign all services",
         "AssignServicesHint": "Automatically assign all services (including extras) with the pricing list.",
@@ -361,9 +366,23 @@
         "DialogTitle": "Notification management",
         "Title": "Notifications"
       },
+      "PendingInvitations": {
+        "Email": "Email",
+        "Expired": "Expired",
+        "Hint": "These members have been invited but have not accepted yet. Bookings can't be assigned to them until the invitation is accepted.",
+        "NoEmail": "No email",
+        "Pending": "Pending",
+        "RetentionNote": "Expired invitations will be deleted automatically {{days}} days after they expire.",
+        "SentAt": "Sent",
+        "Status": "Status",
+        "Title": "Pending invitations"
+      },
       "Remove": "Do you really want to remove this team member?",
       "RemoveDescription": "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
       "Role": {
+        "ChangeRole": "Change role",
+        "ChangeRoleTitle": "Change role of {{name}}",
+        "ChooseARole": "Choose a role",
         "Title": "Role"
       },
       "RolePermission": {
@@ -376,11 +395,15 @@
           "analytics.export": "Export analytics",
           "analytics.read": "View analytics",
           "booking": "Booking",
+          "booking.create": "Create bookings",
+          "booking.create.other": "Create non-customer-binding bookings",
           "booking.cancellation.manage": "Cancel booking",
           "booking.default.create": "Create default booking for customer",
           "booking.employee.manage": "Manage booking employee",
           "booking.read": "View bookings",
+          "booking.read.other": "View other member's bookings",
           "booking.time.manage": "Manage booking time",
+          "booking.note.manage": "Manage booking notes",
           "booking.updatedat.read": "View booking update times",
           "booking.waitlist.manage": "Manage wait list",
           "booking.waitlist.read": "View wait list",
@@ -397,6 +420,7 @@
           "customerTag.read": "View customer tags",
           "employee": "Employee",
           "employee.create": "Create employees",
+          "employee.delete": "Remove employee",
           "employee.info.manage": "Manage employee information",
           "employee.info.read": "View employee information",
           "employee.notification.manage": "Manage employee notifications",
@@ -408,6 +432,7 @@
           "employee.role.permission.read": "View a role's permissions",
           "employee.role.read": "View employee role",
           "employee.service.manage": "Manage employee services",
+          "employee.service.read": "Read employee services",
           "employee.shift.manage": "Manage employee shifts",
           "employee.shift.read": "View employee shifts",
           "resource": "Resource",
@@ -621,6 +646,7 @@
     "OClock": "{{hour}} O'clock",
     "Or": "Or",
     "Other": "Other",
+    "Owner": "Owner",
     "Paginator": {
       "FirstPage": "First page",
       "ItemsPerPage": "Items per page",

@@ -114,10 +114,12 @@
             <div class="custom-policy">
               <div class="custom-policy-title excerpt-2">{{ cp.title }}</div>
               <div class="policy-actions">
-                <button mat-icon-button (click)="onEditPolicy($index)">
+                <button *appHasPermission="StudioPermission.STUDIO_MANAGE" mat-icon-button
+                  (click)="onEditPolicy($index)">
                   <mat-icon>edit</mat-icon>
                 </button>
-                <button mat-icon-button (click)="onDeletePolicy($index)">
+                <button *appHasPermission="StudioPermission.STUDIO_MANAGE" mat-icon-button
+                  (click)="onDeletePolicy($index)">
                   <mat-icon>delete</mat-icon>
                 </button>
               </div>
@@ -135,7 +137,7 @@
   </form>
 </div>
 
-<div class="action-buttons">
+<div *appHasPermission="StudioPermission.STUDIO_MANAGE" class="action-buttons">
   <button mat-flat-button [disabled]="!form.dirty || form.invalid" (click)="onSave()">
     <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
   </button>

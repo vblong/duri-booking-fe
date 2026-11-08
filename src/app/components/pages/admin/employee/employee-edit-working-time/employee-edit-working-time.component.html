@@ -32,12 +32,14 @@
             </mat-form-field>
           </div>
         </form>
-        <button [disabled]="!wt.dirty || wt.invalid" mat-button (click)="onEditWorkingTime(wt.get('id')?.value)">
-          {{ "Common.Save" | transloco }}<mat-icon>save</mat-icon>
-        </button>
-        <button mat-button (click)="onRemoveWorkingTime(wt.get('id')?.value)">
-          {{ "Common.Remove" | transloco }}<mat-icon>delete</mat-icon>
-        </button>
+        <ng-container *appHasPermission="StudioPermission.EMPLOYEE_SHIFT_MANAGE">
+          <button [disabled]="!wt.dirty || wt.invalid" mat-button (click)="onEditWorkingTime(wt.get('id')?.value)">
+            {{ "Common.Save" | transloco }}<mat-icon>save</mat-icon>
+          </button>
+          <button mat-button (click)="onRemoveWorkingTime(wt.get('id')?.value)">
+            {{ "Common.Remove" | transloco }}<mat-icon>delete</mat-icon>
+          </button>
+        </ng-container>
       </div>
     }
     @if (addNew) {
@@ -66,23 +68,27 @@
             </mat-form-field>
           </div>
         </form>
-        <button [disabled]="!addForm.dirty || addForm.invalid" mat-button (click)="onAddWorkingTime()">
-          {{ "Common.Add" | transloco }}<mat-icon>save</mat-icon>
-        </button>
-        <button mat-button (click)="addNew = false; addForm.patchValue({})">
-          {{ "Common.Cancel" | transloco }}<mat-icon>close</mat-icon>
-        </button>
+        <ng-container *appHasPermission="StudioPermission.EMPLOYEE_SHIFT_MANAGE">
+          <button [disabled]="!addForm.dirty || addForm.invalid" mat-button (click)="onAddWorkingTime()">
+            {{ "Common.Add" | transloco }}<mat-icon>save</mat-icon>
+          </button>
+          <button mat-button (click)="addNew = false; addForm.patchValue({})">
+            {{ "Common.Cancel" | transloco }}<mat-icon>close</mat-icon>
+          </button>
+        </ng-container>
       </div>
     }
-    @if (addableWeekdate.length) {
-      <button mat-stroked-button (click)="addNew = true">
-        {{ "Administration.Team.WorkingTimes.New" | transloco }}
-        <mat-icon>add</mat-icon>
+    <ng-container *appHasPermission="StudioPermission.EMPLOYEE_SHIFT_MANAGE">
+      @if (addableWeekdate.length) {
+        <button mat-stroked-button (click)="addNew = true">
+          {{ "Administration.Team.WorkingTimes.New" | transloco }}
+          <mat-icon>add</mat-icon>
+        </button>
+      }
+      <button mat-stroked-button (click)="onCreateByDefault()">
+        {{ "Administration.Team.WorkingTimes.UseStoreTime" | transloco }}
+        <mat-icon>storefront</mat-icon>
       </button>
-    }
-    <button mat-stroked-button (click)="onCreateByDefault()">
-      {{ "Administration.Team.WorkingTimes.UseStoreTime" | transloco }}
-      <mat-icon>storefront</mat-icon>
-    </button>
+    </ng-container>
   </div>
 </mat-dialog-content>

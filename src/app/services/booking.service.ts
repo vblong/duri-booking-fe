@@ -29,6 +29,7 @@ export class BookingService {
     });
   }
 
+  // TODO Deprecated, now we only use getBookingByDateStr below
   getBookingByDates(
     from: Date,
     to: Date,
@@ -37,7 +38,7 @@ export class BookingService {
   ) {
     return lastValueFrom(
       this.http
-        .post<any>('getBookingByDates', {
+        .post<any>(`studio/${studioId}/getBookingByDates`, {
           from: this.formatDate(from),
           to: this.formatDate(to),
           employeeId,
@@ -55,7 +56,12 @@ export class BookingService {
   ) {
     return lastValueFrom(
       this.http
-        .post<any>('getBookingByDates', { from, to, employeeId, studioId })
+        .post<any>(`studio/${studioId}/getBookingByDates`, {
+          from,
+          to,
+          employeeId,
+          studioId,
+        })
         .pipe(map((result) => result.bookings)),
     );
   }
@@ -73,11 +79,15 @@ export class BookingService {
     return `${year}-${month}-${day}`;
   }
 
-  create(input: any) {
-    return firstValueFrom(this.http.post(`make-booking-admin`, input));
+  create(studioId: string, input: any, defaultBookingType: boolean) {
+    const url = defaultBookingType
+      ? `studio/${studioId}/booking`
+      : `studio/${studioId}/booking/other`;
+    return firstValueFrom(this.http.post(url, input));
   }
 
   getByCustomerId(
+    studioId: string,
     customerId: number,
     pageIndex: number,
     pageSize: number,
@@ -86,7 +96,7 @@ export class BookingService {
     const filters = { status: 'open' };
     return lastValueFrom(
       this.http.get<{ data: Booking[]; meta: any }>(
-        `booking/customer/${customerId}?pageIndex=${pageIndex}&pageSize=${pageSize}&deep=${deep}&status=${filters.status}`,
+        `studio/${studioId}/booking/customer/${customerId}?pageIndex=${pageIndex}&pageSize=${pageSize}&deep=${deep}&status=${filters.status}`,
       ),
     );
   }

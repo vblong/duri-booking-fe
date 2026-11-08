@@ -5,36 +5,42 @@ import { ServiceExtra } from '../models/service-extra.model';
 
 @Injectable({ providedIn: 'root' })
 export class ServiceExtraService {
-  http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  getServiceExtraByServiceId(serviceId: string) {
+  getServiceExtraByServiceId(studioId: string, serviceId: string) {
     return firstValueFrom(
       this.http
-        .get<ServiceExtra[]>(`service-extra?serviceId=${serviceId}`)
+        .get<
+          ServiceExtra[]
+        >(`studio/${studioId}/service-extra?serviceId=${serviceId}`)
         .pipe(
           map((se: ServiceExtra[]) => {
             const sorted = se.slice();
             sorted.sort((a, b) => a.sortOrder - b.sortOrder);
             return sorted;
-          })
-        )
+          }),
+        ),
     );
   }
 
-  create(input: FormData) {
-    return firstValueFrom(this.http.post<any>(`service-extra`, input));
+  create(studioId: string, input: FormData) {
+    return firstValueFrom(
+      this.http.post<any>(`studio/${studioId}/service-extra`, input),
+    );
   }
 
-  update(serviceExtra: ServiceExtra) {
+  update(studioId: string, serviceExtra: ServiceExtra) {
     return firstValueFrom(
       this.http.put<ServiceExtra>(
-        `service-extra/${serviceExtra.id}`,
-        serviceExtra
-      )
+        `studio/${studioId}/service-extra/${serviceExtra.id}`,
+        serviceExtra,
+      ),
     );
   }
 
-  delete(id: string) {
-    return firstValueFrom(this.http.delete(`service-extra/${id}`));
+  delete(studioId: string, id: string) {
+    return firstValueFrom(
+      this.http.delete(`studio/${studioId}/service-extra/${id}`),
+    );
   }
 }

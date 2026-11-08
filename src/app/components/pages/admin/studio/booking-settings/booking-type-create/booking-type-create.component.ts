@@ -86,7 +86,10 @@ export class BookingTypeCreateComponent implements OnInit {
       if (this.editMode) {
         bookingType = await this.bookingTypeService.update(this.form.value);
       } else {
-        bookingType = await this.bookingTypeService.create(this.form.value);
+        bookingType = await this.bookingTypeService.create(
+          this.studio.id,
+          this.form.value,
+        );
       }
       this.dialogRef.close(bookingType);
       this.notification.showSaved();

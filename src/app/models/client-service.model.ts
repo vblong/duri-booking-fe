@@ -27,6 +27,7 @@ export interface ClientService {
   serviceGroupId: string;
   sortOrder: number;
   selected: boolean;
+  color?: string | null;
 }
 export interface ClientServiceGroup {
   id: string;

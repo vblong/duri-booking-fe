@@ -29,6 +29,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { StudioStore } from '../../../../../services/studio.store';
 import { Studio } from '../../../../../models/studio.model';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-employee-edit-working-time',
@@ -43,6 +46,7 @@ import { Studio } from '../../../../../models/studio.model';
     MatSelectModule,
     MatIconModule,
     TranslocoPipe,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-edit-working-time.component.html',
   styleUrl: './employee-edit-working-time.component.scss',
@@ -52,6 +56,7 @@ import { Studio } from '../../../../../models/studio.model';
   ],
 })
 export class EmployeeEditWorkingTimeComponent implements OnInit {
+  StudioPermission = StudioPermission;
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly matDialog = inject(MatDialog);
   private readonly seWorkingTimeService = inject(
@@ -59,6 +64,9 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   );
   private readonly notification = inject(NotificationService);
   private readonly studioStore = inject(StudioStore);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   WEEK_DATES: DayOfWeek[] = [
     'monday',
@@ -86,6 +94,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   shifts: StudioEmployeeWorkingTime[] = [];
   form: FormGroup[] = [];
   addForm!: FormGroup;
+  canManageShift = false;
 
   get addableWeekdate(): DayOfWeek[] {
     const openedWeekDates = new Set(this.shifts.map((e) => e.dayOfWeek));
@@ -100,14 +109,16 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
   constructor() {
     effect(() => {
       const as = this.studioStore.getActive();
-      if (as) this.studio = as;
+      if (as) {
+        this.studio = as;
+        this.loadWorkingTimes();
+      }
     });
   }
 
   public ngOnInit(): void {
     this.employee = this.dialogData?.employee;
     this.createForm();
-    this.loadWorkingTimes();
   }
 
   private async loadWorkingTimes() {
@@ -117,12 +128,13 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     }
 
     this.shifts = await this.seWorkingTimeService.loadByRelationshipId(
+      this.studio.id,
       this.employee.relationShip.id,
     );
     this.createForm();
   }
 
-  private createForm() {
+  private async createForm() {
     this.form = [];
     this.shifts.forEach((s: StudioEmployeeWorkingTime) => {
       this.form.push(
@@ -140,13 +152,22 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
       startTime: new FormControl('09:00', [Validators.required]),
       endTime: new FormControl('18:00', [Validators.required]),
     });
+
+    const canManageShift = await this.studioRolePermissionService.hasPermission(
+      StudioPermission.EMPLOYEE_SHIFT_MANAGE,
+    );
+    if (!canManageShift) {
+      this.form.forEach((f: FormGroup) => f.disable());
+
+      this.addForm.disable();
+    }
   }
 
   public async onEditWorkingTime(shiftId: string) {
     const f = this.form.find((ff) => ff.get('id')?.value === shiftId);
     if (!f) return;
     try {
-      await this.seWorkingTimeService.update(f.value);
+      await this.seWorkingTimeService.update(this.studio.id, f.value);
       f.markAsPristine();
       this.notification.showSaved();
       this.loadWorkingTimes();
@@ -157,7 +178,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
 
   public async onAddWorkingTime() {
     try {
-      await this.seWorkingTimeService.create({
+      await this.seWorkingTimeService.create(this.studio.id, {
         ...this.addForm.value,
         studioEmployeeId: this.employee.relationShip.id,
       });
@@ -181,7 +202,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
     d.afterClosed().subscribe(async (result) => {
       try {
         if (result) {
-          await this.seWorkingTimeService.delete(id);
+          await this.seWorkingTimeService.delete(this.studio.id, id);
           this.notification.showDeleted();
           this.loadWorkingTimes();
         }
@@ -209,14 +230,14 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
 
           // Existed => Update
           if (existed) {
-            return this.seWorkingTimeService.update({
+            return this.seWorkingTimeService.update(this.studio.id, {
               ...existed,
               startTime: start,
               endTime: end,
             });
           }
           // Not existed => Add new
-          return this.seWorkingTimeService.create({
+          return this.seWorkingTimeService.create(this.studio.id, {
             dayOfWeek: value,
             startTime: start,
             endTime: end,
@@ -230,7 +251,7 @@ export class EmployeeEditWorkingTimeComponent implements OnInit {
       );
       await Promise.all(
         shiftsToBeRemoved.map((shift: StudioEmployeeWorkingTime) =>
-          this.seWorkingTimeService.delete(shift.id),
+          this.seWorkingTimeService.delete(this.studio.id, shift.id),
         ),
       );
       this.loadWorkingTimes();

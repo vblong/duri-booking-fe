@@ -63,6 +63,7 @@ export const routes: Routes = [
           import('./components/pages/admin/studio/studio.component').then(
             (m) => m.StudioComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.STUDIO_READ)],
       },
       {
         path: 'booking',
@@ -70,6 +71,7 @@ export const routes: Routes = [
           import('./components/pages/admin/booking/booking.component').then(
             (m) => m.BookingComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.BOOKING_READ)],
       },
       {
         path: 'service-catalog',
@@ -77,6 +79,7 @@ export const routes: Routes = [
           import('./components/pages/admin/service-catalog/service-catalog.component').then(
             (m) => m.ServiceCatalogComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.SERVICE_READ)],
       },
       {
         path: 'service-group/:id',
@@ -84,6 +87,7 @@ export const routes: Routes = [
           import('./components/pages/admin/service-group/service-group.component').then(
             (m) => m.ServiceGroupComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.SERVICE_READ)],
         children: [
           {
             path: 'edit',
@@ -91,6 +95,7 @@ export const routes: Routes = [
               import('./components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component').then(
                 (m) => m.ServiceGroupCreateEditComponent,
               ),
+            canActivate: [studioRoleGuard(StudioPermission.SERVICE_MANAGE)],
           },
         ],
       },
@@ -100,6 +105,7 @@ export const routes: Routes = [
           import('./components/pages/admin/service/service-details/service-details.component').then(
             (m) => m.ServiceDetailsComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.SERVICE_READ)],
       },
       {
         path: 'service-group-create',
@@ -107,6 +113,7 @@ export const routes: Routes = [
           import('./components/pages/admin/service-group/service-group-create-edit/service-group-create-edit.component').then(
             (m) => m.ServiceGroupCreateEditComponent,
           ),
+        canActivate: [studioRoleGuard(StudioPermission.SERVICE_MANAGE)],
       },
       {
         path: 'employees',
@@ -117,6 +124,7 @@ export const routes: Routes = [
               import('./components/pages/admin/employee/employee.component').then(
                 (m) => m.EmployeeComponent,
               ),
+            canActivate: [studioRoleGuard(StudioPermission.EMPLOYEE_INFO_READ)],
           },
           {
             path: 'role-permission',

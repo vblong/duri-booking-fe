@@ -1,31 +1,41 @@
 <mat-card>
-    <h3>{{ "Administration.Store.Settings.OpeningHours.NavLabel" | transloco}}</h3>
+    <h3>
+        {{ "Administration.Store.Settings.OpeningHours.NavLabel" | transloco }}
+    </h3>
     <div class="form-grid form row-header">
-        @for(col of displayedColumns; track $index) {
-        <div class="form-group label" [class]="'col-' + col.span">
-            {{ col.columnLabel | transloco}}
-        </div>
+        @for (col of displayedColumns; track $index) {
+            <div class="form-group label" [class]="'col-' + col.span">
+                {{ col.columnLabel | transloco }}
+            </div>
         }
     </div>
 
     <div class="drag-list">
-        @for(r of rows; track $index) {
-        <div class="form-grid form row">
-            @for(col of displayedColumns; track $index) {
-
-            <div class="form-group" [class]="'col-' + col.span" [class.action-cell]="col.property === 'actions'">
-                @switch (col.property) {
-                @case('weekdate') { {{ r.weekdate | transloco}} }
-                @case('from') { {{ r.from }} }
-                @case('to') { {{r.to}} }
-                @case('actions') {
-                <button mat-icon-button (click)="onEdit(r.key)">
-                    <mat-icon>edit</mat-icon>
-                </button>
-                } }
+        @for (r of rows; track $index) {
+            <div class="form-grid form row">
+                @for (col of displayedColumns; track $index) {
+                    <div class="form-group" [class]="'col-' + col.span"
+                        [class.action-cell]="col.property === 'actions'">
+                        @switch (col.property) {
+                            @case ("weekdate") {
+                                {{ r.weekdate | transloco }}
+                            }
+                            @case ("from") {
+                                {{ r.from }}
+                            }
+                            @case ("to") {
+                                {{ r.to }}
+                            }
+                            @case ("actions") {
+                                <button *appHasPermission="StudioPermission.STUDIO_MANAGE" mat-icon-button
+                                    (click)="onEdit(r.key)">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            }
+                        }
+                    </div>
+                }
             </div>
-            }
-        </div>
         }
     </div>
 </mat-card>

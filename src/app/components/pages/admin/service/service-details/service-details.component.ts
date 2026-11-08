@@ -12,6 +12,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { ServiceEditComponent } from '../../service/service-edit/service-edit.component';
 import { ConfirmationDialogComponent } from '../../../../ui/dialogs/confirmation/confirmation-dialog.component';
 import { ServiceExtraListComponent } from '../../service-extra/service-extra-list.component';
+import { Studio } from '../../../../../models/studio.model';
+import { StudioStore } from '../../../../../services/studio.store';
 
 @Component({
   selector: 'app-service-details',
@@ -25,11 +27,14 @@ export class ServiceDetailsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly notification = inject(NotificationService);
   private readonly matDialog = inject(MatDialog);
+  private readonly studioStore = inject(StudioStore);
 
   SYMBOL = SYMBOL;
 
+  studio!: Studio;
   service!: Service;
   @Input({ required: true }) serviceId!: string;
+
   public ngOnInit(): void {
     if (!this.serviceId) {
       if (this.route.snapshot.params?.['id']) {
@@ -46,7 +51,18 @@ export class ServiceDetailsComponent implements OnInit {
   }
 
   private async loadService(): Promise<void> {
-    this.service = await this.serviceService.getByid(this.serviceId);
+    if (!this.studio) {
+      const as = this.studioStore.getActive();
+      if (!as) {
+        this.notification.showGeneralError();
+        return;
+      }
+      this.studio = as;
+    }
+    this.service = await this.serviceService.getById(
+      this.studio.id,
+      this.serviceId,
+    );
   }
 
   public getImageUrl(filename: string) {
@@ -59,7 +75,7 @@ export class ServiceDetailsComponent implements OnInit {
         'An error has occured',
         '',
         2000,
-        'vui-notification-error'
+        'vui-notification-error',
       );
       return;
     }
@@ -89,7 +105,7 @@ export class ServiceDetailsComponent implements OnInit {
     d.afterClosed().subscribe(async (result) => {
       if (result) {
         try {
-          await this.serviceService.delete(this.serviceId);
+          await this.serviceService.delete(this.studio.id, this.serviceId);
           this.notification.showDeleted();
           this.location.back();
         } catch (err) {
@@ -109,7 +125,7 @@ export class ServiceDetailsComponent implements OnInit {
           'Service must be provided',
           '',
           2000,
-          'vui-notification-warning'
+          'vui-notification-warning',
         );
         return;
       }
@@ -123,7 +139,7 @@ export class ServiceDetailsComponent implements OnInit {
           "Can't load image",
           '',
           10000,
-          'vui-notification-error'
+          'vui-notification-error',
         );
         return Promise.reject(new Error(err as any));
       }
@@ -134,7 +150,11 @@ export class ServiceDetailsComponent implements OnInit {
     try {
       const formData = new FormData();
       formData.append('image', image);
-      await this.serviceService.changeImage(this.service.id, formData);
+      await this.serviceService.changeImage(
+        this.studio.id,
+        this.service.id,
+        formData,
+      );
     } catch (err) {
       this.notification.showHttpErrorResponse(err);
     }

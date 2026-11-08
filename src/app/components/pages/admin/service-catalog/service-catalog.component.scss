@@ -1,22 +1,23 @@
 .container {
   .service-catalog {
-    padding: 10px;
+    min-height: 3.75rem;
+    padding: 0.625rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border: 1px solid var(--mat-sys-inverse-on-surface);
-    margin: 10px;
-    border-radius: 10px;
+    border: 0.0625rem solid var(--mat-sys-inverse-on-surface);
+    margin: 0.625rem;
+    border-radius: 0.625rem;
     &:hover {
-      box-shadow: 1px 1px 15px var(--duri-disable);
+      box-shadow: 0.0625rem 0.0625rem 0.9375rem var(--duri-disable);
       cursor: pointer;
     }
   }
 }
 
 .service-catalog {
-  padding: 20px 10px;
-  border-bottom: solid 1px #ccc;
+  padding: 1.25rem 0.625rem;
+  border-bottom: solid 0.0625rem #ccc;
   color: rgba(0, 0, 0, 0.87);
   display: flex;
   flex-direction: row;
@@ -25,9 +26,9 @@
   box-sizing: border-box;
   cursor: move;
   background: white;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 button {
-  margin-right: 5px;
+  margin-right: 0.3125rem;
 }

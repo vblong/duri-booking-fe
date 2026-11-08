@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -23,6 +23,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
+import { Studio } from '../../../../../models/studio.model';
+import { StudioStore } from '../../../../../services/studio.store';
+import { ColorFieldComponent } from '../../../../ui/color-field/color-field.component';
 
 @Component({
   selector: 'app-service-create',
@@ -36,6 +39,7 @@ import { MatInputModule } from '@angular/material/input';
     MatSlideToggleModule,
     MatInputModule,
     MatCheckboxModule,
+    ColorFieldComponent,
   ],
   templateUrl: './service-create.component.html',
   styleUrl: './service-create.component.scss',
@@ -46,14 +50,21 @@ export class ServiceCreateComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly notification = inject(NotificationService);
   public readonly location = inject(Location);
-  private readonly transloco = inject(TranslocoService);
+  private readonly studioStore = inject(StudioStore);
 
   SYMBOL = SYMBOL;
 
+  studio!: Studio;
   form!: FormGroup;
   serviceGroupId: string = '';
   imagePreviewUrl!: string | ArrayBuffer | null;
 
+  constructor() {
+    effect(() => {
+      const as = this.studioStore.getActive();
+      if (as) this.studio = as;
+    });
+  }
   ngOnInit(): void {
     if (this.dialogData?.serviceGroupId) {
       this.serviceGroupId = this.dialogData.serviceGroupId;
@@ -80,6 +91,7 @@ export class ServiceCreateComponent implements OnInit {
       image: new FormControl(null),
       enabled: new FormControl(true, [Validators.required]),
       internal: new FormControl(false, [Validators.required]),
+      color: new FormControl<string | null>(null),
     });
   }
 
@@ -104,10 +116,12 @@ export class ServiceCreateComponent implements OnInit {
 
   async onSave() {
     try {
+      console.log('?? LD ??');
       const formData = objectToFormData(this.form.value);
-      await this.serviceService.create(formData);
+      await this.serviceService.create(this.studio.id, formData);
       this.dialogRef.close(true);
     } catch (err) {
+      console.log('goes here', err);
       this.notification.showHttpErrorResponse(err);
     }
   }

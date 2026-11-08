@@ -24,6 +24,9 @@ import { ServiceService } from '../../../../../services/service.service';
 import { UserRelationship } from '../../../../../services/studio-employee.service';
 import { StudioStore } from '../../../../../services/studio.store';
 import { EditPropertyComponent } from './edit-property/edit-property.component';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-employee-edit-services',
@@ -34,11 +37,14 @@ import { EditPropertyComponent } from './edit-property/edit-property.component';
     MatIconModule,
     MatButtonModule,
     TimeFormatPipePipe,
+    HasPermissionDirective,
+    MatCardModule,
   ],
   templateUrl: './employee-edit-services.component.html',
   styleUrl: './employee-edit-services.component.scss',
 })
 export class EmployeeEditServicesComponent implements OnInit {
+  StudioPermission = StudioPermission;
   SYMBOL = SYMBOL;
   private readonly dialogData = inject(MAT_DIALOG_DATA);
   private readonly matDialog = inject(MatDialog);

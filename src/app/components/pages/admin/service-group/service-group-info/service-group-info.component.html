@@ -1,10 +1,13 @@
 <div class="service-group-details">
   <div class="image">
-    <img *ngIf="serviceGroupImageUrl.length" [src]="serviceGroupImageUrl" alt="service group avatar" />
+    @if (serviceGroupImageUrl.length) {
+      <img [src]="serviceGroupImageUrl" alt="service group avatar" />
+    }
 
     <input hidden #fileInput type="file" (change)="onFileSelected($event, serviceGroup.id)" />
 
-    <button mat-flat-button (click)="fileInput.click()" accept="image/*">
+    <button *appHasPermission="StudioPermission.SERVICE_MANAGE" mat-flat-button (click)="fileInput.click()"
+      accept="image/*">
       {{ "Administration.Service.ChangeImage" | transloco }}
     </button>
   </div>
@@ -48,7 +51,8 @@
         {{ "Administration.Service.ServiceGroup.ShowPreview" | transloco }}
       }
     </button>
-    <button [disabled]="!form.dirty || form.invalid" mat-stroked-button (click)="onSave()">
+    <button *appHasPermission="StudioPermission.SERVICE_MANAGE" [disabled]="!form.dirty || form.invalid"
+      mat-stroked-button (click)="onSave()">
       <mat-icon>save</mat-icon>{{ "Common.Save" | transloco }}
     </button>
   </div>

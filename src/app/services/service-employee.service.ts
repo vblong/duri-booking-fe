@@ -9,43 +9,53 @@ export class ServiceEmployeeService {
 
   getByStudio(studioId: string) {
     return lastValueFrom(
-      this.http.get<ServiceEmployee[]>(`service-employee/studio/${studioId}`)
+      this.http.get<ServiceEmployee[]>(`studio/${studioId}/service-employee`),
     );
   }
 
   getByStudioEmployee(studioId: string, employeeId: string) {
     return lastValueFrom(
       this.http.get<ServiceEmployee[]>(
-        `service-employee/studio/${studioId}/employee/${employeeId}`
-      )
+        `studio/${studioId}/service-employee/employee/${employeeId}`,
+      ),
     );
   }
 
   create(studioId: string, input: Partial<ServiceEmployee>) {
     return lastValueFrom(
-      this.http.post<ServiceEmployee>(`service-employee`, {
+      this.http.post<ServiceEmployee>(`studio/${studioId}/service-employee`, {
         ...input,
         studioId,
-      })
+      }),
     );
   }
 
-  update(input: Partial<ServiceEmployee>) {
-    return lastValueFrom(this.http.put<ServiceEmployee>(`service-employee`, input))
+  update(studioId: string, input: Partial<ServiceEmployee>) {
+    return lastValueFrom(
+      this.http.put<ServiceEmployee>(
+        `studio/${studioId}/service-employee`,
+        input,
+      ),
+    );
   }
 
   multiUpdate(studioId: string, changedServices: ServiceEmployee[]) {
     return lastValueFrom(
-      this.http.post<boolean>(`service-employee/multi-update`, {
-        studioId,
-        changedServices,
-      })
+      this.http.post<boolean>(
+        `studio/${studioId}/service-employee/multi-update`,
+        {
+          studioId,
+          changedServices,
+        },
+      ),
     );
   }
 
-  delete(serviceId: string, employeeId: string) {
+  delete(studioId: string, serviceId: string, employeeId: string) {
     return lastValueFrom(
-      this.http.delete(`service-employee/${serviceId}/${employeeId}`)
+      this.http.delete(
+        `studio/${studioId}/service-employee/${serviceId}/${employeeId}`,
+      ),
     );
   }
 }

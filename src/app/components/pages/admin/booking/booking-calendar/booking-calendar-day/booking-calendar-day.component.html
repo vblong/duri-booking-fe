@@ -43,9 +43,7 @@
   </mat-form-field>
 
   <!-- Choose employee -->
-  @if (
-    [StudioEmployeeRole.owner, StudioEmployeeRole.manager].includes(currentRole)
-  ) {
+  <ng-container *appHasPermission="StudioPermission.BOOKING_READ_OTHER">
     @if (mobile$ | async) {
       <button mat-icon-button [matBadge]="selectedEmployeeIds.length" [matMenuTriggerFor]="employeeMenu">
         <mat-icon>people</mat-icon>
@@ -53,7 +51,9 @@
       <mat-menu #employeeMenu="matMenu">
         @for (e of employees; track e.id) {
           <button mat-menu-item (click)="onEmployeeSelectionChanged(e.id)">
-            <mat-icon *ngIf="selectedEmployeeIds.includes(e.id)">check</mat-icon>{{ e.name }}
+            @if(selectedEmployeeIds.includes(e.id)) {
+              <mat-icon>check</mat-icon>{{ e.name }}
+            }
           </button>
         }
       </mat-menu>
@@ -73,7 +73,7 @@
         }
       </mat-select>
     </mat-form-field>
-  }
+  </ng-container>
 
   <!-- Open more settings -->
   <button mat-icon-button (click)="settingOpen = !settingOpen">

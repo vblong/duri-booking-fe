@@ -17,6 +17,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TranslocoModule } from '@jsverse/transloco';
 import { MatButtonModule } from '@angular/material/button';
+import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-employee-edit-notifications',
@@ -28,11 +31,14 @@ import { MatButtonModule } from '@angular/material/button';
     CommonModule,
     TranslocoModule,
     MatButtonModule,
+    HasPermissionDirective,
+    MatIconModule,
   ],
   templateUrl: './employee-edit-notifications.component.html',
   styleUrl: './employee-edit-notifications.component.scss',
 })
 export class EmployeeEditNotificationsComponent {
+  StudioPermission = StudioPermission;
   private readonly GRID_SPAN = 12;
   private readonly CHANNEL_COLUMN_SPAN = 2;
   private readonly dialogData = inject(MAT_DIALOG_DATA);

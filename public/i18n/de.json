@@ -168,7 +168,9 @@
         }
       },
       "Edit": {
+        "ApplyColorToGroup": "Diese Farbe auf alle Services in derselben Gruppe anwenden",
         "ApplyToEmployee": "Preise und Dauer für alle aktuell zugewiesenen Mitarbeiter anwenden",
+        "ApplyToEmployeeHint": "Neue Preise und Laufzeiten gelten aufgrund fehlender Berechtigungen nicht für alle zugewiesenen Mitglieder. Bitte wenden Sie sich an Ihren Inhaber/Manager, um die Erlaubnis einzuholen.",
         "Duration": "Dauer (Minuten)",
         "Employee": {
           "ButtonLabel": "Teamsmitglied",
@@ -317,10 +319,13 @@
           "Opened": "Geöffnet",
           "To": "bis"
         }
+      },
+      "Unauthorized": {
+        "Message": "Sie haben keine Berechtigung, diese Seite anzuzeigen. Bitte wenden Sie sich an den Inhaber oder Manager Ihres Geschäfts, um Zugriff zu erhalten.",
+        "Title": "Zugriff verweigert"
       }
     },
     "Team": {
-      "ChangeRole": "Rolle ändern",
       "CreateEdit": {
         "AssignServices": "Alle Dienstleistungen zuweisen",
         "AssignServicesHint": "Alle Dienstleistungen (einschließlich Zusatzleistungen) der Preisliste werden automatisch zugewiesen.",
@@ -361,9 +366,23 @@
         "DialogTitle": "Benachrichtigungsverwaltung",
         "Title": "Benachrichtigungen"
       },
+      "PendingInvitations": {
+        "Email": "E-Mail",
+        "Expired": "Abgelaufen",
+        "Hint": "Diese Mitglieder wurden eingeladen, haben die Einladung aber noch nicht angenommen. Buchungen können ihnen erst nach Annahme der Einladung zugewiesen werden.",
+        "NoEmail": "Keine E-Mail",
+        "Pending": "Ausstehend",
+        "RetentionNote": "Abgelaufene Einladungen werden {{days}} Tage nach Ablauf automatisch gelöscht.",
+        "SentAt": "Gesendet",
+        "Status": "Status",
+        "Title": "Ausstehende Einladungen"
+      },
       "Remove": "Möchten Sie dieses Teammitglied wirklich entfernen?",
       "RemoveDescription": "Alle Einstellungen, die sich auf dieses Mitglied beziehen, werden entfernt.<br/><strong>Hinweis:</strong> Offene Buchungen bleiben erhalten; Manager und der Inhaber können diese jedoch weder einsehen noch verwalten.",
       "Role": {
+        "ChangeRole": "Rolle ändern",
+        "ChangeRoleTitle": "Rolle von {{name}} ändern",
+        "ChooseARole": "Rolle auswählen",
         "Title": "Rolle"
       },
       "RolePermission": {
@@ -377,10 +396,14 @@
           "analytics.read": "Analysen anzeigen",
           "booking": "Buchung",
           "booking.cancellation.manage": "Buchung stornieren",
+          "booking.create": "Buchungen erstellen",
+          "booking.create.other": "Nicht-kundenbindende Buchungen erstellen",
           "booking.default.create": "Standardbuchung für Kunden erstellen",
           "booking.employee.manage": "Buchungsmitarbeiter verwalten",
           "booking.read": "Buchungen anzeigen",
-          "booking.time.manage": "Buchungszeit verwalten",
+          "booking.read.other": "Buchungen anderer Mitglieder anzeigen",
+          "booking.time.manage": "Buchungszeit und Notizen verwalten",
+          "booking.note.manage": "Buchungsnotizen verwalten",
           "booking.updatedat.read": "Zeitpunkte der Buchungsaktualisierung anzeigen",
           "booking.waitlist.manage": "Wartelist verwalten",
           "booking.waitlist.read": "Wartelist anzeigen",
@@ -397,6 +420,7 @@
           "customerTag.read": "Kundentags anzeigen",
           "employee": "Mitarbeiter",
           "employee.create": "Mitarbeiter erstellen",
+          "employee.delete": "Mitarbeiter entfernen",
           "employee.info.manage": "Mitarbeiterinformationen verwalten",
           "employee.info.read": "Mitarbeiterinformationen anzeigen",
           "employee.notification.manage": "Mitarbeiterbenachrichtigungen verwalten",
@@ -408,6 +432,7 @@
           "employee.role.permission.read": "Berechtigungen einer Rolle anzeigen",
           "employee.role.read": "Mitarbeiterrolle anzeigen",
           "employee.service.manage": "Mitarbeiterdienste verwalten",
+          "employee.service.read": "Mitarbeiterdienste anzeigen",
           "employee.shift.manage": "Mitarbeiterschichten verwalten",
           "employee.shift.read": "Mitarbeiterschichten anzeigen",
           "resource": "Ressource",
@@ -621,6 +646,7 @@
     "OClock": "{{hour}} Uhr",
     "Or": "Oder",
     "Other": "Andere",
+    "Owner": "Inhaber:in",
     "Paginator": {
       "FirstPage": "Erste Seite",
       "ItemsPerPage": "Elemente pro Seite",

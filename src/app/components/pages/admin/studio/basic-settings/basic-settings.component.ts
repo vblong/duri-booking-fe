@@ -27,6 +27,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatIconModule } from '@angular/material/icon';
+import { StudioPermission } from '../../../../../guards/studio-role-permission.list';
+import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
 
 @Component({
   selector: 'app-basic-settings',
@@ -43,15 +46,20 @@ import { MatIconModule } from '@angular/material/icon';
     MatButtonModule,
     MatAutocompleteModule,
     MatIconModule,
+    HasPermissionDirective,
   ],
   templateUrl: './basic-settings.component.html',
   styleUrl: './basic-settings.component.scss',
 })
 export class BasicSettingsComponent implements OnInit {
+  StudioPermission = StudioPermission;
   protected readonly TIMEZONES = Intl.supportedValuesOf('timeZone');
   filteredTimezones!: Observable<string[]>;
   private readonly studioService = inject(StudioService);
   private readonly notification = inject(NotificationService);
+  private readonly studioRolePermissionService = inject(
+    StudioRolePermissionService,
+  );
 
   get bookingLink() {
     const suff = this.form.get('handle')?.value;
@@ -65,7 +73,7 @@ export class BasicSettingsComponent implements OnInit {
 
   form!: FormGroup;
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.createForm();
     this.loadStudio();
   }
@@ -123,6 +131,11 @@ export class BasicSettingsComponent implements OnInit {
   private async loadStudio(): Promise<void> {
     this.studio = await firstValueFrom(this.studioService.getFirstStudio());
     this.form.patchValue(this.studio);
+    const canManageStudio =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.STUDIO_MANAGE,
+      );
+    if (!canManageStudio) this.form.disable();
   }
 
   async onSave(): Promise<void> {

@@ -77,6 +77,36 @@
   }
 </div>
 
+@if (pendingInvitations.length) {
+  <h3 class="pending-title">{{ "Administration.Team.PendingInvitations.Title" | transloco }}</h3>
+  <p class="pending-hint">{{ "Administration.Team.PendingInvitations.Hint" | transloco }}</p>
+  <p class="pending-hint">{{ "Administration.Team.PendingInvitations.RetentionNote" | transloco: { days: expiredRetentionDays } }}</p>
+  <div class="form-grid form row-header pending-header">
+    <div class="form-group label col-4">{{ "Common.Name" | transloco }}</div>
+    <div class="form-group label col-3">{{ "Administration.Team.PendingInvitations.Email" | transloco }}</div>
+    <div class="form-group label col-3">{{ "Administration.Team.PendingInvitations.SentAt" | transloco }}</div>
+    <div class="form-group label col-2">{{ "Administration.Team.PendingInvitations.Status" | transloco }}</div>
+  </div>
+  <div>
+    @for (inv of pendingInvitations; track inv.id) {
+      <div class="form-grid form row pending-row">
+        <div class="form-group col-4">{{ inv.inviteeName }}</div>
+        <div class="form-group col-3">
+          {{ inv.inviteeEmail || ("Administration.Team.PendingInvitations.NoEmail" | transloco) }}
+        </div>
+        <div class="form-group col-3">{{ inv.createdAt | date: "mediumDate" }}</div>
+        <div class="form-group col-2">
+          @if (inv.isExpired) {
+            <mat-chip>{{ "Administration.Team.PendingInvitations.Expired" | transloco }}</mat-chip>
+          } @else {
+            <mat-chip>{{ "Administration.Team.PendingInvitations.Pending" | transloco }}</mat-chip>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}
+
 <mat-menu #menu="matMenu">
   <button *appHasPermission="StudioPermission.EMPLOYEE_INFO_READ" mat-menu-item (click)="onEdit(selectedEmployeeId)">
     <mat-icon>manage_accounts</mat-icon>{{ "Administration.Team.Details.Title" | transloco }}

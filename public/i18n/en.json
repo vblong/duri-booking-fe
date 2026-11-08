@@ -366,6 +366,17 @@
         "DialogTitle": "Notification management",
         "Title": "Notifications"
       },
+      "PendingInvitations": {
+        "Email": "Email",
+        "Expired": "Expired",
+        "Hint": "These members have been invited but have not accepted yet. Bookings can't be assigned to them until the invitation is accepted.",
+        "NoEmail": "No email",
+        "Pending": "Pending",
+        "RetentionNote": "Expired invitations will be deleted automatically {{days}} days after they expire.",
+        "SentAt": "Sent",
+        "Status": "Status",
+        "Title": "Pending invitations"
+      },
       "Remove": "Do you really want to remove this team member?",
       "RemoveDescription": "All settings related to this member will be removed.<br/><strong>Note:</strong> Open bookings are kept but managers and owner won't be able to view and manage them.",
       "Role": {

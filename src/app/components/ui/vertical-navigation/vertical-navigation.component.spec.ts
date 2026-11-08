@@ -5,7 +5,6 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 
 import { VerticalNavigationComponent } from './vertical-navigation.component';
 import { NavigationItem } from '../../../models/navigation-item.model';
-import { StudioEmployeeRole } from '../../../models/studio-employee.model';
 import { StudioEmployeeStore } from '../../../services/studio-employee.store';
 import { StudioRolePermissionService } from '../../../services/studio-role-permission.service';
 
@@ -46,7 +45,7 @@ describe('VerticalNavigationComponent', () => {
         provideRouter([]),
         {
           provide: StudioEmployeeStore,
-          useValue: { currentRole: signal(StudioEmployeeRole.observer) },
+          useValue: { currentEmployee: signal(null) },
         },
         {
           provide: StudioRolePermissionService,

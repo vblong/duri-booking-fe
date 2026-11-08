@@ -15,6 +15,28 @@ export interface UserRelationship extends User {
   relationShip: StudioEmployee;
 }
 
+export interface PendingInvitation {
+  id: string;
+  inviteeId: string;
+  inviteeName: string | null;
+  inviteeEmail: string | null;
+  inviterId: string | null;
+  inviterName: string | null;
+  alias: string | null;
+  description: string | null;
+  assignAllServices: boolean;
+  assignAllWorkingTimes: boolean;
+  userEmailExisted: boolean;
+  createdAt: string;
+  expiresAt: string;
+  isExpired: boolean;
+}
+
+export interface PendingInvitationsResponse {
+  invitations: PendingInvitation[];
+  expiredRetentionDays: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -100,6 +122,14 @@ export class StudioEmployeeService {
         studioId: studioId,
         employeeId: employeeId,
       }),
+    );
+  }
+
+  getPendingInvitations(studioId: string) {
+    return lastValueFrom(
+      this.http.get<PendingInvitationsResponse>(
+        `studio/${studioId}/studio-employee/invitations`,
+      ),
     );
   }
 

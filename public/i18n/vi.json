@@ -366,6 +366,17 @@
         "DialogTitle": "Quản lý thông báo",
         "Title": "Thông báo"
       },
+      "PendingInvitations": {
+        "Email": "Email",
+        "Expired": "Đã hết hạn",
+        "Hint": "Các thành viên này đã được mời nhưng chưa chấp nhận. Chưa thể gán lịch đặt cho họ cho đến khi lời mời được chấp nhận.",
+        "NoEmail": "Không có email",
+        "Pending": "Đang chờ",
+        "RetentionNote": "Các lời mời đã hết hạn sẽ tự động bị xóa sau {{days}} ngày kể từ ngày hết hạn.",
+        "SentAt": "Ngày gửi",
+        "Status": "Trạng thái",
+        "Title": "Lời mời đang chờ"
+      },
       "Remove": "Bạn có thực sự muốn xóa thành viên nhóm này không?",
       "RemoveDescription": "Tất cả các thiết lập liên quan đến thành viên này sẽ bị xóa bỏ.<br/><strong>Lưu ý:</strong> Các lượt đặt lịch đang mở vẫn được giữ lại, nhưng người quản lý và chủ sở hữu sẽ không thể xem và quản lý chúng.",
       "Role": {

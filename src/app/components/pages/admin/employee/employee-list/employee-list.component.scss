@@ -17,3 +17,23 @@
     flex-direction: column;
   }
 }
+
+.pending-title {
+  margin-top: 24px;
+}
+
+.pending-hint {
+  font-size: small;
+}
+
+// On small screens, hide the column headers and stack each invitation's fields
+@media (max-width: 767px) {
+  .pending-header {
+    display: none;
+  }
+
+  .pending-row .form-group {
+    grid-column: span 12;
+    overflow-wrap: anywhere;
+  }
+}

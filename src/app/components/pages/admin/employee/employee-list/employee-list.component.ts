@@ -8,6 +8,7 @@ import { TableColumn } from '../../../../../models/tableColumn.model';
 import { AuthService } from '../../../../../services/auth.service';
 import { NotificationService } from '../../../../../services/notification.service';
 import {
+  PendingInvitation,
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../../services/studio-employee.service';
@@ -27,7 +28,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { RouterModule } from '@angular/router';
 import { DeviceService } from '../../../../../services/device.service';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { EmployeeEditImagesComponent } from '../employee-edit-images/employee-edit-images.component';
 import { EmployeeEditRoleComponent } from '../employee-edit-role/employee-edit-role.component';
 import { StudioRolePermissionService } from '../../../../../services/studio-role-permission.service';
@@ -45,6 +46,7 @@ import { MatChipsModule } from '@angular/material/chips';
     TranslocoPipe,
     RouterModule,
     AsyncPipe,
+    DatePipe,
     MatChipsModule,
     HasPermissionDirective,
   ],
@@ -71,6 +73,8 @@ export class EmployeeListComponent implements OnInit {
   studio!: Studio;
   selectedEmployeeId = '';
   employees: UserRelationship[] = [];
+  pendingInvitations: PendingInvitation[] = [];
+  expiredRetentionDays = 0;
   studioRoles: StudioRole[] = [];
   currentPlan!: SubscriptionUser;
 
@@ -115,6 +119,7 @@ export class EmployeeListComponent implements OnInit {
       if (as) {
         this.studio = as;
         this.loadEmployees();
+        this.loadPendingInvitations();
         this.loadStudioRoles();
       }
     });
@@ -137,6 +142,26 @@ export class EmployeeListComponent implements OnInit {
   private async loadPlan() {
     const allPlans = await this.subscriptionUserService.getMyPlans();
     if (allPlans.length) this.currentPlan = allPlans[0];
+  }
+
+  private async loadPendingInvitations() {
+    if (
+      !(await this.studioRolePermissionService.hasPermission(
+        StudioPermission.EMPLOYEE_CREATE,
+      ))
+    ) {
+      this.pendingInvitations = [];
+      return;
+    }
+    try {
+      const res = await this.studioEmployeeService.getPendingInvitations(
+        this.studio.id,
+      );
+      this.pendingInvitations = res.invitations;
+      this.expiredRetentionDays = res.expiredRetentionDays;
+    } catch (err: any) {
+      this.notification.showHttpErrorResponse(err);
+    }
   }
 
   private async loadStudioRoles() {
@@ -162,7 +187,10 @@ export class EmployeeListComponent implements OnInit {
       height: 'auto',
       data: {},
     });
-    dialog.afterClosed().subscribe(() => this.loadEmployees());
+    dialog.afterClosed().subscribe(() => {
+      this.loadEmployees();
+      this.loadPendingInvitations();
+    });
   }
 
   public onEdit(employeeId: string) {

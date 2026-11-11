@@ -9,8 +9,8 @@ import { lastValueFrom } from 'rxjs';
 
 export interface WaitListGetListByStudioRequest {
     studioId: string;
-    dateFrom: Date;
-    dateTo: Date;
+    dateFrom: string; // "yyyy-MM-dd", a calendar day of the studio
+    dateTo: string;
     statuses: WaitListStatus[];
     includeFlexible: boolean;
 }
@@ -24,7 +24,7 @@ export class WaitListService {
 
     getByStudio(studioId: string, input: WaitListGetListByStudioRequest) {
         return lastValueFrom(
-            this.http.post<WaitList[]>(`studio/${studioId}/wait-list`, input),
+            this.http.post<WaitList[]>(`v2/studio/${studioId}/wait-list`, input),
         );
     }
 

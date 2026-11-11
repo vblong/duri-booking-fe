@@ -25,7 +25,7 @@ export class ClientBookingService {
     employeeIds: string[],
   ): Observable<AvailableTimeslotsResponseObject[]> {
     return this.http.post<AvailableTimeslotsResponseObject[]>(
-      'available-timeslots',
+      'v2/available-timeslots',
       {
         serviceIds: serviceIds,
         studioId: studioId,
@@ -51,9 +51,11 @@ export class ClientBookingService {
     dynamicEmployee: boolean,
     agree_newsletter: boolean = false,
   ) {
-    const yyyy = bookingTime.getFullYear();
-    const MM = String(bookingTime.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-    const dd = String(bookingTime.getDate()).padStart(2, '0');
+    // bookingTime is built from a slot string ("...THH:mm:00.000Z") that holds the
+    // studio's wall-clock time, so every field must be read as UTC, not in the browser's timezone.
+    const yyyy = bookingTime.getUTCFullYear();
+    const MM = String(bookingTime.getUTCMonth() + 1).padStart(2, '0'); // Months are 0-based
+    const dd = String(bookingTime.getUTCDate()).padStart(2, '0');
     const hh = String(bookingTime.getUTCHours()).padStart(2, '0');
     const mm = String(bookingTime.getUTCMinutes()).padStart(2, '0');
 
@@ -72,7 +74,7 @@ export class ClientBookingService {
       language: this.translocoService.getActiveLang(),
       agree_newsletter,
     };
-    return this.http.post('make-booking', payload);
+    return this.http.post('v2/make-booking', payload);
   }
 
   getBookingById(bookingId: string) {
@@ -86,7 +88,7 @@ export class ClientBookingService {
   }
 
   editBookingTime(bookingId: string, bookingTime: string, employeeId: string) {
-    return this.http.post<any>(`booking-edit/${bookingId}`, {
+    return this.http.post<any>(`v2/booking-edit/${bookingId}`, {
       bookingTime,
       employeeId,
     });
@@ -94,13 +96,13 @@ export class ClientBookingService {
 
   editBookingNotes(studioId: string, id: string, input: any) {
     return lastValueFrom(
-      this.http.put<any>(`studio/${studioId}/booking/${id}/note`, input),
+      this.http.put<any>(`v2/studio/${studioId}/booking/${id}/note`, input),
     );
   }
 
   editBookingTimeAdmin(studioId: string, id: string, input: any) {
     return lastValueFrom(
-      this.http.put<any>(`studio/${studioId}/booking/${id}`, input),
+      this.http.put<any>(`v2/studio/${studioId}/booking/${id}`, input),
     );
   }
 
@@ -111,7 +113,7 @@ export class ClientBookingService {
     sendNotification: boolean,
   ) {
     return lastValueFrom(
-      this.http.put<any>(`studio/${studioId}/booking/${bookingId}/employee/${employeeId}`, {
+      this.http.put<any>(`v2/studio/${studioId}/booking/${bookingId}/employee/${employeeId}`, {
         sendNotification,
       }),
     );

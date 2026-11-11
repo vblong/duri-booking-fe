@@ -13,7 +13,7 @@ export class AnalyticsService {
             .set('from', formatDate(from, 'yyyy-MM-dd'))
             .set('to', formatDate(to, 'yyyy-MM-dd'));
         return lastValueFrom(
-            this.http.get<AnalyticsOverview>(`studio/${studioId}/analytics`, {
+            this.http.get<AnalyticsOverview>(`v2/studio/${studioId}/analytics`, {
                 params,
             }),
         );
@@ -30,7 +30,7 @@ export class AnalyticsService {
             .set('from', formatDate(from, 'yyyy-MM-dd'))
             .set('to', formatDate(to, 'yyyy-MM-dd'))
             .set('language', language);
-        return this.http.get(`studio/${studioId}/analytics/${type}`, {
+        return this.http.get(`v2/studio/${studioId}/analytics/${type}`, {
             params: params,
             responseType: 'blob',
         });

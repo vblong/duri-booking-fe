@@ -163,14 +163,11 @@ export class WaitListViewComponent implements OnInit {
 
   private async loadWaitList() {
     if (!this.studio) return;
-    const dateFrom = new Date(this.date);
-    dateFrom.setHours(12, 0, 0, 0);
-    const dateTo = new Date(this.date);
-    dateTo.setHours(12, 0, 0, 0);
+    const day = formatDate(this.date, 'yyyy-MM-dd');
     this.waitList = await this.waitListService.getByStudio(this.studio?.id, {
       studioId: this.studio?.id,
-      dateFrom,
-      dateTo,
+      dateFrom: day,
+      dateTo: day,
       includeFlexible: true,
       statuses: [
         WaitListStatus.BOOKED,

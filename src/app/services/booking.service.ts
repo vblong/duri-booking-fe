@@ -81,8 +81,8 @@ export class BookingService {
 
   create(studioId: string, input: any, defaultBookingType: boolean) {
     const url = defaultBookingType
-      ? `studio/${studioId}/booking`
-      : `studio/${studioId}/booking/other`;
+      ? `v2/studio/${studioId}/booking`
+      : `v2/studio/${studioId}/booking/other`;
     return firstValueFrom(this.http.post(url, input));
   }
 

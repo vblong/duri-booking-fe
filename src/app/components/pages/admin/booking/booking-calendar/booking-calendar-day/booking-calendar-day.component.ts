@@ -40,6 +40,7 @@ import { CustomerTagStore } from '../../../../../../services/customer-tag.stores
 import { CustomerService } from '../../../../../../services/customer.service';
 import { DeviceService } from '../../../../../../services/device.service';
 import { getServiceColors } from '../../../../../../helper/service-color.helper';
+import { formatDate } from '../../../../../../helper/datetime.helper';
 import { NotificationService } from '../../../../../../services/notification.service';
 import { StudioEmployeeWorkingTimeService } from '../../../../../../services/studio-employee-working-time.service';
 import { StudioEmployeeStore } from '../../../../../../services/studio-employee.store';
@@ -785,14 +786,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       );
     if (!canReadWaitList) return;
 
-    const dateFrom = new Date(this.selectedDate);
-    dateFrom.setHours(12, 0, 0, 0);
-    const dateTo = new Date(this.selectedDate);
-    dateTo.setHours(12, 0, 0, 0);
+    const day = formatDate(this.selectedDate, 'yyyy-MM-dd');
     this.waitList = await this.waitListService.getByStudio(this.studio?.id, {
       studioId: this.studio?.id,
-      dateFrom,
-      dateTo,
+      dateFrom: day,
+      dateTo: day,
       includeFlexible: true,
       statuses: [
         WaitListStatus.BOOKED,

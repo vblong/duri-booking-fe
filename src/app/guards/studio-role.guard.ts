@@ -22,7 +22,10 @@ export function studioRoleGuard(permission: string): CanActivateFn {
 
         const studio = studioStore.getActive();
         if (user?.id === studio?.createdBy) return true;
-        if (!studio) return router.createUrlTree(['/admin/no-studio']);
+        if (!studio)
+            return router.createUrlTree(['/admin/no-studio'], {
+                queryParams: { returnUrl: state.url },
+            });
         const role: StudioRole =
             await studioRolePermissionService.getMyRoleInStudio(studio.id);
         const hasPermission = role.StudioRolePermissions?.some(

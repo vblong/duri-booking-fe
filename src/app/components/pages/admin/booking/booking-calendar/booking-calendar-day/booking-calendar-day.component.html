@@ -51,8 +51,20 @@
       <mat-menu #employeeMenu="matMenu">
         @for (e of employees; track e.id) {
           <button mat-menu-item (click)="onEmployeeSelectionChanged(e.id)">
-            @if(selectedEmployeeIds.includes(e.id)) {
-              <mat-icon>check</mat-icon>{{ e.name }}
+            @if (selectedEmployeeIds.includes(e.id)) {
+              <mat-icon>check</mat-icon>
+              {{
+                e?.relationShip?.alias?.length
+                  ? e?.relationShip?.alias
+                  : e?.name
+              }}
+            } @else {
+              <mat-icon></mat-icon>
+              {{
+                e?.relationShip?.alias?.length
+                  ? e?.relationShip?.alias
+                  : e?.name
+              }}
             }
           </button>
         }

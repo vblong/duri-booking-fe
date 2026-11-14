@@ -10,7 +10,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   MAT_DATE_LOCALE,
   provideNativeDateAdapter,
@@ -194,7 +194,9 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       }
 
       const eId = this.route.snapshot.queryParams?.['eId'];
-      if (eId) {
+      // Skip pruning until employees are loaded, otherwise every id is
+      // considered invalid and the eId param gets overwritten.
+      if (eId && this.employees.length) {
         const ids = eId.split(',');
         const markRemove = new Set();
         for (const id of ids) {
@@ -262,7 +264,7 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     }
 
     if (!this.selectedEmployeeIds.length) return;
-    
+
     let nextdate = new Date(this.selectedDate);
     nextdate.setDate(nextdate.getDate() + 1);
 
@@ -419,17 +421,21 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
     if (!this.studio) return [];
     if (!employee.relationShip) return [];
-    
+
     let shifts: any[] = [];
     if (this.employeeShiftsCache[employee.id]) {
       shifts = this.employeeShiftsCache[employee.id];
     } else {
-      const canViewShift = await this.studioRolePermissionService.hasPermission(StudioPermission.EMPLOYEE_SHIFT_READ, employee.relationShip);
-      if(canViewShift) {
-        shifts = await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
-          this.studio?.id,
-          employee.relationShip.id,
-        );
+      const canViewShift = await this.studioRolePermissionService.hasPermission(
+        StudioPermission.EMPLOYEE_SHIFT_READ,
+        employee.relationShip,
+      );
+      if (canViewShift) {
+        shifts =
+          await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
+            this.studio?.id,
+            employee.relationShip.id,
+          );
         this.employeeShiftsCache[employee.id] = [...shifts];
       }
     }
@@ -712,7 +718,8 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       await this.studioRolePermissionService.hasPermission(
         StudioPermission.BOOKING_CREATE_OTHER,
       );
-    if(!canCreateCustomerBindingBooking && !canCreateNonCustomerBindingBooking) return;
+    if (!canCreateCustomerBindingBooking && !canCreateNonCustomerBindingBooking)
+      return;
 
     const date = new Date(this.selectedDate);
     date.setHours(event.time / 60 - 1);
@@ -732,12 +739,13 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
 
   private async updateTeamMemberToRoute() {
     // Remove employeeId of other members if permission is changed
-    const canViewOtherMembersBooking = await this.studioRolePermissionService.hasPermission(
-      StudioPermission.BOOKING_READ_OTHER,
-    );
+    const canViewOtherMembersBooking =
+      await this.studioRolePermissionService.hasPermission(
+        StudioPermission.BOOKING_READ_OTHER,
+      );
     if (!canViewOtherMembersBooking) {
       this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
-        (id) => id === this.loggedInUserId
+        (id) => id === this.loggedInUserId,
       );
     }
 

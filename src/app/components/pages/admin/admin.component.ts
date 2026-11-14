@@ -55,7 +55,11 @@ export class AdminComponent implements OnInit, AfterViewInit {
         this.studio = activeStudio;
         this.loadEmployees();
       } else {
-        this.router.navigateByUrl('/admin/no-studio');
+        const currentUrl = this.router.url;
+        if (currentUrl.startsWith('/admin/no-studio')) return;
+        this.router.navigate(['/admin/no-studio'], {
+          queryParams: { returnUrl: currentUrl },
+        });
       }
       this.buildNavItems();
     });

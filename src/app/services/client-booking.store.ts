@@ -15,7 +15,6 @@ import {
 } from '../models/client-service.model';
 import { User } from '../models/user.model';
 import { StudioEmployeeStore } from './studio-employee.store';
-import { UserRelationship } from './studio-employee.service';
 import { StudioSetting } from '../models/studio-settings.model';
 import { StudioStore } from './studio.store';
 
@@ -430,6 +429,7 @@ export const ClientBookingStore = signalStore(
           ...state,
           servicesV2: services,
         }));
+        this.updateSelectableEmployees();
       },
       updateDate(date: Date) {
         patchState(store, (state) => ({
@@ -505,9 +505,26 @@ export const ClientBookingStore = signalStore(
         }
       },
       updateSelectableEmployees() {
-        const selectableEmployee: User[] = [];
-        const es: UserRelationship[] = studioEmployeeStore.employees();
-        for (const ur of es) selectableEmployee.push(ur);
+        const servicesV2 = store.servicesV2();
+
+        // An employee without any bookable service cannot be selected by the
+        // customer, so they are hidden from the employee dropdown.
+        // "Anyone" (id '0') is always selectable.
+        const hasBookableService = (employeeId: string) =>
+          servicesV2.some(
+            (cs) =>
+              cs.employee.id === employeeId &&
+              cs.serviceCatalogs.some((sc) =>
+                sc.serviceGroups.some((sg) =>
+                  sg.services.some((s) => s.enabled !== false),
+                ),
+              ),
+          );
+
+        const selectableEmployee: User[] = studioEmployeeStore
+          .employees()
+          .filter((ur) => ur.id === '0' || hasBookableService(ur.id));
+
         patchState(store, (state) => ({
           ...state,
           selectableEmployee: selectableEmployee,

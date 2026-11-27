@@ -41,7 +41,11 @@ export class EmployeeSelectionComponent implements OnInit {
 
       // Selected employee from store
       const storeEmployee = this.clientBookingStore.employee();
-      if (storeEmployee) {
+
+      if (
+        storeEmployee &&
+        this.selectableEmployees.some((e) => e.id === storeEmployee.id)
+      ) {
         this.assignedEmployee = storeEmployee.id;
       } else if (this.selectableEmployees.length) {
         this.assignedEmployee = this.selectableEmployees[0].id;

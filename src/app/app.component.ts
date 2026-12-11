@@ -32,8 +32,17 @@ export class AppComponent implements OnInit {
             (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY',
           ),
         )
-        .subscribe(() => {
-          document.location.reload();
+        .subscribe((evt) => {
+          const getEpoch = (appData?: object) =>
+            (appData as { breakingEpoch?: number } | undefined)
+              ?.breakingEpoch ?? 0;
+          // Non-breaking versions are picked up by the next reload below
+          if (
+            getEpoch(evt.latestVersion.appData) >
+            getEpoch(evt.currentVersion.appData)
+          ) {
+            document.location.reload();
+          }
         });
     }
 
@@ -46,7 +55,7 @@ export class AppComponent implements OnInit {
         this.lastReload = Number.parseInt(
           localStorage.getItem('lastReload') ?? Date.now().toString(),
         );
-        if (now - this.lastReload > Constants.RELOAD_INTERVAL_MINUTES) {
+        if (now - this.lastReload > Constants.RELOAD_INTERVAL_MS) {
           localStorage.setItem('lastReload', now.toString());
           document.location.reload();
         }

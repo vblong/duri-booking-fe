@@ -1,0 +1,34 @@
+#!/bin/sh
+# Skip branch deletions
+has_commits=false
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [ "$local_sha" != "0000000000000000000000000000000000000000" ] && has_commits=true
+done
+[ "$has_commits" = true ] || exit 0
+
+epoch_of() {
+  node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).appData?.breakingEpoch ?? 0" 2>/dev/null || echo 0
+}
+
+current=$(epoch_of < ngsw-config.json)
+previous=$(git show origin/main:ngsw-config.json 2>/dev/null | epoch_of)
+
+# Already bumped relative to main: nothing to remind
+[ "$current" -gt "$previous" ] && exit 0
+
+# stdin is used by git, so the prompt must read from the terminal.
+# Pushes from GUI clients have no terminal: skip instead of blocking.
+if ! { exec 3</dev/tty; } 2>/dev/null; then
+  echo "husky: no terminal available, skipping breakingEpoch check." >&2
+  exit 0
+fi
+
+printf "Does this push contain BREAKING changes for older frontend versions? [y/N] " >&2
+read -r answer <&3
+case "$answer" in
+  [yY]*)
+    echo "breakingEpoch in ngsw-config.json is still $current. Increase it, commit, then push again." >&2
+    exit 1
+    ;;
+esac
+exit 0

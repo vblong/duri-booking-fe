@@ -82,6 +82,10 @@ export class ServiceListComponent implements OnInit {
   private _serviceGroupId: string = '';
   @Input() set serviceGroupId(param: string) {
     this._serviceGroupId = param;
+    if (this.studio) {
+      this.loadServices();
+      this.loadServiceEmployees();
+    }
   }
   get serviceGroupId(): string {
     return this._serviceGroupId;

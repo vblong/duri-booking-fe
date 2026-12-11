@@ -14,7 +14,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AppModule } from '../../../../app.module';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { DeviceService } from '../../../../services/device.service';
 import { StudioStore } from '../../../../services/studio.store';

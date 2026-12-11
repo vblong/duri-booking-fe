@@ -61,5 +61,14 @@ export class SettingsComponent {
       expandChildren: false,
       studioPermissions: [],
     },
+    {
+      icon: 'support_agent',
+      iconType: 'material',
+      label: 'Sysadmin.SupportAccess.NavLabel',
+      link: '/settings/support',
+      active: false,
+      expandChildren: false,
+      studioPermissions: [],
+    },
   ];
 }

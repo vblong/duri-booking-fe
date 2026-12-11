@@ -325,6 +325,17 @@
         "Title": "Zugriff verweigert"
       }
     },
+    "SupportAccess": {
+      "Banner": {
+        "Message": "Support-Zugriff auf {{studio}} endet in {{time}}",
+        "Expired": "Support-Zugriff ist abgelaufen"
+      },
+      "Remaining": {
+        "DaysHours": "{{days}} T {{hours}} Std",
+        "HoursMinutes": "{{hours}} Std {{minutes}} Min",
+        "Minutes": "{{minutes}} Min"
+      }
+    },
     "Team": {
       "CreateEdit": {
         "AssignServices": "Alle Dienstleistungen zuweisen",
@@ -922,6 +933,59 @@
     },
     "Subscription": {
       "NavLabel": "Abonnement"
+    },
+    "SupportAccess": {
+      "NavLabel": "Support-Zugriff",
+      "Title": "Support-Zugriff",
+      "Intro": "Geben Sie einem Moderator-Konto vorübergehend vollständigen Zugriff auf ein Geschäft. Der Zugriff wird nach Ablauf automatisch entzogen.",
+      "Moderators": {
+        "Title": "Moderator-Konten",
+        "Hint": "Nur Konten mit der globalen Moderator-Rolle können vorübergehenden Zugriff auf ein Geschäft erhalten.",
+        "Add": "Moderator hinzufügen",
+        "Empty": "Noch keine Moderator-Konten.",
+        "Remove": "Moderator entfernen",
+        "RemoveTitle": "Moderator-Rolle entfernen",
+        "RemoveDescription": "Die Moderator-Rolle und alle aktiven Support-Zugriffe dieses Kontos werden entfernt."
+      },
+      "AddDialog": {
+        "Title": "Moderator-Konto hinzufügen",
+        "Hint": "Suchen Sie ein Konto und weisen Sie ihm die globale Moderator-Rolle zu.",
+        "SearchUser": "Benutzer suchen",
+        "User": "Konto",
+        "NoResults": "Keine Benutzer gefunden.",
+        "Add": "Hinzufügen"
+      },
+      "Grants": {
+        "Title": "Vorübergehender Support-Zugriff",
+        "Studio": "Geschäft",
+        "Grant": "Zugriff gewähren",
+        "Empty": "Kein aktiver Support-Zugriff für dieses Geschäft.",
+        "NoStudios": "Keine Geschäfte gefunden.",
+        "User": "Moderator",
+        "GrantedBy": "Gewährt von",
+        "ExpiresAt": "Läuft ab am",
+        "Note": "Notiz",
+        "Extend": "Verlängern",
+        "Revoke": "Entziehen",
+        "RevokeTitle": "Support-Zugriff entziehen",
+        "RevokeDescription": "Der Moderator verliert sofort den Zugriff auf dieses Geschäft."
+      },
+      "GrantDialog": {
+        "Title": "Support-Zugriff gewähren",
+        "Moderator": "Moderator",
+        "NoModerators": "Fügen Sie zuerst ein Moderator-Konto hinzu.",
+        "Days": "Dauer (Tage)",
+        "DaysHint": "Zwischen 1 und {{max}} Tagen.",
+        "Note": "Notiz (optional)",
+        "Confirm": "Zugriff gewähren",
+        "NoEligibleModerators": "Alle Moderator-Konten sind bereits Mitglied dieses Geschäfts."
+      },
+      "ExtendDialog": {
+        "Title": "Support-Zugriff verlängern",
+        "Days": "Verlängern um (Tage)",
+        "DaysHint": "Zwischen 1 und {{max}} Tagen.",
+        "Confirm": "Verlängern"
+      }
     },
     "User": {
       "Details": "Details",

@@ -325,6 +325,17 @@
         "Title": "Access denied"
       }
     },
+    "SupportAccess": {
+      "Banner": {
+        "Message": "Support access to {{studio}} ends in {{time}}",
+        "Expired": "Support access has expired"
+      },
+      "Remaining": {
+        "DaysHours": "{{days}}d {{hours}}h",
+        "HoursMinutes": "{{hours}}h {{minutes}}m",
+        "Minutes": "{{minutes}}m"
+      }
+    },
     "Team": {
       "CreateEdit": {
         "AssignServices": "Assign all services",
@@ -920,6 +931,59 @@
     },
     "Subscription": {
       "NavLabel": "Subscription"
+    },
+    "SupportAccess": {
+      "NavLabel": "Support access",
+      "Title": "Support access",
+      "Intro": "Give a moderator account temporary, full access to a store. Access is revoked automatically when it expires.",
+      "Moderators": {
+        "Title": "Moderator accounts",
+        "Hint": "Only accounts with the global moderator role can receive temporary store access.",
+        "Add": "Add moderator",
+        "Empty": "No moderator accounts yet.",
+        "Remove": "Remove moderator",
+        "RemoveTitle": "Remove moderator role",
+        "RemoveDescription": "The moderator role and all active support access of this account will be removed."
+      },
+      "AddDialog": {
+        "Title": "Add moderator account",
+        "Hint": "Search for an account and grant it the global moderator role.",
+        "SearchUser": "Search user",
+        "User": "Account",
+        "NoResults": "No users found.",
+        "Add": "Add"
+      },
+      "Grants": {
+        "Title": "Temporary support access",
+        "Studio": "Store",
+        "Grant": "Grant access",
+        "Empty": "No active support access for this store.",
+        "NoStudios": "No stores found.",
+        "User": "Moderator",
+        "GrantedBy": "Granted by",
+        "ExpiresAt": "Expires at",
+        "Note": "Note",
+        "Extend": "Extend",
+        "Revoke": "Revoke",
+        "RevokeTitle": "Revoke support access",
+        "RevokeDescription": "The moderator will immediately lose access to this store."
+      },
+      "GrantDialog": {
+        "Title": "Grant support access",
+        "Moderator": "Moderator",
+        "NoModerators": "Add a moderator account first.",
+        "Days": "Duration (days)",
+        "DaysHint": "Between 1 and {{max}} days.",
+        "Note": "Note (optional)",
+        "Confirm": "Grant access",
+        "NoEligibleModerators": "Every moderator account is already a member of this store."
+      },
+      "ExtendDialog": {
+        "Title": "Extend support access",
+        "Days": "Extend by (days)",
+        "DaysHint": "Between 1 and {{max}} days.",
+        "Confirm": "Extend"
+      }
     },
     "User": {
       "Details": "Details",

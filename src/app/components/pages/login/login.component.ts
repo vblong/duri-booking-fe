@@ -88,7 +88,7 @@ export class LoginComponent implements OnInit {
         this.router.navigate([this.redirectUrl]);
       } else if (roles.has('admin')) {
         this.router.navigate(['/settings']);
-      } else if (roles.has('manager')) {
+      } else if (roles.has('manager') || roles.has('moderator')) {
         this.router.navigate(['/admin']);
       } else {
         this.router.navigate(['/user-profile']);

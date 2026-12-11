@@ -324,6 +324,17 @@
         "Title": "Truy cập bị từ chối"
       }
     },
+    "SupportAccess": {
+      "Banner": {
+        "Message": "Quyền hỗ trợ vào {{studio}} sẽ hết hạn sau {{time}}",
+        "Expired": "Quyền hỗ trợ đã hết hạn"
+      },
+      "Remaining": {
+        "DaysHours": "{{days}} ngày {{hours}} giờ",
+        "HoursMinutes": "{{hours}} giờ {{minutes}} phút",
+        "Minutes": "{{minutes}} phút"
+      }
+    },
     "Team": {
       "ChangeRole": "Đổi chức danh",
       "CreateEdit": {
@@ -923,6 +934,59 @@
     },
     "Subscription": {
       "NavLabel": "Gói đăng kí"
+    },
+    "SupportAccess": {
+      "NavLabel": "Quyền hỗ trợ",
+      "Title": "Quyền hỗ trợ",
+      "Intro": "Cấp quyền truy cập tạm thời toàn quyền vào cửa hàng cho một tài khoản moderator. Quyền sẽ tự động bị thu hồi khi hết hạn.",
+      "Moderators": {
+        "Title": "Tài khoản moderator",
+        "Hint": "Chỉ tài khoản có vai trò moderator toàn cục mới có thể nhận quyền truy cập cửa hàng tạm thời.",
+        "Add": "Thêm moderator",
+        "Empty": "Chưa có tài khoản moderator nào.",
+        "Remove": "Xóa moderator",
+        "RemoveTitle": "Xóa vai trò moderator",
+        "RemoveDescription": "Vai trò moderator và tất cả quyền hỗ trợ đang hoạt động của tài khoản này sẽ bị xóa."
+      },
+      "AddDialog": {
+        "Title": "Thêm tài khoản moderator",
+        "Hint": "Tìm một tài khoản và cấp vai trò moderator toàn cục.",
+        "SearchUser": "Tìm kiếm người dùng",
+        "User": "Tài khoản",
+        "NoResults": "Không tìm thấy người dùng.",
+        "Add": "Thêm"
+      },
+      "Grants": {
+        "Title": "Quyền hỗ trợ tạm thời",
+        "Studio": "Cửa hàng",
+        "Grant": "Cấp quyền",
+        "Empty": "Không có quyền hỗ trợ nào đang hoạt động cho cửa hàng này.",
+        "NoStudios": "Không tìm thấy cửa hàng.",
+        "User": "Moderator",
+        "GrantedBy": "Cấp bởi",
+        "ExpiresAt": "Hết hạn lúc",
+        "Note": "Ghi chú",
+        "Extend": "Gia hạn",
+        "Revoke": "Thu hồi",
+        "RevokeTitle": "Thu hồi quyền hỗ trợ",
+        "RevokeDescription": "Moderator sẽ mất quyền truy cập vào cửa hàng này ngay lập tức."
+      },
+      "GrantDialog": {
+        "Title": "Cấp quyền hỗ trợ",
+        "Moderator": "Moderator",
+        "NoModerators": "Hãy thêm tài khoản moderator trước.",
+        "Days": "Thời hạn (ngày)",
+        "DaysHint": "Từ 1 đến {{max}} ngày.",
+        "Note": "Ghi chú (tùy chọn)",
+        "Confirm": "Cấp quyền",
+        "NoEligibleModerators": "Tất cả tài khoản moderator đều đã là thành viên của cửa hàng này."
+      },
+      "ExtendDialog": {
+        "Title": "Gia hạn quyền hỗ trợ",
+        "Days": "Gia hạn thêm (ngày)",
+        "DaysHint": "Từ 1 đến {{max}} ngày.",
+        "Confirm": "Gia hạn"
+      }
     },
     "User": {
       "Details": "Chi tiết",

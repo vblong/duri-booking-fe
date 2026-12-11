@@ -25,10 +25,16 @@ import { Clipboard } from '@angular/cdk/clipboard';
 import { NotificationService } from '../../../services/notification.service';
 import { NoStudioComponent } from './no-studio/no-studio.component';
 import { StudioPermission } from '../../../guards/studio-role-permission.list';
+import { SupportAccessBannerComponent } from '../../ui/support-access-banner/support-access-banner.component';
 
 @Component({
   selector: 'app-admin',
-  imports: [AppModule, BasePageComponent, NoStudioComponent],
+  imports: [
+    AppModule,
+    BasePageComponent,
+    NoStudioComponent,
+    SupportAccessBannerComponent,
+  ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss',
 })
@@ -56,10 +62,10 @@ export class AdminComponent implements OnInit, AfterViewInit {
         this.loadEmployees();
       } else {
         const currentUrl = this.router.url;
-        if (currentUrl.startsWith('/admin/no-studio')) return;
-        this.router.navigate(['/admin/no-studio'], {
-          queryParams: { returnUrl: currentUrl },
-        });
+        if (currentUrl.startsWith('/admin/no-studio') === false)
+          this.router.navigate(['/admin/no-studio'], {
+            queryParams: { returnUrl: currentUrl },
+          });
       }
       this.buildNavItems();
     });
@@ -73,7 +79,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
           const currentRelationship = studioEmployees.find(
             (e) => e.id === user.id,
           );
-          if(currentRelationship)
+          if (currentRelationship)
             this.studioEmployeeStore.setCurrentEmployee(currentRelationship);
         }
       });
@@ -208,21 +214,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
           },
         },
       ];
-    else {
-      // @ TODO this is just to trigger the left nav bar to display when there is no studio is assigned to the user
-      // in this case, the no-studio should show and a dropdown on the left should show the dropdown without any studio and a button "New store"
-      this.navItems = [
-        {
-          icon: 'storefront',
-          iconType: 'material',
-          label: 'Store setting',
-          link: '/admin/studio',
-          active: false,
-          expandChildren: false,
-          studioPermissions: [],
-        },
-      ];
-    }
   }
 
   private handleCopyLink() {

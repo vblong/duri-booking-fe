@@ -1,0 +1,44 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t("Sysadmin.SupportAccess.ExtendDialog.Title") }}</h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form">
+      <mat-form-field appearance="outline" class="form-group col-12">
+        <mat-label>{{ t("Sysadmin.SupportAccess.ExtendDialog.Days") }}</mat-label>
+        <input
+          matInput
+          type="number"
+          [min]="1"
+          [max]="maxDays"
+          formControlName="expiresInDays"
+        />
+        <mat-hint>
+          {{
+            t("Sysadmin.SupportAccess.ExtendDialog.DaysHint", { max: maxDays })
+          }}
+        </mat-hint>
+        @if (
+          form.controls.expiresInDays.hasError("min") ||
+          form.controls.expiresInDays.hasError("max")
+        ) {
+          <mat-error>
+            {{
+              t("Sysadmin.SupportAccess.ExtendDialog.DaysHint", { max: maxDays })
+            }}
+          </mat-error>
+        }
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{ t("Common.Cancel") }}</button>
+    <button
+      mat-flat-button
+      [disabled]="form.invalid || saving"
+      (click)="onConfirm()"
+    >
+      {{ t("Sysadmin.SupportAccess.ExtendDialog.Confirm") }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

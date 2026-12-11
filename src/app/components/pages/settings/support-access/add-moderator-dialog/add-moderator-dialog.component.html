@@ -1,0 +1,55 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t("Sysadmin.SupportAccess.AddDialog.Title") }}</h2>
+
+  <mat-dialog-content>
+    <p>{{ t("Sysadmin.SupportAccess.AddDialog.Hint") }}</p>
+
+    <mat-form-field appearance="outline" class="max-width">
+      <mat-label>{{ t("Sysadmin.SupportAccess.AddDialog.SearchUser") }}</mat-label>
+      <input
+        matInput
+        [(ngModel)]="name"
+        (keydown.enter)="onSearch()"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        [disabled]="loading"
+        (click)="onSearch()"
+      >
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+
+    @if (loading) {
+      <p>{{ t("Common.Loading") }}</p>
+    } @else if (searched && !users.length) {
+      <p>{{ t("Sysadmin.SupportAccess.AddDialog.NoResults") }}</p>
+    } @else if (users.length) {
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>{{ t("Sysadmin.SupportAccess.AddDialog.User") }}</mat-label>
+        <mat-select [(ngModel)]="selectedUserId">
+          @for (user of users; track user.id) {
+            <mat-option [value]="user.id">
+              {{ user.name }} ({{ user.email }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>
+      {{ t("Common.Cancel") }}
+    </button>
+    <button
+      mat-flat-button
+      [disabled]="!selectedUserId || saving"
+      (click)="onAdd()"
+    >
+      {{ t("Sysadmin.SupportAccess.AddDialog.Add") }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

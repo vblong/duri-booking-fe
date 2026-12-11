@@ -1,4 +1,6 @@
 <app-base-page [navigations]="navItems">
+  <app-support-access-banner></app-support-access-banner>
+
   @if (studio) {
     <router-outlet></router-outlet>
   } @else {

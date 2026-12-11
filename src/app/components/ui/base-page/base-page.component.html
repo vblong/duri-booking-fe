@@ -3,9 +3,7 @@
   <div class="body">
     <mat-drawer-container class="drawer-container" autosize [class.limit-width]="limitWidth">
       <mat-drawer #drawer class="drawer-sidenav" mode="side">
-        @if (navigations.length) {
-          <app-toolbar [navItems]="navigations"></app-toolbar>
-        }
+        <app-toolbar [navItems]="navigations"></app-toolbar>
       </mat-drawer>
 
       <div class="drawer-sidenav-content">

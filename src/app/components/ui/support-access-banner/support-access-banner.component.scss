@@ -1,0 +1,26 @@
+.support-access-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 10px 10px 16px;
+  border: 1px solid var(--duri-primary);
+  border-radius: 6px;
+  background-color: var(--duri-secondary);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.support-access-banner mat-icon {
+  color: var(--duri-primary);
+}
+
+.support-access-banner .content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.support-access-banner .note {
+  font-size: 0.85em;
+  opacity: 0.8;
+}

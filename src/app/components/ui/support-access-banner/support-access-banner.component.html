@@ -1,0 +1,20 @@
+@if (access(); as supportAccess) {
+  <div class="support-access-banner">
+    <mat-icon>support_agent</mat-icon>
+    <div class="content">
+      <span>
+        {{
+          "Administration.SupportAccess.Banner.Message"
+            | transloco
+              : {
+                  studio: studioName(),
+                  time: remainingLabel(supportAccess.expiresAt),
+                }
+        }}
+      </span>
+      @if (supportAccess.note) {
+        <span class="note">{{ supportAccess.note }}</span>
+      }
+    </div>
+  </div>
+}

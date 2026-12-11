@@ -370,6 +370,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'support',
+        loadComponent: () =>
+          import('./components/pages/settings/support-access/support-access-management.component').then(
+            (m) => m.SupportAccessManagementComponent,
+          ),
+      },
+      {
         path: 'subscription',
         loadComponent: () =>
           import('./components/pages/settings/subscription-management/subscription-management.component').then(

@@ -1,0 +1,65 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t("Sysadmin.SupportAccess.GrantDialog.Title") }}</h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" class="form-grid form">
+      <mat-form-field appearance="outline" class="form-group col-12">
+        <mat-label>{{ t("Sysadmin.SupportAccess.GrantDialog.Moderator") }}</mat-label>
+        <mat-select formControlName="userId">
+          @for (moderator of moderators; track moderator.id) {
+            <mat-option [value]="moderator.id">
+              {{ moderator.name }} ({{ moderator.email }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-group col-12">
+        <mat-label>{{ t("Sysadmin.SupportAccess.GrantDialog.Days") }}</mat-label>
+        <input
+          matInput
+          type="number"
+          [min]="1"
+          [max]="maxDays"
+          formControlName="expiresInDays"
+        />
+        <mat-hint>
+          {{
+            t("Sysadmin.SupportAccess.GrantDialog.DaysHint", { max: maxDays })
+          }}
+        </mat-hint>
+        @if (
+          form.controls.expiresInDays.hasError("min") ||
+          form.controls.expiresInDays.hasError("max")
+        ) {
+          <mat-error>
+            {{
+              t("Sysadmin.SupportAccess.GrantDialog.DaysHint", { max: maxDays })
+            }}
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-group col-12">
+        <mat-label>{{ t("Sysadmin.SupportAccess.GrantDialog.Note") }}</mat-label>
+        <textarea
+          matInput
+          rows="3"
+          maxlength="500"
+          formControlName="note"
+        ></textarea>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>{{ t("Common.Cancel") }}</button>
+    <button
+      mat-flat-button
+      [disabled]="form.invalid || saving || !moderators.length"
+      (click)="onConfirm()"
+    >
+      {{ t("Sysadmin.SupportAccess.GrantDialog.Confirm") }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

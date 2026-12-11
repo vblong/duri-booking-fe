@@ -1,0 +1,139 @@
+<ng-container *transloco="let t">
+  <div class="heading">
+    <h2>{{ t("Sysadmin.SupportAccess.Title") }}</h2>
+    <p class="hint">{{ t("Sysadmin.SupportAccess.Intro") }}</p>
+  </div>
+
+  <mat-card>
+    <div class="card-header">
+      <h3>{{ t("Sysadmin.SupportAccess.Moderators.Title") }}</h3>
+      <button mat-stroked-button type="button" (click)="onAddModerator()">
+        <mat-icon>person_add</mat-icon>
+        {{ t("Sysadmin.SupportAccess.Moderators.Add") }}
+      </button>
+    </div>
+    <p class="hint">{{ t("Sysadmin.SupportAccess.Moderators.Hint") }}</p>
+
+    @if (moderators.length) {
+      <div class="form-grid form row-header">
+        <div class="form-group label col-5">{{ t("Common.Name") }}</div>
+        <div class="form-group label col-5">{{ t("User.Email") }}</div>
+        <div class="form-group label col-2"></div>
+      </div>
+      @for (moderator of moderators; track moderator.id) {
+        <div class="form-grid form row">
+          <div class="form-group col-5">{{ moderator.name }}</div>
+          <div class="form-group col-5">{{ moderator.email }}</div>
+          <div class="form-group col-2 action-cell">
+            <button
+              mat-icon-button
+              type="button"
+              [matTooltip]="t('Sysadmin.SupportAccess.Moderators.Remove')"
+              (click)="onRemoveModerator(moderator)"
+            >
+              <mat-icon>person_remove</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+    } @else {
+      <p class="hint">{{ t("Sysadmin.SupportAccess.Moderators.Empty") }}</p>
+    }
+  </mat-card>
+
+  <mat-card>
+    <div class="card-header">
+      <h3>{{ t("Sysadmin.SupportAccess.Grants.Title") }}</h3>
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="
+          !selectedStudioId || membersLoading || !eligibleModerators.length
+        "
+        [matTooltip]="
+          moderators.length
+            ? eligibleModerators.length
+              ? ''
+              : t(
+                  'Sysadmin.SupportAccess.GrantDialog.NoEligibleModerators'
+                )
+            : t('Sysadmin.SupportAccess.GrantDialog.NoModerators')
+        "
+        (click)="onGrant()"
+      >
+        <mat-icon>add</mat-icon>
+        {{ t("Sysadmin.SupportAccess.Grants.Grant") }}
+      </button>
+    </div>
+
+    @if (studios.length) {
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>{{ t("Sysadmin.SupportAccess.Grants.Studio") }}</mat-label>
+        <mat-select
+          [value]="selectedStudioId"
+          (selectionChange)="onStudioChange($event.value)"
+        >
+          @for (studio of studios; track studio.id) {
+            <mat-option [value]="studio.id">{{ studio.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    } @else {
+      <p class="hint">{{ t("Sysadmin.SupportAccess.Grants.NoStudios") }}</p>
+    }
+
+    @if (loading) {
+      <p class="hint">{{ t("Common.Loading") }}</p>
+    } @else if (accesses.length) {
+      <div class="form-grid form row-header">
+        <div class="form-group label col-4">
+          {{ t("Sysadmin.SupportAccess.Grants.User") }}
+        </div>
+        <div class="form-group label col-3">
+          {{ t("Sysadmin.SupportAccess.Grants.GrantedBy") }}
+        </div>
+        <div class="form-group label col-3">
+          {{ t("Sysadmin.SupportAccess.Grants.ExpiresAt") }}
+        </div>
+        <div class="form-group label col-2"></div>
+      </div>
+      @for (access of accesses; track access.id) {
+        <div class="form-grid form row">
+          <div class="form-group col-4">
+            <div>{{ access.user?.name }}</div>
+            <div class="sub">{{ access.user?.email }}</div>
+            @if (access.note) {
+              <div class="sub">{{ access.note }}</div>
+            }
+          </div>
+          <div class="form-group col-3">
+            {{ access.grantor?.name ?? "—" }}
+          </div>
+          <div class="form-group col-3">
+            {{ access.expiresAt | date: "dd.MM.yyyy HH:mm" }}
+          </div>
+          <div class="form-group col-2 action-cell">
+            <button
+              mat-icon-button
+              type="button"
+              [matTooltip]="t('Sysadmin.SupportAccess.Grants.Extend')"
+              (click)="onExtend(access)"
+            >
+              <mat-icon>update</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              [matTooltip]="t('Sysadmin.SupportAccess.Grants.Revoke')"
+              (click)="onRevoke(access)"
+            >
+              <mat-icon>block</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+    } @else if (selectedStudioId) {
+      <p class="hint">{{ t("Sysadmin.SupportAccess.Grants.Empty") }}</p>
+    }
+  </mat-card>
+</ng-container>

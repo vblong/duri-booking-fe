@@ -1,0 +1,36 @@
+.heading {
+  margin-bottom: 16px;
+
+  h2 {
+    margin-bottom: 4px;
+  }
+}
+
+.hint {
+  opacity: 0.8;
+  margin: 4px 0 12px;
+}
+
+.sub {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.action-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}

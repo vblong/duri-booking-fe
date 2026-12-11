@@ -1,15 +1,29 @@
 import { Component, effect, inject, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AppModule } from '../../../app.module';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { NavigationItem } from '../../../models/navigation-item.model';
 import { Studio } from '../../../models/studio.model';
 import { StudioStore } from '../../../services/studio.store';
-import { NavigationItem } from '../../../models/navigation-item.model';
 import { VerticalNavigationComponent } from '../vertical-navigation/vertical-navigation.component';
 
 @Component({
   selector: 'app-toolbar',
-  imports: [AppModule, VerticalNavigationComponent],
+  imports: [
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    TranslocoPipe,
+    MatIconModule,
+    MatButtonModule,
+    VerticalNavigationComponent,
+  ],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss',
 })

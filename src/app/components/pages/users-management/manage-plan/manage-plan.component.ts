@@ -64,6 +64,7 @@ export class ManagePlanComponent implements OnInit {
   private readonly clipboard = inject(Clipboard);
 
   paymentLink!: string;
+  trialPeriodDays: number = 30;
   form!: FormGroup;
   user!: User;
   allPlans: SubscriptionPlan[] = [];
@@ -133,13 +134,17 @@ export class ManagePlanComponent implements OnInit {
 
   public async onCreatePaymentLink() {
     try {
-      const selectedPlan = this.allPlans.find(
-        (e) => e.id === this.selectedPlanId,
-      );
+      const planId = this.form?.value?.planId ?? this.selectedPlanId;
+      const selectedPlan = this.allPlans.find((e) => e.id === planId);
       if (selectedPlan) {
+        const rawTrialDays = Number(this.trialPeriodDays);
+        const trialPeriodDays = Number.isFinite(rawTrialDays)
+          ? Math.min(180, Math.max(0, Math.round(rawTrialDays)))
+          : 30;
         const result: any = await this.suService.createPaymentLink(
           this.user.id,
           selectedPlan?.code,
+          trialPeriodDays,
         );
         this.paymentLink = result?.url ?? null;
       } else {

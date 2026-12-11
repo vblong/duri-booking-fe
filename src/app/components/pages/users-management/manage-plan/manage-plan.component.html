@@ -15,6 +15,18 @@
           }
         </mat-select>
       </mat-form-field>
+      <mat-form-field appearance="outline" class="max-width">
+        <mat-label>Trial days</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          max="180"
+          step="1"
+          [(ngModel)]="trialPeriodDays"
+        />
+        <mat-hint>0 – 180</mat-hint>
+      </mat-form-field>
       <div class="actions">
         <div class="assign-plan">
           <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onAddPlan()">
@@ -106,32 +118,45 @@
           <input matInput formControlName="providerSubId" />
         </mat-form-field>
       </div>
-      @if (!userPlan.providerSubId?.length) {
-        <div class="form-group col-12">
-          <div class="payment-link">
-            @if (paymentLink) {
-              <button mat-stroked-button (click)="onCopyPaymentLink()">
-                <mat-icon>content_copy</mat-icon>
-                {{ "Common.Copy" | transloco }}
-              </button>
-              <p class="excerpt">
-                <a class="excerpt" [href]="paymentLink" target="_blank">
-                  {{ paymentLink }}
-                </a>
-              </p>
-            } @else {
-              <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
-                {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
-              </button>
-              <mat-hint>
-                {{
-                  "Sysadmin.User.ManagePlanCreatePaymentLinkHint" | transloco
-                }}
-              </mat-hint>
-            }
-          </div>
+      <div class="form-group col-6">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>Trial days</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            max="180"
+            step="1"
+            [(ngModel)]="trialPeriodDays"
+            [ngModelOptions]="{ standalone: true }"
+          />
+          <mat-hint>0 – 180</mat-hint>
+        </mat-form-field>
+      </div>
+      <div class="form-group col-12">
+        <div class="payment-link">
+          @if (paymentLink) {
+            <button mat-stroked-button (click)="onCopyPaymentLink()">
+              <mat-icon>content_copy</mat-icon>
+              {{ "Common.Copy" | transloco }}
+            </button>
+            <p class="excerpt">
+              <a class="excerpt" [href]="paymentLink" target="_blank">
+                {{ paymentLink }}
+              </a>
+            </p>
+          } @else {
+            <button [disabled]="selectedPlanId === -1" mat-stroked-button (click)="onCreatePaymentLink()">
+              {{ "Sysadmin.User.ManagePlanCreatePaymentLink" | transloco }}
+            </button>
+            <mat-hint>
+              {{
+                "Sysadmin.User.ManagePlanCreatePaymentLinkHint" | transloco
+              }}
+            </mat-hint>
+          }
         </div>
-      }
+      </div>
       <!-- currentPeriodEnd -->
       <div class="form-group col-6">
         <mat-form-field appearance="outline" class="max-width">

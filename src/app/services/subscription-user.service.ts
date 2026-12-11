@@ -43,11 +43,16 @@ export class SubscriptionUserService {
     );
   }
 
-  createPaymentLink(userId: string, priceId: string) {
+  createPaymentLink(
+    userId: string,
+    priceId: string,
+    trialPeriodDays: number,
+  ) {
     return lastValueFrom(
       this.http.post(`${this.ENDPOINT_PREFIX}/payment-link`, {
         userId,
         priceId,
+        trialPeriodDays,
       }),
     );
   }

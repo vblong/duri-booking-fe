@@ -119,6 +119,24 @@
 .primary-button .button-icon {
   filter: grayscale(1) brightness(10) !important;
 }
+.install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #000000;
+  padding: 0.5rem 1.5rem;
+  background: transparent;
+  color: #000000;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: #000000;
+    color: #ffffff;
+  }
+}
 .hero-visual-column {
   position: relative;
 }

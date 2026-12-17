@@ -1,14 +1,19 @@
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import {
+  AbstractControl,
   FormControl,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
-import { StudioSetting } from '../../../../../../models/studio-settings.model';
+import {
+  SlotGenerationStrategy,
+  StudioSetting,
+} from '../../../../../../models/studio-settings.model';
 import { Studio } from '../../../../../../models/studio.model';
 import { DeviceService } from '../../../../../../services/device.service';
 import { NotificationService } from '../../../../../../services/notification.service';
@@ -23,6 +28,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+import { ErrorStateMatcher } from '@angular/material/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
 import { StudioPermission } from '../../../../../../guards/studio-role-permission.list';
@@ -40,6 +47,7 @@ import { StudioRolePermissionService } from '../../../../../../services/studio-r
     MatButtonModule,
     MatInputModule,
     MatCheckboxModule,
+    MatSelectModule,
     CommonModule,
     HasPermissionDirective,
   ],
@@ -59,6 +67,15 @@ export class GeneralBookingSettingsComponent implements OnInit {
   );
 
   @Input({ required: true }) studio!: Studio;
+
+  readonly slotStrategyDefault = 'default';
+  readonly slotStrategyExactMinutes = 'exactMinutesTimestamps';
+  readonly slotStrategyValuesErrorStateMatcher: ErrorStateMatcher = {
+    isErrorState: (control) =>
+      !!control &&
+      (control.dirty || control.touched) &&
+      !!this.form?.get('slotGenerationStrategy')?.hasError('minuteValues'),
+  };
 
   settings: StudioSetting[] = [];
   form!: FormGroup;
@@ -120,7 +137,64 @@ export class GeneralBookingSettingsComponent implements OnInit {
       ]),
       customPolicies: new FormControl([]),
       hideServiceDuration: new FormControl(false),
+      slotGenerationStrategy: new FormGroup(
+        {
+          type: new FormControl(this.slotStrategyDefault, [
+            Validators.required,
+          ]),
+          values: new FormControl('0, 30'),
+        },
+        { validators: this.validateSlotGenerationStrategy },
+      ),
     });
+  }
+
+  private readonly validateSlotGenerationStrategy = (
+    group: AbstractControl,
+  ): ValidationErrors | null => {
+    if (group.get('type')?.value !== this.slotStrategyExactMinutes) {
+      return null;
+    }
+
+    const minuteValues = String(group.get('values')?.value ?? '')
+      .split(',')
+      .map((value) => value.trim())
+      .filter((value) => value.length > 0);
+
+    if (minuteValues.length === 0) return { minuteValues: true };
+
+    const valid = minuteValues.every((value) => {
+      const minute = Number(value);
+      return Number.isInteger(minute) && minute >= 0 && minute <= 59;
+    });
+
+    return valid ? null : { minuteValues: true };
+  };
+
+  private normalizeSlotStrategyType(type: unknown): unknown {
+    // Backward compatibility for values stored before the camelCase rename.
+    if (type === 'Default') return this.slotStrategyDefault;
+    if (type === 'Exact minutes timestamps') {
+      return this.slotStrategyExactMinutes;
+    }
+    return type;
+  }
+
+  private get slotGenerationStrategyValue(): SlotGenerationStrategy {
+    const { type, values } =
+      this.form.get('slotGenerationStrategy')?.value ?? {};
+
+    if (type !== this.slotStrategyExactMinutes) {
+      return { type: this.slotStrategyDefault };
+    }
+
+    const minuteValues = String(values ?? '')
+      .split(',')
+      .map((value) => value.trim())
+      .filter((value) => value.length > 0)
+      .join(', ');
+
+    return { type: this.slotStrategyExactMinutes, values: minuteValues };
   }
 
   private fillForm() {
@@ -130,7 +204,18 @@ export class GeneralBookingSettingsComponent implements OnInit {
 
       // Ignore settings that are not supported
       if (!control) continue;
-      control.patchValue(JSON.parse(setting.value));
+      let parsedValue = JSON.parse(setting.value);
+      if (
+        key === 'slotGenerationStrategy' &&
+        parsedValue &&
+        typeof parsedValue === 'object'
+      ) {
+        parsedValue = {
+          ...parsedValue,
+          type: this.normalizeSlotStrategyType(parsedValue.type),
+        };
+      }
+      control.patchValue(parsedValue);
       // control.patchValue(structuredClone(setting.value));
     }
 
@@ -155,9 +240,13 @@ export class GeneralBookingSettingsComponent implements OnInit {
       const settings: { key: string; value: any; isPrivate: boolean }[] = [];
 
       for (const key of Object.keys(this.form.controls)) {
+        const value =
+          key === 'slotGenerationStrategy'
+            ? this.slotGenerationStrategyValue
+            : this.form.get(key)?.value;
         settings.push({
           key,
-          value: JSON.stringify(this.form.get(key)?.value),
+          value: JSON.stringify(value),
           isPrivate: false,
         });
       }

@@ -46,6 +46,76 @@
         </mat-hint>
       </div>
     </div>
+    <!-- Slot generation strategy -->
+    <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
+      <h5 class="title">
+        {{
+          "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategy"
+            | transloco
+        }}
+      </h5>
+      <div class="setting-field" formGroupName="slotGenerationStrategy">
+        <mat-form-field class="max-width" appearance="outline">
+          <mat-label>
+            {{
+              "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyType"
+                | transloco
+            }}
+          </mat-label>
+          <mat-select formControlName="type">
+            <mat-option [value]="slotStrategyDefault">
+              {{
+                "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyDefault"
+                  | transloco
+              }}
+            </mat-option>
+            <mat-option [value]="slotStrategyExactMinutes">
+              {{
+                "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyExactMinutes"
+                  | transloco
+              }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        @if (
+          form.get("slotGenerationStrategy.type")?.value ===
+          slotStrategyExactMinutes
+        ) {
+          <mat-form-field class="max-width" appearance="outline">
+            <mat-label>
+              {{
+                "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyMinutes"
+                  | transloco
+              }}
+            </mat-label>
+            <input
+              id="slotGenerationStrategyValues"
+              aria-label="slotGenerationStrategyValues"
+              matInput
+              formControlName="values"
+              placeholder="0, 30"
+              [errorStateMatcher]="slotStrategyValuesErrorStateMatcher"
+            />
+            @if (
+              form.get("slotGenerationStrategy")?.hasError("minuteValues")
+            ) {
+              <mat-error>
+                {{
+                  "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyMinutesError"
+                    | transloco
+                }}
+              </mat-error>
+            }
+          </mat-form-field>
+        }
+        <mat-hint class="tip">
+          {{
+            "Administration.Store.Settings.BookingSettings.ClientSettings.SlotGenerationStrategyHint"
+              | transloco
+          }}
+        </mat-hint>
+      </div>
+    </div>
     <!-- Max bookable dates -->
     <div class="form-group col-12 setting" [class.mobile]="mobile$ | async">
       <h5 class="title">

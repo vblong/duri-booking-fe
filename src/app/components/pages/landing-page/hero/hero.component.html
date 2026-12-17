@@ -31,6 +31,12 @@
                     <img src="https://api.iconify.design/lucide-arrow-right.svg?color=%23ffffff" alt="Arrow icon"
                         class="button-icon" />
                 </a>
+                @if (pwaInstall.canInstall()) {
+                <button type="button" class="install-button" (click)="pwaInstall.install()">
+                    <mat-icon>add_to_home_screen</mat-icon>
+                    <span>{{ "Common.InstallApp.Label" | transloco }}</span>
+                </button>
+                }
             </div>
         </div>
         <div id="izdwo" class="hero-visual-column">

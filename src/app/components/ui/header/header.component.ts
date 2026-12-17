@@ -4,11 +4,13 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ALL_LANGUAGES } from '../../../../../transloco.config';
 import { User } from '../../../models/user.model';
 import { AuthService } from '../../../services/auth.service';
+import { PwaInstallService } from '../../../services/pwa-install.service';
 import { SystemStore } from '../../../services/system.store';
 import { UserService } from '../../../services/user.service';
 
@@ -19,6 +21,7 @@ import { UserService } from '../../../services/user.service';
     MatIconModule,
     MatMenuModule,
     MatBadgeModule,
+    MatTooltipModule,
     TranslocoPipe,
   ],
   templateUrl: './header.component.html',
@@ -31,6 +34,7 @@ export class HeaderComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly transloco = inject(TranslocoService);
   protected readonly router = inject(Router);
+  protected readonly pwaInstall = inject(PwaInstallService);
 
   loggedInUser: User | null = null;
   @Input() haveSidebarToggle: boolean = true;

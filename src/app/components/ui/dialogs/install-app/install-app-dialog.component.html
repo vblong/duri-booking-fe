@@ -1,0 +1,53 @@
+<h2 mat-dialog-title>{{ "Common.InstallApp.Title" | transloco }}</h2>
+<mat-dialog-content>
+  <p class="intro">{{ "Common.InstallApp.Intro" | transloco }}</p>
+
+  @if (platform === "ios") {
+    <ol class="steps">
+      <li>
+        <mat-icon class="step-icon">ios_share</mat-icon>
+        <span>{{ "Common.InstallApp.IosStep1" | transloco }}</span>
+      </li>
+      <li>
+        <mat-icon class="step-icon">add_box</mat-icon>
+        <span>{{ "Common.InstallApp.IosStep2" | transloco }}</span>
+      </li>
+      <li>
+        <mat-icon class="step-icon">check_circle</mat-icon>
+        <span>{{ "Common.InstallApp.IosStep3" | transloco }}</span>
+      </li>
+    </ol>
+    <p class="hint">{{ "Common.InstallApp.IosHint" | transloco }}</p>
+  } @else if (platform === "android") {
+    <ol class="steps">
+      <li>
+        <mat-icon class="step-icon">more_vert</mat-icon>
+        <span>{{ "Common.InstallApp.AndroidStep1" | transloco }}</span>
+      </li>
+      <li>
+        <mat-icon class="step-icon">add_to_home_screen</mat-icon>
+        <span>{{ "Common.InstallApp.AndroidStep2" | transloco }}</span>
+      </li>
+      <li>
+        <mat-icon class="step-icon">check_circle</mat-icon>
+        <span>{{ "Common.InstallApp.AndroidStep3" | transloco }}</span>
+      </li>
+    </ol>
+  } @else {
+    <ol class="steps">
+      <li>
+        <mat-icon class="step-icon">computer</mat-icon>
+        <span>{{ "Common.InstallApp.DesktopStep1" | transloco }}</span>
+      </li>
+      <li>
+        <mat-icon class="step-icon">check_circle</mat-icon>
+        <span>{{ "Common.InstallApp.DesktopStep2" | transloco }}</span>
+      </li>
+    </ol>
+  }
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-flat-button mat-dialog-close>
+    {{ "Common.Close" | transloco }}
+  </button>
+</mat-dialog-actions>

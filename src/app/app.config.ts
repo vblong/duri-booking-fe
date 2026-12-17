@@ -24,6 +24,7 @@ import { authInterceptor } from './interceptors/auth.interceptor';
 import { loadingInterceptor } from './interceptors/loading.interceptor';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { AuthService } from './services/auth.service';
+import { PwaInstallService } from './services/pwa-install.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { User } from './models/user.model';
 
@@ -82,6 +83,10 @@ export const appConfig: ApplicationConfig = {
         prodMode: !isDevMode(),
       },
       loader: TranslocoHttpLoader,
+    }),
+    provideAppInitializer(() => {
+      // Instantiate early so `beforeinstallprompt` is never missed
+      inject(PwaInstallService);
     }),
     provideAppInitializer(() => {
       const transloco = inject(TranslocoService);

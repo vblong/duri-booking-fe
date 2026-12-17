@@ -8,3 +8,12 @@ export interface StudioSetting extends BaseModel {
   studioId: string;
   updatedBy: string;
 }
+
+export type SlotGenerationStrategyType =
+  | 'default'
+  | 'exactMinutesTimestamps';
+
+export interface SlotGenerationStrategy {
+  type: SlotGenerationStrategyType;
+  values?: string;
+}

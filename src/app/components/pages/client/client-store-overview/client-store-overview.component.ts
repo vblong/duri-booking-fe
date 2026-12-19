@@ -12,6 +12,8 @@ import {
   StudioEmployeeService,
   UserRelationship,
 } from '../../../../services/studio-employee.service';
+import { ClientBookingStore } from '../../../../services/client-booking.store';
+import { ServiceService } from '../../../../services/service.service';
 
 @Component({
   selector: 'app-client-store-overview',
@@ -30,9 +32,12 @@ export class ClientStoreOverviewComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly studioEmployeeService = inject(StudioEmployeeService);
+  private readonly clientBookingStore = inject(ClientBookingStore);
+  private readonly serviceService = inject(ServiceService);
 
   studio!: Studio;
   employees: UserRelationship[] = [];
+  teamEmployees: UserRelationship[] = [];
   studioId!: string;
   weekdates = WEEKDATES_LOWERCASE;
   translationsLoaded = false;
@@ -89,8 +94,26 @@ export class ClientStoreOverviewComponent implements OnInit {
   }
 
   private async loadEmployees() {
-    this.employees = await this.studioEmployeeService.getByStudioId(
-      this.studio.id,
+    if (!this.studioId) return;
+    const servicesPromise = this.serviceService
+      .getServicesByStudioV2(this.studioId)
+      .then(() => true)
+      .catch(() => false);
+    const [employees, servicesLoaded] = await Promise.all([
+      this.studioEmployeeService.getByStudioId(this.studio.id),
+      servicesPromise,
+    ]);
+    this.employees = employees;
+    if (!servicesLoaded) {
+      this.teamEmployees = employees;
+      return;
+    }
+
+    const selectableEmployeeIds = new Set(
+      this.clientBookingStore.selectableEmployee().map((e) => e.id),
+    );
+    this.teamEmployees = employees.filter((e) =>
+      selectableEmployeeIds.has(e.id),
     );
   }
 }

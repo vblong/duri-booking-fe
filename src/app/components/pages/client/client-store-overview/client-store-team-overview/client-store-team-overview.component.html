@@ -1,25 +1,63 @@
-<div class="container">
+@if (employees().length) {
+  <div class="team-grid">
     @for (e of employees(); track e.id) {
-        <mat-card class="example-card" appearance="outlined">
-            <mat-card-header>
-                <mat-card-title-group>
-                    <mat-card-title>
-                        @if (e.relationShip?.alias?.length) {
-                            {{ e.relationShip.alias }}
-                        } @else {
-                            {{ e.name }}
-                        }
-                    </mat-card-title>
-                    @if (e.image) {
-                        <img mat-card-sm-image alt="employee avatar" [src]="e.image | imageUrl" />
-                    } @else {
-                        <img mat-card-sm-image alt="employee avatar" src="web-app-manifest-512x512.png" />
-                    }
-                </mat-card-title-group>
-            </mat-card-header>
-            <mat-card-content>
-                {{ e.relationShip?.description }}
-            </mat-card-content>
-        </mat-card>
+      <article class="team-card">
+        <div class="avatar-ring">
+          @if (e.image) {
+            <img
+              class="avatar"
+              [src]="e.image | imageUrl"
+              [alt]="(e.relationShip.alias || e.name) || 'employee avatar'"
+              loading="lazy"
+            />
+          } @else {
+            <div class="avatar avatar-fallback" aria-hidden="true">
+              {{ getInitials(e) }}
+            </div>
+          }
+        </div>
+
+        <div class="team-info">
+          <h4 class="team-name">
+            @if (e.relationShip.alias) {
+              {{ e.relationShip.alias }}
+            } @else {
+              {{ e.name }}
+            }
+          </h4>
+
+          @if (e.relationShip.description) {
+            <p
+              #description
+              class="team-description"
+              [class.expanded]="expandedEmployeeIds().has(e.id)"
+              [id]="'employee-description-' + e.id"
+              [attr.data-employee-id]="e.id"
+            >
+              {{ e.relationShip.description }}
+            </p>
+
+            @if (truncatedEmployeeIds().has(e.id)) {
+              <button
+                type="button"
+                class="toggle-description"
+                [attr.aria-expanded]="expandedEmployeeIds().has(e.id)"
+                [attr.aria-controls]="'employee-description-' + e.id"
+                (click)="toggleDescription(e.id)"
+              >
+                {{
+                  (expandedEmployeeIds().has(e.id)
+                    ? "Common.Less"
+                    : "Common.ReadMore"
+                  ) | transloco
+                }}
+              </button>
+            }
+          }
+        </div>
+      </article>
     }
-</div>
+  </div>
+} @else {
+  <p class="team-empty">{{ "Common.Empty" | transloco }}</p>
+}

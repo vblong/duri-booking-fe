@@ -76,7 +76,7 @@ export class ServiceInfoDialogComponent implements OnInit {
         e.serviceCatalogs,
         this.service.id,
       );
-      if (!foundService) continue;
+      if (!foundService || foundService.enabled === false) continue;
       results.push({
         eId: e.employee.id,
         name: foundService.name,
@@ -105,11 +105,23 @@ export class ServiceInfoDialogComponent implements OnInit {
   }
 
   private initEmployees() {
+    const selectableEmployeeIds = new Set(
+      this.clientBookingStore.selectableEmployee().map((e) => e.id),
+    );
     const servicesV2 = this.clientBookingStore.servicesV2();
-    this.allEmployees = servicesV2.map((e, idx) => ({
-      id: e.employee.id,
-      name: e.employee.relationShip?.alias || e.employee.name,
-    }));
+    this.allEmployees = servicesV2
+      .filter((e) => {
+        if (!selectableEmployeeIds.has(e.employee.id)) return false;
+        const foundService = this.retrieveService(
+          e.serviceCatalogs,
+          this.service.id,
+        );
+        return !!foundService && foundService.enabled !== false;
+      })
+      .map((e) => ({
+        id: e.employee.id,
+        name: e.employee.relationShip?.alias || e.employee.name,
+      }));
     if (this.allEmployees.length)
       this.selectedEmployeeId = this.allEmployees[0].id;
   }

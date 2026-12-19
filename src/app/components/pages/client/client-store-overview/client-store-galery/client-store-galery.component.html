@@ -1,28 +1,51 @@
-<div class="employee-container">
-    <div class="employee" [class.collapsed]="collapsed">
-        @if (employeeImages.length === 0) {
-            {{ "Common.Empty" | transloco }}
-        }
-        @for (image of employeeImages; track image.id) {
-            <div class="image-container">
-                <img alt="employee" onKeyPress [src]="image.image | imageUrl" class="thumbnail"
-                    (click)="onOpenImage($index)" />
-                {{
-          "Common.ByEmployee"
-            | transloco: { name: employeeName(image.studioEmployeeId) }
-        }}
-            </div>
-        }
+<div class="gallery">
+  @if (loading) {
+    <p class="gallery-state">{{ "Common.Loading" | transloco }}</p>
+  } @else if (employeeImages.length === 0) {
+    <p class="gallery-state">{{ "Common.Empty" | transloco }}</p>
+  } @else {
+    <div class="gallery-grid">
+      @for (image of visibleEmployeeImages; track image.id; let index = $index) {
+        <button
+          type="button"
+          class="gallery-tile"
+          (click)="onOpenImage(index)"
+          [attr.aria-label]="
+            ('Common.ByEmployee'
+              | transloco: { name: employeeName(image.studioEmployeeId) })
+          "
+        >
+          <img
+            [src]="image.image | imageUrl"
+            [alt]="employeeName(image.studioEmployeeId) || 'employee image'"
+            loading="lazy"
+          />
+          <span class="tile-overlay">
+            <span class="tile-name">
+              {{
+                "Common.ByEmployee"
+                  | transloco: { name: employeeName(image.studioEmployeeId) }
+              }}
+            </span>
+          </span>
+        </button>
+      }
     </div>
-    @if (employeeImages.length) {
-        @if (collapsed) {
-            <button mat-stroked-button (click)="collapsed = !collapsed">
-                <mat-icon>expand_more</mat-icon>{{ "Common.More" | transloco }}
-            </button>
-        } @else {
-            <button mat-stroked-button (click)="collapsed = !collapsed">
-                <mat-icon>expand_less</mat-icon>{{ "Common.Hide" | transloco }}
-            </button>
-        }
+
+    @if (hasMoreImages) {
+      <div class="gallery-actions">
+        <button
+          type="button"
+          class="toggle-gallery"
+          [attr.aria-expanded]="!collapsed"
+          (click)="collapsed = !collapsed"
+        >
+          {{ (collapsed ? "Common.ReadMore" : "Common.Hide") | transloco }}
+          @if (collapsed) {
+            <span class="gallery-remaining">+{{ hiddenImageCount }}</span>
+          }
+        </button>
+      </div>
     }
+  }
 </div>

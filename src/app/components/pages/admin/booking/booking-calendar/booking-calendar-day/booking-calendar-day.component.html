@@ -49,7 +49,7 @@
         <mat-icon>people</mat-icon>
       </button>
       <mat-menu #employeeMenu="matMenu">
-        @for (e of employees; track e.id) {
+        @for (e of selectableEmployees; track e.id) {
           <button mat-menu-item (click)="onEmployeeSelectionChanged(e.id)">
             @if (selectedEmployeeIds.includes(e.id)) {
               <mat-icon>check</mat-icon>
@@ -76,7 +76,7 @@
         {{ "Administration.Booking.SelectTeamMember" | transloco }}
       </mat-label>
       <mat-select multiple [(ngModel)]="selectedEmployeeIds" (ngModelChange)="onEmployeeSelected()">
-        @for (e of employees; track e.id) {
+        @for (e of selectableEmployees; track e.id) {
           <mat-option [value]="e.id">
             {{
               e?.relationShip?.alias?.length ? e?.relationShip?.alias : e?.name

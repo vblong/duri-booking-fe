@@ -34,7 +34,7 @@
     </h3>
     <div class="section-body">
         <!-- <app-carousel></app-carousel> -->
-        <app-client-store-team-overview [studio]="studio" [employees]="employees"></app-client-store-team-overview>
+        <app-client-store-team-overview [studio]="studio" [employees]="teamEmployees"></app-client-store-team-overview>
     </div>
 </section>
 
@@ -56,14 +56,23 @@
         {{ "Common.Map" | transloco }}
     </h3>
     <div class="section-body">
-        <div class="address">
-            <h5>{{ studio.name }}</h5>
-            <h5>{{ studio.street }} {{ studio.streetNumber }}</h5>
-            <h5>{{ studio.postalCode }} {{ studio.city }}</h5>
-        </div>
-        <div class="map">
-            <iframe title="maps" width="100%" height="350" style="border: 0" loading="lazy" [src]="mapUrl">
-            </iframe>
+        <div class="map-card">
+            <div class="map-address">
+                <span class="address-pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                </span>
+                <span class="address-eyebrow">{{ "Common.Address" | transloco }}</span>
+                <h4 class="studio-name">{{ studio.name }}</h4>
+                <p class="address-line">{{ studio.street }} {{ studio.streetNumber }}</p>
+                <p class="address-line">{{ studio.postalCode }} {{ studio.city }}</p>
+            </div>
+            <div class="map-frame">
+                <iframe title="maps" loading="lazy" [src]="mapUrl"></iframe>
+            </div>
         </div>
     </div>
 </section>

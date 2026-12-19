@@ -141,8 +141,11 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   selectedEmployeeIds: string[] = [];
   loggedInUserId!: string;
   employees: User[] = [];
+  selectableEmployees: User[] = [];
   bookingTypes: BookingType[] = [];
   employeeShiftsCache: { [key: string]: StudioEmployeeWorkingTime[] } = {};
+  private hiddenEmployeeIds = new Set<string>();
+  private workingTimesRequestId = 0;
   initialized: boolean = false;
   translationsLoaded: boolean = false;
   waitList: WaitList[] = [];
@@ -186,10 +189,15 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
   constructor() {
     effect(() => {
       const employees = this.studioEmployeeStore.employees();
+      const studio = this.studio;
       if (employees.length) {
         this.employees = employees;
+        this.selectableEmployees = employees;
         for (const e of this.employees) {
           this.bookings[e.id] = [];
+        }
+        if (studio) {
+          this.loadEmployeesWithWorkingTime(employees, studio.id);
         }
       }
 
@@ -238,17 +246,27 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
       .subscribe((u) => {
         if (!u) return;
         this.loggedInUserId = u.id;
-        if (!this.selectedEmployeeIds.includes(u.id)) {
-          this.selectedEmployeeIds.push(u.id);
-          const eId = this.route.snapshot.queryParams?.['eId'];
-          if (eId) {
-            const ids = eId.split(',');
-            for (const id of ids) {
-              if (!this.selectedEmployeeIds.includes(id)) {
-                this.selectedEmployeeIds.push(id);
-              }
-            }
+        let selectionChanged = false;
+        const addEmployeeIfVisible = (id: string) => {
+          if (
+            !id ||
+            this.hiddenEmployeeIds.has(id) ||
+            this.selectedEmployeeIds.includes(id)
+          ) {
+            return;
           }
+          this.selectedEmployeeIds.push(id);
+          selectionChanged = true;
+        };
+
+        addEmployeeIfVisible(u.id);
+        const eId = this.route.snapshot.queryParams?.['eId'];
+        if (eId) {
+          for (const id of eId.split(',')) {
+            addEmployeeIfVisible(id);
+          }
+        }
+        if (selectionChanged) {
           this.loadBookings();
         }
       });
@@ -418,27 +436,80 @@ export class BookingCalendarDayComponent implements OnInit, AfterViewInit {
     this.dayView?.setGroupEvent(this.calendarGroupEvents);
   }
 
+  private async loadEmployeesWithWorkingTime(
+    employees: User[],
+    studioId: string,
+  ) {
+    const requestId = ++this.workingTimesRequestId;
+    const hasWorkingTimeById = await Promise.all(
+      employees.map(async (employee) => {
+        const shifts = await this.getEmployeeWorkingTimes(employee, studioId);
+        // Treat unknown shift visibility as visible instead of hiding everyone.
+        return { id: employee.id, hasWorkingTime: !shifts || shifts.length > 0 };
+      }),
+    );
+    if (requestId !== this.workingTimesRequestId) return;
+
+    this.hiddenEmployeeIds = new Set(
+      hasWorkingTimeById
+        .filter((employee) => !employee.hasWorkingTime)
+        .map((employee) => employee.id),
+    );
+    this.selectableEmployees = employees.filter(
+      (employee) => !this.hiddenEmployeeIds.has(employee.id),
+    );
+
+    if (this.hiddenEmployeeIds.size) {
+      const previousLength = this.selectedEmployeeIds.length;
+      this.selectedEmployeeIds = this.selectedEmployeeIds.filter(
+        (id) => !this.hiddenEmployeeIds.has(id),
+      );
+      if (this.selectedEmployeeIds.length !== previousLength) {
+        if (this.selectedEmployeeIds.length) {
+          this.loadBookings();
+        } else {
+          this.createGroupEvents();
+          this.updateTeamMemberToRoute();
+        }
+      }
+    }
+    this.cdr.markForCheck();
+  }
+
+  private async getEmployeeWorkingTimes(
+    employee: User,
+    studioId: string = this.studio?.id ?? '',
+  ): Promise<StudioEmployeeWorkingTime[] | null> {
+    const cached = this.employeeShiftsCache[employee.id];
+    if (cached) return cached;
+    if (!studioId || !employee.relationShip) return null;
+
+    try {
+      const canViewShift =
+        await this.studioRolePermissionService.hasPermission(
+          StudioPermission.EMPLOYEE_SHIFT_READ,
+          employee.relationShip,
+        );
+      if (!canViewShift) return null;
+
+      const shifts =
+        await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
+          studioId,
+          employee.relationShip.id,
+        );
+      this.employeeShiftsCache[employee.id] = [...shifts];
+      return this.employeeShiftsCache[employee.id];
+    } catch {
+      // Keep the employee selectable when working times cannot be loaded.
+      return null;
+    }
+  }
+
   private async createOutOfShiftEvents(employee: User): Promise<Event[]> {
     if (!this.studio) return [];
     if (!employee.relationShip) return [];
 
-    let shifts: any[] = [];
-    if (this.employeeShiftsCache[employee.id]) {
-      shifts = this.employeeShiftsCache[employee.id];
-    } else {
-      const canViewShift = await this.studioRolePermissionService.hasPermission(
-        StudioPermission.EMPLOYEE_SHIFT_READ,
-        employee.relationShip,
-      );
-      if (canViewShift) {
-        shifts =
-          await this.studioEmployeeWorkingTimeService.loadByRelationshipId(
-            this.studio?.id,
-            employee.relationShip.id,
-          );
-        this.employeeShiftsCache[employee.id] = [...shifts];
-      }
-    }
+    const shifts = (await this.getEmployeeWorkingTimes(employee)) ?? [];
     const weekdate = WEEKDATES_LOWERCASE[this.selectedDate.getDay()];
     const todayShifts = shifts.filter((e) => e.dayOfWeek === weekdate);
     const timeStrToMinutes = (input: string) => {

@@ -23,7 +23,7 @@
     "@schedule-x/drag-and-drop": "3.7.3",
     "@schedule-x/events-service": "3.7.3",
     "@schedule-x/theme-default": "3.7.3",
-    "apexcharts": "5.10.6",
+    "apexcharts": "5.16.0",
     "express": "4.22.1",
     "ng-apexcharts": "2.4.0",
     "ngx-quill": "28.0.2",

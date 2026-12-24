@@ -14,7 +14,7 @@
     "@angular/service-worker": "20.3.19",
     "@angular/ssr": "20.3.24",
     "@js-temporal/polyfill": "0.5.1",
-    "@jsverse/transloco": "8.3.0",
+    "@jsverse/transloco": "8.4.1",
     "@ngrx/signals": "20.1.0",
     "@paypal/paypal-js": "8.4.2",
     "@schedule-x/angular": "3.2.0",

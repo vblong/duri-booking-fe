@@ -154,12 +154,24 @@
           <span *appHasPermission="StudioPermission.CUSTOMER_BASIC_READ" class="info-data">
             {{ "Common.Name" | transloco }}: {{ booking.customerName }}
           </span>
-          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data">
+          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data contact-info">
             {{ "Common.PhoneNumber" | transloco }}:
             {{ booking.customerPhone }}
+            @if (booking.customerPhone?.length) {
+              <a mat-icon-button [href]="'tel:' + booking.customerPhone"
+                [attr.aria-label]="'Common.CallCustomer' | transloco">
+                <mat-icon>call</mat-icon>
+              </a>
+            }
           </span>
-          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data">
+          <span *appHasPermission="StudioPermission.CUSTOMER_CONTACT_READ" class="info-data contact-info">
             {{ "User.Email" | transloco }}: {{ booking.customerEmail }}
+            @if (booking.customerEmail?.length) {
+              <a mat-icon-button [href]="'mailto:' + booking.customerEmail"
+                [attr.aria-label]="'Common.EmailCustomer' | transloco">
+                <mat-icon>email</mat-icon>
+              </a>
+            }
           </span>
           @if (customer?.note?.length) {
             <span class="info-data note">

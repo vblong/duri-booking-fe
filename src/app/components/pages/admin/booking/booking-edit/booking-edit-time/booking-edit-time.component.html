@@ -1,7 +1,7 @@
 <div class="booking-info">
   <div class="booking-time-edit-wrapper">
     <form [formGroup]="form" class="form-grid form">
-      <div class="form-group" [class.col-6]="!(deviceService.isMobile$ | async)"
+      <div class="form-group" [class.col-4]="!(deviceService.isMobile$ | async)"
         [class.col-12]="deviceService.isMobile$ | async">
         <mat-form-field appearance="outline" class="max-width">
           <mat-label>{{ "Common.ChooseADate" | transloco }}</mat-label>
@@ -11,14 +11,25 @@
         </mat-form-field>
       </div>
 
-      <div class="form-group" [class.col-6]="!(deviceService.isMobile$ | async)"
+      <div class="form-group" [class.col-4]="!(deviceService.isMobile$ | async)"
         [class.col-12]="deviceService.isMobile$ | async">
         <mat-form-field appearance="outline" class="max-width">
-          <mat-label>{{ "Common.PickATime" | transloco }}</mat-label>
+          <mat-label>{{ "Common.Start" | transloco }}</mat-label>
           <input matInput matTimepickerMin="09:00" matTimepickerMax="19:00" [matTimepicker]="timePicker"
             formControlName="time" />
           <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
           <mat-timepicker [interval]="'5m'" #timePicker />
+        </mat-form-field>
+      </div>
+
+      <div class="form-group" [class.col-4]="!(deviceService.isMobile$ | async)"
+        [class.col-12]="deviceService.isMobile$ | async">
+        <mat-form-field appearance="outline" class="max-width">
+          <mat-label>{{ "Common.End" | transloco }}</mat-label>
+          <input matInput matTimepickerMin="09:00" matTimepickerMax="20:00" [matTimepicker]="endTimePicker"
+            formControlName="endTime" />
+          <mat-timepicker-toggle matIconSuffix [for]="endTimePicker" />
+          <mat-timepicker [interval]="'5m'" #endTimePicker />
         </mat-form-field>
       </div>
 

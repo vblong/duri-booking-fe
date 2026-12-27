@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   effect,
   EventEmitter,
   inject,
@@ -33,6 +34,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { StudioStore } from '../../../../../../services/studio.store';
 import { Studio } from '../../../../../../models/studio.model';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-booking-edit-time',
@@ -62,6 +64,7 @@ export class BookingEditTimeComponent implements OnInit {
   private readonly notification = inject(NotificationService);
   private readonly clientBookingService = inject(ClientBookingService);
   private readonly studioStore = inject(StudioStore);
+  private readonly destroyRef = inject(DestroyRef);
 
   @Input({ required: true }) booking!: any;
   @Input({ required: true }) bookingType!: BookingType;
@@ -72,10 +75,14 @@ export class BookingEditTimeComponent implements OnInit {
   form = this.fb.group({
     date: new FormControl(new Date()),
     time: new FormControl(new Date()),
+    endDate: new FormControl(new Date()),
+    endTime: new FormControl(new Date()),
     sendNotification: new FormControl(true),
   });
   public dateControl = this.form.get('date');
   public timeControl = this.form.get('time');
+  public endDateControl = this.form.get('endDate');
+  public endTimeControl = this.form.get('endTime');
   public notificationControl = this.form.get('sendNotification');
   public get isNormalBooking() {
     return !this.bookingType?.internal;
@@ -90,15 +97,34 @@ export class BookingEditTimeComponent implements OnInit {
 
   public ngOnInit(): void {
     this.mapBookingDateTime();
+    this.setupForm();
+  }
+
+  private setupForm() {
+    this.timeControl?.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        // update end time
+        const endDateTime = new Date(this.timeControl?.getRawValue());
+        endDateTime.setMinutes(
+          endDateTime.getMinutes() + this.booking?.bookingDurationInMinutes,
+        );
+        this.endTimeControl?.patchValue(endDateTime);
+      });
   }
 
   private mapBookingDateTime() {
     if (!this.booking) return;
     const dateString = this.booking.bookingTime;
-    const date = new Date(dateString.replace(' ', 'T'));
+    let date = new Date(dateString.replace(' ', 'T'));
     this.dateControl?.patchValue(date);
     this.timeControl?.patchValue(date);
     this.notificationControl?.patchValue(this.isNormalBooking);
+
+    const endDateString = this.booking.bookingEndTime;
+    date = new Date(endDateString.replace(' ', 'T'));
+    this.endDateControl?.patchValue(date);
+    this.endTimeControl?.patchValue(date);
     this.form.markAsPristine();
   }
 
@@ -118,6 +144,14 @@ export class BookingEditTimeComponent implements OnInit {
       const hour = this.timeControl?.value.getHours();
       const minutes = this.timeControl?.value.getMinutes();
       const saveDate = new Date(year, month, day, hour, minutes);
+
+      const endHour = this.endTimeControl?.value?.getHours();
+      const endMinutes = this.endTimeControl?.value?.getMinutes();
+      const saveEndDate = new Date(year, month, day, endHour, endMinutes);
+
+      const updatedDuration =
+        (saveEndDate.getTime() - saveDate.getTime()) / 60000;
+
       try {
         await this.clientBookingService.editBookingTimeAdmin(
           this.studio.id,
@@ -125,7 +159,8 @@ export class BookingEditTimeComponent implements OnInit {
           {
             ...this.booking,
             bookingTime: formatDate(saveDate, 'dd.MM.yyyy HH:mm'),
-            bookingDurationInMinutes: this.booking.bookingDurationInMinutes,
+            // bookingEndTime: formatDate(saveEndDate, 'dd.MM.yyyy HH:mm'),
+            bookingDurationInMinutes: updatedDuration,
             sendNotification: this.form.get('sendNotification')?.value ?? true,
           },
         );

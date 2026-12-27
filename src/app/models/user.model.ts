@@ -8,7 +8,7 @@ export interface User {
   phoneNumber: string;
   image: string;
   description: string;
-  role: string;
+  role: string; // TODO deprecated
   roles?: any[];
   createdAt: Date;
   updatedAt: Date;
